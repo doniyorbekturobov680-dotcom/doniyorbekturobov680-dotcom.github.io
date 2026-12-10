@@ -1,0 +1,415 @@
+# talaba.me admin paneli (Sveltia CMS). Kirish: https://talaba.me/admin/
+# Saqlash = GitHub'ga commit. Keyin "Saytni yangilash" Action saytni 1-2 daqiqada qayta yasaydi.
+backend:
+  name: github
+  repo: doniyorbekturobov680-dotcom/doniyorbekturobov680-dotcom.github.io
+  branch: main
+  commit_messages:
+    create: "Admin: yangi {{collection}} — {{slug}}"
+    update: "Admin: {{collection}} — {{slug}}"
+    delete: "Admin: o'chirildi {{collection}} — {{slug}}"
+    uploadMedia: "Admin: fayl yuklandi {{path}}"
+    deleteMedia: "Admin: fayl o'chirildi {{path}}"
+
+site_url: https://talaba.me
+display_url: https://talaba.me
+logo_url: /img/favicon.svg
+
+# Barcha yuklangan rasmlar shu papkaga tushadi. Katta JPG/PNG'larni sayt o'zi WebP'ga siqadi.
+media_folder: img/yuklangan
+public_folder: /img/yuklangan
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ---------------------------------------------------------------- MAQOLALAR
+  - name: maqolalar
+    label: Maqolalar
+    label_singular: Maqola
+    description: "Saqlaganingizdan 1-2 daqiqa o'tib talaba.me/maqolalar/ da chiqadi. Telegram'da ulashsangiz rasm va sarlavha bilan ko'rinadi."
+    folder: _maqolalar
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: sarlavha
+    slug: "{{slug}}"
+    summary: "{{sarlavha}} · {{sana}}"
+    sortable_fields: [sana, sarlavha]
+    fields:
+      - { name: sarlavha, label: Sarlavha, widget: string, hint: "Telegram preview'da ham shu chiqadi" }
+      - { name: tavsif, label: "Qisqa tavsif", widget: text, hint: "1-2 jumla. Ulashganda sarlavha ostida ko'rinadi" }
+      - { name: sana, label: Sana, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: teglar, label: "Mavzular (teglar)", widget: list, field: { name: teg, label: Teg, widget: string }, hint: "Masalan: TOPIK, Koreyada o'qish, Kod" }
+      - { name: muqova, label: "Muqova rasmi", widget: image, required: false, hint: "1600×900 atrofida. Undan Telegram preview rasmi o'zi kesiladi" }
+      - { name: muqova_alt, label: "Muqovada nima bor (ko'rmaydiganlar va Google uchun)", widget: string, required: false }
+      - { name: manzil, label: "Manzil (ixtiyoriy)", widget: string, required: false, hint: "Bo'sh qoldirsangiz sarlavhadan yasaladi. Masalan: koreyada-yotoqxona → talaba.me/maqolalar/koreyada-yotoqxona/. Chiqqandan keyin o'zgartirmang" }
+      - { name: qoralama, label: "Qoralama (saytga chiqmasin)", widget: boolean, default: false, required: false }
+      - { name: body, label: Matn, widget: markdown, hint: "Rasm qo'shish: rasm tugmasi. YouTube va ajratilgan blok: '+' tugmasi. Chizma: ```mermaid bloki" }
+
+  # ---------------------------------------------------------------- LOYIHALAR
+  - name: loyihalar
+    label: Loyihalar
+    label_singular: Loyiha
+    description: "Bosh sahifadagi kartochkalar va har loyihaning o'z sahifasi (talaba.me/loyihalar/<nom>.html)."
+    folder: _loyihalar
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: nomi
+    slug: "{{slug}}"
+    summary: "{{tartib}}. {{nomi}}"
+    sortable_fields: [tartib, nomi]
+    fields:
+      - { name: nomi, label: "Loyiha nomi", widget: string }
+      - { name: tartib, label: "Tartib raqami", widget: number, value_type: int, default: 10, hint: "Kichik raqam oldinda turadi" }
+      - { name: bosh_sahifada, label: "Bosh sahifada ko'rsatilsin", widget: boolean, default: true }
+      - { name: sahifa_bor, label: "O'z sahifasi bo'lsin", widget: boolean, default: true }
+      - { name: havola, label: "Kartochka boshqa joyga olib borsin (ixtiyoriy)", widget: string, required: false, hint: "Masalan loyihalar/opus.html#mini-app yoki https://... Bo'sh bo'lsa loyiha sahifasiga boradi" }
+      - { name: turi, label: "Turi", widget: string, hint: "Masalan: Android ilova, Sayt, AI / IoT" }
+      - { name: yil, label: Yil, widget: string, default: "2026" }
+      - name: kartochka_olchami
+        label: "Kartochka o'lchami"
+        widget: select
+        default: oddiy
+        options: [ { label: "Oddiy (yarim)", value: oddiy }, { label: "Katta (to'liq qator)", value: katta } ]
+      - name: rang
+        label: "Fon rangi"
+        widget: select
+        default: sg
+        options:
+          - { label: "Yashilroq (sage)", value: sg }
+          - { label: "Ko'kish binafsha (lavanda)", value: lz }
+          - { label: "Shaftoli (apricot)", value: ap }
+          - { label: "Firuza (turquoise)", value: tq }
+      - { name: kartochka_matni, label: "Kartochkadagi qisqa matn", widget: text }
+      - name: korsatkichlar
+        label: "Raqamlar (ixtiyoriy)"
+        widget: list
+        required: false
+        summary: "{{fields.qiymat}} — {{fields.izoh}}"
+        fields:
+          - { name: qiymat, label: "Raqam", widget: string }
+          - { name: izoh, label: "Izoh", widget: string }
+      - name: kartochka_rasmlari
+        label: "Kartochka rasmlari"
+        widget: list
+        hint: "Kompyuter skrinshoti 1 ta yoki telefon skrinshoti 1-2 ta. Telefon rasmi (tik) o'zi aniqlanadi"
+        fields:
+          - { name: rasm, label: Rasm, widget: image }
+          - { name: alt, label: "Rasmda nima bor", widget: string }
+      - { name: kartochka_eslatma, label: "Qo'lyozma yozuv (ixtiyoriy)", widget: string, required: false }
+      - { name: sahifa_matni, label: "Sahifa: bir jumlalik tavsif", widget: text, required: false }
+      - { name: texnologiyalar, label: "Sahifa: texnologiyalar", widget: list, required: false, field: { name: t, label: Texnologiya, widget: string } }
+      - name: sahifa_rasmlari
+        label: "Sahifa: asosiy rasmlar"
+        widget: list
+        required: false
+        hint: "Bo'sh bo'lsa kartochka rasmlari ishlatiladi"
+        fields:
+          - { name: rasm, label: Rasm, widget: image }
+          - { name: alt, label: "Rasmda nima bor", widget: string }
+      - { name: muammo, label: "Muammo: nima uchun qildim", widget: text, required: false }
+      - { name: yechim, label: "Yechim: nima qildim", widget: list, required: false, field: { name: b, label: Band, widget: string } }
+      - { name: natija, label: "Natija: nima chiqdi", widget: list, required: false, field: { name: b, label: Band, widget: string } }
+      - name: qoshimcha_bolimlar
+        label: "Qo'shimcha bo'limlar (ixtiyoriy)"
+        widget: list
+        required: false
+        summary: "{{fields.sarlavha}}"
+        fields:
+          - { name: id, label: "Bo'lim manzili (lotin, chiziqcha)", widget: string, required: false, hint: "Masalan mini-app → sahifa.html#mini-app" }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text, required: false }
+          - name: rasmlar
+            label: Rasmlar
+            widget: list
+            required: false
+            fields:
+              - { name: rasm, label: Rasm, widget: image }
+              - { name: alt, label: "Rasmda nima bor", widget: string }
+      - name: tashqi_havola
+        label: "Tugma (masalan saytni ochish)"
+        widget: object
+        required: false
+        fields:
+          - { name: matn, label: "Tugma matni", widget: string, required: false }
+          - { name: havola, label: Havola, widget: string, required: false }
+      - { name: pastki_izoh, label: "Tugma o'rniga izoh (tugma bo'lmasa)", widget: string, required: false, default: "Kod yopiq repoda. Demo yoki batafsil ma'lumot uchun Telegram'da yozing." }
+      - { name: ulashish_rasmi, label: "Ulashish rasmi 1200×630 (ixtiyoriy)", widget: image, required: false }
+
+  # ---------------------------------------------------------------- VIDEO DARSLAR
+  - name: darslar
+    label: "Video darslar"
+    files:
+      - name: darslar
+        label: "YouTube darslar ro'yxati"
+        file: _data/darslar.json
+        description: "Bosh sahifada oxirgi 3 tasi, talaba.me/darslar/ da hammasi chiqadi. Faqat YouTube havolasini qo'ying."
+        fields:
+          - { name: korsatilsin, label: "Bo'lim saytda ko'rinsin", widget: boolean, default: true }
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - name: kanal
+            label: "Kanal tugmasi"
+            widget: object
+            fields:
+              - { name: matn, label: "Tugma matni", widget: string }
+              - { name: havola, label: "Kanal havolasi", widget: string }
+          - name: darslar
+            label: Darslar
+            widget: list
+            add_to_top: true
+            summary: "{{fields.sarlavha}}"
+            hint: "Yangi dars tepaga qo'shiladi. Birinchi 3 tasi bosh sahifada"
+            fields:
+              - { name: sarlavha, label: "Dars nomi", widget: string }
+              - { name: youtube, label: "YouTube havola", widget: string, hint: "https://youtu.be/... yoki https://www.youtube.com/watch?v=..." }
+              - { name: tavsif, label: "Qisqa tavsif", widget: text, required: false }
+              - { name: mavzu, label: "Mavzu", widget: string, required: false }
+              - { name: sana, label: Sana, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+
+  # ---------------------------------------------------------------- MY HISTORY
+  - name: tarix
+    label: "MY HISTORY (Tarix)"
+    files:
+      - name: tarix
+        label: "Boblar va matnlar"
+        file: _data/tarix.json
+        description: "Yangi bob: pastdagi ro'yxatga qo'shing, Flow videosi (mp4) va yaqin kadr (B rasm) yuklang. Sayt ularni o'zi siqadi. Videosi yo'q bob saytda ko'rinmaydi."
+        fields:
+          - { name: sarlavha, label: "Sahifa sarlavhasi", widget: text }
+          - { name: kirish, label: "Kirish matni", widget: text }
+          - { name: bosh_sahifa_matni, label: "Bosh sahifadagi qisqa matn", widget: text }
+          - { name: oxirgi_shior, label: "Oxiridagi shior", widget: string }
+          - { name: eshik_video, label: "Kirish (eshik) videosi — yangisini yuklash", widget: file, required: false, media_folder: /_yuklash/tarix, public_folder: /_yuklash/tarix, hint: "Faqat almashtirmoqchi bo'lsangiz" }
+          - name: davrlar
+            label: Davrlar
+            widget: list
+            summary: "{{fields.raqam}}. {{fields.nomi}}"
+            fields:
+              - { name: raqam, label: Raqam, widget: number, value_type: int }
+              - { name: nomi, label: Nomi, widget: string }
+              - { name: davr, label: "Asrlar", widget: string }
+              - { name: tavsif, label: Tavsif, widget: text }
+          - name: boblar
+            label: Boblar
+            widget: list
+            summary: "{{fields.raqam}}. {{fields.ism}}"
+            fields:
+              - { name: raqam, label: "Raqam (01, 02...)", widget: string }
+              - { name: slug, label: "Manzil (lotin, chiziqcha)", widget: string, hint: "Masalan: ibn-sino → tarix.html#ibn-sino" }
+              - { name: davr, label: "Qaysi davr (raqami)", widget: number, value_type: int, default: 1 }
+              - { name: ism, label: "To'liq ism", widget: string }
+              - { name: yillar, label: Yillar, widget: string }
+              - { name: kasbi, label: "Kim bo'lgan", widget: string }
+              - { name: fakt, label: Fakt, widget: text }
+              - { name: ishonchlilik, label: "Ishonchlilik belgisi", widget: string, required: false, hint: "manba / rivoyat / mazmunan" }
+              - { name: iqtibos, label: "Iqtibos (ixtiyoriy)", widget: text, required: false }
+              - { name: iqtibos_manbasi, label: "Iqtibos manbasi", widget: string, required: false }
+              - { name: murojaat, label: "Yoshlarga murojaat", widget: text }
+              - { name: korsatilsin, label: "Saytda ko'rinsin", widget: boolean, default: true }
+              - { name: video, label: "Flow videosi (mp4) — yangi yuklash", widget: file, required: false, media_folder: /_yuklash/tarix, public_folder: /_yuklash/tarix, hint: "Yuklagach saqlang. Sayt siqib joylaydi, bu maydon keyin o'zi bo'shaydi" }
+              - { name: yaqin_rasm, label: "Yaqin kadr (B rasm) — yangi yuklash", widget: image, required: false, media_folder: /_yuklash/tarix, public_folder: /_yuklash/tarix }
+              - { name: yuz_markazi, label: "Yuz qayerda (0-1, ixtiyoriy)", widget: number, value_type: float, required: false, hint: "Dumaloq yuz rasmi noto'g'ri kesilsa: 0.5 = o'rtada, 0.7 = o'ngroqda" }
+
+  # ---------------------------------------------------------------- SAHIFALAR
+  - name: sahifalar
+    label: "Oddiy sahifalar"
+    label_singular: Sahifa
+    description: "Yangi alohida sahifa: talaba.me/<manzil>/ (masalan hujjatlar ro'yxati, kurs haqida, link-in-bio)."
+    folder: _sahifalar
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: sarlavha
+    slug: "{{slug}}"
+    fields:
+      - { name: sarlavha, label: Sarlavha, widget: string }
+      - { name: tavsif, label: "Qisqa tavsif", widget: text, required: false }
+      - { name: manzil, label: "Manzil (ixtiyoriy)", widget: string, required: false }
+      - { name: footerda, label: "Pastki menyuda ko'rinsin", widget: boolean, default: false, required: false }
+      - { name: qoralama, label: "Qoralama", widget: boolean, default: false, required: false }
+      - { name: body, label: Matn, widget: markdown }
+
+  # ---------------------------------------------------------------- SAYT MATNLARI
+  - name: sayt
+    label: "Sayt matnlari va havolalar"
+    files:
+      - name: aloqa
+        label: "Aloqa va havolalar"
+        file: _data/aloqa.json
+        description: "Telegram, email, kanallar. Bu yerda o'zgartirsangiz, saytning hamma sahifasida o'zgaradi."
+        fields:
+          - { name: ism, label: Ism, widget: string }
+          - { name: telegram, label: "Telegram havola (siz bilan yozishish)", widget: string }
+          - { name: telegram_nomi, label: "Telegram nomi (@...)", widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: telegram_kanal, label: "Telegram kanal havolasi", widget: string }
+          - { name: joylashuv, label: "Qayerda (pastki qism)", widget: list, field: { name: q, label: Qator, widget: string } }
+          - name: kanallar
+            label: "Kanallar (pastki qismdagi havolalar)"
+            widget: list
+            summary: "{{fields.nomi}}"
+            fields:
+              - { name: nomi, label: Nomi, widget: string }
+              - { name: url, label: Havola, widget: string }
+      - name: bosh
+        label: "Bosh sahifa: tepa qism, raqamlar, kim uchun"
+        file: _data/bosh.json
+        fields:
+          - name: seo
+            label: "Google va ulashish"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: sarlavha, label: "Brauzer sarlavhasi", widget: string }
+              - { name: tavsif, label: "Google tavsifi", widget: text }
+              - { name: ulashish_tavsifi, label: "Telegram'da ulashganda tavsif", widget: text }
+          - name: hero
+            label: "Eng tepa qism"
+            widget: object
+            fields:
+              - { name: kim, label: "Kichik yozuv", widget: string }
+              - { name: sarlavha, label: "Katta sarlavha", widget: text }
+              - { name: matn, label: Matn, widget: text }
+              - { name: tugma1, label: "1-tugma", widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+              - { name: tugma2, label: "2-tugma", widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+              - { name: shior, label: "Shior (scroll qilganda chiqadi)", widget: string }
+              - { name: shior_izohi, label: "Shior izohi", widget: string }
+          - name: raqamlar
+            label: "Raqamlar qatori"
+            widget: list
+            summary: "{{fields.qiymat}} — {{fields.izoh}}"
+            fields:
+              - { name: qiymat, label: Raqam, widget: string }
+              - { name: izoh, label: Izoh, widget: string }
+          - name: men_kimman
+            label: "Men kimman bloki"
+            widget: object
+            fields:
+              - { name: belgi, label: "Kichik yozuv", widget: string }
+              - { name: ochirilgan, label: "Ustidan chizilgan so'zlar", widget: list, field: { name: s, label: Matn, widget: string } }
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - { name: matn, label: Matn, widget: text }
+          - name: kim_uchun
+            label: "Kim uchun kartalari"
+            widget: object
+            fields:
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - name: kartalar
+                label: Kartalar
+                widget: list
+                summary: "{{fields.sarlavha}}"
+                fields:
+                  - { name: rang, label: Rang, widget: select, options: [ { label: Firuza, value: tq }, { label: Shaftoli, value: ap }, { label: Lavanda, value: lz }, { label: Sage, value: sg } ] }
+                  - { name: qolyozma, label: "Qo'lyozma yozuv", widget: string }
+                  - { name: sarlavha, label: Sarlavha, widget: string }
+                  - { name: bandlar, label: Bandlar, widget: list, field: { name: b, label: Band, widget: string } }
+                  - { name: tugma, label: Tugma, widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+          - name: loyihalar_bolimi
+            label: "Loyihalar bo'limi sarlavhasi"
+            widget: object
+            fields:
+              - { name: belgi, label: "Kichik yozuv", widget: string }
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - { name: matn, label: Matn, widget: text }
+      - name: kitoblar
+        label: "Kitoblar"
+        file: _data/kitoblar.json
+        fields:
+          - { name: korsatilsin, label: "Bo'lim ko'rinsin", widget: boolean, default: true }
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - name: kitoblar
+            label: Kitoblar
+            widget: list
+            summary: "{{fields.nomi}}"
+            fields:
+              - { name: muqova, label: Muqova, widget: image }
+              - { name: alt, label: "Muqovada nima bor", widget: string }
+              - { name: nomi, label: Nomi, widget: string }
+              - { name: tavsif, label: Tavsif, widget: string }
+              - { name: havola, label: "Sotib olish havolasi (ixtiyoriy)", widget: string, required: false }
+          - { name: tugma, label: Tugma, widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+          - { name: qoshimcha_havola, label: "Qo'shimcha havola", widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+      - name: xizmatlar
+        label: "Xizmatlar"
+        file: _data/xizmatlar.json
+        fields:
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - name: guruhlar
+            label: Guruhlar
+            widget: list
+            summary: "{{fields.sarlavha}}"
+            fields:
+              - { name: qolyozma, label: "Qo'lyozma yozuv", widget: string }
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - name: xizmatlar
+                label: Xizmatlar
+                widget: list
+                summary: "{{fields.nomi}}"
+                fields:
+                  - { name: nomi, label: Nomi, widget: string }
+                  - { name: tavsif, label: Tavsif, widget: text }
+              - { name: tugma, label: Tugma, widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+      - name: fikrlar
+        label: "O'quvchilar fikri"
+        file: _data/fikrlar.json
+        description: "Faqat 'Ruxsat olingan' belgilangan fikrlar saytda chiqadi. Birorta ham bo'lmasa, bo'lim ko'rinmaydi."
+        fields:
+          - { name: korsatilsin, label: "Bo'lim ko'rinsin", widget: boolean, default: true }
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - name: fikrlar
+            label: Fikrlar
+            widget: list
+            summary: "{{fields.ism}}"
+            fields:
+              - { name: ism, label: Ism, widget: string }
+              - { name: natija, label: "Natija (masalan TOPIK 5, Sejong)", widget: string, required: false }
+              - { name: matn, label: "Fikr", widget: text }
+              - { name: rasm, label: "Rasm (ixtiyoriy)", widget: image, required: false }
+              - { name: ruxsat_bor, label: "Ruxsat olingan", widget: boolean, default: false }
+      - name: savollar
+        label: "Ko'p beriladigan savollar"
+        file: _data/savollar.json
+        fields:
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - name: savollar
+            label: Savollar
+            widget: list
+            summary: "{{fields.savol}}"
+            fields:
+              - { name: savol, label: Savol, widget: string }
+              - { name: javob, label: Javob, widget: text }
+      - name: men
+        label: "Men haqimda va pastki qism"
+        file: _data/men.json
+        fields:
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - { name: iqtibos, label: Iqtibos, widget: string, required: false }
+          - name: bosqichlar
+            label: "Hayot yo'li bosqichlari"
+            widget: list
+            summary: "{{fields.sarlavha}}"
+            fields:
+              - { name: sarlavha, label: Bosqich, widget: string }
+              - { name: izoh, label: "Izoh (ixtiyoriy)", widget: string, required: false }
+          - name: yakun
+            label: "Eng pastdagi chaqiriq"
+            widget: object
+            fields:
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - { name: matn, label: Matn, widget: string }
+              - { name: tugma, label: "Tugma matni", widget: string }

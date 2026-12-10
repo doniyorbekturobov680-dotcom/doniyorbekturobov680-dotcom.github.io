@@ -1,0 +1,50 @@
+{
+  "slug": "kun-tartibi",
+  "tartib": 4,
+  "nomi": "Kun Tartibi",
+  "bosh_sahifada": true,
+  "sahifa_bor": true,
+  "havola": "",
+  "turi": "Android ilova",
+  "yil": "2026",
+  "kartochka_olchami": "oddiy",
+  "rang": "tq",
+  "kartochka_matni": "Kunlik reja, Seul uchun oflayn namoz vaqtlari va eslatmalar bitta ilovada.",
+  "korsatkichlar": [],
+  "kartochka_rasmlari": [
+    {
+      "rasm": "/img/kun-tartibi.webp",
+      "alt": "Kun Tartibi ilovasining kunlik jadval ekrani"
+    }
+  ],
+  "kartochka_eslatma": "",
+  "sahifa_matni": "Dars, ish va namoz vaqtlarini bitta kunlik rejaga jamlaydigan ilova.",
+  "texnologiyalar": [
+    "Capacitor",
+    "JavaScript",
+    "GitHub Actions"
+  ],
+  "sahifa_rasmlari": [
+    {
+      "rasm": "/img/kun-tartibi.webp",
+      "alt": "Kun Tartibi: bugungi jadval va namoz vaqtlari"
+    }
+  ],
+  "muammo": "Koreyada o'qiyotgan talabaning kunida darslar, ish, imtihonlar va namoz vaqtlari bir-biriga to'qnashib turadi.",
+  "yechim": [
+    "Bugungi jadval: hozirgi ish, bo'sh vaqtlar, bajarilganini belgilash",
+    "Sejong universiteti (Seul) uchun oflayn hisoblanadigan namoz vaqtlari",
+    "Namoz darsga to'g'ri kelsa, darsdan keyinga avtomatik ko'chiriladi",
+    "Eslatmalar va ertalab 06:00 da kun xulosasi; zikr sanagichi"
+  ],
+  "natija": [
+    "Har push'da GitHub Actions yangi APK yig'adi",
+    "Ish kuni, imtihon davri va bir martalik tadbirlar sozlanadi"
+  ],
+  "qoshimcha_bolimlar": [],
+  "tashqi_havola": {
+    "matn": "",
+    "havola": ""
+  },
+  "pastki_izoh": "Kod yopiq repoda. Demo yoki batafsil ma'lumot uchun Telegram'da yozing."
+}

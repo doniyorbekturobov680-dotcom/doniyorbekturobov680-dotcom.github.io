@@ -1,0 +1,75 @@
+{
+  "slug": "roomguard",
+  "tartib": 2,
+  "nomi": "RoomGuard 3D",
+  "bosh_sahifada": true,
+  "sahifa_bor": true,
+  "havola": "",
+  "turi": "AI / IoT · 3D",
+  "yil": "2026",
+  "kartochka_olchami": "oddiy",
+  "rang": "lz",
+  "kartochka_matni": "Yotoqxona xonasini kuzatadigan AI agent va Blender'da qurilgan 3D raqamli egizak.",
+  "korsatkichlar": [
+    {
+      "qiymat": "21 / 21",
+      "izoh": "hodisa topildi (test)"
+    },
+    {
+      "qiymat": "0,99",
+      "izoh": "precision"
+    }
+  ],
+  "kartochka_rasmlari": [
+    {
+      "rasm": "/img/roomguard-dashboard.webp",
+      "alt": "RoomGuard boshqaruv paneli: sensorlar, 3D xona va agent qarorlari"
+    }
+  ],
+  "kartochka_eslatma": "",
+  "sahifa_matni": "Xona havosi yomonlashganini odamdan oldin sezadigan va xavfli qadamdan oldin ruxsat so'raydigan AI agent.",
+  "texnologiyalar": [
+    "Python",
+    "scikit-learn",
+    "MQTT",
+    "Blender"
+  ],
+  "sahifa_rasmlari": [
+    {
+      "rasm": "/img/roomguard-dashboard.webp",
+      "alt": "RoomGuard boshqaruv paneli"
+    }
+  ],
+  "muammo": "Yotoqxona xonasi asta-sekin isib ketadi, namlik oshadi yoki havo dimiqadi, odamlar esa buni darrov sezmaydi.",
+  "yechim": [
+    "Sensor ma'lumoti MQTT orqali agentga keladi: tekshiruv, aniqlash, qaror",
+    "Isolation Forest va ma'lumotga asoslangan chegaralar anomaliyani topadi",
+    "Agent virtual ventilyator, shamollatish va isitgichni boshqaradi",
+    "Xavfli holatda harakatdan oldin odamdan ruxsat so'raydi",
+    "Blender'da qurilgan 3D xona har bir qarorni brauzerda jonli ko'rsatadi"
+  ],
+  "natija": [
+    "Sintetik test oqimida 21 hodisadan 21 tasi topildi",
+    "Precision 0,99, recall 0,875, F1 0,929",
+    "Yolg'on signal darajasi 0,2%",
+    "Universitet kursi loyihasi: tashqi LLM API'siz, to'liq lokal"
+  ],
+  "qoshimcha_bolimlar": [
+    {
+      "id": "xona",
+      "sarlavha": "Blender'dagi 3D raqamli egizak",
+      "matn": "",
+      "rasmlar": [
+        {
+          "rasm": "/img/roomguard-xona.webp",
+          "alt": "Blender'da modellashtirilgan yotoqxona xonasi"
+        }
+      ]
+    }
+  ],
+  "tashqi_havola": {
+    "matn": "",
+    "havola": ""
+  },
+  "pastki_izoh": "Kod yopiq repoda. Demo yoki batafsil ma'lumot uchun Telegram'da yozing."
+}

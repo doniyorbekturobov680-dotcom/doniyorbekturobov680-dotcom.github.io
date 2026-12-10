@@ -1,0 +1,81 @@
+{
+  "slug": "opus",
+  "tartib": 1,
+  "nomi": "OPUS Korean School",
+  "bosh_sahifada": true,
+  "sahifa_bor": true,
+  "havola": "",
+  "turi": "Sayt va Telegram Mini App",
+  "yil": "2026",
+  "kartochka_olchami": "katta",
+  "rang": "sg",
+  "kartochka_matni": "Koreys tili, TOPIK va Koreyadagi hayot bo'yicha bitta ekotizim: ommaviy sayt va Telegram ichidagi ilova.",
+  "korsatkichlar": [
+    {
+      "qiymat": "143",
+      "izoh": "bepul material"
+    },
+    {
+      "qiymat": "401",
+      "izoh": "grammatika"
+    },
+    {
+      "qiymat": "1 394",
+      "izoh": "so'z lug'at o'yinida"
+    }
+  ],
+  "kartochka_rasmlari": [
+    {
+      "rasm": "/img/opus-sayt.webp",
+      "alt": "OPUS Korean School saytining bosh sahifasi"
+    }
+  ],
+  "kartochka_eslatma": "",
+  "sahifa_matni": "Koreys tili, TOPIK va Koreyaga yo'l: bitta sayt va bitta Telegram ilovasida.",
+  "texnologiyalar": [
+    "Astro",
+    "TypeScript",
+    "uz · ko · en"
+  ],
+  "sahifa_rasmlari": [
+    {
+      "rasm": "/img/opus-sayt.webp",
+      "alt": "OPUS saytining bosh sahifasi"
+    }
+  ],
+  "muammo": "Koreys tili va TOPIK materiallari Telegram postlari va PDF'lar orasida tarqoq. Koreyaga ketmoqchi talaba uchun til, imtihon va hayot haqidagi ma'lumot bitta joyda yo'q edi.",
+  "yechim": [
+    "Ommaviy sayt: TOPIK tuzilmasi, ballar, rasmiy saytlar va kurs",
+    "Kutubxona: mualliflik kitoblari va bepul materiallar havolasi",
+    "Uch tilda: o'zbek, koreys, ingliz; Google'da indekslanadi",
+    "Telegram Mini App: imtihon zali, grammatika, lug'at o'yini, kitoblar va \"Koreyada hayot\" xizmatlari"
+  ],
+  "natija": [
+    "143 ta bepul material: qidiruv va filtrlar bilan",
+    "401 ta grammatika va 1 394 so'zli lug'at o'yini",
+    "12 ta o'tgan imtihon, 4 ta mualliflik kitobi",
+    "Search Console tasdiqlangan, sitemap ulangan"
+  ],
+  "qoshimcha_bolimlar": [
+    {
+      "id": "mini-app",
+      "sarlavha": "OPUS ilovasi Telegram ichida",
+      "matn": "",
+      "rasmlar": [
+        {
+          "rasm": "/img/opus-app-home.webp",
+          "alt": "OPUS Mini App bosh ekrani"
+        },
+        {
+          "rasm": "/img/opus-app-game.webp",
+          "alt": "OPUS Mini App o'yinlar ekrani"
+        }
+      ]
+    }
+  ],
+  "tashqi_havola": {
+    "matn": "Saytni ochish ↗",
+    "havola": "https://opuskoreanschool.xyz"
+  },
+  "pastki_izoh": ""
+}

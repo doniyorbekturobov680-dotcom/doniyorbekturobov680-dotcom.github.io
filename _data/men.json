@@ -1,0 +1,28 @@
+{
+  "sarlavha": "O'zbekistondan Seulgacha: bir talabaning daftari.",
+  "matn": "Men Doniyorbek Turobov. Koreys tilini o'rgataman, kod yozaman va o'rganganlarimni kitob, ilova va darslarga aylantiraman.",
+  "iqtibos": "\"Ilm — insonni buyuklik sari yetaklaydigan yagona yo'l.\" — Mirzo Ulug'bek",
+  "bosqichlar": [
+    {
+      "sarlavha": "Maktabni bir yil erta tugatdim",
+      "izoh": ""
+    },
+    {
+      "sarlavha": "Bir yil koreys tilidan dars berdim",
+      "izoh": ""
+    },
+    {
+      "sarlavha": "Sejong universitetiga kirdim",
+      "izoh": "Computer Engineering yo'nalishida o'qiyman, TOPIK 5 darajasidaman."
+    },
+    {
+      "sarlavha": "OPUS Korean School'ni qurdim",
+      "izoh": "4 ta kitob, sayt va Telegram ilovasi: TOPIK va Koreyaga yo'l bitta joyda."
+    }
+  ],
+  "yakun": {
+    "sarlavha": "Koreyaga o'qishga yoki yangi loyihaga tayyormisiz?",
+    "matn": "Ikki jumla yozing: nima kerak va qachonga.",
+    "tugma": "Telegram'da yozish"
+  }
+}

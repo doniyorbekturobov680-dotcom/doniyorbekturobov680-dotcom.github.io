@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Butun saytni qayta yasaydi. GitHub Action har push'da shuni ishga tushiradi, siz hech narsa qilmaysiz.
+
+Tartib:
+  1. gen_sayt.py      -> index.html, loyihalar/*.html, darslar/, _sahifalar -> /<nom>/
+  2. gen_tarix.py     -> yangi Flow fayllarini siqadi, tarix.html, bosh sahifadagi MY HISTORY bloki
+  3. gen_maqolalar.py -> maqolalar/, rss.xml, bosh sahifadagi MAQOLALAR bloki
+  4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi
+  5. sitemap.xml
+Qo'lda: python3 _tools/build.py .
+"""
+import os, sys, subprocess, json, datetime, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+
+def run(script):
+    print(f'\n== {script}')
+    subprocess.run([sys.executable, os.path.join(HERE, script), SITE], check=True, cwd=HERE)
+
+
+def main():
+    run('gen_sayt.py')
+    run('gen_tarix.py')
+    run('gen_maqolalar.py')
+
+    from umumiy import DEFAULT_TG, DEFAULT_TG_NAME, DEFAULT_CHANNEL
+    a = json.load(open(os.path.join(SITE, '_data', 'aloqa.json'), encoding='utf-8'))
+    rep = [(DEFAULT_TG, a.get('telegram') or DEFAULT_TG),
+           (DEFAULT_TG_NAME, a.get('telegram_nomi') or DEFAULT_TG_NAME),
+           (DEFAULT_CHANNEL, a.get('telegram_kanal') or DEFAULT_CHANNEL)]
+    rep = [(o, n) for o, n in rep if o != n]
+    pages = []
+    for f in glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(f, SITE).replace(os.sep, '/')
+        if rel.startswith(('_', 'admin/', '.')) or '/_' in rel or rel == '404.html':
+            continue
+        pages.append(rel)
+        if rep:
+            t = open(f, encoding='utf-8').read(); t2 = t
+            for o, n in rep:
+                t2 = t2.replace(o, n)
+            if t2 != t:
+                open(f, 'w', encoding='utf-8').write(t2)
+
+    today = datetime.date.today().isoformat()
+    urls = []
+    for rel in sorted(pages):
+        loc = 'https://talaba.me/' + (rel[:-10] if rel.endswith('index.html') else rel)
+        urls.append(f'<url><loc>{loc}</loc></url>')
+    open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    print(f'\nTayyor. sitemap.xml: {len(urls)} ta sahifa.')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>talaba.me · Admin panel</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- Sveltia CMS: brauzerdagi admin panel. Kontent GitHub repoga commit bo'ladi, keyin GitHub Action saytni yasaydi. -->
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script>
+  // Maqola yozayotganda "+" tugmasi orqali qo'shiladigan maxsus bloklar
+  CMS.registerEditorComponent({
+    id: 'youtube', label: 'YouTube video',
+    fields: [
+      { name: 'id', label: 'YouTube havola yoki ID', widget: 'string' },
+      { name: 'nom', label: 'Video nomi', widget: 'string', required: false }
+    ],
+    pattern: /^@youtube\(\s*([^,)\s]+)\s*(?:,\s*"([^"]*)")?\s*\)$/ms,
+    fromBlock: (m) => ({ id: m[1], nom: m[2] || '' }),
+    toBlock: (d) => {
+      const m = String(d.id || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+      return `@youtube(${m ? m[1] : (d.id || '').trim()}, "${(d.nom || '').replace(/"/g, "'")}")`;
+    },
+    toPreview: (d) => `<p>▶ YouTube: ${d.nom || d.id}</p>`
+  });
+  CMS.registerEditorComponent({
+    id: 'eslatma', label: 'Ajratilgan blok (eslatma, maslahat...)',
+    fields: [
+      { name: 'turi', label: 'Turi', widget: 'select', options: [
+        { label: 'Eslatma', value: 'eslatma' }, { label: 'Maslahat', value: 'maslahat' },
+        { label: 'Muhim', value: 'muhim' }, { label: 'Misol', value: 'misol' } ], default: 'eslatma' },
+      { name: 'matn', label: 'Matn', widget: 'text' }
+    ],
+    pattern: /^> \[!(eslatma|maslahat|muhim|misol)\]\n((?:> ?.*(?:\n|$))+)/m,
+    fromBlock: (m) => ({ turi: m[1], matn: m[2].split('\n').map(l => l.replace(/^> ?/, '')).join('\n').trim() }),
+    toBlock: (d) => `> [!${d.turi || 'eslatma'}]\n` + String(d.matn || '').split('\n').map(l => '> ' + l).join('\n'),
+    toPreview: (d) => `<blockquote><b>${d.turi}</b><br>${d.matn}</blockquote>`
+  });
+</script>
+</body>
+</html>

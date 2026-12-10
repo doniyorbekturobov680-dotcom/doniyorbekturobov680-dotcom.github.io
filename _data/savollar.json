@@ -1,0 +1,29 @@
+{
+  "sarlavha": "Yozishdan oldin bilmoqchi bo'lganingiz.",
+  "savollar": [
+    {
+      "savol": "Konsalting qancha turadi?",
+      "javob": "Narxni saytda ko'rsatmayman, chunki u universitetlar soni va yordam hajmiga bog'liq. Telegram'da vaziyatingizni ikki jumlada yozing, aniq javob beraman."
+    },
+    {
+      "savol": "Universitetga qabul qilinishimni kafolatlaysizmi?",
+      "javob": "Yo'q. Qabul qarorini universitet chiqaradi va buni hech kim halol kafolatlay olmaydi. Men hujjatlaringiz to'liq, to'g'ri va o'z vaqtida topshirilishiga yordam beraman."
+    },
+    {
+      "savol": "Koreys tilini bilmasam ham boshlasam bo'ladimi?",
+      "javob": "Ha. Ko'p dasturlar TOPIK darajasini so'raydi, shuning uchun til tayyorgarligini ham umumiy rejaga qo'shamiz."
+    },
+    {
+      "savol": "OPUS kitoblarini qanday olaman?",
+      "javob": "OPUS Telegram ilovasi orqali. Har bir kitobning 50 betini bepul ko'rib chiqishingiz mumkin, to'lov so'm, dollar yoki wonda qilinadi."
+    },
+    {
+      "savol": "Bepul materiallar bormi?",
+      "javob": "Ha. OPUS kutubxonasida 143 ta bepul material bor, qo'llanmalar esa Telegram kanalda chiqib turadi."
+    },
+    {
+      "savol": "Ilova yoki sayt qancha vaqtda tayyor bo'ladi?",
+      "javob": "Hajmga bog'liq. Nima kerakligini va qachonga kerakligini yozing, men reja va muddat bilan javob beraman."
+    }
+  ]
+}

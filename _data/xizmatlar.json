@@ -1,0 +1,51 @@
+{
+  "belgi": "Xizmatlar",
+  "sarlavha": "Ikki yo'nalish: o'rgataman va quraman.",
+  "matn": "Narxlar saytda yo'q, chunki har bir vazifa har xil. Ikki jumlada nima kerakligini yozing, reja va muddat bilan javob beraman.",
+  "guruhlar": [
+    {
+      "qolyozma": "가르쳐요",
+      "sarlavha": "O'rgataman",
+      "xizmatlar": [
+        {
+          "nomi": "Koreya universitetlariga kirish",
+          "tavsif": "Universitet tanlash, hujjatlar, muddatlar va viza bo'yicha konsalting."
+        },
+        {
+          "nomi": "Koreys tili va TOPIK",
+          "tavsif": "OPUS kitoblari, darajaga qarab reja va bepul materiallar."
+        },
+        {
+          "nomi": "Video darslar",
+          "tavsif": "YouTube kanalimda AI va data bo'yicha o'zbekcha darslar."
+        }
+      ],
+      "tugma": {
+        "matn": "Konsalting haqida yozish",
+        "havola": "https://t.me/Longterm_pr_CEO"
+      }
+    },
+    {
+      "qolyozma": "만들어요",
+      "sarlavha": "Quraman",
+      "xizmatlar": [
+        {
+          "nomi": "Android (APK) ilovalar",
+          "tavsif": "G'oyadan telefondagi ishlaydigan ilovagacha, avtomatik yig'ish bilan."
+        },
+        {
+          "nomi": "Saytlar va Telegram Mini App",
+          "tavsif": "Portfolio, ta'lim sayti yoki platforma: tez va Google'da topiladigan."
+        },
+        {
+          "nomi": "3D dizayn va AI yechimlar",
+          "tavsif": "Blender'da xona va sahnalar, ma'lumotdan anomaliya topadigan agentlar."
+        }
+      ],
+      "tugma": {
+        "matn": "Loyiha haqida yozish",
+        "havola": "https://t.me/Longterm_pr_CEO"
+      }
+    }
+  ]
+}

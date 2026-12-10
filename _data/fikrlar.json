@@ -1,0 +1,14 @@
+{
+  "korsatilsin": true,
+  "belgi": "O'quvchilar fikri",
+  "sarlavha": "Natijaga erishganlar nima deydi.",
+  "fikrlar": [
+    {
+      "ism": "Ism Familiya",
+      "natija": "TOPIK 4 → 5, Sejong universiteti",
+      "matn": "Bu yerga o'quvchining haqiqiy fikri yoziladi.",
+      "rasm": "",
+      "ruxsat_bor": false
+    }
+  ]
+}

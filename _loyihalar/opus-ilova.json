@@ -1,0 +1,37 @@
+{
+  "slug": "opus-ilova",
+  "tartib": 5,
+  "nomi": "OPUS ilovasi",
+  "bosh_sahifada": true,
+  "sahifa_bor": false,
+  "havola": "loyihalar/opus.html#mini-app",
+  "turi": "Telegram Mini App",
+  "yil": "2026",
+  "kartochka_olchami": "oddiy",
+  "rang": "sg",
+  "kartochka_matni": "Imtihon zali, lug'at o'yini, kitoblar va \"Koreyada hayot\" xizmatlari Telegram ichida.",
+  "korsatkichlar": [],
+  "kartochka_rasmlari": [
+    {
+      "rasm": "/img/opus-app-home.webp",
+      "alt": "OPUS Mini App bosh ekrani"
+    },
+    {
+      "rasm": "/img/opus-app-game.webp",
+      "alt": "OPUS Mini App o'yinlar ekrani"
+    }
+  ],
+  "kartochka_eslatma": "",
+  "sahifa_matni": "",
+  "texnologiyalar": [],
+  "sahifa_rasmlari": [],
+  "muammo": "",
+  "yechim": [],
+  "natija": [],
+  "qoshimcha_bolimlar": [],
+  "tashqi_havola": {
+    "matn": "",
+    "havola": ""
+  },
+  "pastki_izoh": ""
+}

@@ -1,0 +1,49 @@
+# Admin paneldan (yoki GitHub'da) biror narsa o'zgarsa, saytni qayta yasab, natijani commit qiladi.
+# Siz hech qachon python ishga tushirmaysiz: hammasi shu yerda bo'ladi (1-2 daqiqa).
+name: Saytni yangilash
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_data/**'
+      - '_loyihalar/**'
+      - '_maqolalar/**'
+      - '_sahifalar/**'
+      - '_yuklash/**'
+      - '_tools/**'
+      - 'img/yuklangan/**'
+      - 'img/maqolalar/**'
+      - '.github/workflows/sayt.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sayt-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow pyyaml
+      - name: ffmpeg (faqat yangi video yuklangan bo'lsa)
+        run: |
+          if [ -n "$(find _yuklash -type f ! -name '.gitkeep' 2>/dev/null)" ] && ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Saytni yasash
+        run: python3 _tools/build.py .
+      - name: Natijani saqlash
+        run: |
+          git config user.name "talaba-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -m "Sayt avtomatik yangilandi"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

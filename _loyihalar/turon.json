@@ -1,0 +1,59 @@
+{
+  "slug": "turon",
+  "tartib": 3,
+  "nomi": "TURON budilnik",
+  "bosh_sahifada": true,
+  "sahifa_bor": true,
+  "havola": "",
+  "turi": "Android ilova",
+  "yil": "2026",
+  "kartochka_olchami": "oddiy",
+  "rang": "ap",
+  "kartochka_matni": "O'chirish uchun tenglama yechtiradigan motivatsion budilnik. Telefon qulflangan bo'lsa ham ochiladi.",
+  "korsatkichlar": [],
+  "kartochka_rasmlari": [
+    {
+      "rasm": "/img/turon-uygon.webp",
+      "alt": "TURON budilnigi: tenglama yechish ekrani"
+    },
+    {
+      "rasm": "/img/turon-asosiy.webp",
+      "alt": "TURON budilnigining bosh ekrani"
+    }
+  ],
+  "kartochka_eslatma": "Uyg'on, Turon farzandi!",
+  "sahifa_matni": "Uyg'onmaguningizcha o'chmaydigan budilnik: o'chirish uchun tenglama yechasiz.",
+  "texnologiyalar": [
+    "Kotlin",
+    "WebView",
+    "Samsung uchun sozlangan"
+  ],
+  "sahifa_rasmlari": [
+    {
+      "rasm": "/img/turon-uygon.webp",
+      "alt": "Budilnik chalinganda: tenglama yechish ekrani"
+    },
+    {
+      "rasm": "/img/turon-asosiy.webp",
+      "alt": "TURON bosh ekrani"
+    }
+  ],
+  "muammo": "Oddiy budilnikni yarim uyquda o'chirib, yana uxlab qolish oson.",
+  "yechim": [
+    "Budilnik chalinganda \"ER TURAN\" musiqasi yangraydi",
+    "Fonda 6 ta tarixiy rasmdan biri tasodifiy chiqadi",
+    "O'chirish uchun chiziqli tenglama: oson, o'rta yoki qiyin",
+    "Har budilnikka eslatma yozish mumkin; telefon qulflangan bo'lsa ham ochiladi"
+  ],
+  "natija": [
+    "Har push'da GitHub Actions APK'ni avtomatik yig'adi",
+    "Samsung'ning batareya cheklovi uchun alohida yo'riqnoma",
+    "Tayyor APK Releases bo'limida"
+  ],
+  "qoshimcha_bolimlar": [],
+  "tashqi_havola": {
+    "matn": "",
+    "havola": ""
+  },
+  "pastki_izoh": "Kod yopiq repoda. Demo yoki batafsil ma'lumot uchun Telegram'da yozing."
+}

@@ -1,0 +1,101 @@
+{
+  "seo": {
+    "sarlavha": "Doniyorbek Turobov · Koreyaga yo'l, TOPIK va loyihalar",
+    "tavsif": "Doniyorbek Turobov — Sejong universiteti Computer Engineering talabasi, TOPIK 5. Koreyaga o'qishga ketish, TOPIK tayyorgarligi, OPUS kitoblari, Android ilovalar va saytlar.",
+    "ulashish_tavsifi": "Koreyada o'qishni, TOPIK'ni va birinchi loyihangizni boshlashingizga yordam beraman."
+  },
+  "hero": {
+    "kim": "Doniyorbek Turobov · Sejong universiteti talabasi · TOPIK 5",
+    "sarlavha": "Koreyada o'qish, TOPIK va birinchi loyihangizni boshlashga yordam beraman.",
+    "matn": "Bu yo'lni o'zim bosib o'tganman: tilni o'rgandim, o'rgatdim, Koreyaga o'qishga kirdim va endi kod yozaman.",
+    "tugma1": {
+      "matn": "Koreyaga o'qish bo'yicha yozish",
+      "havola": "https://t.me/Longterm_pr_CEO"
+    },
+    "tugma2": {
+      "matn": "Loyihalarni ko'rish",
+      "havola": "#loyihalar"
+    },
+    "shior": "Bismillah, bugun kechagi o'zingdan o'tib ket!",
+    "shior_izohi": "— har kungi qoidam"
+  },
+  "raqamlar": [
+    {
+      "qiymat": "TOPIK 5",
+      "izoh": "koreys tili darajasi"
+    },
+    {
+      "qiymat": "4 ta",
+      "izoh": "OPUS mualliflik kitobi"
+    },
+    {
+      "qiymat": "143",
+      "izoh": "bepul material kutubxonada"
+    },
+    {
+      "qiymat": "Sejong",
+      "izoh": "universiteti, Computer Engineering"
+    }
+  ],
+  "men_kimman": {
+    "belgi": "Men kimman",
+    "ochirilgan": [
+      "Agentlik emas.",
+      "Shunchaki kurs emas."
+    ],
+    "sarlavha": "Bu yo'lni o'zi bosib o'tgan talaba.",
+    "matn": "Maslahatlarim o'z tajribamga tayanadi: til, hujjatlar, Koreyada o'qish va kod. Shuning uchun aniq va halol gapiraman."
+  },
+  "kim_uchun": {
+    "sarlavha": "O'zingizni shu uch kartaning birida topasiz.",
+    "kartalar": [
+      {
+        "rang": "tq",
+        "qolyozma": "한국 유학",
+        "sarlavha": "Koreyaga o'qishga ketmoqchimisiz?",
+        "bandlar": [
+          "Darajangiz va byudjetingizga mos universitet tanlaymiz",
+          "Hujjatlar ro'yxati va muddatlar bitta rejada",
+          "Viza va birinchi kunlar bo'yicha aniq yo'l-yo'riq"
+        ],
+        "tugma": {
+          "matn": "Vaziyatimni yozish",
+          "havola": "https://t.me/Longterm_pr_CEO"
+        }
+      },
+      {
+        "rang": "ap",
+        "qolyozma": "TOPIK 화이팅!",
+        "sarlavha": "TOPIK topshirmoqchimisiz?",
+        "bandlar": [
+          "O'qish, tinglash va yozish uchun alohida OPUS kitoblari",
+          "143 ta bepul material va o'tgan imtihonlar",
+          "Darajangizga qarab bosqichma-bosqich reja"
+        ],
+        "tugma": {
+          "matn": "Kitoblarni ko'rish",
+          "havola": "#kitoblar"
+        }
+      },
+      {
+        "rang": "lz",
+        "qolyozma": "</> build!",
+        "sarlavha": "Ilova yoki sayt kerakmi?",
+        "bandlar": [
+          "Android (APK) ilova, sayt yoki Telegram Mini App",
+          "Tez yuklanadigan, Google'da topiladigan",
+          "Kontentni o'zingiz yangilab turasiz"
+        ],
+        "tugma": {
+          "matn": "Ishlarimni ko'rish",
+          "havola": "#loyihalar"
+        }
+      }
+    ]
+  },
+  "loyihalar_bolimi": {
+    "belgi": "Tanlangan loyihalar",
+    "sarlavha": "Gapdan ko'ra ish yaxshiroq ko'rsatadi.",
+    "matn": "Har birini o'zim loyihalab, o'zim yozganman. Kartani bossangiz, loyiha haqida batafsil sahifa ochiladi."
+  }
+}

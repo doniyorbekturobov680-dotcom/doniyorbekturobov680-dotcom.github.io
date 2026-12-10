@@ -1,0 +1,19 @@
+{
+  "korsatilsin": true,
+  "belgi": "Video darslar",
+  "sarlavha": "YouTube'dagi o'zbekcha darslar.",
+  "matn": "AI, data va koreys tili bo'yicha videolar. Bosing va shu yerning o'zida ko'ring.",
+  "kanal": {
+    "matn": "YouTube kanalga o'tish",
+    "havola": "https://youtu.be/Fs59GZN0Wf4"
+  },
+  "darslar": [
+    {
+      "sarlavha": "YouTube kanalimdan dars",
+      "youtube": "https://youtu.be/Fs59GZN0Wf4",
+      "tavsif": "Kanalimdagi video dars.",
+      "mavzu": "AI va data",
+      "sana": "2026-12-10"
+    }
+  ]
+}
