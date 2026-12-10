@@ -26,6 +26,7 @@ Holatini ko'rish: https://github.com/doniyorbekturobov680-dotcom/doniyorbekturob
 
 ## Tez-tez kerak bo'ladiganlar
 - **Yangi maqola:** Maqolalar → New → sarlavha, tavsif, muqova, matn → Save. Rasm: matndagi rasm tugmasi. YouTube yoki "Eslatma" bloki: "+" tugmasi.
+- **Bo'lim (kategoriya):** maqolada "Bo'lim" ro'yxatidan tanlang (Sun'iy intellekt, Biznes, Jahon bozori, Kreativlik, Shaxsiy rivojlanish, Jahon adabiyoti, Koreya va TOPIK). Har bo'limning o'z sahifasi bor: talaba.me/maqolalar/bolim/<nom>/. Nom va tavsifni "Sayt matnlari → Maqola bo'limlari"da o'zgartirasiz.
 - **Maqolani yashirish:** "Qoralama" belgisini yoqing.
 - **Yangi loyiha:** Loyihalar → New. Telefon skrinshotlari tik bo'lsa, o'zi telefon ko'rinishida chiqadi.
 - **YouTube dars qo'shish:** Video darslar → Darslar → "+" → nom va havola.

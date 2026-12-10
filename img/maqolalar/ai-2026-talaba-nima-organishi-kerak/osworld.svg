@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 482" font-family="Mulish, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="482" fill="#fbfaf6"/>
+<text x="80" y="70" font-family="Georgia, Times New Roman, serif" font-size="36" fill="#211f1a">Kompyuterda ishlovchi AI agentlar</text>
+<text x="80" y="106" font-size="18" fill="#5f5a50">OSWorld: AI agent oddiy kompyuter vazifalarining qanchasini mustaqil bajaradi (%)</text>
+<text x="312" y="184" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">2024-yil</text>
+<rect x="330" y="156" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="156" width="39.0" height="44" rx="12" fill="#d9ddef"/>
+<text x="381.0" y="185" text-anchor="start" font-size="19" font-weight="800" fill="#211f1a">≈5%</text>
+<text x="312" y="258" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">2025-yil</text>
+<rect x="330" y="230" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="230" width="517.1" height="44" rx="12" fill="#2b4a9b"/>
+<text x="833.1" y="259" text-anchor="end" font-size="19" font-weight="800" fill="#fbf6ec">66,3%</text>
+<text x="312" y="332" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">Odam</text>
+<rect x="330" y="304" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="304" width="564.3" height="44" rx="12" fill="#2c1c0e"/>
+<text x="880.3" y="333" text-anchor="end" font-size="19" font-weight="800" fill="#fbf6ec">72,35%</text>
+<text x="330" y="442" font-family="Nanum Pen Script, Comic Sans MS, cursive" font-size="26" fill="#2b4a9b">bir yilda ~5% dan odam darajasiga yaqin</text>
+</svg>

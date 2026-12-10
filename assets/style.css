@@ -440,3 +440,24 @@ body.tarix{background:#14110c;color:#efe6d2}
 .fikr figcaption span{display:flex;flex-direction:column}
 .f-res{font-size:14px;opacity:.7}
 .f-ava{width:44px;height:44px;border-radius:50%;object-fit:cover}
+
+/* ---------- Maqola bo'limlari (kategoriyalar) ---------- */
+.a-bolim{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coffee);text-decoration:none;box-shadow:inset 0 0 0 1.5px rgba(44,28,14,.55)}
+a.a-bolim{min-height:32px}
+.a-tags .a-bolim{background:transparent}
+.a-card .a-tags span.a-bolim{background:transparent}
+.b-tq.a-bolim,.a-card .a-tags span.b-tq{background:var(--tq)}
+.b-lz.a-bolim,.a-card .a-tags span.b-lz{background:var(--lz)}
+.b-ap.a-bolim,.a-card .a-tags span.b-ap{background:var(--ap)}
+.b-sg.a-bolim,.a-card .a-tags span.b-sg{background:var(--sg)}
+.a-tags span:not(.a-bolim){background:var(--card)!important}
+.chip-b.on{background:var(--btn)}
+.a-shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.shelf{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:20px;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.shelf:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(33,31,26,.12)}
+.shelf.b-tq{background:var(--tq)}.shelf.b-lz{background:var(--lz)}.shelf.b-ap{background:var(--ap)}.shelf.b-sg{background:var(--sg)}
+.shelf b{font-family:var(--serif);font-weight:450;font-size:1.6rem;line-height:1.1}
+.shelf span{color:#3d382f;font-size:15.5px}
+.shelf i{font-style:normal;font-weight:800;font-size:14px;margin-top:auto;color:var(--coffee)}
+@media(max-width:900px){.a-shelves{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.a-shelves{grid-template-columns:1fr}}

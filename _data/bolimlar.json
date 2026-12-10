@@ -1,0 +1,12 @@
+{
+ "izoh": "Maqola bo'limlari. 'slug'ni o'zgartirmang (maqolalar shunga bog'langan). Yangi bo'lim kerak bo'lsa, admin/config.yml'dagi 'bolim' ro'yxatiga ham qo'shiladi.",
+ "bolimlar": [
+  {"slug": "sun-iy-intellekt", "nomi": "Sun'iy intellekt", "tavsif": "AI qayerga ketyapti va talaba, o'qituvchi, quruvchi sifatida bundan qanday foydalanamiz.", "rang": "lz"},
+  {"slug": "biznes", "nomi": "Biznes", "tavsif": "Kichik jamoa bilan katta bozorga chiqish: xizmat, mahsulot, eksport.", "rang": "ap"},
+  {"slug": "jahon-bozori", "nomi": "Jahon bozori", "tavsif": "Savdo, chiplar, energiya va Koreya: dunyo iqtisodi raqamlarda.", "rang": "tq"},
+  {"slug": "kreativlik", "nomi": "Kreativlik", "tavsif": "G'oya qayerdan keladi va AI davrida ijodkorning qiymati nimada.", "rang": "ap"},
+  {"slug": "shaxsiy-rivojlanish", "nomi": "Shaxsiy rivojlanish", "tavsif": "Diqqat, odat va har kuni kechagi o'zingdan o'tib ketish.", "rang": "sg"},
+  {"slug": "jahon-adabiyoti", "nomi": "Jahon adabiyoti", "tavsif": "Nobel sovrindorlari, klassika va o'qishga arziydigan kitoblar.", "rang": "lz"},
+  {"slug": "koreya-va-topik", "nomi": "Koreya va TOPIK", "tavsif": "Koreys tili, TOPIK va Koreyada o'qish.", "rang": "tq"}
+ ]
+}

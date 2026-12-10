@@ -43,6 +43,19 @@ collections:
       - { name: sarlavha, label: Sarlavha, widget: string, hint: "Telegram preview'da ham shu chiqadi" }
       - { name: tavsif, label: "Qisqa tavsif", widget: text, hint: "1-2 jumla. Ulashganda sarlavha ostida ko'rinadi" }
       - { name: sana, label: Sana, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - name: bolim
+        label: "Bo'lim (kategoriya)"
+        widget: select
+        required: false
+        hint: "Maqola qaysi bo'limda chiqadi. Nomi va tavsifini 'Sayt matnlari → Maqola bo'limlari'da o'zgartirasiz"
+        options:
+          - { label: "Sun'iy intellekt", value: sun-iy-intellekt }
+          - { label: "Biznes", value: biznes }
+          - { label: "Jahon bozori", value: jahon-bozori }
+          - { label: "Kreativlik", value: kreativlik }
+          - { label: "Shaxsiy rivojlanish", value: shaxsiy-rivojlanish }
+          - { label: "Jahon adabiyoti", value: jahon-adabiyoti }
+          - { label: "Koreya va TOPIK", value: koreya-va-topik }
       - { name: teglar, label: "Mavzular (teglar)", widget: list, field: { name: teg, label: Teg, widget: string }, hint: "Masalan: TOPIK, Koreyada o'qish, Kod" }
       - { name: muqova, label: "Muqova rasmi", widget: image, required: false, hint: "1600×900 atrofida. Undan Telegram preview rasmi o'zi kesiladi" }
       - { name: muqova_alt, label: "Muqovada nima bor (ko'rmaydiganlar va Google uchun)", widget: string, required: false }
@@ -260,6 +273,22 @@ collections:
             fields:
               - { name: nomi, label: Nomi, widget: string }
               - { name: url, label: Havola, widget: string }
+      - name: bolimlar
+        label: "Maqola bo'limlari"
+        file: _data/bolimlar.json
+        description: "Bo'lim nomi, tavsifi va rangi. Yangi bo'lim qo'shish uchun menga (yoki dasturchiga) ayting: admin/config.yml'dagi ro'yxatga ham qo'shilishi kerak."
+        fields:
+          - { name: izoh, label: Izoh, widget: hidden }
+          - name: bolimlar
+            label: "Bo'limlar"
+            widget: list
+            allow_add: false
+            summary: "{{fields.nomi}}"
+            fields:
+              - { name: slug, label: "Manzil (o'zgartirmang)", widget: string }
+              - { name: nomi, label: Nomi, widget: string }
+              - { name: tavsif, label: Tavsif, widget: text }
+              - { name: rang, label: Rang, widget: select, options: [ { label: Firuza, value: tq }, { label: Shaftoli, value: ap }, { label: Lavanda, value: lz }, { label: Sage, value: sg } ] }
       - name: bosh
         label: "Bosh sahifa: tepa qism, raqamlar, kim uchun"
         file: _data/bosh.json

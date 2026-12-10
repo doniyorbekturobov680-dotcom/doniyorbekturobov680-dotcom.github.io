@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 556" font-family="Mulish, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="556" fill="#fbfaf6"/>
+<text x="80" y="70" font-family="Georgia, Times New Roman, serif" font-size="36" fill="#211f1a">AI g‘oyalari hikoyalarni qanday o‘zgartirdi</text>
+<text x="80" y="106" font-size="18" fill="#5f5a50">Doshi va Hauser, Science Advances (2024): 293 muallif, 600 baholovchi. 5 ta AI g‘oyasi bilan, %</text>
+<text x="312" y="184" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">Yangilik (hamma)</text>
+<rect x="330" y="156" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="156" width="421.2" height="44" rx="12" fill="#d3e8e5"/>
+<text x="737.2" y="185" text-anchor="end" font-size="19" font-weight="800" fill="#211f1a">+8,1%</text>
+<text x="312" y="258" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">Foydalilik (hamma)</text>
+<rect x="330" y="230" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="230" width="468.0" height="44" rx="12" fill="#d3e8e5"/>
+<text x="784.0" y="259" text-anchor="end" font-size="19" font-weight="800" fill="#211f1a">+9,0%</text>
+<text x="312" y="332" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">Yangilik (kam ijodkor)</text>
+<rect x="330" y="304" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="304" width="556.4" height="44" rx="12" fill="#ffd9c2"/>
+<text x="872.4" y="333" text-anchor="end" font-size="19" font-weight="800" fill="#211f1a">+10,7%</text>
+<text x="312" y="406" text-anchor="end" font-size="19" font-weight="700" fill="#211f1a">Foydalilik (kam ijodkor)</text>
+<rect x="330" y="378" width="780" height="44" rx="12" fill="#efebe1"/>
+<rect x="330" y="378" width="598.0" height="44" rx="12" fill="#ffd9c2"/>
+<text x="914.0" y="407" text-anchor="end" font-size="19" font-weight="800" fill="#211f1a">+11,5%</text>
+<text x="330" y="516" font-family="Nanum Pen Script, Comic Sans MS, cursive" font-size="26" fill="#2b4a9b">lekin hikoyalar bir-biriga ko‘proq o‘xshab qoldi</text>
+</svg>

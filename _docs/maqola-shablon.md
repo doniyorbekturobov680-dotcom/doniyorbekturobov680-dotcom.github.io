@@ -2,6 +2,7 @@
 sarlavha: Maqola sarlavhasi (Telegram preview'da ham shu chiqadi)
 tavsif: 1-2 jumlali qisqa tavsif. Ulashganda sarlavha ostida ko'rinadi.
 sana: 2026-12-31
+bolim: koreya-va-topik
 teglar: [Koreyada o'qish, TOPIK]
 muqova: muqova.webp
 muqova_alt: Muqova rasmida nima borligini qisqa yozing

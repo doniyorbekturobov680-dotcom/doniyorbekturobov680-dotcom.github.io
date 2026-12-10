@@ -36,6 +36,23 @@ OUT = os.path.join(SITE, 'maqolalar')
 IMG = os.path.join(SITE, 'img', 'maqolalar')
 E = lambda s: html.escape(str(s), quote=True).replace('&#x27;', "'")
 
+def load_bolimlar():
+    """_data/bolimlar.json: maqola bo'limlari (slug, nomi, tavsif, rang)."""
+    p = os.path.join(SITE, '_data', 'bolimlar.json')
+    try:
+        return {b['slug']: b for b in json.load(open(p, encoding='utf-8')).get('bolimlar', [])}
+    except Exception:
+        return {}
+BOLIM = load_bolimlar()
+
+def bolim_badge(a, p, link=True):
+    b = a.get('bolim')
+    if not b:
+        return ''
+    if link:
+        return f'<a class="a-bolim b-{E(b.get("rang","sg"))}" href="{p}maqolalar/bolim/{b["slug"]}/">{E(b["nomi"])}</a>'
+    return f'<span class="a-bolim b-{E(b.get("rang","sg"))}">{E(b["nomi"])}</span>'
+
 OYLAR = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
 def sana_uz(d): return f"{d.day}-{OYLAR[d.month-1]}, {d.year}"
 
@@ -155,7 +172,7 @@ def inline(ctx, s):
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)
     s = re.sub(r'(?<![\w"=/>])(https?://[^\s<]+[^\s<.,;:!?)])', r'<a href="\1" target="_blank" rel="noopener">\1</a>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
+    s = re.sub(r'(?<![\w*])\*(?![\s*])(.+?)(?<![\s*])\*(?!\*)', r'<em>\1</em>', s)  # *Kitob*dan kabi qo'shimchalar ham ishlaydi
     s = re.sub(r'==(.+?)==', r'<mark>\1</mark>', s)
     s = re.sub(r'~~(.+?)~~', r'<s>\1</s>', s)
     s = re.sub(r'\x01(\d+)\x01', lambda m: imgs[int(m.group(1))], s)
@@ -331,8 +348,9 @@ def share_bar(url, title, where):
 def card(a, p, big=False):
     cover = (f'<div class="a-pic"><img src="{p}{E(a["muqova"])}" alt="{E(a["muqova_alt"])}"{img_size(a["muqova"])} loading="lazy" decoding="async"></div>'
              if a['muqova'] else f'<div class="a-pic a-none"><span class="hand">{E(a["teglar"][0] if a["teglar"] else "maqola")}</span></div>')
-    tags = ''.join(f'<span>{E(t)}</span>' for t in a['teglar'][:3])
-    return (f'<a class="a-card{" a-big" if big else ""} rv" href="{p}maqolalar/{a["slug"]}/" data-tags="{E("|".join(a["teglar"]))}">{cover}'
+    tags = bolim_badge(a, p, link=False) + ''.join(f'<span>{E(t)}</span>' for t in a['teglar'][:1 if a.get('bolim') else 3])
+    filt = ([a['bolim']['nomi']] if a.get('bolim') else []) + a['teglar']
+    return (f'<a class="a-card{" a-big" if big else ""} rv" href="{p}maqolalar/{a["slug"]}/" data-tags="{E("|".join(filt))}">{cover}'
             f'<div class="a-txt"><div class="a-tags">{tags}</div><h3>{E(a["sarlavha"])}</h3><p>{E(a["tavsif"])}</p>'
             f'<span class="a-meta">{a["sana_uz"]} · {a["daqiqa"]} daqiqa o\'qish</span></div></a>')
 
@@ -347,7 +365,7 @@ def article_page(a, prev, nxt):
     cover = ''
     if a['muqova']:
         cover = f'<figure class="a-cover"><img src="{p}{E(a["muqova"])}" alt="{E(a["muqova_alt"])}"{img_size(a["muqova"])} fetchpriority="high"></figure>'
-    tags = ''.join(f'<a href="{p}maqolalar/index.html#{E(slugify(t))}">{E(t)}</a>' for t in a['teglar'])
+    tags = bolim_badge(a, p) + ''.join(f'<a href="{p}maqolalar/index.html#{E(slugify(t))}">{E(t)}</a>' for t in a['teglar'])
     pn = ''
     if prev or nxt:
         pn = '<nav class="a-pn" aria-label="Boshqa maqolalar">' + \
@@ -357,6 +375,8 @@ def article_page(a, prev, nxt):
           "image": og, "datePublished": a['sana'].isoformat(), "dateModified": a['yangilangan'].isoformat(), "inLanguage": "uz",
           "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Doniyorbek Turobov", "url": SITE_URL + '/'},
           "publisher": {"@type": "Person", "name": "Doniyorbek Turobov"}, "keywords": ', '.join(a['teglar'])}
+    if a.get('bolim'):
+        ld["articleSection"] = a['bolim']['nomi']
     mermaid = '<script type="module" src="../../assets/maqola-chizma.js"></script>' if a['mermaid'] else ''
     return f'''<!DOCTYPE html>
 <html lang="uz">
@@ -381,7 +401,7 @@ def article_page(a, prev, nxt):
 <meta property="article:published_time" content="{a["sana"].isoformat()}">
 <meta property="article:modified_time" content="{a["yangilangan"].isoformat()}">
 <meta property="article:author" content="Doniyorbek Turobov">
-{"".join(f'<meta property="article:tag" content="{E(t)}">' for t in a["teglar"])}
+{f'<meta property="article:section" content="{E(a["bolim"]["nomi"])}">' if a.get("bolim") else ""}{"".join(f'<meta property="article:tag" content="{E(t)}">' for t in a["teglar"])}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(a["sarlavha"])}">
 <meta name="twitter:description" content="{E(a["tavsif"])}">
@@ -430,9 +450,19 @@ def article_page(a, prev, nxt):
 
 def index_page(arts):
     p = '../'
-    tags = sorted({t for a in arts for t in a['teglar']}, key=str.lower)
+    used = [b for b in BOLIM.values() if any(a.get('bolim') is b for a in arts)]
+    names = {b['nomi'] for b in used}
+    # bo'limlar bo'lsa, filtrda faqat ular turadi (teglar maqola ichida ko'rinadi)
+    tags = [] if used else sorted({t for a in arts for t in a['teglar']}, key=str.lower)
     chips = '<button class="chip on" type="button" data-tag="">Hammasi</button>' + ''.join(
+        f'<button class="chip chip-b b-{E(b.get("rang","sg"))}" type="button" data-tag="{E(b["nomi"])}" id="{E(b["slug"])}">{E(b["nomi"])}</button>' for b in used) + ''.join(
         f'<button class="chip" type="button" data-tag="{E(t)}" id="{E(slugify(t))}">{E(t)}</button>' for t in tags)
+    shelves = ''
+    if len(used) > 1:
+        shelves = '<div class="a-shelves">' + ''.join(
+            f'<a class="shelf b-{E(b.get("rang","sg"))} rv" href="{p}maqolalar/bolim/{b["slug"]}/"><b>{E(b["nomi"])}</b><span>{E(b.get("tavsif",""))}</span>'
+            f'<i>{sum(1 for a in arts if a.get("bolim") is b)} ta maqola →</i></a>' for b in used) + '</div>'
+
     cards = ''.join(card(a, p, big=(i == 0)) for i, a in enumerate(arts)) or '<p class="lead">Birinchi maqola tez orada.</p>'
     return f'''<!DOCTYPE html>
 <html lang="uz">
@@ -469,6 +499,50 @@ def index_page(arts):
 <div class="chips" role="group" aria-label="Mavzu bo'yicha saralash">{chips}</div>
 <div class="a-list" id="aList">{cards}</div>
 </div>
+</section>
+{f'<section class="band"><div class="wrap"><span class="label">Bo&#39;limlar</span><h2 class="claim">Mavzu bo&#39;yicha o&#39;qing.</h2>{shelves}</div></section>' if shelves else ''}
+</main>
+{FOOT.format(y=datetime.date.today().year, p=p)}
+<script src="{p}assets/main.js"></script>
+<script src="{p}assets/maqola.js"></script>
+</body>
+</html>
+'''
+
+def bolim_page(b, arts):
+    p = '../../../'; url = f'{SITE_URL}/maqolalar/bolim/{b["slug"]}/'
+    og = next((f'{SITE_URL}/{a["og"]}' for a in arts if a['og']), f'{SITE_URL}/img/og.jpg')
+    cards = ''.join(card(a, p, big=(i == 0 and len(arts) > 1)) for i, a in enumerate(arts))
+    return f'''<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(b["nomi"])} · Maqolalar · talaba.me</title>
+<meta name="description" content="{E(b.get("tavsif",""))}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="talaba.me">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{E(b["nomi"])} · talaba.me maqolalari">
+<meta property="og:description" content="{E(b.get("tavsif",""))}">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf6">
+{FONTS}
+<link rel="stylesheet" href="{p}assets/style.css">
+</head>
+<body class="page-top maqola">
+{header(p)}
+<main>
+<section class="wrap p-hero a-index-head">
+<p class="crumbs"><a href="{p}maqolalar/index.html">← Barcha maqolalar</a></p>
+<span class="label">Bo'lim</span>
+<h1>{E(b["nomi"])}</h1>
+<p class="lead">{E(b.get("tavsif",""))}</p>
+</section>
+<section class="band grid-paper torn a-list-band" style="--tc:var(--paper)">
+<div class="wrap"><div class="a-list" id="aList">{cards}</div></div>
 </section>
 </main>
 {FOOT.format(y=datetime.date.today().year, p=p)}
@@ -526,6 +600,10 @@ def main():
         a['yangilangan'] = parse_date(meta.get('yangilangan'), a['sana'])
         t = meta.get('teglar', [])
         a['teglar'] = t if isinstance(t, list) else [x.strip() for x in str(t).split(',') if x.strip()]
+        bs = slugify(str(meta.get('bolim', '') or ''))
+        a['bolim'] = BOLIM.get(bs) or next((b for b in BOLIM.values() if slugify(b['nomi']) == bs), None)
+        if bs and not a['bolim']:
+            print(f'  ! noma\'lum bo\'lim "{meta.get("bolim")}" ({fn}) — _data/bolimlar.json ga qo\'shing')
         cov = meta.get('muqova', '')
         if cov and '/' not in cov:
             cov = f'img/maqolalar/{slug}/{cov}'
@@ -545,7 +623,14 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(article_page(a, prev, nxt))
         print(f'  ✓ maqolalar/{a["slug"]}/  ({a["daqiqa"]} daq, og: {a["og"] or "standart"})')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(index_page(arts))
-    feed = [{k: (v.isoformat() if isinstance(v, datetime.date) else v) for k, v in a.items() if k not in ('html', 'toc', 'mermaid')}
+    for b in BOLIM.values():
+        sub = [a for a in arts if a.get('bolim') is b]
+        if not sub:
+            continue
+        d = os.path.join(OUT, 'bolim', b['slug']); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(bolim_page(b, sub))
+        print(f'  ✓ maqolalar/bolim/{b["slug"]}/  ({len(sub)} ta)')
+    feed = [{k: (v.isoformat() if isinstance(v, datetime.date) else v) for k, v in a.items() if k not in ('html', 'toc', 'mermaid', 'bolim')} | {'bolim': a['bolim']['slug'] if a.get('bolim') else ''}
             | {'url': f'{SITE_URL}/maqolalar/{a["slug"]}/'} for a in arts]
     json.dump(feed, open(os.path.join(OUT, 'maqolalar.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(os.path.join(OUT, 'rss.xml'), 'w', encoding='utf-8').write(rss(arts))
