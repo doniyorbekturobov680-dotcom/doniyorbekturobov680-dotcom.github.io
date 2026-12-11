@@ -3,7 +3,7 @@
   "savollar": [
     {
       "savol": "Maslahat olish uchun nima qilish kerak?",
-      "javob": "Telegram'da vaziyatingizni ikki jumlada yozing: qaysi daraja, qaysi yo'nalish, qachon ketmoqchisiz. Bosib o'tgan yo'limdan kelib chiqib, aniq javob beraman."
+      "javob": "Telegram'da vaziyatingizni ikki jumlada yozing: qaysi daraja, qaysi yo'nalish, qachon ketmoqchisiz. Maslahat uchun pul olmayman: bosib o'tgan yo'limdan kelib chiqib, imkon qadar aniq javob beraman."
     },
     {
       "savol": "Universitetga qabul qilinishimni kafolatlaysizmi?",
@@ -11,19 +11,27 @@
     },
     {
       "savol": "Koreys tilini bilmasam ham boshlasam bo'ladimi?",
-      "javob": "Ha. Ko'p dasturlar TOPIK darajasini so'raydi, shuning uchun til tayyorgarligini ham umumiy rejaga qo'shamiz."
+      "javob": "Ha. Ko'p dasturlar TOPIK darajasini so'raydi, shuning uchun avval tildan boshlang: OPUS kitoblari va kanaldagi qo'llanmalar shu uchun bor."
     },
     {
       "savol": "OPUS kitoblarini qanday olaman?",
-      "javob": "OPUS Telegram ilovasi orqali. Har bir kitobning 50 betini bepul ko'rib chiqishingiz mumkin, to'lov so'm, dollar yoki wonda qilinadi."
+      "javob": "OPUS Telegram boti orqali. To'rtala kitob (o'qish, eshitish, yozish va mavzulashtirilgan lug'at) butunlay bepul: botga kirasiz va kerakli kitobni olasiz."
     },
     {
       "savol": "Bepul materiallar bormi?",
-      "javob": "Ha. OPUS kutubxonasida 143 ta bepul material bor, qo'llanmalar esa Telegram kanalda chiqib turadi."
+      "javob": "Ha, deyarli hammasi bepul: OPUS kitoblari, kutubxonadagi 143 ta material va o'tgan imtihonlar, Telegram kanaldagi qo'llanmalar, saytdagi maqolalar va brauzerda ishlaydigan o'quv toollari."
     },
     {
-      "savol": "Ilova yoki sayt qancha vaqtda tayyor bo'ladi?",
-      "javob": "Hajmga bog'liq. Nima kerakligini va qachonga kerakligini yozing, men reja va muddat bilan javob beraman."
+      "savol": "Start-up club'ga kimlar qo'shila oladi?",
+      "javob": "G'oyasi bor talabalar, jamoa izlayotgan dasturchi, dizayner va marketologlar, kichik loyihasini o'stirmoqchi bo'lganlar. Klub sahifasida ariza qoldiring: arizalarni o'zim o'qiyman, qabul qilinsangiz shaxsiy kirish kodi yuboraman."
+    },
+    {
+      "savol": "Saytdagi toollardan qanday foydalanaman?",
+      "javob": "Toollar bo'limidan keraklisini oching: ro'yxatdan o'tish yoki yuklab olish shart emas. Shaxsiy va o'quv maqsadida bepul. Do'stlaringizga ulashmoqchi bo'lsangiz, havolasini yuboring."
+    },
+    {
+      "savol": "Ilova yoki sayt qilib berasizmi?",
+      "javob": "Loyihangizni ikki jumlada yozing: nima kerak va qachonga. Vaqtim va loyiha hajmiga qarab, reja va muddat bilan javob beraman."
     }
   ]
 }

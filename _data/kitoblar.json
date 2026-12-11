@@ -2,7 +2,7 @@
   "korsatilsin": true,
   "belgi": "OPUS kitoblari",
   "sarlavha": "TOPIK II'ning har bir bo'limi uchun alohida qo'llanma.",
-  "matn": "Kitoblarni OPUS Telegram ilovasi orqali olasiz: har birining 50 betini bepul ko'rish mumkin, to'lov so'm, dollar yoki wonda.",
+  "matn": "Kitoblarni OPUS Telegram boti orqali olasiz. To'rtalasi ham butunlay bepul.",
   "kitoblar": [
     {
       "muqova": "/img/kitob-oqish.webp",
