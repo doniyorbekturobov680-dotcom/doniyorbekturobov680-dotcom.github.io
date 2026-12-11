@@ -272,17 +272,52 @@ def btn(b, cls='btn'):
     return f'<a class="{cls}" href="{E(href(b.get("havola") or TG))}">{E(b["matn"])}</a>'
 
 
+def ochiq_section(B):
+    """Bosh sahifadagi 'Ochiq loyihalar' bloki: toollar va Start-up club (ma'lumot _data/toollar.json, _data/klub.json)."""
+    O = B.get('ochiq_bolimi') or {}
+    if O.get('korsatilsin') is False:
+        return ''
+    T = load('_data/toollar.json') if os.path.exists(os.path.join(SITE, '_data/toollar.json')) else {}
+    K = load('_data/klub.json') if os.path.exists(os.path.join(SITE, '_data/klub.json')) else {}
+    cards = ''
+    tl = T.get('toollar', [])
+    if tl:
+        thumbs = ''.join(img(t.get('rasm'), '', '', 'oc-th') for t in tl[:3] if t.get('rasm'))
+        names = ' · '.join(E(t.get('nomi', '').split(':')[0]) for t in tl[:4])
+        cards += (f'<a class="oc-card oc-tl rv" href="toollar/"><div class="oc-thumbs" aria-hidden="true">{thumbs}</div>'
+                  f'<span class="label">{E(T.get("belgi", "Ochiq toollar"))} · {len(tl)} ta</span>'
+                  f'<h3>{E(T.get("sarlavha", ""))}</h3><p>{E(T.get("matn", ""))}</p><p class="oc-small">{names} va boshqalar</p>'
+                  f'<span class="btn">Toollarni ochish <span class="ar" aria-hidden="true">→</span></span></a>')
+    if K.get('yoqilgan', True) and K:
+        chips = ''.join(f'<li>{E(x.get("sarlavha", ""))}</li>' for x in K.get('nima_beradi', [])[:4])
+        cards += (f'<a class="oc-card oc-kl rv" href="klub/"><span class="label">{E(K.get("belgi", "Start-up club"))} · ariza ochiq</span>'
+                  f'<h3>{E(K.get("sarlavha", ""))}</h3><p>{E(K.get("matn", ""))}</p><ul class="oc-chips">{chips}</ul>'
+                  f'<span class="btn light">Ariza qoldirish <span class="ar" aria-hidden="true">→</span></span></a>')
+    if not cards:
+        return ''
+    return f'''
+<section class="band" id="ochiq">
+  <div class="wrap">
+    <div class="rv"><span class="label">{E(O.get("belgi", "Ochiq loyihalar"))}</span>
+      <h2 class="claim">{E(O.get("sarlavha", "Hamma uchun ochiq: toollar va jamoa."))}</h2>
+      <p class="lead">{E(O.get("matn", ""))}</p></div>
+    <div class="oc-grid">{cards}</div>
+  </div>
+</section>'''
+
 def index_page(old, prj, pages):
     B = load('_data/bosh.json'); K = load('_data/kitoblar.json'); X = load('_data/xizmatlar.json')
     S = load('_data/savollar.json'); M = load('_data/men.json'); D = load('_data/darslar.json')
     seo, h = B.get('seo', {}), B.get('hero', {})
     has_lessons = bool(lessons_section(D))
+    ochiq = ochiq_section(B)
+    hero_m = ' data-src-m="img/hero-m.mp4"' if os.path.exists(os.path.join(SITE, 'img/hero-m.mp4')) else ''
     has_books = K.get('korsatilsin', True) and K.get('kitoblar')
 
-    nav = [('tarix.html', 'Tarix'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('#loyihalar', 'Loyihalar')]
+    nav = [('tarix.html', 'Tarix'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('toollar/', 'Toollar'), ('#loyihalar', 'Loyihalar')]
     if has_books: nav.append(('#kitoblar', 'Kitoblar'))
     nav += [('#xizmatlar', 'Xizmatlar'), ('#men-haqimda', 'Men haqimda')]
-    sheet = nav[:5] + ([('darslar/', 'Darslar')] if has_lessons else []) + nav[5:6] + [('#savollar', 'Savollar')] + nav[6:]
+    sheet = nav[:6] + ([('darslar/', 'Darslar')] if has_lessons else []) + nav[6:7] + [('#savollar', 'Savollar')] + nav[7:]
     nav_html = ''.join(f'\n      <a href="{u}">{t}</a>' for u, t in nav)
     sheet_html = ''.join(f'<a href="{u}">{t}</a>' for u, t in sheet)
 
@@ -339,7 +374,7 @@ def index_page(old, prj, pages):
     email = A.get('email', '')
     sahifa = ('<li><a href="#kim-uchun">Kim uchun</a></li><li><a href="#loyihalar">Loyihalar</a></li>'
               + ('<li><a href="#kitoblar">Kitoblar</a></li>' if has_books else '')
-              + '<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="klub/">Start-up club</a></li>'
+              + '<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="klub/">Start-up club</a></li><li><a href="toollar/">Toollar</a></li><li><a href="tarix.html">Tarix</a></li>'
               + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
               + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
     # Google uchun tuzilgan ma'lumot: sayt + shaxs (ism qidirilganda bilim paneli va to'g'ri sarlavha chiqishiga yordam beradi)
@@ -387,6 +422,7 @@ def index_page(old, prj, pages):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+<a class="skip" href="#bosh">Asosiy mazmunga o'tish</a>
 <!-- DIQQAT: bu fayl avtomatik yasaladi (_tools/gen_sayt.py). Matnlarni /admin panelidan yoki _data/*.json'dan o'zgartiring. -->
 
 <header class="top solid" id="top">
@@ -410,7 +446,7 @@ def index_page(old, prj, pages):
       <source media="(max-width: 700px)" srcset="img/hero-mobile.webp" width="1080" height="1920">
       <img class="layer still" id="still" src="img/hero-poster.webp" srcset="img/hero-poster.webp 1280w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Ulug'bek madrasasi peshtoqi ostida ustoz va shogird, ark ortida ertalabki Samarqand" fetchpriority="high">
     </picture>
-    <video class="layer" id="heroVideo" muted playsinline preload="none" aria-hidden="true" data-src="img/hero.mp4"></video>
+    <video class="layer" id="heroVideo" muted playsinline preload="none" aria-hidden="true" data-src="img/hero.mp4"{hero_m}></video>
     <div class="veil" aria-hidden="true"></div>
     <div class="hero-copy" id="heroCopy">
       <p class="who">{E(h.get("kim", ""))}</p>
@@ -463,6 +499,7 @@ def index_page(old, prj, pages):
     </div>
   </div>
 </section>
+{ochiq}
 {books}
 <section class="band grid-paper torn" id="xizmatlar" style="--tc:var(--paper)">
   <div class="wrap">

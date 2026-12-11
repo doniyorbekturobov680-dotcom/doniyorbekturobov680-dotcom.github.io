@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>talaba.me · Admin panel</title>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <!-- Sveltia CMS: brauzerdagi admin panel. Kontent GitHub repoga commit bo'ladi, keyin GitHub Action saytni yasaydi. -->
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<!-- Versiya qotirilgan va SRI bilan tekshiriladi: unpkg yoki paket buzilsa, brauzer skriptni ishga tushirmaydi.
+     Yangilash: versiyani o'zgartirib, yangi sha384 hisoblang (openssl dgst -sha384 -binary sveltia-cms.js | openssl base64 -A). -->
+<script src="https://unpkg.com/@sveltia/cms@5.7.2/dist/sveltia-cms.js" integrity="sha384-H9ljCgwx8Mt60A6YqSB7GaMLnGxxmZgetaT6g6MPlTomBUOgMZoWIv1Byc+SRWbi" crossorigin="anonymous"></script>
 <script>
   // Maqola yozayotganda "+" tugmasi orqali qo'shiladigan maxsus bloklar
   CMS.registerEditorComponent({

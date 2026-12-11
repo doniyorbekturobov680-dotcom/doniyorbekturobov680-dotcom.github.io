@@ -38,6 +38,9 @@ def raw(field, default_name):
         if cand and os.path.isfile(cand):
             return cand
     return None
+def mob(b):
+    """Telefon uchun kesilgan video bo'lsa, data-src-m atributi."""
+    return f' data-src-m="img/tarix/{b}-m.mp4"' if os.path.exists(f"{OUT}/{b}-m.mp4") else ''
 def prep(c):
     global changed_json
     b = f"{c['n']}-{c['slug']}"; c['b'] = b
@@ -46,6 +49,8 @@ def prep(c):
         print(f'  ~ video siqilmoqda: {os.path.basename(v)}')
         sh('ffmpeg','-v','error','-y','-i',v,'-an','-vf','scale=1280:-2','-c:v','libx264','-preset','slow','-crf','26','-g','6','-keyint_min','6','-pix_fmt','yuv420p','-movflags','+faststart',f"{OUT}/{b}.mp4")
         sh('ffmpeg','-v','error','-y','-i',v,'-vf','select=eq(n\\,0),scale=1280:-2','-frames:v','1','-c:v','libwebp','-quality','78',f"{OUT}/{b}-poster.webp")
+        # Telefon (tik ekran) uchun yengil nusxa: o'rtadan 540x720 kesilgan, hajmi ~2.5 baravar kichik
+        sh('ffmpeg','-v','error','-y','-i',v,'-an','-vf','scale=-2:720,crop=540:720:(iw-540)*0.7:0','-c:v','libx264','-preset','slow','-crf','26','-g','6','-keyint_min','6','-pix_fmt','yuv420p','-movflags','+faststart',f"{OUT}/{b}-m.mp4")
         os.remove(v); changed_json = True
     bi = raw(c.get('src_b'), f"{b}-b.jpg") or raw('', f"{b}-b.png") or raw('', f"{b}-b.webp")
     if bi and Image:
@@ -92,7 +97,7 @@ def chapter(c):
   <div class="ch-stage">
     <img class="ch-img" src="img/tarix/{c['b']}-poster.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
     <img class="ch-end" src="img/tarix/{c['b']}-yaqin.webp" width="1600" height="900" alt="{E(c['name'])}" loading="lazy" decoding="async">
-    <video class="ch-vid" muted playsinline preload="none" aria-hidden="true" data-src="img/tarix/{c['b']}.mp4"></video>
+    <video class="ch-vid" muted playsinline preload="none" aria-hidden="true" data-src="img/tarix/{c['b']}.mp4"{mob(c['b'])}></video>
     <div class="ch-shade" aria-hidden="true"></div>
     <div class="ch-text">
       <p class="ch-kicker s1"><span>{c['n']}</span> {E(c['role'])}</p>
@@ -118,7 +123,7 @@ for c in live:
     body.append(chapter(c))
 faces=''.join(f'<a href="tarix.html#{c["slug"]}" title="{E(c["name"])}"><img src="img/tarix/{c["b"]}-yuz.webp" width="180" height="180" alt="{E(c["name"])}" loading="lazy"><span>{E(c["name"].split()[-1] if c["slug"]!="siz" else "Siz")}</span></a>' for c in live)
 
-door_html = '''<video class="th-vid" muted playsinline preload="none" poster="img/tarix/00-eshik-poster.webp" aria-hidden="true" data-src="img/tarix/00-eshik.mp4"></video>''' if door else ''
+door_html = '''<video class="th-vid" muted playsinline preload="none" poster="img/tarix/00-eshik-poster.webp" aria-hidden="true" data-src="img/tarix/00-eshik.mp4"''' + mob('00-eshik') + '''></video>''' if door else ''
 page=f'''<!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -140,10 +145,10 @@ page=f'''<!DOCTYPE html>
 <body class="tarix">
 <header class="top solid" id="top"><div class="wrap">
 <a class="brand" href="index.html"><svg aria-hidden="true" viewBox="-14 -12 128 128"><defs><linearGradient id="bori-oltin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6440"/><stop offset=".4" stop-color="#f1e4cf"/><stop offset=".65" stop-color="#d8bf9c"/><stop offset="1" stop-color="#6f4b2c"/></linearGradient></defs><rect x="-14" y="-12" width="128" height="128" rx="22" fill="#021a44"/><rect x="-8" y="-6" width="116" height="116" rx="17" fill="none" stroke="url(#bori-oltin)" stroke-width="2"/><path fill="url(#bori-oltin)" fill-rule="evenodd" d="M50 31 L40 26 L27 3 L19 32 L6 42 L12 49 L3 58 L15 62 L11 71 L27 74 L37 84 L42 93 L50 98 L58 93 L63 84 L73 74 L89 71 L85 62 L97 58 L88 49 L94 42 L81 32 L73 3 L60 26 Z M27.5 12 L36 26 L24 30 Z M76 30 L64 26 L72.5 12 Z M26 43 L44 51 L31 52 Z M69 52 L56 51 L74 43 Z M17 56 L27 60 L20 64 Z M80 64 L73 60 L83 56 Z M30 70 L38 76 L36 80 Z M64 80 L62 76 L70 70 Z M50 35 L53.5 43 L50 51 L46.5 43 Z M44 86 L56 86 L50 94 Z M45.5 57 L47.5 57 L48.8 81 L47 81 Z M53 81 L51.2 81 L52.5 57 L54.5 57 Z"/></svg>Doniyorbek Turobov</a>
-<nav class="nav" aria-label="Menyu"><a href="index.html">Bosh sahifa</a><a href="index.html#loyihalar">Loyihalar</a><a href="maqolalar/index.html">Maqolalar</a><a href="klub/">Start-up club</a><a href="index.html#men-haqimda">Men haqimda</a></nav>
+<nav class="nav" aria-label="Menyu"><a href="index.html">Bosh sahifa</a><a href="index.html#loyihalar">Loyihalar</a><a href="maqolalar/index.html">Maqolalar</a><a href="klub/">Start-up club</a><a href="toollar/">Toollar</a><a href="index.html#men-haqimda">Men haqimda</a></nav>
 <a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button></div></header>
-<nav class="sheet" id="sheet" aria-label="Mobil menyu"><a href="index.html">Bosh sahifa</a><a href="index.html#loyihalar">Loyihalar</a><a href="maqolalar/index.html">Maqolalar</a><a href="klub/">Start-up club</a><a href="index.html#men-haqimda">Men haqimda</a><a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a></nav>
+<nav class="sheet" id="sheet" aria-label="Mobil menyu"><a href="index.html">Bosh sahifa</a><a href="index.html#loyihalar">Loyihalar</a><a href="maqolalar/index.html">Maqolalar</a><a href="klub/">Start-up club</a><a href="toollar/">Toollar</a><a href="index.html#men-haqimda">Men haqimda</a><a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a></nav>
 <main>
 <section class="th" aria-labelledby="th-h">
   {door_html}

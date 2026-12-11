@@ -7,11 +7,16 @@ const chs = [...document.querySelectorAll('.ch')];
 if (reduce) chs.forEach(c => c.classList.add('v1', 'v2', 'v3'));
 else {
   const st = chs.map(el => ({el, v: el.querySelector('.ch-vid'), end: el.querySelector('.ch-end'), loading: false, ready: false, target: 0, shown: 0, raf: 0}));
+  // Tik ekranda kesilgan yengil nusxa (-m.mp4); trafik tejash rejimida videolar o'rniga rasmlar qoladi
+  const tall = innerWidth / innerHeight <= .75;
+  const tejash = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  if (tejash) document.documentElement.classList.add('tejash');
+  const pick = v => (tall && v.dataset.srcM) || v.dataset.src;
   const load = s => {
-    if (s.loading) return; s.loading = true;
+    if (s.loading || tejash) return; s.loading = true;
     s.v.addEventListener('loadeddata', () => { s.ready = true; s.v.pause(); s.v.classList.add('on'); seek(s); }, {once: true});
-    fetch(s.v.dataset.src).then(r => r.ok ? r.blob() : Promise.reject())
-      .then(b => { s.v.src = URL.createObjectURL(b); }).catch(() => { s.v.src = s.v.dataset.src; });
+    fetch(pick(s.v)).then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { s.v.src = URL.createObjectURL(b); }).catch(() => { s.v.src = pick(s.v); });
   };
   const seek = s => {
     s.raf = 0;
@@ -48,5 +53,5 @@ else {
 }
 // Bosh sahifadan kelgan eshik videosi (00-eshik) bo'lsa, sekin o'ynaydi
 const door = document.querySelector('.th-vid');
-if (door && !reduce) { door.src = door.dataset.src; door.loop = false; door.play().catch(() => {}); }
+if (door && !reduce) { door.src = (innerWidth / innerHeight <= .75 && door.dataset.srcM) || door.dataset.src; door.loop = false; door.play().catch(() => {}); }
 }

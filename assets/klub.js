@@ -149,7 +149,7 @@
   if (pf) {
     var LT = 'talaba-klub-token';
     var S = { parol: '', token: '', sha: null, fayl: null, azolar: [], matn: '' };
-    try { pf.token.value = localStorage.getItem(LT) || ''; } catch (e) {}
+    try { var eslangan = localStorage.getItem(LT); pf.token.value = eslangan || sessionStorage.getItem(LT) || ''; if (eslangan) pf.eslab.checked = true; } catch (e) {}
 
     var gh = function (method, body) {
       var h = { Accept: 'application/vnd.github+json' };
@@ -178,7 +178,8 @@
       e.preventDefault();
       var st = $('.k-status', pf);
       S.parol = pf.parol.value; S.token = pf.token.value.trim();
-      try { if (pf.eslab.checked && S.token) localStorage.setItem(LT, S.token); else localStorage.removeItem(LT); } catch (x) {}
+      // Token faqat so'ralsa doimiy saqlanadi; aks holda shu tab yopilguncha (sessionStorage)
+      try { if (pf.eslab.checked && S.token) { localStorage.setItem(LT, S.token); sessionStorage.removeItem(LT); } else { localStorage.removeItem(LT); if (S.token) sessionStorage.setItem(LT, S.token); } } catch (x) {}
       if (birinchi && S.parol !== pf.parol2.value) { status(st, 'Parollar bir xil emas.', 'xato'); return; }
       if (S.parol.length < 10) { status(st, "Parol kamida 10 belgi bo'lsin.", 'xato'); return; }
       status(st, 'Ochilmoqda...');

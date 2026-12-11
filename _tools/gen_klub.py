@@ -19,12 +19,20 @@ P = '../'
 
 
 def head(title, desc, canon, p, noindex=False):
-    extra = '\n<meta name="robots" content="noindex, nofollow">' if noindex else ''
+    extra = ''
+    if noindex:
+        # Yopiq sahifalar: faqat o'z skriptlarimiz ishlaydi, ma'lumot faqat sayt va GitHub API'ga ketadi
+        extra = ('\n<meta name="robots" content="noindex, nofollow">'
+                 '\n<meta name="referrer" content="no-referrer">'
+                 '\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
+                 'style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; '
+                 'img-src \'self\' data: https:; connect-src \'self\' https://api.github.com; '
+                 'form-action \'self\'; base-uri \'none\'; object-src \'none\'">')
     return page_head(title, desc, canon, p, extra=extra)
 
 
 def links(p):
-    return [('index.html', 'Bosh sahifa'), ('klub/', 'Start-up club'), ('maqolalar/index.html', 'Maqolalar'), ('index.html#loyihalar', 'Loyihalar')]
+    return [('index.html', 'Bosh sahifa'), ('klub/', 'Start-up club'), ('toollar/', 'Toollar'), ('maqolalar/index.html', 'Maqolalar'), ('index.html#loyihalar', 'Loyihalar')]
 
 
 def public_page():
@@ -130,7 +138,7 @@ def admin_page():
 <label>Bosh parol<input type="password" name="parol" required autocomplete="current-password" minlength="10"></label>
 <label id="kbParol2" hidden>Parolni takrorlang<input type="password" name="parol2" autocomplete="new-password"></label>
 <label>GitHub token (admin panelga kiradigan o'sha token)<input type="password" name="token" autocomplete="off" placeholder="github_pat_..."></label>
-<label class="k-check"><input type="checkbox" name="eslab" checked><span>Tokenni shu kompyuterda eslab qol (parol eslab qolinmaydi)</span></label>
+<label class="k-check"><input type="checkbox" name="eslab"><span>Tokenni shu kompyuterda eslab qol. Faqat shaxsiy kompyuterda belgilang; belgilanmasa, token shu tab yopilguncha saqlanadi.</span></label>
 <button class="btn" type="submit">Ochish</button>
 <p class="k-status" role="status" aria-live="polite"></p>
 </form>

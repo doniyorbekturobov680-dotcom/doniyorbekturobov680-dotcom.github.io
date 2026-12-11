@@ -2,17 +2,17 @@
   "korsatilsin": true,
   "belgi": "Video darslar",
   "sarlavha": "YouTube'dagi o'zbekcha darslar.",
-  "matn": "AI, data va koreys tili bo'yicha videolar. Bosing va shu yerning o'zida ko'ring.",
+  "matn": "AI, data va kompyuter fanlari bo'yicha o'zbekcha videolar. Bosing va shu yerning o'zida ko'ring.",
   "kanal": {
     "matn": "YouTube kanalga o'tish",
-    "havola": "https://youtu.be/Fs59GZN0Wf4"
+    "havola": "https://www.youtube.com/@AIDataScientistsUz"
   },
   "darslar": [
     {
-      "sarlavha": "YouTube kanalimdan dars",
+      "sarlavha": "Kompyuter qanday qurilgan? Koddan tranzistorgacha",
       "youtube": "https://youtu.be/Fs59GZN0Wf4",
-      "tavsif": "Kanalimdagi video dars.",
-      "mavzu": "AI va data",
+      "tavsif": "Computer Architecture turkumi, 3-dars (1-qism): bitta qator kod protsessor va tranzistorlarga qanday yetib borishi.",
+      "mavzu": "Kompyuter arxitekturasi",
       "sana": "2026-12-10"
     }
   ]

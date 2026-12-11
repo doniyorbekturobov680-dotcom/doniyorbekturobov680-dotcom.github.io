@@ -23,8 +23,11 @@ if (hero && !reduce) {
   const copy = $('#heroCopy'), panel = $('#heroPanel'), mission = $('#mission'), hint = $('#hint'), video = $('#heroVideo'), still = $('#still');
   let target = 0, shown = 0, ready = false, ticking = false;
   // Videoni to'liq yuklab, blob qilib beramiz: shunda istalgan kadrga tez sakraydi
-  const load = () => fetch(video.dataset.src).then(r => r.ok ? r.blob() : Promise.reject())
-    .then(b => { video.src = URL.createObjectURL(b); }).catch(() => { video.src = video.dataset.src; });
+  // Tik ekranda (telefon, planshet) o'rtadan kesilgan yengil nusxa; trafik tejash rejimida video umuman yuklanmaydi
+  const tall = innerWidth / innerHeight <= .75, src = (tall && video.dataset.srcM) || video.dataset.src;
+  const tejash = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  const load = () => tejash ? 0 : fetch(src).then(r => r.ok ? r.blob() : Promise.reject())
+    .then(b => { video.src = URL.createObjectURL(b); }).catch(() => { video.src = src; });
   video.addEventListener('loadeddata', () => { ready = true; video.pause(); frame(); });
   if ('requestIdleCallback' in window) requestIdleCallback(load, {timeout: 1200}); else setTimeout(load, 300);
   const seek = () => {

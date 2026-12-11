@@ -122,5 +122,11 @@
     "belgi": "Tanlangan loyihalar",
     "sarlavha": "Gapdan ko'ra ish yaxshiroq ko'rsatadi.",
     "matn": "Har birini o'zim loyihalab, o'zim yozganman. Kartani bossangiz, loyiha haqida batafsil sahifa ochiladi."
+  },
+  "ochiq_bolimi": {
+    "korsatilsin": true,
+    "belgi": "Ochiq loyihalar",
+    "sarlavha": "Hamma uchun ochiq: toollar va jamoa.",
+    "matn": "O'qish paytida yasagan toollarim bepul. G'oyangiz bo'lsa, Start-up club'da birga quramiz."
   }
 }
