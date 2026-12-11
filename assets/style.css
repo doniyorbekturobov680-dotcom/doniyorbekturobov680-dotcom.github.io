@@ -195,6 +195,7 @@ p{margin:0}
 /* ---------- Project pages ---------- */
 .page-top{background:var(--paper)}
 .p-hero{padding-top:120px}
+.p-hero:has(+ .torn),.klub .p-hero{padding-bottom:clamp(48px,6vw,72px)}
 .crumbs{font-size:15px;color:var(--muted)}
 .crumbs a{display:inline-flex;min-height:44px;align-items:center}
 .p-hero h1{font-size:clamp(2.4rem,5.5vw,4.4rem);margin-top:6px;max-width:18ch}
