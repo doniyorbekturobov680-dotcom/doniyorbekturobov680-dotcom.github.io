@@ -9,7 +9,7 @@ Tartib:
   5. sitemap.xml
 Qo'lda: python3 _tools/build.py .
 """
-import os, sys, subprocess, json, datetime, glob
+import os, re, sys, subprocess, json, datetime, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -36,6 +36,8 @@ def main():
     for f in glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True):
         rel = os.path.relpath(f, SITE).replace(os.sep, '/')
         if rel.startswith(('_', 'admin/', '.')) or '/_' in rel or rel == '404.html':
+            continue
+        if re.fullmatch(r'google[0-9a-f]+\.html', rel):  # Search Console tasdiq fayli
             continue
         pages.append(rel)
         if rep:
