@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<!--
+  talaba.me tooli · (c) Doniyorbek Turobov · https://talaba.me/toollar/
+  Shaxsiy va o'quv maqsadida bepul foydalanish mumkin. Qayta nashr qilish,
+  sotish yoki o'zgartirib tarqatish faqat muallif ruxsati bilan.
+-->
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML-CAD // Chiziqli Regressiya Epitsikl Chizgichi v5.0</title>
+
+  <!-- Google Fonts: Cinzel (O'rta asr kodeks sarlavhalari), JetBrains Mono (formulalar & telemetriya), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tw.css" />
+
+  <style>
+    /* ==========================================================================
+       O'RTA ASR PERGAMENTI VA BRONZA-TEMIR MEXANIK HUD USLUBLARI
+       ========================================================================== */
+    :root {
+      --parchment-light: #f3e4be;
+      --parchment-mid: #e8d19c;
+      --parchment-dark: #dcc082;
+      --brass-dark: #2b1d12;
+      --brass-mid: #5c4328;
+      --brass-gold: #8c6239;
+      --crimson-ink: #9e2a2b;
+      --iron-gall: #181009;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Mavzuga mos skrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(92, 67, 40, 0.12);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 98, 57, 0.55);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(158, 42, 43, 0.75);
+    }
+
+    /* Mexanik bronza burchak bezaklari */
+    .codex-frame {
+      position: relative;
+    }
+    .codex-frame::before,
+    .codex-frame::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .codex-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #8c6239;
+      border-left: 2px solid #8c6239;
+    }
+    .codex-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #9e2a2b;
+      border-right: 2px solid #9e2a2b;
+    }
+    .dark .codex-frame::before {
+      border-color: #00f0ff;
+    }
+    .dark .codex-frame::after {
+      border-color: #ff9d00;
+    }
+
+    /* Range slayderlar (Bronza va Crimson mexanik tugmalar) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      background: rgba(92, 67, 40, 0.25);
+    }
+    .dark input[type="range"] {
+      background: #17253f;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8c6239;
+      border: 2px solid #f3e4be;
+      box-shadow: 0 1px 5px rgba(43, 29, 18, 0.55);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      background: #9e2a2b;
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #00f0ff;
+      border: 2px solid #060a12;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.75);
+    }
+
+    input[type="range"].crimson-slider::-webkit-slider-thumb {
+      background: #9e2a2b;
+    }
+    .dark input[type="range"].crimson-slider::-webkit-slider-thumb {
+      background: #ff9d00;
+    }
+
+    /* Skaner nuri animatsiyasi */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(320%); }
+    }
+    .scan-effect {
+      animation: scanline 3s linear infinite;
+    }
+
+    /* Astrolabiya shesternya aylanishi */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-gear {
+      animation: spinSlow 18s linear infinite;
+    }
+  </style>
+<meta name="author" content="Doniyorbek Turobov"><meta name="copyright" content="© Doniyorbek Turobov">
+<link rel="canonical" href="https://talaba.me/toollar/orta-asr-chizmachiligi/"><meta name="description" content="Chiziqli regressiya va epitsikllar yordamida o'rta asr uslubidagi mexanik chizmalar yasang."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><meta property="og:title" content="O'rta asr chizmachiligi: epitsikl chizgich"><meta property="og:description" content="Chiziqli regressiya va epitsikllar yordamida o'rta asr uslubidagi mexanik chizmalar yasang."><meta property="og:image" content="https://talaba.me/img/toollar/orta-asr-chizmachiligi.webp"><meta property="og:url" content="https://talaba.me/toollar/orta-asr-chizmachiligi/">
+</head>
+
+<body class="bg-[#e8d19c] text-[#2b1d12] dark:bg-[#060a12] dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       YUQORI KOMANDA VA KODEKS TELEMETRIYA PANELI
+       ======================================================================== -->
+  <header id="appHeader" class="sticky top-0 z-30 border-b border-[#8c6239]/40 dark:border-[#1e2f4d] bg-[#f3e4be]/92 dark:bg-[#080e1a]/95 backdrop-blur-md px-3 sm:px-6 py-2.5 shadow-sm">
+    <div class="max-w-[1840px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Logotip va Sarlavha -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#8c6239]/15 dark:bg-cyan-400/10 border border-[#8c6239]/50 dark:border-cyan-400/40 flex items-center justify-center shadow-inner">
+          <svg class="w-6 h-6 text-[#9e2a2b] dark:text-[#00f0ff] spin-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 2" />
+            <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-codex font-extrabold text-sm sm:text-base md:text-lg tracking-wider text-[#2b1d12] dark:text-white">
+              ARS MECHANICA <span class="text-[#9e2a2b] dark:text-[#00f0ff]">EPICYCLE</span> PLOTTER
+            </h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-[#9e2a2b]/15 text-[#9e2a2b] dark:bg-amber-500/15 dark:text-[#ff9d00] border border-[#9e2a2b]/35 dark:border-amber-500/30">
+              CODEX ML-CAD v5.0
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#5c4328] dark:text-slate-400 font-mono">
+            Yuqori Aniqlikdagi Trigonometrik Chiziqli Regressiya & Ikki O'qli Astrolabiya Chizgichi
+          </p>
+        </div>
+      </div>
+
+      <!-- O'ng tarafdagi boshqaruv va mavzu tanlash tugmalari -->
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Holat indikatori -->
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#5c4328]/10 dark:bg-emerald-500/10 border border-[#8c6239]/35 dark:border-emerald-500/30 text-[#2b1d12] dark:text-emerald-400 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-[#9e2a2b] dark:bg-emerald-500 animate-ping"></span>
+          <span id="statusText">MODEL TAYYOR (M=8192)</span>
+        </div>
+
+        <!-- Mexanik uzatmalar tugmasi -->
+        <button id="toggleGearsBtn" title="Mexanik bronza tishli uzatmalarni ko'rsatish/yashirish"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 bg-[#8c6239]/20 border-[#8c6239]/50 text-[#2b1d12] dark:bg-cyan-400/15 dark:border-cyan-400/40 dark:text-[#00f0ff]">
+          <span>⚙</span>
+          <span class="hidden sm:inline">Mexanizm</span>
+        </button>
+
+        <!-- Asl kontur soyasi (Blueprint) tugmasi -->
+        <button id="toggleGhostBtn" title="Asl rasm konturi soyasini ko'rsatish/yashirish"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 bg-[#8c6239]/20 border-[#8c6239]/50 text-[#2b1d12] dark:bg-cyan-400/15 dark:border-cyan-400/40 dark:text-[#00f0ff]">
+          <span>◈</span>
+          <span class="hidden sm:inline">Asl Eskiz</span>
+        </button>
+
+        <!-- Mexanik servo ovoz effekti tugmasi -->
+        <button id="toggleAudioBtn" title="Mexanik soat mexanizmi ovozini yoqish/o'chirish"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 bg-[#dcc082]/60 dark:bg-slate-800/80 border-[#8c6239]/40 dark:border-slate-700 text-[#5c4328] dark:text-slate-400 hover:border-[#9e2a2b]">
+          <span id="audioIcon">🔇</span>
+          <span class="hidden md:inline">Ovoz</span>
+        </button>
+
+        <!-- Qog'oz va Muhit Mavzusi Tanlagich -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#dcc082]/75 dark:bg-slate-900 border border-[#8c6239]/50 dark:border-slate-700">
+          <span class="text-xs" title="Fon qog'ozi mavzusi">📜</span>
+          <select id="themeSelect" aria-label="Fon mavzusini tanlash"
+            class="bg-transparent font-mono text-xs font-bold text-[#2b1d12] dark:text-cyan-300 focus:outline-none cursor-pointer">
+            <option value="parchment" selected class="bg-[#f3e4be] text-[#2b1d12]">O'rta Asr Pergamenti</option>
+            <option value="sepia" class="bg-[#e2cba5] text-[#2b1d12]">Qadimiy Sepia</option>
+            <option value="cyber" class="bg-[#0b1220] text-[#00f0ff]">Tungi Kiber-CAD</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ASOSIY ISHCHI MAYDON (CHAP: PERGAMENT CHIZGICH | O'NG: ML & EKSPORT)
+       ======================================================================== -->
+  <main class="flex-1 max-w-[1840px] w-full mx-auto p-3 sm:p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+
+    <!-- CHAP TOMON: O'RTA ASR PERGAMENTI VA IKKI O'QLI EPITSIKL CHIZGICH (8 ustun) -->
+    <section class="lg:col-span-8 flex flex-col gap-3">
+      <div id="canvasWrapper" class="codex-frame relative w-full h-[550px] sm:h-[660px] lg:h-[calc(100vh-118px)] min-h-[520px] rounded-2xl overflow-hidden border-2 border-[#8c6239]/60 dark:border-[#1e2f4d] bg-[#e8d19c] dark:bg-[#070c16] shadow-2xl">
+        
+        <!-- Asosiy HTML5 Canvas -->
+        <canvas id="plotterCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- YUQORI CHAP: Matematik Regressiya Tenglamalari (Pergament ustida) -->
+        <div class="absolute top-3 left-3 sm:top-5 sm:left-5 pointer-events-none select-none z-10 max-w-[92%]">
+          <div class="px-3.5 py-2.5 rounded-xl bg-[#f3e4be]/88 dark:bg-[#080f1e]/85 backdrop-blur-md border border-[#8c6239]/55 dark:border-cyan-500/25 shadow-lg">
+            <div class="text-[10px] font-codex uppercase tracking-widest text-[#9e2a2b] dark:text-[#00f0ff] mb-1 font-bold">
+              Trigonometrik Chiziqli Regressiya Modeli
+            </div>
+            <div class="font-mono text-xs sm:text-sm md:text-[15px] text-[#181009] dark:text-slate-100 leading-relaxed space-y-0.5">
+              <div>
+                <span class="text-[#9e2a2b] dark:text-[#00f0ff] font-bold">x(t)</span> = a₀ + <span class="text-lg leading-none">∑</span><sub class="text-[10px]">k=1..N</sub> (a<sub>k</sub>cos kt + b<sub>k</sub>sin kt)
+              </div>
+              <div>
+                <span class="text-[#5c4328] dark:text-[#ff9d00] font-bold">y(t)</span> = c₀ + <span class="text-lg leading-none">∑</span><sub class="text-[10px]">k=1..N</sub> (c<sub>k</sub>cos kt + d<sub>k</sub>sin kt)
+              </div>
+            </div>
+            <div class="mt-1.5 pt-1.5 border-t border-[#8c6239]/30 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] font-mono text-[#5c4328] dark:text-slate-400">
+              <span>Burchak t: <strong id="hudPhase" class="text-[#181009] dark:text-white">0.00 rad</strong></span>
+              <span>Bajarildi: <strong id="hudProgress" class="text-[#9e2a2b] dark:text-emerald-400">0.0%</strong></span>
+              <span class="hidden sm:inline">Stilos: <strong id="hudCoords" class="text-[#2b1d12] dark:text-[#00f0ff]">(0.00, 0.00)</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- YUQORI O'NG: Masshtab (Zoom / Pan) boshqaruvi -->
+        <div class="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 flex flex-col gap-1.5">
+          <button id="zoomInBtn" title="Yaqinlashtirish (+)"
+            class="w-9 h-9 rounded-xl bg-[#f3e4be]/92 dark:bg-[#0b1324]/90 backdrop-blur border border-[#8c6239]/60 dark:border-[#1e2f4d] text-[#2b1d12] dark:text-slate-200 hover:border-[#9e2a2b] dark:hover:border-[#00f0ff] font-mono font-bold text-base shadow transition">
+            +
+          </button>
+          <button id="zoomOutBtn" title="Uzoqlashtirish (-)"
+            class="w-9 h-9 rounded-xl bg-[#f3e4be]/92 dark:bg-[#0b1324]/90 backdrop-blur border border-[#8c6239]/60 dark:border-[#1e2f4d] text-[#2b1d12] dark:text-slate-200 hover:border-[#9e2a2b] dark:hover:border-[#00f0ff] font-mono font-bold text-base shadow transition">
+            −
+          </button>
+          <button id="resetViewBtn" title="Asl o'lchamga qaytarish (1:1)"
+            class="w-9 h-9 rounded-xl bg-[#f3e4be]/92 dark:bg-[#0b1324]/90 backdrop-blur border border-[#8c6239]/60 dark:border-[#1e2f4d] text-[#2b1d12] dark:text-slate-200 hover:border-[#9e2a2b] dark:hover:border-[#ff9d00] font-mono text-[11px] font-bold shadow transition">
+            1:1
+          </button>
+        </div>
+
+        <!-- PASTKI TELEMETRIYA VA MEXANIK BOSHQARUV PANELI -->
+        <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-5 sm:right-5 z-10 flex flex-col xl:flex-row items-center justify-between gap-3 pointer-events-none">
+          
+          <!-- Katta N va Approksimatsiya xatoligi ko'rsatkichi -->
+          <div class="pointer-events-auto px-4 py-2 rounded-2xl bg-[#f3e4be]/92 dark:bg-[#080f1e]/90 backdrop-blur-md border border-[#8c6239]/60 dark:border-[#1e2f4d] shadow-lg text-center xl:text-left">
+            <div class="font-codex font-black text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#181009] dark:text-white leading-none">
+              N = <span id="bigNDisplay" class="text-[#9e2a2b] dark:text-[#00f0ff]">768</span>
+            </div>
+            <div class="font-mono text-xs sm:text-sm text-[#5c4328] dark:text-slate-300 mt-1">
+              Approksimatsiya xatoligi = <span id="bigErrorDisplay" class="font-bold text-[#9e2a2b] dark:text-[#ff9d00]">0.03%</span>
+            </div>
+          </div>
+
+          <!-- Mexanik harakatni boshqarish tugmalari -->
+          <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-2xl bg-[#f3e4be]/92 dark:bg-[#080f1e]/90 backdrop-blur-md border border-[#8c6239]/60 dark:border-[#1e2f4d] shadow-lg">
+            <button id="playPauseBtn" title="Chizishni to'xtatish yoki davom ettirish"
+              class="px-3 py-2 rounded-xl font-mono text-xs font-bold bg-[#2b1d12] hover:bg-[#3f2b1b] dark:bg-[#00f0ff] dark:hover:bg-cyan-300 text-[#f3e4be] dark:text-slate-950 transition shadow flex items-center gap-1.5">
+              <span id="playPauseIcon">⏸</span>
+              <span id="playPauseText">Pauza</span>
+            </button>
+
+            <button id="restartBtn" title="Boshidan qayta chizish"
+              class="px-2.5 py-2 rounded-xl font-mono text-xs font-semibold bg-[#dcc082] hover:bg-[#d0b06b] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#2b1d12] dark:text-slate-200 border border-[#8c6239]/40 dark:border-slate-700 transition">
+              ↺ Qayta
+            </button>
+
+            <button id="clearInkBtn" title="Pergamentdagi siyoh izini tozalash"
+              class="px-2.5 py-2 rounded-xl font-mono text-xs font-semibold bg-[#dcc082] hover:bg-[#d0b06b] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#2b1d12] dark:text-slate-200 border border-[#8c6239]/40 dark:border-slate-700 transition">
+              ⌫ Tozalash
+            </button>
+
+            <button id="instantDrawBtn" title="Eskizni bir zumda to'liq chizish"
+              class="px-3 py-2 rounded-xl font-mono text-xs font-bold bg-[#9e2a2b]/15 hover:bg-[#9e2a2b]/25 text-[#9e2a2b] dark:bg-amber-500/15 dark:text-[#ff9d00] border border-[#9e2a2b]/45 dark:border-amber-500/40 transition">
+              ⚡ Darhol chizish
+            </button>
+
+            <!-- Tezlik tanlash -->
+            <div class="flex items-center gap-1 pl-1 border-l border-[#8c6239]/35 dark:border-slate-700">
+              <span class="text-[11px] font-mono text-[#5c4328] dark:text-slate-400 hidden sm:inline">Tezlik:</span>
+              <select id="speedSelect" aria-label="Chizish tezligi"
+                class="bg-[#e8d19c] dark:bg-slate-900 border border-[#8c6239]/50 dark:border-slate-700 rounded-lg px-2 py-1.5 font-mono text-xs font-bold text-[#2b1d12] dark:text-cyan-300 focus:outline-none cursor-pointer">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="2">2.0x</option>
+                <option value="4">4.0x</option>
+                <option value="8">8.0x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         O'NG TOMON: RASM YUKLASH, ML REGRESSIYA VA HD EKSPORT KONSOLI (4 ustun)
+         ====================================================================== -->
+    <aside class="lg:col-span-4 flex flex-col gap-4 lg:max-h-[calc(100vh-118px)] lg:overflow-y-auto pr-0.5">
+
+      <!-- 1-MODUL: RASM YUKLASH (PNG / JPG) VA KONTUR AJRATISH PIPELINE -->
+      <div class="codex-frame rounded-2xl bg-[#f3e4be]/95 dark:bg-[#0b1220] border border-[#8c6239]/55 dark:border-[#1e2f4d] p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-codex font-bold text-xs sm:text-sm tracking-wider uppercase text-[#2b1d12] dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#9e2a2b] dark:bg-[#00f0ff]"></span>
+            1. Rasm Yuklash & Kontur Ajratish
+          </h2>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#8c6239]/20 dark:bg-slate-800 text-[#5c4328] dark:text-slate-400 font-bold">
+            600×600 HD
+          </span>
+        </div>
+
+        <!-- Drag & Drop / Fayl tanlash hududi -->
+        <label id="dropZone" for="imageInput"
+          class="relative group block w-full rounded-xl border-2 border-dashed border-[#8c6239]/60 dark:border-cyan-500/35 hover:border-[#9e2a2b] dark:hover:border-[#00f0ff] bg-[#e8d19c]/55 dark:bg-[#070d19] p-4 text-center cursor-pointer transition-all overflow-hidden">
+          <div class="scan-effect absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-[#9e2a2b]/10 dark:via-cyan-400/10 to-transparent pointer-events-none"></div>
+          
+          <input id="imageInput" type="file" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" />
+          
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-[#8c6239]/15 dark:bg-cyan-400/10 text-[#9e2a2b] dark:text-[#00f0ff] flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-[#2b1d12] dark:text-slate-100">
+              PNG yoki JPG rasmni shu yerga tashlang
+            </p>
+            <p class="text-[11px] font-mono text-[#5c4328] dark:text-slate-400">
+              yoki qurilmadan tanlash uchun bosing (.png, .jpg, .jpeg)
+            </p>
+          </div>
+        </label>
+
+        <!-- Yuklangan rasm parametrlari (Rasm yuklanganda ochiladi) -->
+        <div id="uploadedImageControls" class="hidden mt-3 p-3 rounded-xl bg-[#e8d19c]/70 dark:bg-[#080e1a] border border-[#8c6239]/45 dark:border-slate-800 space-y-3">
+          <div class="flex items-center gap-3">
+            <img id="uploadedPreviewThumb" alt="Yuklangan rasm" class="w-14 h-14 object-contain rounded-lg bg-[#f3e4be] dark:bg-slate-900 border border-[#8c6239]/50 dark:border-slate-700 p-1" />
+            <div class="flex-1 min-w-0">
+              <p id="uploadedFileName" class="text-xs font-mono font-bold text-[#2b1d12] dark:text-slate-200 truncate">rasm.png</p>
+              <p id="uploadedImageMeta" class="text-[11px] font-mono text-[#5c4328] dark:text-slate-400">Nuqtalar: 8,192</p>
+              
+              <!-- Kontur ajratish algoritmi rejimlari -->
+              <div class="mt-1.5 flex flex-wrap gap-1">
+                <button data-mode="edge" class="extract-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2b1d12] text-[#f3e4be] dark:bg-[#00f0ff] dark:text-slate-950">
+                  Canny/Sobel
+                </button>
+                <button data-mode="silhouette" class="extract-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#dcc082] dark:bg-slate-800 text-[#2b1d12] dark:text-slate-300">
+                  Siluet
+                </button>
+                <button data-mode="threshold" class="extract-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#dcc082] dark:bg-slate-800 text-[#2b1d12] dark:text-slate-300">
+                  Kontrast
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zhang-Suen Skelet Yupqalashtirish opsiyasi -->
+          <label class="flex items-center gap-2 text-[11px] font-mono text-[#2b1d12] dark:text-slate-300 cursor-pointer select-none">
+            <input id="skeletonizeChk" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-[#9e2a2b] dark:accent-[#00f0ff]" />
+            <span>Zhang-Suen skelet yupqalashtirish (1-px markaziy chiziq)</span>
+          </label>
+
+          <!-- Sezgirlik (Threshold) slayderi -->
+          <div>
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-[#5c4328] dark:text-slate-400">Qirra sezgirligi (Threshold):</span>
+              <span id="thresholdVal" class="font-bold text-[#9e2a2b] dark:text-[#00f0ff]">55</span>
+            </div>
+            <input id="thresholdSlider" type="range" min="8" max="230" value="55" class="w-full" />
+          </div>
+
+          <!-- Silliqlash (Gaussian Blur) va Sakrash chegarasi -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <div class="flex justify-between text-[10px] font-mono mb-1">
+                <span class="text-[#5c4328] dark:text-slate-400">Silliqlash:</span>
+                <span id="smoothVal" class="font-bold text-[#2b1d12] dark:text-slate-200">1</span>
+              </div>
+              <input id="smoothSlider" type="range" min="0" max="4" step="1" value="1" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono mb-1">
+                <span class="text-[#5c4328] dark:text-slate-400">Sakrash filtri:</span>
+                <span id="jumpFilterVal" class="font-bold text-[#2b1d12] dark:text-slate-200">45 px</span>
+              </div>
+              <input id="jumpFilterSlider" type="range" min="10" max="150" step="5" value="45" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tayyor Kodeks Namunalari (Presets) -->
+        <div class="mt-3">
+          <div class="text-[11px] font-mono font-semibold text-[#5c4328] dark:text-slate-400 mb-1.5">
+            Tayyor O'rta Asr & Mexanik Namunalar:
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-preset="beetle" class="preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold border transition-all bg-[#2b1d12] border-[#2b1d12] text-[#f3e4be] dark:bg-cyan-400/15 dark:border-[#00f0ff]/60 dark:text-[#00f0ff]">
+              🪲 Skarabey Qo'ng'iz
+            </button>
+            <button data-preset="astrolabe" class="preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-semibold border transition-all bg-[#e8d19c]/80 dark:bg-slate-900/80 border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">
+              ⚙ Astrolabiya
+            </button>
+            <button data-preset="ornithopter" class="preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-semibold border transition-all bg-[#e8d19c]/80 dark:bg-slate-900/80 border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">
+              🪽 Da Vinchi Qanoti
+            </button>
+            <button data-preset="mandala" class="preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-semibold border transition-all bg-[#e8d19c]/80 dark:bg-slate-900/80 border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">
+              ❖ Kodex Mandalasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-MODUL: YUQORI ANIQLIKDAGI LINEAR REGRESSION ML DVIGATELI -->
+      <div class="codex-frame rounded-2xl bg-[#f3e4be]/95 dark:bg-[#0b1220] border border-[#8c6239]/55 dark:border-[#1e2f4d] p-4 shadow-lg space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-codex font-bold text-xs sm:text-sm tracking-wider uppercase text-[#2b1d12] dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#8c6239] dark:bg-[#ff9d00]"></span>
+            2. Linear Regression ML Dvigateli
+          </h2>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#9e2a2b]/15 text-[#9e2a2b] dark:bg-amber-500/15 dark:text-[#ff9d00] border border-[#9e2a2b]/35 dark:border-amber-500/30 font-bold">
+            OLS / RIDGE
+          </span>
+        </div>
+
+        <!-- Garmonikalar soni N slayderi (10 dan 2,048 gacha, standart 768) -->
+        <div>
+          <div class="flex justify-between items-center text-xs font-mono mb-1.5">
+            <span class="text-[#5c4328] dark:text-slate-300 font-semibold">Garmonik bazislar soni (N):</span>
+            <span id="harmonicsVal" class="px-2 py-0.5 rounded bg-[#9e2a2b]/15 dark:bg-cyan-400/15 text-[#9e2a2b] dark:text-[#00f0ff] font-bold">768</span>
+          </div>
+          <input id="harmonicsSlider" type="range" min="10" max="2048" value="768" class="w-full" />
+          <div class="flex justify-between gap-1 mt-2">
+            <button data-n="128" class="n-quick-btn flex-1 py-1 rounded-lg font-mono text-[11px] font-bold bg-[#e8d19c] dark:bg-slate-900 border border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">N=128</button>
+            <button data-n="512" class="n-quick-btn flex-1 py-1 rounded-lg font-mono text-[11px] font-bold bg-[#e8d19c] dark:bg-slate-900 border border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">N=512</button>
+            <button data-n="1024" class="n-quick-btn flex-1 py-1 rounded-lg font-mono text-[11px] font-bold bg-[#e8d19c] dark:bg-slate-900 border border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">N=1024</button>
+            <button data-n="2048" class="n-quick-btn flex-1 py-1 rounded-lg font-mono text-[11px] font-bold bg-[#e8d19c] dark:bg-slate-900 border border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]">N=2048</button>
+          </div>
+        </div>
+
+        <!-- Detal zichligi (Sample Points M) va Ridge Regularizatsiya (λ) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between items-center text-[11px] font-mono mb-1">
+              <span class="text-[#5c4328] dark:text-slate-300">Nuqtalar (M):</span>
+              <span id="samplesVal" class="font-bold text-[#2b1d12] dark:text-[#00f0ff]">8192</span>
+            </div>
+            <input id="samplesSlider" type="range" min="1024" max="8192" step="1024" value="8192" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center text-[11px] font-mono mb-1">
+              <span class="text-[#5c4328] dark:text-slate-300" title="Yuqori chastotali shovqinni tekislash uchun L2 regulyarizatsiya">
+                Ridge (λ):
+              </span>
+              <span id="ridgeVal" class="font-bold text-[#9e2a2b] dark:text-[#ff9d00]">0.000</span>
+            </div>
+            <input id="ridgeSlider" type="range" min="0" max="0.20" step="0.005" value="0" class="w-full crimson-slider" />
+          </div>
+        </div>
+
+        <!-- ML Aniqlik va Xatolik Metrikalari -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="p-2.5 rounded-xl bg-[#e8d19c]/65 dark:bg-[#070d19] border border-[#8c6239]/40 dark:border-slate-800/90">
+            <div class="text-[10px] font-mono uppercase text-[#5c4328] dark:text-slate-400">R² Aniqlik Darajasi</div>
+            <div id="metricR2" class="font-codex font-extrabold text-sm sm:text-base text-[#1b5e20] dark:text-emerald-400 mt-0.5">99.99%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#e8d19c]/65 dark:bg-[#070d19] border border-[#8c6239]/40 dark:border-slate-800/90">
+            <div class="text-[10px] font-mono uppercase text-[#5c4328] dark:text-slate-400">Approksimatsiya Xatosi</div>
+            <div id="metricError" class="font-codex font-extrabold text-sm sm:text-base text-[#9e2a2b] dark:text-[#ff9d00] mt-0.5">0.03%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#e8d19c]/65 dark:bg-[#070d19] border border-[#8c6239]/40 dark:border-slate-800/90">
+            <div class="text-[10px] font-mono uppercase text-[#5c4328] dark:text-slate-400">RMSE (O'rtacha Xato)</div>
+            <div id="metricRMSE" class="font-mono font-bold text-xs sm:text-sm text-[#2b1d12] dark:text-slate-200 mt-0.5">0.00021</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#e8d19c]/65 dark:bg-[#070d19] border border-[#8c6239]/40 dark:border-slate-800/90">
+            <div class="text-[10px] font-mono uppercase text-[#5c4328] dark:text-slate-400">O'qitilgan Parametrlar</div>
+            <div id="metricParams" class="font-mono font-bold text-xs sm:text-sm text-[#8c6239] dark:text-[#00f0ff] mt-0.5">3,074</div>
+          </div>
+        </div>
+
+        <!-- O'rganilgan asosiy regressiya koeffitsientlari jadvali -->
+        <div class="rounded-xl bg-[#e8d19c]/65 dark:bg-[#070d19] border border-[#8c6239]/40 dark:border-slate-800/90 p-2.5">
+          <div class="flex justify-between items-center text-[10px] font-mono uppercase text-[#5c4328] dark:text-slate-400 mb-1.5 font-bold">
+            <span>Top O'rganilgan Vaznlar (k)</span>
+            <span>aₖ / bₖ / cₖ / dₖ</span>
+          </div>
+          <div id="weightsTable" class="space-y-1 font-mono text-[11px] max-h-28 overflow-y-auto pr-1">
+            <!-- JS orqali dinamik to'ldiriladi -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-MODUL: CHIZILGAN ESKIZNI YUKLAB OLISH (2400×2400 HD PNG / JPG / SVG) -->
+      <div class="codex-frame rounded-2xl bg-[#f3e4be]/95 dark:bg-[#0b1220] border border-[#8c6239]/55 dark:border-[#1e2f4d] p-4 shadow-lg space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-codex font-bold text-xs sm:text-sm tracking-wider uppercase text-[#2b1d12] dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1b5e20] dark:bg-emerald-500"></span>
+            3. Eskizni Yuklab Olish (HD)
+          </h2>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1b5e20]/15 text-[#1b5e20] dark:bg-emerald-500/15 dark:text-emerald-400 border border-[#1b5e20]/30 dark:border-emerald-500/30 font-bold">
+            2400×2400 PX
+          </span>
+        </div>
+
+        <!-- Eksport sozlamalari -->
+        <div class="space-y-2 text-xs font-mono text-[#2b1d12] dark:text-slate-300">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="exportFullSketchChk" type="checkbox" checked class="w-4 h-4 rounded accent-[#9e2a2b] dark:accent-[#00f0ff]" />
+            <span>To'liq konturni yakunlab yuklash (100%)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="exportIncludeApparatusChk" type="checkbox" class="w-4 h-4 rounded accent-[#9e2a2b] dark:accent-[#00f0ff]" />
+            <span>Formulalar va mexanik epitsikl uskunasini qo'shish</span>
+          </label>
+        </div>
+
+        <!-- PNG (Pergament), PNG (Shaffof), JPG va SVG tugmalari -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="downloadPngParchmentBtn"
+            class="py-2.5 px-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold bg-[#2b1d12] hover:bg-[#422c1b] dark:bg-[#00f0ff] dark:hover:bg-cyan-300 text-[#f3e4be] dark:text-slate-950 shadow-md transition flex items-center justify-center gap-1.5">
+            <span>⬇ PNG (Pergament)</span>
+          </button>
+
+          <button id="downloadPngTransparentBtn"
+            class="py-2.5 px-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold bg-[#8c6239] hover:bg-[#75502d] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#f3e4be] dark:text-cyan-300 shadow-md transition flex items-center justify-center gap-1.5">
+            <span>⬇ PNG (Shaffof)</span>
+          </button>
+
+          <button id="downloadJpgBtn"
+            class="py-2.5 px-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold bg-[#9e2a2b] hover:bg-[#822122] dark:bg-[#ff9d00] dark:hover:bg-amber-400 text-[#f3e4be] dark:text-slate-950 shadow-md transition flex items-center justify-center gap-1.5">
+            <span>⬇ JPG (Pergament)</span>
+          </button>
+
+          <button id="downloadSvgBtn"
+            class="py-2.5 px-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold border border-[#8c6239]/60 dark:border-slate-700 hover:border-[#9e2a2b] dark:hover:border-[#00f0ff] bg-[#e8d19c] dark:bg-slate-900/80 text-[#2b1d12] dark:text-slate-200 transition flex items-center justify-center gap-1.5">
+            <span>◈ SVG (Vektor)</span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- BILDIRISHNOMALAR (TOAST) KONTEYNERI -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       ASOSIY DASTURIY TA'MINOT, PROSEDURAL PERGAMENT VA ML DVIGATEL
+       ======================================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * ARS MECHANICA // CODEX ML-CAD v5.0
+     * ----------------------------------------------------------------------------
+     * 1. Prosedural O'rta Asr Pergamenti teksturasi (tolalar, sepia dog'lar,
+     *    foksing nuqtalari, kodeks suv belgilari va vinyetka).
+     * 2. 600×600 yuqori aniqlikdagi kontur ajratish konveyeri:
+     *    - Canny/Sobel (Non-Maximum Suppression)
+     *    - Adaptiv Siluet + Zhang-Suen morfologik skelet yupqalashtirish
+     *    - Yuqori kontrastli Threshold
+     *    - Fazoviy katakli Nearest-Neighbor + 2-Opt marshrut optimallashtirish
+     * 3. M = 8,192 nuqtali va N = 768 (2,048 gacha) trigonometrik chiziqli
+     *    regressiya (OLS / Ridge) yechuvchisi.
+     * 4. 2400×2400 HD PNG (pergament va shaffof), JPG va SVG eksporti.
+     * ============================================================================
+     */
+
+    // --------------------------------------------------------------------------
+    // 1. GLOBAL HOLAT VA KONFIGURATSIYA
+    // --------------------------------------------------------------------------
+    const AppState = {
+      theme: 'parchment', // 'parchment' (O'rta Asr Pergamenti), 'sepia', 'cyber'
+      showGears: true,
+      showGhost: true,
+      audioEnabled: false,
+      isPlaying: true,
+      speed: 1.0,
+
+      // Yuqori aniqlikdagi ML Model parametrlari
+      numHarmonics: 768,
+      ridgeLambda: 0.0,
+      sampleCount: 8192,
+
+      // Kontur va regressiya ma'lumotlari
+      targetPoints: [],       // Normallashtirilgan nuqtalar [{x, y}] in [-0.88, 0.88]
+      reconstructedFull: [],  // To'liq (0..2π) regressiya bashorati
+      drawnTrail: [],         // Hozirgacha chizilgan siyoh izi
+      t: 0,                   // Joriy burchak fazasi [0, 2π]
+      completedCycle: false,
+
+      // O'qitilgan chiziqli regressiya modeli
+      model: {
+        a0: 0,
+        c0: 0,
+        harmonicsX: [], // { k, a, b, radius, phase }
+        harmonicsY: [], // { k, c, d, radius, phase }
+        rawWeights: [], // { k, a, b, c, d, energy }
+        r2: 0.9999,
+        rmse: 0.0002,
+        approxErrorPct: 0.03
+      },
+
+      // Yuklangan rasm ma'lumotlari
+      uploadedImage: null,
+      uploadedFileName: '',
+      extractionMode: 'edge', // 'edge', 'silhouette', 'threshold'
+      skeletonize: true,
+      edgeThreshold: 55,
+      smoothingPasses: 1,
+      jumpFilterPx: 45,
+      activePreset: 'beetle',
+
+      // Kamera / Masshtab (Zoom & Pan)
+      view: {
+        zoom: 1.0,
+        panX: 0,
+        panY: 0,
+        isDragging: false,
+        lastMouseX: 0,
+        lastMouseY: 0
+      }
+    };
+
+    const canvas = document.getElementById('plotterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // --------------------------------------------------------------------------
+    // 2. XABARNOMA (TOAST) TIZIMI (alert() ishlatilmaydi)
+    // --------------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const isCyber = AppState.theme === 'cyber';
+
+      const styles = isCyber
+        ? 'border-cyan-500/60 bg-[#0b1324]/95 text-cyan-100'
+        : 'border-[#8c6239]/75 bg-[#f3e4be]/95 text-[#2b1d12]';
+
+      const icon = type === 'success' ? '✔' : type === 'warning' ? '⚠' : '◈';
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl backdrop-blur-md font-mono text-xs font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${styles}`;
+      toast.innerHTML = `<span class="text-sm text-[#9e2a2b] dark:text-[#00f0ff]">${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // --------------------------------------------------------------------------
+    // 3. PROSEDURAL O'RTA ASR PERGAMENTI TEKSTURA GENERATORI
+    // --------------------------------------------------------------------------
+    const ParchmentTextureEngine = {
+      cache: {},
+
+      // Deterministik psevdo-tasodifiy sonlar generatori (har safar tabiiy pergament ko'rinishi uchun)
+      seededRandom(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      },
+
+      /**
+       * Berilgan mavzu ('parchment' yoki 'sepia') uchun yuqori sifatli
+       * o'rta asr pergament teksturasini generatsiya qiladi va keshlaydi.
+       */
+      getTexture(theme = 'parchment', size = 1400) {
+        const key = `${theme}_${size}`;
+        if (this.cache[key]) return this.cache[key];
+
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const pctx = off.getContext('2d');
+        const rand = this.seededRandom(theme === 'sepia' ? 1492 : 1519);
+
+        // 1. Asosiy sarg'ish oltin-oxra pergament foni
+        const baseGrad = pctx.createRadialGradient(
+          size * 0.48, size * 0.46, size * 0.08,
+          size * 0.5, size * 0.5, size * 0.78
+        );
+
+        if (theme === 'sepia') {
+          baseGrad.addColorStop(0, '#e6cfa8');
+          baseGrad.addColorStop(0.55, '#d5b787');
+          baseGrad.addColorStop(0.88, '#c19c64');
+          baseGrad.addColorStop(1, '#a98149');
+        } else {
+          // Haqiqiy sarg'ish o'rta asr pergamenti (#f3e4be, #e8d19c, #dcc082)
+          baseGrad.addColorStop(0, '#f6e8c3');
+          baseGrad.addColorStop(0.48, '#f3e4be');
+          baseGrad.addColorStop(0.82, '#e8d19c');
+          baseGrad.addColorStop(1, '#dcc082');
+        }
+
+        pctx.fillStyle = baseGrad;
+        pctx.fillRect(0, 0, size, size);
+
+        // 2. Tabiiy qarish dog'lari (Sepia Age Mottling)
+        for (let i = 0; i < 42; i++) {
+          const mx = rand() * size;
+          const my = rand() * size;
+          const mr = size * (0.08 + rand() * 0.22);
+          const mGrad = pctx.createRadialGradient(mx, my, 0, mx, my, mr);
+          const alpha = 0.025 + rand() * 0.035;
+          mGrad.addColorStop(0, `rgba(140, 98, 57, ${alpha})`);
+          mGrad.addColorStop(0.6, `rgba(168, 121, 68, ${alpha * 0.5})`);
+          mGrad.addColorStop(1, 'rgba(140, 98, 57, 0)');
+          pctx.fillStyle = mGrad;
+          pctx.beginPath();
+          pctx.arc(mx, my, mr, 0, Math.PI * 2);
+          pctx.fill();
+        }
+
+        // 3. Organik qog'oz tolalari (Cellulose & Linen Fibers)
+        pctx.lineWidth = 0.65;
+        for (let i = 0; i < 3200; i++) {
+          const fx = rand() * size;
+          const fy = rand() * size;
+          const len = 4 + rand() * 14;
+          const ang = rand() * Math.PI * 2;
+          const curve = (rand() - 0.5) * 4;
+          const isLight = rand() > 0.45;
+          pctx.strokeStyle = isLight
+            ? `rgba(255, 250, 235, ${0.08 + rand() * 0.1})`
+            : `rgba(115, 80, 42, ${0.04 + rand() * 0.06})`;
+
+          pctx.beginPath();
+          pctx.moveTo(fx, fy);
+          pctx.quadraticCurveTo(
+            fx + Math.cos(ang) * (len * 0.5) - Math.sin(ang) * curve,
+            fy + Math.sin(ang) * (len * 0.5) + Math.cos(ang) * curve,
+            fx + Math.cos(ang) * len,
+            fy + Math.sin(ang) * len
+          );
+          pctx.stroke();
+        }
+
+        // 4. Qadimiy foksing nuqtalari (Foxing Speckles & Paper Grain)
+        for (let i = 0; i < 1600; i++) {
+          const sx = rand() * size;
+          const sy = rand() * size;
+          const sr = 0.4 + rand() * 1.4;
+          const isRust = rand() > 0.85;
+          pctx.fillStyle = isRust
+            ? `rgba(138, 72, 34, ${0.08 + rand() * 0.14})`
+            : `rgba(92, 67, 40, ${0.04 + rand() * 0.08})`;
+          pctx.beginPath();
+          pctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          pctx.fill();
+        }
+
+        // 5. Uyg'onish davri kodeks suv belgilari (Renaissance Codex Watermarks)
+        pctx.save();
+        pctx.strokeStyle = 'rgba(110, 76, 40, 0.075)';
+        pctx.lineWidth = 1.1;
+        const cx = size * 0.62;
+        const cy = size * 0.58;
+        const rBase = size * 0.28;
+
+        // Konsentrik astrolabiya halqalari va Vitruvian kvadrat
+        pctx.beginPath();
+        pctx.arc(cx, cy, rBase, 0, Math.PI * 2);
+        pctx.stroke();
+
+        pctx.beginPath();
+        pctx.arc(cx, cy, rBase * 0.618, 0, Math.PI * 2);
+        pctx.stroke();
+
+        pctx.strokeRect(cx - rBase * 0.85, cy - rBase * 0.85, rBase * 1.7, rBase * 1.7);
+
+        // 16 nurli kompas chiziqlari
+        for (let k = 0; k < 16; k++) {
+          const a = (k / 16) * Math.PI * 2;
+          pctx.beginPath();
+          pctx.moveTo(cx + Math.cos(a) * rBase * 0.25, cy + Math.sin(a) * rBase * 0.25);
+          pctx.lineTo(cx + Math.cos(a) * rBase * 1.15, cy + Math.sin(a) * rBase * 1.15);
+          pctx.stroke();
+        }
+
+        // Pergament cheti ikki qatorli kodeks ramkasi
+        const margin = size * 0.025;
+        pctx.strokeStyle = 'rgba(140, 98, 57, 0.22)';
+        pctx.lineWidth = 1.5;
+        pctx.strokeRect(margin, margin, size - margin * 2, size - margin * 2);
+        pctx.strokeRect(margin + 6, margin + 6, size - (margin + 6) * 2, size - (margin + 6) * 2);
+        pctx.restore();
+
+        // 6. Pergament chetlarining tabiiy qorayishi (Vignetting)
+        const vig = pctx.createRadialGradient(
+          size * 0.5, size * 0.5, size * 0.36,
+          size * 0.5, size * 0.5, size * 0.72
+        );
+        vig.addColorStop(0, 'rgba(65, 42, 18, 0)');
+        vig.addColorStop(0.75, 'rgba(65, 42, 18, 0.08)');
+        vig.addColorStop(1, 'rgba(48, 30, 12, 0.26)');
+        pctx.fillStyle = vig;
+        pctx.fillRect(0, 0, size, size);
+
+        this.cache[key] = off;
+        return off;
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 4. PROSEDURAL MEXANIK OVOZ SINTEZATORI (Web Audio API)
+    // --------------------------------------------------------------------------
+    const SoundEngine = {
+      ctx: null,
+      lastTickTime: 0,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playStep(velocity) {
+        if (!AppState.audioEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        if (now - this.lastTickTime < 0.045) return;
+        this.lastTickTime = now;
+
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          const freq = 150 + Math.min(480, velocity * 1800);
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.032);
+
+          gain.gain.setValueAtTime(0.024, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.038);
+        } catch (e) {
+          // Ovoz bloklangan bo'lsa e'tiborsiz qoldiramiz
+        }
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 5. TAYYOR KODEKS VA MEXANIK NAMUNALAR GENERATORI (M = 8,192 GA MOS)
+    // --------------------------------------------------------------------------
+    const PresetsEngine = {
+      /**
+       * Nuqtalar ketma-ketligini teng yoy uzunligi (arc-length) bo'yicha M ta nuqtaga
+       * qayta taqsimlaydi va [-0.88, 0.88] oralig'iga normallashtiradi.
+       */
+      resampleAndNormalize(rawPts, targetM = 8192) {
+        if (!rawPts || rawPts.length < 3) return [];
+
+        const pts = [...rawPts];
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        if (Math.hypot(first.x - last.x, first.y - last.y) > 1e-4) {
+          pts.push({ x: first.x, y: first.y });
+        }
+
+        const cumDist = new Float64Array(pts.length);
+        let totalLen = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+          totalLen += d;
+          cumDist[i] = totalLen;
+        }
+
+        if (totalLen === 0) return [];
+
+        const resampled = new Array(targetM);
+        let segIdx = 0;
+        for (let m = 0; m < targetM; m++) {
+          const targetD = (m / targetM) * totalLen;
+          while (segIdx < cumDist.length - 2 && cumDist[segIdx + 1] < targetD) {
+            segIdx++;
+          }
+          const d0 = cumDist[segIdx];
+          const d1 = cumDist[segIdx + 1];
+          const ratio = d1 > d0 ? (targetD - d0) / (d1 - d0) : 0;
+          resampled[m] = {
+            x: pts[segIdx].x + ratio * (pts[segIdx + 1].x - pts[segIdx].x),
+            y: pts[segIdx].y + ratio * (pts[segIdx + 1].y - pts[segIdx].y)
+          };
+        }
+
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < targetM; i++) {
+          const p = resampled[i];
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const scale = Math.max(maxX - minX, maxY - minY) / 2 || 1;
+
+        for (let i = 0; i < targetM; i++) {
+          resampled[i].x = ((resampled[i].x - cx) / scale) * 0.88;
+          resampled[i].y = ((resampled[i].y - cy) / scale) * 0.88;
+        }
+        return resampled;
+      },
+
+      /**
+       * 1. O'ta batafsil Skarabey Qo'ng'iz (Reference rasmdagi kabi):
+       * Bo'g'imli panjalar, tishli jag'lar, ko'krak qalqoni va qanot chiziqlari.
+       */
+      generateBeetle() {
+        const pts = [];
+        const addLine = (x1, y1, x2, y2, steps = 24) => {
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            pts.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+          }
+        };
+
+        // Qorin qismi (Elytra) o'ng tomoni
+        for (let i = 0; i <= 70; i++) {
+          const a = (i / 70) * Math.PI * 0.5;
+          pts.push({ x: Math.sin(a) * 0.52, y: -0.1 + Math.cos(a) * 0.78 });
+        }
+
+        // O'ng orqa oyoq (bo'g'imli)
+        addLine(0.46, 0.35, 0.62, 0.45, 12);
+        addLine(0.62, 0.45, 0.75, 0.57, 12);
+        addLine(0.75, 0.57, 0.78, 0.73, 12);
+        addLine(0.78, 0.73, 0.81, 0.86, 10);
+        addLine(0.81, 0.86, 0.73, 0.88, 8);
+        addLine(0.73, 0.88, 0.72, 0.73, 10);
+        addLine(0.72, 0.73, 0.68, 0.60, 12);
+        addLine(0.68, 0.60, 0.56, 0.50, 12);
+        addLine(0.56, 0.50, 0.43, 0.42, 12);
+
+        // O'ng o'rta oyoq
+        addLine(0.51, 0.08, 0.68, 0.11, 12);
+        addLine(0.68, 0.11, 0.83, 0.17, 12);
+        addLine(0.83, 0.17, 0.89, 0.30, 12);
+        addLine(0.89, 0.30, 0.94, 0.41, 10);
+        addLine(0.94, 0.41, 0.86, 0.42, 8);
+        addLine(0.86, 0.42, 0.82, 0.31, 10);
+        addLine(0.82, 0.31, 0.76, 0.21, 12);
+        addLine(0.76, 0.21, 0.64, 0.16, 12);
+        addLine(0.64, 0.16, 0.52, 0.14, 12);
+
+        // O'ng old oyoq
+        addLine(0.44, -0.22, 0.62, -0.31, 12);
+        addLine(0.62, -0.31, 0.77, -0.36, 12);
+        addLine(0.77, -0.36, 0.84, -0.25, 10);
+        addLine(0.84, -0.25, 0.88, -0.16, 10);
+        addLine(0.88, -0.16, 0.80, -0.14, 8);
+        addLine(0.80, -0.14, 0.71, -0.29, 12);
+        addLine(0.71, -0.29, 0.58, -0.23, 12);
+        addLine(0.58, -0.23, 0.42, -0.16, 12);
+
+        // Ko'krak qalqoni (Pronotum) o'ng yarmi
+        for (let i = 0; i <= 40; i++) {
+          const t = i / 40;
+          const angle = t * Math.PI * 0.65;
+          pts.push({
+            x: Math.cos(angle) * 0.44,
+            y: -0.12 - Math.sin(angle) * 0.34
+          });
+        }
+
+        // Bosh va o'ng mo'ylov (Antenna)
+        addLine(0.18, -0.44, 0.22, -0.58, 10);
+        addLine(0.22, -0.58, 0.38, -0.76, 14);
+        addLine(0.38, -0.76, 0.55, -0.84, 12);
+        addLine(0.55, -0.84, 0.52, -0.89, 8);
+        addLine(0.52, -0.89, 0.33, -0.79, 12);
+        addLine(0.33, -0.79, 0.17, -0.60, 12);
+
+        // Tishli jag'lar (Mandibles)
+        addLine(0.14, -0.58, 0.09, -0.69, 10);
+        addLine(0.09, -0.69, 0.04, -0.63, 8);
+        addLine(0.04, -0.63, 0.0, -0.67, 8);
+        addLine(0.0, -0.67, -0.04, -0.63, 8);
+        addLine(-0.04, -0.63, -0.09, -0.69, 8);
+        addLine(-0.09, -0.69, -0.14, -0.58, 10);
+
+        // Chap mo'ylov
+        addLine(-0.17, -0.60, -0.33, -0.79, 12);
+        addLine(-0.33, -0.79, -0.52, -0.89, 12);
+        addLine(-0.52, -0.89, -0.55, -0.84, 8);
+        addLine(-0.55, -0.84, -0.38, -0.76, 14);
+        addLine(-0.38, -0.76, -0.22, -0.58, 12);
+        addLine(-0.22, -0.58, -0.18, -0.44, 10);
+
+        // Ko'krak qalqoni chap yarmi
+        for (let i = 40; i >= 0; i--) {
+          const t = i / 40;
+          const angle = t * Math.PI * 0.65;
+          pts.push({
+            x: -Math.cos(angle) * 0.44,
+            y: -0.12 - Math.sin(angle) * 0.34
+          });
+        }
+
+        // Chap old oyoq
+        addLine(-0.42, -0.16, -0.58, -0.23, 12);
+        addLine(-0.58, -0.23, -0.71, -0.29, 12);
+        addLine(-0.71, -0.29, -0.80, -0.14, 12);
+        addLine(-0.80, -0.14, -0.88, -0.16, 8);
+        addLine(-0.88, -0.16, -0.84, -0.25, 10);
+        addLine(-0.84, -0.25, -0.77, -0.36, 10);
+        addLine(-0.77, -0.36, -0.62, -0.31, 12);
+        addLine(-0.62, -0.31, -0.44, -0.22, 12);
+
+        // Chap o'rta oyoq
+        addLine(-0.52, 0.14, -0.64, 0.16, 12);
+        addLine(-0.64, 0.16, -0.76, 0.21, 12);
+        addLine(-0.76, 0.21, -0.82, 0.31, 12);
+        addLine(-0.82, 0.31, -0.86, 0.42, 10);
+        addLine(-0.86, 0.42, -0.94, 0.41, 8);
+        addLine(-0.94, 0.41, -0.89, 0.30, 10);
+        addLine(-0.89, 0.30, -0.83, 0.17, 12);
+        addLine(-0.83, 0.17, -0.68, 0.11, 12);
+        addLine(-0.68, 0.11, -0.51, 0.08, 12);
+
+        // Chap orqa oyoq
+        addLine(-0.43, 0.42, -0.56, 0.50, 12);
+        addLine(-0.56, 0.50, -0.68, 0.60, 12);
+        addLine(-0.68, 0.60, -0.72, 0.73, 12);
+        addLine(-0.72, 0.73, -0.73, 0.88, 10);
+        addLine(-0.73, 0.88, -0.81, 0.86, 8);
+        addLine(-0.81, 0.86, -0.78, 0.73, 10);
+        addLine(-0.78, 0.73, -0.75, 0.57, 12);
+        addLine(-0.75, 0.57, -0.62, 0.45, 12);
+        addLine(-0.62, 0.45, -0.46, 0.35, 12);
+
+        // Qorin qismi chap tomoni
+        for (let i = 70; i >= 0; i--) {
+          const a = (i / 70) * Math.PI * 0.5;
+          pts.push({ x: -Math.sin(a) * 0.52, y: -0.1 + Math.cos(a) * 0.78 });
+        }
+
+        // Ichki vertikal qanot qoplamasi naqshlari (Striations)
+        const stripes = [-0.36, -0.24, -0.12, -0.02, 0.02, 0.12, 0.24, 0.36];
+        for (let s = 0; s < stripes.length; s++) {
+          const sx = stripes[s];
+          const maxH = Math.sqrt(Math.max(0.05, 1 - (sx / 0.48) ** 2)) * 0.62;
+          addLine(sx, 0.62, sx, -0.05, 18);
+          addLine(sx, -0.05, sx * 0.92, -0.05 + maxH, 18);
+        }
+
+        return this.resampleAndNormalize(pts, AppState.sampleCount);
+      },
+
+      /**
+       * 2. O'rta Asr Mexanik Astrolabiya (18 tishli g'ildirak + ichki kompas yulduzi)
+       */
+      generateAstrolabe() {
+        const pts = [];
+        const teeth = 18;
+        const innerR = 0.72;
+        const outerR = 0.88;
+        const stepsPerTooth = 24;
+
+        for (let t = 0; t < teeth; t++) {
+          const baseA = (t / teeth) * Math.PI * 2;
+          const stepA = (Math.PI * 2) / teeth;
+
+          for (let i = 0; i < stepsPerTooth; i++) {
+            const p = i / stepsPerTooth;
+            let r = innerR;
+            if (p >= 0.16 && p < 0.30) {
+              r = innerR + ((p - 0.16) / 0.14) * (outerR - innerR);
+            } else if (p >= 0.30 && p < 0.64) {
+              r = outerR;
+            } else if (p >= 0.64 && p < 0.78) {
+              r = outerR - ((p - 0.64) / 0.14) * (outerR - innerR);
+            }
+            const a = baseA + p * stepA;
+            pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+          }
+        }
+
+        // Ichki 8 qirrali astrolabiya yulduzi
+        const starPts = 16;
+        for (let i = 0; i <= starPts * 12; i++) {
+          const t = i / (starPts * 12);
+          const a = t * Math.PI * 2;
+          const wave = Math.abs(((t * 8) % 1) - 0.5) * 2;
+          const r = 0.25 + wave * 0.38;
+          pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+        }
+
+        return this.resampleAndNormalize(pts, AppState.sampleCount);
+      },
+
+      /**
+       * 3. Leonardo da Vinchi Ornitopteri (Mexanik uchar qanot chizmasi)
+       */
+      generateOrnithopter() {
+        const pts = [];
+        const addSeg = (x1, y1, x2, y2, n = 20) => {
+          for (let i = 0; i <= n; i++) {
+            const t = i / n;
+            pts.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+          }
+        };
+
+        // Markaziy korpus va bosh qismi
+        addSeg(0, -0.45, 0.12, -0.25, 16);
+        // O'ng qanot yuqori balkasi
+        addSeg(0.12, -0.25, 0.55, -0.52, 24);
+        addSeg(0.55, -0.52, 0.94, -0.28, 24);
+        // O'ng qanot parda qovurg'alari (scalloped wing ribs)
+        addSeg(0.94, -0.28, 0.74, 0.12, 18);
+        addSeg(0.74, 0.12, 0.66, -0.15, 14);
+        addSeg(0.66, -0.15, 0.48, 0.18, 18);
+        addSeg(0.48, 0.18, 0.38, -0.08, 14);
+        addSeg(0.38, -0.08, 0.18, 0.16, 16);
+        // Dum stabilizatori
+        addSeg(0.18, 0.16, 0.08, 0.32, 12);
+        addSeg(0.08, 0.32, 0.26, 0.68, 20);
+        addSeg(0.26, 0.68, 0.0, 0.56, 14);
+        addSeg(0.0, 0.56, -0.26, 0.68, 14);
+        addSeg(-0.26, 0.68, -0.08, 0.32, 20);
+        addSeg(-0.08, 0.32, -0.18, 0.16, 12);
+        // Chap qanot parda qovurg'alari
+        addSeg(-0.18, 0.16, -0.38, -0.08, 16);
+        addSeg(-0.38, -0.08, -0.48, 0.18, 14);
+        addSeg(-0.48, 0.18, -0.66, -0.15, 18);
+        addSeg(-0.66, -0.15, -0.74, 0.12, 14);
+        addSeg(-0.74, 0.12, -0.94, -0.28, 18);
+        // Chap qanot yuqori balkasi
+        addSeg(-0.94, -0.28, -0.55, -0.52, 24);
+        addSeg(-0.55, -0.52, -0.12, -0.25, 24);
+        addSeg(-0.12, -0.25, 0, -0.45, 16);
+
+        return this.resampleAndNormalize(pts, AppState.sampleCount);
+      },
+
+      /**
+       * 4. Uyg'onish davri Kodex Mandalasi (Murakkab gipotroxoida atirguli)
+       */
+      generateMandala() {
+        const pts = [];
+        const total = 4096;
+        for (let i = 0; i < total; i++) {
+          const t = (i / total) * Math.PI * 2;
+          const r = 0.56 + 0.20 * Math.cos(8 * t) + 0.11 * Math.sin(16 * t) + 0.04 * Math.cos(32 * t);
+          pts.push({
+            x: r * Math.cos(t),
+            y: r * Math.sin(t)
+          });
+        }
+        return this.resampleAndNormalize(pts, AppState.sampleCount);
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 6. YUQORI ANIQLIKDAGI RASM KONTUR AJRATISH KONVEYERI (600×600 + 2-OPT)
+    // --------------------------------------------------------------------------
+    const ImageContourExtractor = {
+      /**
+       * 3×3 Gaussian silliqlash filtri (shovqinni kamaytirish uchun)
+       */
+      applyGaussianBlur(gray, w, h, passes = 1) {
+        let src = gray;
+        let dst = new Float32Array(w * h);
+        for (let p = 0; p < passes; p++) {
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              dst[i] = (
+                src[i - w - 1] + 2 * src[i - w] + src[i - w + 1] +
+                2 * src[i - 1] + 4 * src[i] + 2 * src[i + 1] +
+                src[i + w - 1] + 2 * src[i + w] + src[i + w + 1]
+              ) * 0.0625;
+            }
+          }
+          src = new Float32Array(dst);
+        }
+        return src;
+      },
+
+      /**
+       * Zhang-Suen morfologik skelet yupqalashtirish algoritmi:
+       * Qalin chiziq va shakllarni aniq 1-pikselli markaziy chiziqlarga keltiradi.
+       */
+      zhangSuenThinning(binaryMask, w, h) {
+        const img = new Uint8Array(binaryMask);
+        let changed = true;
+        let iter = 0;
+        const maxIter = 45;
+
+        // Faol chegarani topish (tezlikni 4x oshiradi)
+        let minX = w, maxX = 0, minY = h, maxY = 0;
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            if (img[y * w + x]) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (minX >= maxX || minY >= maxY) return img;
+        minX = Math.max(1, minX - 1);
+        maxX = Math.min(w - 2, maxX + 1);
+        minY = Math.max(1, minY - 1);
+        maxY = Math.min(h - 2, maxY + 1);
+
+        const toRemove = [];
+
+        while (changed && iter < maxIter) {
+          changed = false;
+          iter++;
+
+          // 1-bosqich va 2-bosqich
+          for (let step = 0; step < 2; step++) {
+            toRemove.length = 0;
+
+            for (let y = minY; y <= maxY; y++) {
+              for (let x = minX; x <= maxX; x++) {
+                const idx = y * w + x;
+                if (img[idx] === 0) continue;
+
+                const p2 = img[(y - 1) * w + x];
+                const p3 = img[(y - 1) * w + (x + 1)];
+                const p4 = img[y * w + (x + 1)];
+                const p5 = img[(y + 1) * w + (x + 1)];
+                const p6 = img[(y + 1) * w + x];
+                const p7 = img[(y + 1) * w + (x - 1)];
+                const p8 = img[y * w + (x - 1)];
+                const p9 = img[(y - 1) * w + (x - 1)];
+
+                const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+                if (B < 2 || B > 6) continue;
+
+                let A = 0;
+                if (p2 === 0 && p3 === 1) A++;
+                if (p3 === 0 && p4 === 1) A++;
+                if (p4 === 0 && p5 === 1) A++;
+                if (p5 === 0 && p6 === 1) A++;
+                if (p6 === 0 && p7 === 1) A++;
+                if (p7 === 0 && p8 === 1) A++;
+                if (p8 === 0 && p9 === 1) A++;
+                if (p9 === 0 && p2 === 1) A++;
+                if (A !== 1) continue;
+
+                if (step === 0) {
+                  if (p2 * p4 * p6 !== 0) continue;
+                  if (p4 * p6 * p8 !== 0) continue;
+                } else {
+                  if (p2 * p4 * p8 !== 0) continue;
+                  if (p2 * p6 * p8 !== 0) continue;
+                }
+
+                toRemove.push(idx);
+              }
+            }
+
+            if (toRemove.length > 0) {
+              changed = true;
+              for (let k = 0; k < toRemove.length; k++) {
+                img[toRemove[k]] = 0;
+              }
+            }
+          }
+        }
+
+        return img;
+      },
+
+      /**
+       * Fazoviy katakli (Spatial Bucket) Nearest-Neighbor + 2-Opt marshrut tartiblash:
+       * Minglab nuqtalarni eng qisqa va silliq chizish traektoriyasiga joylashtiradi.
+       */
+      orderPointsSmart(points, maxJumpPx = 45) {
+        const n = points.length;
+        if (n < 3) return points;
+
+        // 1. Fazoviy kataklar (24×24 grid) tuzish
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < n; i++) {
+          if (points[i].x < minX) minX = points[i].x;
+          if (points[i].x > maxX) maxX = points[i].x;
+          if (points[i].y < minY) minY = points[i].y;
+          if (points[i].y > maxY) maxY = points[i].y;
+        }
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+        const gridDim = 24;
+        const buckets = Array.from({ length: gridDim * gridDim }, () => []);
+
+        const getCell = (x, y) => {
+          const cx = Math.min(gridDim - 1, Math.max(0, Math.floor(((x - minX) / spanX) * gridDim)));
+          const cy = Math.min(gridDim - 1, Math.max(0, Math.floor(((y - minY) / spanY) * gridDim)));
+          return { cx, cy };
+        };
+
+        for (let i = 0; i < n; i++) {
+          const { cx, cy } = getCell(points[i].x, points[i].y);
+          buckets[cy * gridDim + cx].push(i);
+        }
+
+        // 2. Nearest-Neighbor yurishi
+        const visited = new Uint8Array(n);
+        const ordered = [];
+
+        let currentIdx = 0;
+        let bestStart = Infinity;
+        for (let i = 0; i < n; i++) {
+          const score = points[i].x + points[i].y;
+          if (score < bestStart) {
+            bestStart = score;
+            currentIdx = i;
+          }
+        }
+
+        visited[currentIdx] = 1;
+        ordered.push(points[currentIdx]);
+
+        const maxJumpSq = maxJumpPx * maxJumpPx;
+
+        for (let step = 1; step < n; step++) {
+          const curr = points[currentIdx];
+          const { cx, cy } = getCell(curr.x, curr.y);
+
+          let bestIdx = -1;
+          let bestDistSq = Infinity;
+
+          // Kengayuvchi halqalar bo'yicha yaqin qo'shnini qidirish
+          for (let radius = 0; radius < gridDim; radius++) {
+            const x0 = Math.max(0, cx - radius);
+            const x1 = Math.min(gridDim - 1, cx + radius);
+            const y0 = Math.max(0, cy - radius);
+            const y1 = Math.min(gridDim - 1, cy + radius);
+
+            for (let by = y0; by <= y1; by++) {
+              for (let bx = x0; bx <= x1; bx++) {
+                if (radius > 0 && bx > x0 && bx < x1 && by > y0 && by < y1) continue;
+                const cell = buckets[by * gridDim + bx];
+                for (let k = 0; k < cell.length; k++) {
+                  const candIdx = cell[k];
+                  if (visited[candIdx]) continue;
+                  const dx = points[candIdx].x - curr.x;
+                  const dy = points[candIdx].y - curr.y;
+                  const dSq = dx * dx + dy * dy;
+                  if (dSq < bestDistSq) {
+                    bestDistSq = dSq;
+                    bestIdx = candIdx;
+                  }
+                }
+              }
+            }
+
+            if (bestIdx !== -1 && radius >= 1) {
+              break;
+            }
+          }
+
+          if (bestIdx === -1) break;
+          visited[bestIdx] = 1;
+
+          // Sakrash filtri: yakka shovqin nuqtalarini tashlab ketish
+          if (bestDistSq > maxJumpSq * 4 && ordered.length > 20) {
+            currentIdx = bestIdx;
+            continue;
+          }
+
+          ordered.push(points[bestIdx]);
+          currentIdx = bestIdx;
+        }
+
+        // 3. Mahalliy 2-Opt optimallashtirish (kesishgan chiziqlarni tekislash)
+        const m = ordered.length;
+        const windowSize = 18;
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < m - 3; i++) {
+            const pA = ordered[i];
+            const pB = ordered[i + 1];
+            const dAB = Math.hypot(pB.x - pA.x, pB.y - pA.y);
+
+            const jLimit = Math.min(m - 2, i + windowSize);
+            for (let j = i + 2; j <= jLimit; j++) {
+              const pC = ordered[j];
+              const pD = ordered[j + 1];
+              const dCD = Math.hypot(pD.x - pC.x, pD.y - pC.y);
+              const dAC = Math.hypot(pC.x - pA.x, pC.y - pA.y);
+              const dBD = Math.hypot(pD.x - pB.x, pD.y - pB.y);
+
+              if (dAC + dBD + 0.01 < dAB + dCD) {
+                // [i+1 .. j] oraliqni teskari aylantirish
+                let left = i + 1;
+                let right = j;
+                while (left < right) {
+                  const tmp = ordered[left];
+                  ordered[left] = ordered[right];
+                  ordered[right] = tmp;
+                  left++;
+                  right--;
+                }
+              }
+            }
+          }
+        }
+
+        return ordered;
+      },
+
+      /**
+       * Asosiy 600×600 kontur ajratish funksiyasi
+       */
+      extractContour(img, options) {
+        const {
+          mode = 'edge',
+          threshold = 55,
+          smoothingPasses = 1,
+          skeletonize = true,
+          jumpFilterPx = 45,
+          sampleM = 8192
+        } = options;
+
+        const maxDim = 600;
+        const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+        const w = Math.max(48, Math.round(img.width * scale));
+        const h = Math.max(48, Math.round(img.height * scale));
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = w;
+        offCanvas.height = h;
+        const octx = offCanvas.getContext('2d');
+        octx.drawImage(img, 0, 0, w, h);
+
+        const imgData = octx.getImageData(0, 0, w, h).data;
+
+        // Fon rangini 4 burchakdan aniqlash
+        const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
+        let bgR = 0, bgG = 0, bgB = 0, transparentCorners = 0;
+        for (const idx of corners) {
+          if (imgData[idx + 3] < 128) transparentCorners++;
+          bgR += imgData[idx];
+          bgG += imgData[idx + 1];
+          bgB += imgData[idx + 2];
+        }
+        bgR /= 4; bgG /= 4; bgB /= 4;
+        const hasAlphaBg = transparentCorners >= 2;
+
+        let gray = new Float32Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          const idx = i * 4;
+          const r = imgData[idx];
+          const g = imgData[idx + 1];
+          const b = imgData[idx + 2];
+          const a = imgData[idx + 3] / 255;
+
+          if (hasAlphaBg) {
+            gray[i] = a * 255;
+          } else if (mode === 'silhouette') {
+            gray[i] = Math.hypot(r - bgR, g - bgG, b - bgB);
+          } else {
+            gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+          }
+        }
+
+        if (smoothingPasses > 0) {
+          gray = this.applyGaussianBlur(gray, w, h, smoothingPasses);
+        }
+
+        const extractedPts = [];
+
+        if (mode === 'silhouette' || mode === 'threshold') {
+          const mask = new Uint8Array(w * h);
+          const isDarkInkOnLightBg = (0.299 * bgR + 0.587 * bgG + 0.114 * bgB) > 128;
+
+          for (let i = 0; i < w * h; i++) {
+            if (hasAlphaBg || mode === 'silhouette') {
+              mask[i] = gray[i] > threshold ? 1 : 0;
+            } else {
+              // Threshold rejimi
+              mask[i] = isDarkInkOnLightBg
+                ? (gray[i] < (255 - threshold) ? 1 : 0)
+                : (gray[i] > threshold ? 1 : 0);
+            }
+          }
+
+          if (skeletonize) {
+            // Zhang-Suen skelet yupqalashtirish (1-px markaziy chiziqlar)
+            const thinned = this.zhangSuenThinning(mask, w, h);
+            for (let y = 1; y < h - 1; y++) {
+              for (let x = 1; x < w - 1; x++) {
+                if (thinned[y * w + x] === 1) {
+                  extractedPts.push({ x, y });
+                }
+              }
+            }
+          } else {
+            // Chegara konturi piksellari
+            for (let y = 1; y < h - 1; y++) {
+              for (let x = 1; x < w - 1; x++) {
+                const i = y * w + x;
+                if (mask[i] === 1) {
+                  if (!mask[i - 1] || !mask[i + 1] || !mask[i - w] || !mask[i + w]) {
+                    extractedPts.push({ x, y });
+                  }
+                }
+              }
+            }
+          }
+        } else {
+          // Canny / Sobel Non-Maximum Suppression (ingichka aniq qirralar)
+          const mag = new Float32Array(w * h);
+          const dir = new Float32Array(w * h);
+
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const tl = gray[(y - 1) * w + (x - 1)];
+              const tc = gray[(y - 1) * w + x];
+              const tr = gray[(y - 1) * w + (x + 1)];
+              const ml = gray[y * w + (x - 1)];
+              const mr = gray[y * w + (x + 1)];
+              const bl = gray[(y + 1) * w + (x - 1)];
+              const bc = gray[(y + 1) * w + x];
+              const br = gray[(y + 1) * w + (x + 1)];
+
+              const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+              const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+              mag[y * w + x] = Math.hypot(gx, gy) * 0.25;
+              dir[y * w + x] = Math.atan2(gy, gx);
+            }
+          }
+
+          const highThresh = threshold;
+          const lowThresh = threshold * 0.45;
+
+          for (let y = 2; y < h - 2; y++) {
+            for (let x = 2; x < w - 2; x++) {
+              const idx = y * w + x;
+              const m = mag[idx];
+              if (m < lowThresh) continue;
+
+              const angle = ((dir[idx] * 180) / Math.PI + 180) % 180;
+              let n1 = 0, n2 = 0;
+              if ((angle >= 0 && angle < 22.5) || (angle >= 157.5 && angle <= 180)) {
+                n1 = mag[idx - 1];
+                n2 = mag[idx + 1];
+              } else if (angle >= 22.5 && angle < 67.5) {
+                n1 = mag[(y - 1) * w + (x + 1)];
+                n2 = mag[(y + 1) * w + (x - 1)];
+              } else if (angle >= 67.5 && angle < 112.5) {
+                n1 = mag[(y - 1) * w + x];
+                n2 = mag[(y + 1) * w + x];
+              } else {
+                n1 = mag[(y - 1) * w + (x - 1)];
+                n2 = mag[(y + 1) * w + (x + 1)];
+              }
+
+              if (m >= n1 && m >= n2) {
+                if (m >= highThresh) {
+                  extractedPts.push({ x, y });
+                } else {
+                  // Hysteresis: qo'shnilaridan biri kuchli qirra bo'lsa saqlaymiz
+                  const hasStrongNeighbor =
+                    mag[idx - 1] >= highThresh || mag[idx + 1] >= highThresh ||
+                    mag[idx - w] >= highThresh || mag[idx + w] >= highThresh;
+                  if (hasStrongNeighbor) {
+                    extractedPts.push({ x, y });
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        let pts = extractedPts;
+        if (pts.length > 14000) {
+          const step = Math.ceil(pts.length / 14000);
+          pts = pts.filter((_, idx) => idx % step === 0);
+        }
+
+        if (pts.length < 10) return [];
+
+        // Scaling jumpFilterPx proportionally to image resolution
+        const scaledJump = (jumpFilterPx / 250) * Math.max(w, h);
+        const ordered = this.orderPointsSmart(pts, scaledJump);
+        return PresetsEngine.resampleAndNormalize(ordered, sampleM);
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 7. YUQORI ANIQLIKDAGI TRIGONOMETRIK LINEAR REGRESSION DVIGATELI
+    // --------------------------------------------------------------------------
+    const LinearRegressionEngine = {
+      /**
+       * x(t) = a0 + Σ_{k=1}^N (a_k cos(kt) + b_k sin(kt))
+       * y(t) = c0 + Σ_{k=1}^N (c_k cos(kt) + d_k sin(kt))
+       * OLS / Ridge L2 chiziqli regressiya yechuvchisi (Float64Array tezkor optimizatsiya).
+       */
+      fit(points, N, lambda = 0) {
+        const M = points.length;
+        if (M === 0) return;
+
+        const maxN = Math.min(N, Math.floor(M / 2));
+
+        const pxArr = new Float64Array(M);
+        const pyArr = new Float64Array(M);
+        let sumX = 0, sumY = 0;
+
+        for (let m = 0; m < M; m++) {
+          const x = points[m].x;
+          const y = points[m].y;
+          pxArr[m] = x;
+          pyArr[m] = y;
+          sumX += x;
+          sumY += y;
+        }
+
+        const a0 = sumX / M;
+        const c0 = sumY / M;
+
+        const harmonicsX = new Array(maxN);
+        const harmonicsY = new Array(maxN);
+        const rawWeights = new Array(maxN);
+
+        const invM2 = 2.0 / M;
+        const twoPiOverM = (Math.PI * 2.0) / M;
+
+        for (let k = 1; k <= maxN; k++) {
+          let sumXCos = 0, sumXSin = 0;
+          let sumYCos = 0, sumYSin = 0;
+
+          const freqStep = twoPiOverM * k;
+          const cosStep = Math.cos(freqStep);
+          const sinStep = Math.sin(freqStep);
+          let cosT = 1.0;
+          let sinT = 0.0;
+
+          for (let m = 0; m < M; m++) {
+            const px = pxArr[m];
+            const py = pyArr[m];
+
+            sumXCos += px * cosT;
+            sumXSin += px * sinT;
+            sumYCos += py * cosT;
+            sumYSin += py * sinT;
+
+            const nextCos = cosT * cosStep - sinT * sinStep;
+            const nextSin = sinT * cosStep + cosT * sinStep;
+            cosT = nextCos;
+            sinT = nextSin;
+          }
+
+          // Ridge L2 regulyarizatsiya koeffitsienti
+          const penalty = 1.0 + lambda * (1.0 + 0.025 * k);
+          const ak = (invM2 * sumXCos) / penalty;
+          const bk = (invM2 * sumXSin) / penalty;
+          const ck = (invM2 * sumYCos) / penalty;
+          const dk = (invM2 * sumYSin) / penalty;
+
+          const radX = Math.hypot(ak, bk);
+          const radY = Math.hypot(ck, dk);
+
+          harmonicsX[k - 1] = {
+            k,
+            a: ak,
+            b: bk,
+            radius: radX,
+            phase: Math.atan2(-bk, ak)
+          };
+
+          harmonicsY[k - 1] = {
+            k,
+            c: ck,
+            d: dk,
+            radius: radY,
+            phase: Math.atan2(ck, dk)
+          };
+
+          rawWeights[k - 1] = {
+            k,
+            a: ak,
+            b: bk,
+            c: ck,
+            d: dk,
+            energy: radX + radY
+          };
+        }
+
+        // Epitsikl doiralarini radius bo'yicha kattasidan kichigiga saralash
+        harmonicsX.sort((u, v) => v.radius - u.radius);
+        harmonicsY.sort((u, v) => v.radius - u.radius);
+
+        // To'liq bashorat va R², RMSE, Approksimatsiya xatoligi (%) ni hisoblash
+        const evalM = Math.min(M, 2048);
+        const reconstructedFull = new Array(evalM);
+        let sse = 0;
+        let sst = 0;
+
+        for (let i = 0; i < evalM; i++) {
+          const t = (i / evalM) * Math.PI * 2;
+          const srcIdx = Math.floor((i / evalM) * M);
+          const tx = pxArr[srcIdx];
+          const ty = pyArr[srcIdx];
+
+          const pred = this.evaluatePointAt(t, a0, c0, harmonicsX, harmonicsY);
+          reconstructedFull[i] = pred;
+
+          const errSq = (tx - pred.x) ** 2 + (ty - pred.y) ** 2;
+          const totSq = (tx - a0) ** 2 + (ty - c0) ** 2;
+          sse += errSq;
+          sst += totSq;
+        }
+
+        const mse = sse / evalM;
+        const rmse = Math.sqrt(mse);
+        const r2 = sst > 1e-11 ? Math.max(0, 1 - sse / sst) : 1;
+        const approxErrorPct = sst > 1e-11 ? Math.sqrt(sse / sst) * 100 : 0;
+
+        AppState.model = {
+          a0,
+          c0,
+          harmonicsX,
+          harmonicsY,
+          rawWeights,
+          r2,
+          rmse,
+          approxErrorPct
+        };
+        AppState.reconstructedFull = reconstructedFull;
+      },
+
+      evaluatePointAt(t, a0, c0, harmonicsX, harmonicsY) {
+        let x = a0;
+        let y = c0;
+        const lenX = harmonicsX.length;
+        const lenY = harmonicsY.length;
+
+        for (let i = 0; i < lenX; i++) {
+          const hx = harmonicsX[i];
+          x += hx.radius * Math.cos(hx.k * t + hx.phase);
+        }
+        for (let i = 0; i < lenY; i++) {
+          const hy = harmonicsY[i];
+          y += hy.radius * Math.sin(hy.k * t + hy.phase);
+        }
+        return { x, y };
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 8. MEXANIK BRONZA-TEMIR EPITSIKL CHIZGICH RENDERERI (HTML5 CANVAS)
+    // --------------------------------------------------------------------------
+    const PlotterRenderer = {
+      resize() {
+        const wrapper = document.getElementById('canvasWrapper');
+        const rect = wrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      },
+
+      getLayoutMetrics() {
+        const wrapper = document.getElementById('canvasWrapper');
+        const w = wrapper.clientWidth;
+        const h = wrapper.clientHeight;
+
+        const isMobile = w < 640;
+        const sketchSize = Math.min(w * (isMobile ? 0.56 : 0.50), h * (isMobile ? 0.52 : 0.58));
+        const scale = sketchSize * 0.5;
+
+        const centerX = w * (isMobile ? 0.62 : 0.64);
+        const centerY = h * (isMobile ? 0.60 : 0.60);
+        const topRailY = h * (isMobile ? 0.24 : 0.22);
+        const leftRailX = w * (isMobile ? 0.22 : 0.22);
+
+        return { w, h, scale, centerX, centerY, topRailY, leftRailX };
+      },
+
+      /**
+       * O'rta asr bronza/temir astrolabiya halqasi va tishli uzatmasini chizish
+       */
+      drawMechanicalGearCircle(cx, cy, r, angle, colorStroke, colorFill, withAstrolabeDetails) {
+        if (r < 1.1) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        if (colorFill) {
+          ctx.fillStyle = colorFill;
+          ctx.fill();
+        }
+        ctx.strokeStyle = colorStroke;
+        ctx.lineWidth = r > 22 ? 1.4 : 0.9;
+        ctx.stroke();
+
+        // Kattaroq doiralarga tishli uzatmalar va gradus shkalalarini chizish
+        if (withAstrolabeDetails && r > 15) {
+          const toothCount = Math.min(48, Math.max(12, Math.floor(r * 0.65)));
+          const toothLen = Math.min(4.2, r * 0.09);
+          ctx.beginPath();
+          for (let i = 0; i < toothCount; i++) {
+            const a = angle + (i / toothCount) * Math.PI * 2;
+            const cosA = Math.cos(a);
+            const sinA = Math.sin(a);
+            ctx.moveTo(cx + cosA * (r - 1), cy + sinA * (r - 1));
+            ctx.lineTo(cx + cosA * (r + toothLen), cy + sinA * (r + toothLen));
+          }
+          ctx.strokeStyle = colorStroke;
+          ctx.lineWidth = 0.95;
+          ctx.stroke();
+
+          // Ichki ko'ndalang spitsa (spoke)
+          if (r > 32) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.82, 0, Math.PI * 2);
+            ctx.strokeStyle = colorStroke;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+
+            for (let s = 0; s < 4; s++) {
+              const sa = angle + (s * Math.PI) / 2;
+              ctx.beginPath();
+              ctx.moveTo(cx + Math.cos(sa) * 4, cy + Math.sin(sa) * 4);
+              ctx.lineTo(cx + Math.cos(sa) * (r * 0.82), cy + Math.sin(sa) * (r * 0.82));
+              ctx.stroke();
+            }
+          }
+
+          // Markaziy bronza podshipnik
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(3.5, r * 0.14), 0, Math.PI * 2);
+          ctx.fillStyle = colorStroke;
+          ctx.fill();
+        }
+        ctx.restore();
+      },
+
+      /**
+       * Asosiy sahna yoki eksport kanvasini chizish
+       */
+      renderSceneToContext(targetCtx, width, height, options = {}) {
+        const {
+          theme = AppState.theme,
+          useCamera = true,
+          transparentBg = false,
+          showApparatus = true,
+          showGhost = AppState.showGhost,
+          trailPoints = AppState.drawnTrail,
+          phaseT = AppState.t
+        } = options;
+
+        const isCyber = theme === 'cyber';
+
+        // 1. ORQA FON: O'RTA ASR PERGAMENTI YOKI KIBER-CAD
+        targetCtx.save();
+        if (!transparentBg) {
+          if (isCyber) {
+            targetCtx.fillStyle = '#070c16';
+            targetCtx.fillRect(0, 0, width, height);
+          } else {
+            const tex = ParchmentTextureEngine.getTexture(theme, 1400);
+            targetCtx.drawImage(tex, 0, 0, width, height);
+          }
+        }
+
+        // Kamera masshtabi va siljishini qo'llash
+        if (useCamera) {
+          targetCtx.translate(width / 2 + AppState.view.panX, height / 2 + AppState.view.panY);
+          targetCtx.scale(AppState.view.zoom, AppState.view.zoom);
+          targetCtx.translate(-width / 2, -height / 2);
+        }
+
+        const isMobile = width < 640;
+        const sketchSize = Math.min(width * (isMobile ? 0.56 : 0.50), height * (isMobile ? 0.52 : 0.58));
+        const scale = sketchSize * 0.5;
+        const centerX = width * (isMobile ? 0.62 : 0.64);
+        const centerY = height * (isMobile ? 0.60 : 0.60);
+        const topRailY = height * (isMobile ? 0.24 : 0.22);
+        const leftRailX = width * (isMobile ? 0.22 : 0.22);
+
+        // Chizma to'ri (Sirkul va chizg'ich chiziqlari)
+        if (!transparentBg) {
+          const minorGrid = 28;
+          const majorGrid = 140;
+          targetCtx.lineWidth = 0.9;
+
+          targetCtx.beginPath();
+          for (let x = 0; x <= width; x += minorGrid) {
+            targetCtx.moveTo(x, 0);
+            targetCtx.lineTo(x, height);
+          }
+          for (let y = 0; y <= height; y += minorGrid) {
+            targetCtx.moveTo(0, y);
+            targetCtx.lineTo(width, y);
+          }
+          targetCtx.strokeStyle = isCyber ? 'rgba(0, 240, 255, 0.04)' : 'rgba(92, 67, 40, 0.06)';
+          targetCtx.stroke();
+
+          targetCtx.beginPath();
+          for (let x = 0; x <= width; x += majorGrid) {
+            targetCtx.moveTo(x, 0);
+            targetCtx.lineTo(x, height);
+          }
+          for (let y = 0; y <= height; y += majorGrid) {
+            targetCtx.moveTo(0, y);
+            targetCtx.lineTo(width, y);
+          }
+          targetCtx.strokeStyle = isCyber ? 'rgba(0, 240, 255, 0.09)' : 'rgba(92, 67, 40, 0.12)';
+          targetCtx.stroke();
+        }
+
+        // Mexanik bronza yo'naltiruvchi relslar
+        if (showApparatus) {
+          targetCtx.save();
+          targetCtx.strokeStyle = isCyber ? 'rgba(0, 240, 255, 0.2)' : 'rgba(92, 67, 40, 0.28)';
+          targetCtx.lineWidth = 1.6;
+          targetCtx.beginPath();
+          targetCtx.moveTo(centerX - scale * 1.15, topRailY);
+          targetCtx.lineTo(centerX + scale * 1.15, topRailY);
+          targetCtx.stroke();
+
+          targetCtx.strokeStyle = isCyber ? 'rgba(255, 157, 0, 0.2)' : 'rgba(158, 42, 43, 0.25)';
+          targetCtx.beginPath();
+          targetCtx.moveTo(leftRailX, centerY - scale * 1.15);
+          targetCtx.lineTo(leftRailX, centerY + scale * 1.15);
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        // 2. ASL KONTUR SOYASI (SEPIA BLUEPRINT PREVIEW)
+        if (showGhost && AppState.targetPoints.length > 1) {
+          targetCtx.save();
+          targetCtx.beginPath();
+          for (let i = 0; i < AppState.targetPoints.length; i++) {
+            const pt = AppState.targetPoints[i];
+            const px = centerX + pt.x * scale;
+            const py = centerY + pt.y * scale;
+            if (i === 0) targetCtx.moveTo(px, py);
+            else targetCtx.lineTo(px, py);
+          }
+          targetCtx.closePath();
+          targetCtx.strokeStyle = isCyber ? 'rgba(148, 163, 184, 0.16)' : 'rgba(92, 67, 40, 0.20)';
+          targetCtx.lineWidth = 1.15;
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        // 3. CHIZILGAN ESKIZ IZI (TO'Q TEMIR-GALL SEPIA SIYOHI #181009)
+        if (trailPoints.length > 1) {
+          targetCtx.save();
+          targetCtx.beginPath();
+          for (let i = 0; i < trailPoints.length; i++) {
+            const pt = trailPoints[i];
+            const px = centerX + pt.x * scale;
+            const py = centerY + pt.y * scale;
+            if (i === 0) targetCtx.moveTo(px, py);
+            else targetCtx.lineTo(px, py);
+          }
+          targetCtx.strokeStyle = isCyber ? '#e2f8ff' : '#181009';
+          targetCtx.lineWidth = isCyber ? 1.8 : 1.75;
+          targetCtx.lineCap = 'round';
+          targetCtx.lineJoin = 'round';
+          if (isCyber) {
+            targetCtx.shadowColor = 'rgba(0, 240, 255, 0.45)';
+            targetCtx.shadowBlur = 6;
+          }
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        // 4. IKKI O'QLI EPITSIKL MEXANIZMI (BRONZA, TEMIR VA CRIMSON)
+        if (showApparatus && AppState.model.harmonicsX.length > 0) {
+          const { a0, c0, harmonicsX, harmonicsY } = AppState.model;
+          const maxRenderedCircles = 120;
+
+          // --- A) YUQORI X-O'QI EPITSIKLLAR ZANJIRI ---
+          let curTopX = centerX + a0 * scale;
+          let curTopY = topRailY;
+
+          const topCircleStroke = isCyber ? 'rgba(0, 240, 255, 0.35)' : 'rgba(92, 67, 40, 0.42)';
+          const topCircleFill = isCyber ? 'rgba(0, 240, 255, 0.025)' : 'rgba(140, 98, 57, 0.03)';
+          const topArmStroke = isCyber ? 'rgba(0, 240, 255, 0.85)' : 'rgba(43, 29, 18, 0.85)';
+
+          for (let i = 0; i < harmonicsX.length; i++) {
+            const hItem = harmonicsX[i];
+            const rPx = hItem.radius * scale;
+            const angle = hItem.k * phaseT + hItem.phase;
+            const nextX = curTopX + rPx * Math.cos(angle);
+            const nextY = curTopY + rPx * Math.sin(angle);
+
+            if (i < maxRenderedCircles && rPx > 1.0) {
+              if (targetCtx === ctx) {
+                this.drawMechanicalGearCircle(curTopX, curTopY, rPx, angle, topCircleStroke, topCircleFill, AppState.showGears && i < 16);
+              } else {
+                targetCtx.beginPath();
+                targetCtx.arc(curTopX, curTopY, rPx, 0, Math.PI * 2);
+                targetCtx.strokeStyle = topCircleStroke;
+                targetCtx.lineWidth = 1.2;
+                targetCtx.stroke();
+              }
+
+              targetCtx.beginPath();
+              targetCtx.moveTo(curTopX, curTopY);
+              targetCtx.lineTo(nextX, nextY);
+              targetCtx.strokeStyle = topArmStroke;
+              targetCtx.lineWidth = i < 6 ? 1.5 : 0.95;
+              targetCtx.stroke();
+            }
+
+            curTopX = nextX;
+            curTopY = nextY;
+          }
+
+          // --- B) CHAP Y-O'QI EPITSIKLLAR ZANJIRI ---
+          let curLeftX = leftRailX;
+          let curLeftY = centerY + c0 * scale;
+
+          const leftCircleStroke = isCyber ? 'rgba(255, 157, 0, 0.35)' : 'rgba(158, 42, 43, 0.38)';
+          const leftCircleFill = isCyber ? 'rgba(255, 157, 0, 0.025)' : 'rgba(158, 42, 43, 0.025)';
+          const leftArmStroke = isCyber ? 'rgba(255, 157, 0, 0.85)' : 'rgba(158, 42, 43, 0.85)';
+
+          for (let i = 0; i < harmonicsY.length; i++) {
+            const hItem = harmonicsY[i];
+            const rPx = hItem.radius * scale;
+            const angle = hItem.k * phaseT + hItem.phase;
+            const nextX = curLeftX + rPx * Math.cos(angle);
+            const nextY = curLeftY + rPx * Math.sin(angle);
+
+            if (i < maxRenderedCircles && rPx > 1.0) {
+              if (targetCtx === ctx) {
+                this.drawMechanicalGearCircle(curLeftX, curLeftY, rPx, angle, leftCircleStroke, leftCircleFill, AppState.showGears && i < 16);
+              } else {
+                targetCtx.beginPath();
+                targetCtx.arc(curLeftX, curLeftY, rPx, 0, Math.PI * 2);
+                targetCtx.strokeStyle = leftCircleStroke;
+                targetCtx.lineWidth = 1.2;
+                targetCtx.stroke();
+              }
+
+              targetCtx.beginPath();
+              targetCtx.moveTo(curLeftX, curLeftY);
+              targetCtx.lineTo(nextX, nextY);
+              targetCtx.strokeStyle = leftArmStroke;
+              targetCtx.lineWidth = i < 6 ? 1.5 : 0.95;
+              targetCtx.stroke();
+            }
+
+            curLeftX = nextX;
+            curLeftY = nextY;
+          }
+
+          // 5. KESISHUV CHIZIQLARI VA MEXANIK STILUS UCHI (STYLUS NIB)
+          const stylusX = curTopX;
+          const stylusY = curLeftY;
+
+          targetCtx.save();
+          targetCtx.setLineDash([4, 4]);
+          targetCtx.lineWidth = 1.2;
+
+          // Yuqori X-epitsikldan tushuvchi vertikal chiziq
+          targetCtx.beginPath();
+          targetCtx.moveTo(curTopX, curTopY);
+          targetCtx.lineTo(stylusX, stylusY);
+          targetCtx.strokeStyle = isCyber ? 'rgba(0, 240, 255, 0.65)' : 'rgba(43, 29, 18, 0.62)';
+          targetCtx.stroke();
+
+          // Chap Y-epitsikldan keluvchi gorizontal chiziq
+          targetCtx.beginPath();
+          targetCtx.moveTo(curLeftX, curLeftY);
+          targetCtx.lineTo(stylusX, stylusY);
+          targetCtx.strokeStyle = isCyber ? 'rgba(255, 157, 0, 0.65)' : 'rgba(158, 42, 43, 0.62)';
+          targetCtx.stroke();
+          targetCtx.restore();
+
+          // Sharnir tugunlari
+          targetCtx.fillStyle = isCyber ? '#00f0ff' : '#2b1d12';
+          targetCtx.beginPath();
+          targetCtx.arc(curTopX, curTopY, 3.2, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = isCyber ? '#ff9d00' : '#9e2a2b';
+          targetCtx.beginPath();
+          targetCtx.arc(curLeftX, curLeftY, 3.2, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          // Chizuvchi pero uchi (Ruling Pen Nib)
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.arc(stylusX, stylusY, 7.2, 0, Math.PI * 2);
+          targetCtx.strokeStyle = isCyber ? 'rgba(0, 240, 255, 0.85)' : 'rgba(158, 42, 43, 0.85)';
+          targetCtx.lineWidth = 1.6;
+          targetCtx.stroke();
+
+          targetCtx.beginPath();
+          targetCtx.arc(stylusX, stylusY, 2.8, 0, Math.PI * 2);
+          targetCtx.fillStyle = isCyber ? '#ff9d00' : '#9e2a2b';
+          targetCtx.fill();
+          targetCtx.restore();
+        }
+
+        targetCtx.restore();
+      },
+
+      render() {
+        const { w, h } = this.getLayoutMetrics();
+        this.renderSceneToContext(ctx, w, h, {
+          theme: AppState.theme,
+          useCamera: true,
+          transparentBg: false,
+          showApparatus: true,
+          showGhost: AppState.showGhost,
+          trailPoints: AppState.drawnTrail,
+          phaseT: AppState.t
+        });
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 9. 2400×2400 HD EKSPORT MODULI (PNG PERGAMENT / PNG SHAFFOF / JPG / SVG)
+    // --------------------------------------------------------------------------
+    const ExportManager = {
+      getExportPoints() {
+        const useFull = document.getElementById('exportFullSketchChk').checked;
+        if (useFull || AppState.drawnTrail.length < 10) {
+          return AppState.reconstructedFull;
+        }
+        return AppState.drawnTrail;
+      },
+
+      downloadRaster(format = 'png', transparentBg = false) {
+        const pts = this.getExportPoints();
+        if (!pts || pts.length < 2) {
+          showToast("Yuklab olish uchun chizma mavjud emas!", "warning");
+          return;
+        }
+
+        const size = 2400;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+
+        const includeApparatus = document.getElementById('exportIncludeApparatusChk').checked;
+        const exportTheme = AppState.theme === 'cyber' ? 'cyber' : (AppState.theme === 'sepia' ? 'sepia' : 'parchment');
+        const isCyber = exportTheme === 'cyber';
+
+        if (includeApparatus) {
+          // To'liq mexanik uskuna va formulalar bilan eksport
+          const phaseForExport = document.getElementById('exportFullSketchChk').checked ? Math.PI * 2 : AppState.t;
+          PlotterRenderer.renderSceneToContext(octx, size, size, {
+            theme: exportTheme,
+            useCamera: false,
+            transparentBg: transparentBg && format === 'png',
+            showApparatus: true,
+            showGhost: false,
+            trailPoints: pts,
+            phaseT: phaseForExport
+          });
+
+          // Formulalar va N / Xatolik yozuvlarini HD chizish
+          octx.save();
+          octx.font = '700 34px "JetBrains Mono", monospace';
+          octx.fillStyle = isCyber ? '#e2f8ff' : '#181009';
+          octx.fillText(`x(t) = a₀ + Σ (aₖ cos kt + bₖ sin kt)`, 90, 120);
+          octx.fillText(`y(t) = c₀ + Σ (cₖ cos kt + dₖ sin kt)`, 90, 172);
+
+          octx.font = '800 68px "Cinzel", serif';
+          octx.fillStyle = isCyber ? '#00f0ff' : '#9e2a2b';
+          octx.fillText(`N = ${AppState.model.harmonicsX.length}`, 90, size - 135);
+
+          octx.font = '600 34px "JetBrains Mono", monospace';
+          octx.fillStyle = isCyber ? '#ff9d00' : '#2b1d12';
+          octx.fillText(`Approksimatsiya xatoligi = ${AppState.model.approxErrorPct.toFixed(2)}%`, 90, size - 82);
+          octx.restore();
+        } else {
+          // Faqat toza pergament (yoki shaffof) fon ustida chizilgan eskiz
+          if (!(transparentBg && format === 'png')) {
+            if (isCyber) {
+              octx.fillStyle = '#070c16';
+              octx.fillRect(0, 0, size, size);
+            } else {
+              const tex = ParchmentTextureEngine.getTexture(exportTheme, 1400);
+              octx.drawImage(tex, 0, 0, size, size);
+            }
+          }
+
+          const pad = size * 0.1;
+          const drawRadius = (size - pad * 2) * 0.5;
+          const cx = size * 0.5;
+          const cy = size * 0.5;
+
+          octx.beginPath();
+          for (let i = 0; i < pts.length; i++) {
+            const px = cx + pts[i].x * drawRadius;
+            const py = cy + pts[i].y * drawRadius;
+            if (i === 0) octx.moveTo(px, py);
+            else octx.lineTo(px, py);
+          }
+          if (document.getElementById('exportFullSketchChk').checked) {
+            octx.closePath();
+          }
+
+          octx.strokeStyle = isCyber && !transparentBg ? '#e2f8ff' : '#181009';
+          octx.lineWidth = 4.2;
+          octx.lineCap = 'round';
+          octx.lineJoin = 'round';
+          octx.stroke();
+
+          // Pastki burchakda kodeks muhr yozuvi
+          octx.font = '600 28px "JetBrains Mono", monospace';
+          octx.fillStyle = isCyber && !transparentBg ? 'rgba(0, 240, 255, 0.55)' : 'rgba(92, 67, 40, 0.65)';
+          octx.fillText(
+            `ARS MECHANICA // N = ${AppState.model.harmonicsX.length} | Xatolik = ${AppState.model.approxErrorPct.toFixed(2)}%`,
+            64,
+            size - 52
+          );
+        }
+
+        const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+        const dataUrl = off.toDataURL(mime, 0.96);
+        const link = document.createElement('a');
+        const suffix = transparentBg && format === 'png' ? 'shaffof' : 'pergament';
+        link.download = `ars-mechanica-eskiz-${suffix}-N${AppState.model.harmonicsX.length}.${format}`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        showToast(`Eskiz ${format.toUpperCase()} (2400×2400) formatida yuklab olindi!`, "success");
+      },
+
+      downloadSvg() {
+        const pts = this.getExportPoints();
+        if (!pts || pts.length < 2) {
+          showToast("Yuklab olish uchun chizma mavjud emas!", "warning");
+          return;
+        }
+
+        const size = 1200;
+        const cx = 600;
+        const cy = 600;
+        const r = 510;
+
+        let pathD = '';
+        for (let i = 0; i < pts.length; i++) {
+          const x = (cx + pts[i].x * r).toFixed(2);
+          const y = (cy + pts[i].y * r).toFixed(2);
+          pathD += (i === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `);
+        }
+        if (document.getElementById('exportFullSketchChk').checked) {
+          pathD += 'Z';
+        }
+
+        const isCyber = AppState.theme === 'cyber';
+        const bgColor = isCyber ? '#070c16' : (AppState.theme === 'sepia' ? '#d5b787' : '#f3e4be');
+        const strokeColor = isCyber ? '#00f0ff' : '#181009';
+
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <rect width="1200" height="1200" fill="${bgColor}" />
+  <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>`;
+
+        const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = `ars-mechanica-vektor-N${AppState.model.harmonicsX.length}.svg`;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        showToast("Vektor eskiz (.SVG) yuklab olindi!", "success");
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 10. TELEMETRIYA YANGILASH VA YUQORI ZICHLIKDAGI ANIMATSIYA TSIKLI
+    // --------------------------------------------------------------------------
+    function updateTelemetryUI() {
+      const { r2, rmse, approxErrorPct, rawWeights } = AppState.model;
+      const N = AppState.model.harmonicsX.length;
+
+      document.getElementById('bigNDisplay').textContent = N;
+      document.getElementById('bigErrorDisplay').textContent = `${approxErrorPct.toFixed(2)}%`;
+      document.getElementById('harmonicsVal').textContent = N;
+      document.getElementById('harmonicsSlider').value = N;
+
+      document.getElementById('metricR2').textContent = `${(r2 * 100).toFixed(2)}%`;
+      document.getElementById('metricError').textContent = `${approxErrorPct.toFixed(2)}%`;
+      document.getElementById('metricRMSE').textContent = rmse.toFixed(5);
+      document.getElementById('metricParams').textContent = (N * 4 + 2).toLocaleString();
+      document.getElementById('statusText').textContent = `MODEL TAYYOR (M=${AppState.sampleCount})`;
+
+      const sorted = [...rawWeights].sort((u, v) => v.energy - u.energy).slice(0, 8);
+      const table = document.getElementById('weightsTable');
+      table.innerHTML = sorted.map(w => `
+        <div class="flex items-center justify-between px-2 py-1 rounded bg-[#f3e4be]/85 dark:bg-[#0b1324] border border-[#8c6239]/30 dark:border-slate-800/80">
+          <span class="text-[#9e2a2b] dark:text-[#00f0ff] font-bold">k=${w.k}</span>
+          <span class="text-[#2b1d12] dark:text-slate-300 text-[10px]">
+            a:${w.a.toFixed(3)} b:${w.b.toFixed(3)} | c:${w.c.toFixed(3)} d:${w.d.toFixed(3)}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function retrainAndRestart(resetTrail = true) {
+      if (AppState.targetPoints.length === 0) return;
+
+      LinearRegressionEngine.fit(
+        AppState.targetPoints,
+        AppState.numHarmonics,
+        AppState.ridgeLambda
+      );
+
+      updateTelemetryUI();
+
+      if (resetTrail) {
+        AppState.t = 0;
+        AppState.drawnTrail = [];
+        AppState.completedCycle = false;
+      }
+    }
+
+    function instantCompleteDrawing() {
+      AppState.drawnTrail = [...AppState.reconstructedFull];
+      AppState.t = Math.PI * 2;
+      AppState.completedCycle = true;
+      document.getElementById('hudProgress').textContent = '100.0%';
+      document.getElementById('hudPhase').textContent = `${(Math.PI * 2).toFixed(2)} rad`;
+      showToast("Eskiz pergamentga to'liq chizib tugatildi!", "success");
+    }
+
+    // 60 FPS Mikro-qadamli (Sub-step) Silliq Animatsiya Tsikli
+    let lastFrameTime = performance.now();
+    function animationLoop(now) {
+      const dtSec = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      if (AppState.isPlaying && AppState.model.harmonicsX.length > 0) {
+        // Bir to'liq aylanish (2π) bazaviy 15 soniyada
+        const baseAngularSpeed = (Math.PI * 2) / 15;
+        const deltaT = baseAngularSpeed * AppState.speed * dtSec;
+
+        // Kichik mikro-qadamlar (har bir siklda ~8,000+ nuqta baholanadi)
+        const subSteps = Math.max(8, Math.ceil(deltaT / 0.0008));
+        const subDt = deltaT / subSteps;
+
+        const { a0, c0, harmonicsX, harmonicsY } = AppState.model;
+        let prevPt = AppState.drawnTrail[AppState.drawnTrail.length - 1];
+
+        for (let s = 0; s < subSteps; s++) {
+          AppState.t += subDt;
+          if (AppState.t >= Math.PI * 2) {
+            AppState.t -= Math.PI * 2;
+            AppState.completedCycle = true;
+            AppState.drawnTrail = [];
+          }
+
+          const pt = LinearRegressionEngine.evaluatePointAt(AppState.t, a0, c0, harmonicsX, harmonicsY);
+          AppState.drawnTrail.push(pt);
+          prevPt = pt;
+        }
+
+        if (prevPt) {
+          const pct = Math.min(100, (AppState.t / (Math.PI * 2)) * 100);
+          document.getElementById('hudPhase').textContent = `${AppState.t.toFixed(2)} rad`;
+          document.getElementById('hudProgress').textContent = `${pct.toFixed(1)}%`;
+          document.getElementById('hudCoords').textContent = `(${prevPt.x.toFixed(2)}, ${prevPt.y.toFixed(2)})`;
+          SoundEngine.playStep(deltaT);
+        }
+      }
+
+      PlotterRenderer.render();
+      requestAnimationFrame(animationLoop);
+    }
+
+    // --------------------------------------------------------------------------
+    // 11. INTERAKSIYA VA HODISALARNI BOG'LASH
+    // --------------------------------------------------------------------------
+    function applyTheme(themeName) {
+      AppState.theme = themeName;
+      const isCyber = themeName === 'cyber';
+      document.documentElement.classList.toggle('dark', isCyber);
+
+      if (themeName === 'sepia') {
+        document.body.className = 'bg-[#d5b787] text-[#2b1d12] transition-colors duration-300 min-h-screen flex flex-col';
+      } else if (themeName === 'parchment') {
+        document.body.className = 'bg-[#e8d19c] text-[#2b1d12] transition-colors duration-300 min-h-screen flex flex-col';
+      } else {
+        document.body.className = 'bg-[#060a12] text-slate-100 transition-colors duration-300 min-h-screen flex flex-col';
+      }
+    }
+
+    function loadActivePreset() {
+      const p = AppState.activePreset;
+      if (p === 'beetle') AppState.targetPoints = PresetsEngine.generateBeetle();
+      else if (p === 'astrolabe') AppState.targetPoints = PresetsEngine.generateAstrolabe();
+      else if (p === 'ornithopter') AppState.targetPoints = PresetsEngine.generateOrnithopter();
+      else if (p === 'mandala') AppState.targetPoints = PresetsEngine.generateMandala();
+    }
+
+    function setupEventListeners() {
+      window.addEventListener('resize', () => PlotterRenderer.resize());
+
+      // Mavzu almashtirgich
+      document.getElementById('themeSelect').addEventListener('change', (e) => {
+        applyTheme(e.target.value);
+        const names = {
+          parchment: "O'rta Asr Pergamenti",
+          sepia: "Qadimiy Sepia",
+          cyber: "Tungi Kiber-CAD"
+        };
+        showToast(`Muhit mavzusi: ${names[e.target.value]}`, "info");
+      });
+
+      // Mexanik uzatmalar tugmasi
+      document.getElementById('toggleGearsBtn').addEventListener('click', (e) => {
+        AppState.showGears = !AppState.showGears;
+        e.currentTarget.classList.toggle('opacity-50', !AppState.showGears);
+      });
+
+      // Asl kontur soyasi tugmasi
+      document.getElementById('toggleGhostBtn').addEventListener('click', (e) => {
+        AppState.showGhost = !AppState.showGhost;
+        e.currentTarget.classList.toggle('opacity-50', !AppState.showGhost);
+      });
+
+      // Mexanik ovoz tugmasi
+      document.getElementById('toggleAudioBtn').addEventListener('click', () => {
+        AppState.audioEnabled = !AppState.audioEnabled;
+        document.getElementById('audioIcon').textContent = AppState.audioEnabled ? '🔊' : '🔇';
+        if (AppState.audioEnabled) {
+          SoundEngine.init();
+          showToast("Mexanik soat uzatmasi ovozi yoqildi", "info");
+        }
+      });
+
+      // Play / Pause tugmasi
+      document.getElementById('playPauseBtn').addEventListener('click', () => {
+        AppState.isPlaying = !AppState.isPlaying;
+        document.getElementById('playPauseIcon').textContent = AppState.isPlaying ? '⏸' : '▶';
+        document.getElementById('playPauseText').textContent = AppState.isPlaying ? 'Pauza' : 'Davom etish';
+      });
+
+      // Qayta boshlash
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        AppState.t = 0;
+        AppState.drawnTrail = [];
+        AppState.isPlaying = true;
+        document.getElementById('playPauseIcon').textContent = '⏸';
+        document.getElementById('playPauseText').textContent = 'Pauza';
+      });
+
+      // Siyoh izini tozalash
+      document.getElementById('clearInkBtn').addEventListener('click', () => {
+        AppState.drawnTrail = [];
+        showToast("Pergamentdagi siyoh izi tozalandi", "info");
+      });
+
+      // Darhol chizish
+      document.getElementById('instantDrawBtn').addEventListener('click', () => {
+        instantCompleteDrawing();
+      });
+
+      // Tezlik o'zgartirish
+      document.getElementById('speedSelect').addEventListener('change', (e) => {
+        AppState.speed = parseFloat(e.target.value) || 1.0;
+      });
+
+      // Zoom / Pan boshqaruvi
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        AppState.view.zoom = Math.min(4.5, AppState.view.zoom * 1.25);
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        AppState.view.zoom = Math.max(0.4, AppState.view.zoom / 1.25);
+      });
+      document.getElementById('resetViewBtn').addEventListener('click', () => {
+        AppState.view.zoom = 1.0;
+        AppState.view.panX = 0;
+        AppState.view.panY = 0;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        AppState.view.zoom = Math.min(4.5, Math.max(0.4, AppState.view.zoom * factor));
+      }, { passive: false });
+
+      canvas.addEventListener('mousedown', (e) => {
+        AppState.view.isDragging = true;
+        AppState.view.lastMouseX = e.clientX;
+        AppState.view.lastMouseY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!AppState.view.isDragging) return;
+        AppState.view.panX += e.clientX - AppState.view.lastMouseX;
+        AppState.view.panY += e.clientY - AppState.view.lastMouseY;
+        AppState.view.lastMouseX = e.clientX;
+        AppState.view.lastMouseY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => {
+        AppState.view.isDragging = false;
+      });
+
+      // Touch pan
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          AppState.view.isDragging = true;
+          AppState.view.lastMouseX = e.touches[0].clientX;
+          AppState.view.lastMouseY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (AppState.view.isDragging && e.touches.length === 1) {
+          AppState.view.panX += e.touches[0].clientX - AppState.view.lastMouseX;
+          AppState.view.panY += e.touches[0].clientY - AppState.view.lastMouseY;
+          AppState.view.lastMouseX = e.touches[0].clientX;
+          AppState.view.lastMouseY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => {
+        AppState.view.isDragging = false;
+      });
+
+      // Harmonikalar soni N slayderi
+      document.getElementById('harmonicsSlider').addEventListener('input', (e) => {
+        AppState.numHarmonics = parseInt(e.target.value, 10);
+        retrainAndRestart(true);
+      });
+
+      // Tezkor N tugmalari
+      document.querySelectorAll('.n-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.numHarmonics = parseInt(btn.dataset.n, 10);
+          retrainAndRestart(true);
+          showToast(`Garmonikalar soni N = ${AppState.numHarmonics} ga o'rnatildi`, "info");
+        });
+      });
+
+      // Nuqtalar soni (M) slayderi
+      document.getElementById('samplesSlider').addEventListener('input', (e) => {
+        AppState.sampleCount = parseInt(e.target.value, 10);
+        document.getElementById('samplesVal').textContent = AppState.sampleCount;
+        if (AppState.uploadedImage) {
+          processUploadedImage(false);
+        } else {
+          loadActivePreset();
+          retrainAndRestart(true);
+        }
+      });
+
+      // Ridge regulyarizatsiya slayderi
+      document.getElementById('ridgeSlider').addEventListener('input', (e) => {
+        AppState.ridgeLambda = parseFloat(e.target.value);
+        document.getElementById('ridgeVal').textContent = AppState.ridgeLambda.toFixed(3);
+        retrainAndRestart(true);
+      });
+
+      // Tayyor namuna tugmalari
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.dataset.preset;
+          AppState.activePreset = preset;
+          AppState.uploadedImage = null;
+
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            b.className = 'preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-semibold border transition-all bg-[#e8d19c]/80 dark:bg-slate-900/80 border-[#8c6239]/45 dark:border-slate-800 text-[#2b1d12] dark:text-slate-300 hover:border-[#9e2a2b]';
+          });
+          btn.className = 'preset-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold border transition-all bg-[#2b1d12] border-[#2b1d12] text-[#f3e4be] dark:bg-cyan-400/15 dark:border-[#00f0ff]/60 dark:text-[#00f0ff]';
+
+          loadActivePreset();
+          retrainAndRestart(true);
+          showToast(`"${btn.textContent.trim()}" namunasi yuklandi`, "info");
+        });
+      });
+
+      // Rasm yuklash (File Input va Drag & Drop)
+      const imageInput = document.getElementById('imageInput');
+      const dropZone = document.getElementById('dropZone');
+
+      const handleUploadedFile = (file) => {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast("Iltimos, PNG yoki JPG formatidagi rasm yuklang!", "warning");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            AppState.uploadedImage = img;
+            AppState.uploadedFileName = file.name;
+
+            document.getElementById('uploadedImageControls').classList.remove('hidden');
+            document.getElementById('uploadedPreviewThumb').src = ev.target.result;
+            document.getElementById('uploadedFileName').textContent = file.name;
+
+            processUploadedImage(true);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      imageInput.addEventListener('change', (e) => {
+        handleUploadedFile(e.target.files[0]);
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-[#9e2a2b]', 'dark:border-[#00f0ff]');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-[#9e2a2b]', 'dark:border-[#00f0ff]');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-[#9e2a2b]', 'dark:border-[#00f0ff]');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleUploadedFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Kontur ajratish algoritmi tugmalari
+      document.querySelectorAll('.extract-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.extractionMode = btn.dataset.mode;
+          document.querySelectorAll('.extract-mode-btn').forEach(b => {
+            b.className = 'extract-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#dcc082] dark:bg-slate-800 text-[#2b1d12] dark:text-slate-300';
+          });
+          btn.className = 'extract-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2b1d12] text-[#f3e4be] dark:bg-[#00f0ff] dark:text-slate-950';
+          processUploadedImage(false);
+        });
+      });
+
+      document.getElementById('skeletonizeChk').addEventListener('change', (e) => {
+        AppState.skeletonize = e.target.checked;
+        processUploadedImage(false);
+      });
+
+      document.getElementById('thresholdSlider').addEventListener('input', (e) => {
+        AppState.edgeThreshold = parseInt(e.target.value, 10);
+        document.getElementById('thresholdVal').textContent = AppState.edgeThreshold;
+        processUploadedImage(false);
+      });
+
+      document.getElementById('smoothSlider').addEventListener('input', (e) => {
+        AppState.smoothingPasses = parseInt(e.target.value, 10);
+        document.getElementById('smoothVal').textContent = AppState.smoothingPasses;
+        processUploadedImage(false);
+      });
+
+      document.getElementById('jumpFilterSlider').addEventListener('input', (e) => {
+        AppState.jumpFilterPx = parseInt(e.target.value, 10);
+        document.getElementById('jumpFilterVal').textContent = `${AppState.jumpFilterPx} px`;
+        processUploadedImage(false);
+      });
+
+      // HD Yuklab olish tugmalari
+      document.getElementById('downloadPngParchmentBtn').addEventListener('click', () => {
+        ExportManager.downloadRaster('png', false);
+      });
+      document.getElementById('downloadPngTransparentBtn').addEventListener('click', () => {
+        ExportManager.downloadRaster('png', true);
+      });
+      document.getElementById('downloadJpgBtn').addEventListener('click', () => {
+        ExportManager.downloadRaster('jpg', false);
+      });
+      document.getElementById('downloadSvgBtn').addEventListener('click', () => {
+        ExportManager.downloadSvg();
+      });
+    }
+
+    function processUploadedImage(notify = true) {
+      if (!AppState.uploadedImage) return;
+
+      const extracted = ImageContourExtractor.extractContour(AppState.uploadedImage, {
+        mode: AppState.extractionMode,
+        threshold: AppState.edgeThreshold,
+        smoothingPasses: AppState.smoothingPasses,
+        skeletonize: AppState.skeletonize,
+        jumpFilterPx: AppState.jumpFilterPx,
+        sampleM: AppState.sampleCount
+      });
+
+      if (extracted.length < 15) {
+        showToast("Kontur topilmadi! Qirra sezgirligi (Threshold) slayderini pasaytiring.", "warning");
+        return;
+      }
+
+      AppState.targetPoints = extracted;
+      document.getElementById('uploadedImageMeta').textContent = `Nuqtalar: ${extracted.length.toLocaleString()} (600×600 HD)`;
+      retrainAndRestart(true);
+      if (notify) {
+        showToast(`"${AppState.uploadedFileName}" konturi ajratildi va ML model o'qitildi!`, "success");
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 12. DASTURNI ISHGA TUSHIRISH
+    // --------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme('parchment');
+      PlotterRenderer.resize();
+      setupEventListeners();
+
+      // Boshlang'ich holatda Skarabey Qo'ng'iz konturini yuklab, N=768, M=8192 bilan o'qitish
+      loadActivePreset();
+      retrainAndRestart(true);
+
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+<script src="/assets/tool-bar.js" defer></script>
+</body>
+</html>

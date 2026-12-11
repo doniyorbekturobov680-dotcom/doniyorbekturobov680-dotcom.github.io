@@ -23,7 +23,8 @@ save_text('toollar/index.html', f'''{page_head("Ochiq toollar · Doniyorbek Turo
 <h1>{E(T.get("sarlavha", ""))}</h1>
 <p class="lead">{E(T.get("matn", ""))}</p>
 </section>
-<section class="band grid-paper torn" style="--tc:var(--paper)"><div class="wrap tl-grid">{cards}</div></section>
+<section class="band grid-paper torn" style="--tc:var(--paper)"><div class="wrap tl-grid">{cards}</div>
+<p class="wrap tl-lic">{E(T.get("litsenziya", ""))}</p></section>
 </main>
 {footer(p)}
 <script src="{p}assets/main.js"></script>

@@ -2,6 +2,7 @@
   "belgi": "Ochiq toollar",
   "sarlavha": "Brauzerda ishlaydigan o'quv toollari va tajribalar.",
   "matn": "O'qish va ishlash jarayonida o'zim uchun yasagan narsalar. Hammasi bepul, ro'yxatdan o'tish shart emas.",
+  "litsenziya": "© Doniyorbek Turobov. Toollardan shaxsiy va o'quv maqsadida bepul foydalaning. Qayta nashr qilish, sotish yoki o'zgartirib tarqatish faqat muallif ruxsati bilan. Ulashmoqchi bo'lsangiz, havolasini yuboring.",
   "toollar": [
     {
       "nomi": "C Trener: kesh simulyatori sari",
@@ -44,6 +45,27 @@
       "tavsif": "Rangli suratni brauzerning o'zida qalam chizmasiga aylantiradi. Rasm hech qayerga yuborilmaydi.",
       "havola": "toollar/sketch-matrix/",
       "rasm": "img/toollar/sketch-matrix.webp"
+    },
+    {
+      "nomi": "Sehrli Qalam: metal doska + PDF",
+      "turi": "O'qish muhiti",
+      "tavsif": "Metall doska uslubidagi chizish muhiti: PDF ochib, ustiga qalam bilan yozing, belgilang va saqlang.",
+      "havola": "toollar/muhit/",
+      "rasm": "img/toollar/muhit.webp"
+    },
+    {
+      "nomi": "O'rta asr chizmachiligi",
+      "turi": "Matematika va san'at",
+      "tavsif": "Chiziqli regressiya va epitsikllar yordamida o'rta asr uslubidagi mexanik chizmalar yasang.",
+      "havola": "toollar/orta-asr-chizmachiligi/",
+      "rasm": "img/toollar/orta-asr-chizmachiligi.webp"
+    },
+    {
+      "nomi": "Afsonalar Jangi",
+      "turi": "O'yin",
+      "tavsif": "Ikki kishilik yoki kompyuterga qarshi jang o'yini: qahramonlar, kombo va yakunlovchi zarbalar.",
+      "havola": "toollar/afsonalar-jangi/",
+      "rasm": "img/toollar/afsonalar-jangi.webp"
     }
   ]
 }

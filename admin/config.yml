@@ -418,6 +418,7 @@ collections:
           - { name: belgi, label: "Kichik yozuv", widget: string }
           - { name: sarlavha, label: Sarlavha, widget: string }
           - { name: matn, label: Matn, widget: text }
+          - { name: litsenziya, label: "Mualliflik / foydalanish shartlari", widget: text, required: false }
           - name: toollar
             label: Toollar
             widget: list
