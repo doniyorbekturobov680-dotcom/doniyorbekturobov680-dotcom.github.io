@@ -1,17 +1,17 @@
 ---
 sarlavha: "AI 2026: mashina kod yozsa, talaba nimani o'rganishi kerak?"
 tavsif: "Stanford AI Index 2026 raqamlari, yosh dasturchilar bozoridagi o'zgarish va men o'zim uchun tanlagan to'rtta ko'nikma."
-sana: 2026-12-10
-bolim: sun-iy-intellekt
-teglar: [AI, Karyera, Talabalar]
-muqova: muqova.webp
+sana: "2026-12-10"
+bolim: "sun-iy-intellekt"
+teglar: ["AI", "Karyera", "Talabalar"]
+muqova: "muqova.webp"
 muqova_alt: "Madrasa peshtoqi shaklidagi oq ark ichida neyron tarmoq sxemasi"
 ---
-Computer Engineering'da o'qiyman va har semestr bir xil savolni eshitaman: "AI hammasini o'zi yozsa, biz nima qilamiz?" Bu savolga his bilan emas, raqam bilan javob bergim keldi. Shuning uchun Stanford universitetining har yilgi **AI Index 2026** hisobotini o'qib chiqdim va undan o'zim uchun xulosa chiqardim.
+Computer Engineering'da o'qiyman va har semestr bir xil savolni qayta-qayta eshitaman: "AI hammasini o'zi yozsa, biz nima qilamiz?" Bu savolga his bilan emas, raqam bilan javob bergim keldi. Shuning uchun Stanford universitetining har yilgi **AI Index 2026** hisobotini o'qib chiqdim va undan o'zim uchun xulosa chiqardim.
 
 ## Raqamlar nima deydi
 
-AI endi tajriba emas, kundalik vosita. Hisobotga ko'ra, tashkilotlarning **88 foizi** AI'dan foydalanadi, universitet talabalarining esa har beshtadan to'rttasi uni ishlatadi. Generativ AI uch yil ichida **53 foiz** odamga yetib bordi. Internet ham, shaxsiy kompyuter ham bu tezlikda tarqalmagan edi.
+- AI endi tajriba emas, kundalik vosita. Stanford hisobotiga ko'ra, tashkilotlarning **88 foizi** AI'dan foydalanadi, universitet talabalarining esa har beshtadan to'rttasi uni ishlatadi. Generativ AI uch yil ichida **53 foiz** odamga yetib bordi. Internet ham, shaxsiy kompyuter ham bu tezlikda tarqalmagan edi.
 
 Eng ko'p o'ylantirgani agentlar bo'ldi. AI agent kompyuterda odam kabi ishlaydi: oyna ochadi, fayl topadi, forma to'ldiradi. OSWorld testida bunday agentlar 2024-yilda vazifalarning taxminan 5 foizini bajargan bo'lsa, 2025-yilda **66,3 foizini** bajardi. Odamning natijasi 72,35 foiz.
 
