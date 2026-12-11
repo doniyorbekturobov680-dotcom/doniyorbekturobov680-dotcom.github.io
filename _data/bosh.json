@@ -5,16 +5,16 @@
     "ulashish_tavsifi": "Koreyada o'qishni, TOPIK'ni va birinchi loyihangizni boshlashingizga yordam beraman."
   },
   "hero": {
-    "kim": "Doniyorbek Turobov · Sejong universiteti talabasi · TOPIK 5",
-    "sarlavha": "Koreyada o'qish, TOPIK va birinchi loyihangizni boshlashga yordam beraman.",
-    "matn": "Bu yo'lni o'zim bosib o'tganman: tilni o'rgandim, o'rgatdim, Koreyaga o'qishga kirdim va endi kod yozaman.",
+    "kim": "Doniyorbek Turobov · Sejong universiteti · TOPIK 5",
+    "sarlavha": "Koreyada o'qiyman, kod yozaman va g'oyasi borlarni bir jamoaga yig'aman.",
+    "matn": "Tilni o'rgandim, o'rgatdim, Koreyaga o'qishga kirdim. Savolingiz bo'lsa, maslahat beraman. G'oyangiz bo'lsa, klubga qo'shiling.",
     "tugma1": {
-      "matn": "Koreyaga o'qish bo'yicha yozish",
+      "matn": "Maslahat so'rash",
       "havola": "https://t.me/Longterm_pr_CEO"
     },
     "tugma2": {
-      "matn": "Loyihalarni ko'rish",
-      "havola": "#loyihalar"
+      "matn": "Start-up club",
+      "havola": "klub/"
     },
     "shior": "Bismillah, bugun kechagi o'zingdan o'tib ket!",
     "shior_izohi": "— har kungi qoidam"

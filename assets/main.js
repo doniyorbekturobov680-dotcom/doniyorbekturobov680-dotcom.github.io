@@ -42,7 +42,7 @@ if (hero && !reduce) {
     target = p;
     if (ready) { video.classList.toggle('on', p > .01 || innerWidth > 700); requestAnimationFrame(seek); }
     const c = clamp(p / .22);
-    copy.style.opacity = 1 - c; copy.style.transform = `translate(-50%, ${-c * 50}px)`;
+    copy.style.opacity = 1 - c; copy.style.transform = `translate(var(--hx, -50%), ${-c * 50}px)`;
     copy.style.pointerEvents = c > .5 ? 'none' : '';
     const m = clamp((p - .62) / .2);
     mission.style.opacity = m; mission.style.transform = `translateY(${(1 - m) * 24}px)`;

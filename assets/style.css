@@ -79,7 +79,8 @@ p{margin:0}
 .mission p{font-family:var(--serif);font-style:italic;font-size:clamp(2rem,5vw,4.2rem);color:var(--coffee);text-shadow:0 1px 18px rgba(255,250,235,.9),0 0 40px rgba(255,250,235,.7);max-width:16ch;margin-inline:auto;line-height:1.1}
 .mission .hand{display:block;margin-top:14px;font-size:clamp(1.4rem,2.4vw,1.9rem)}
 .scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:var(--cream);letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-@media(max-width:600px){.hero-copy{top:auto;bottom:70px;padding:22px 18px 22px}.hero-copy h1{font-size:1.85rem}.hero-copy .lead{font-size:16px}.cta-row .btn{width:100%}}
+@media(max-width:600px){.hero-copy{top:auto;bottom:70px;padding:22px 18px 22px}.hero-copy .who{font-size:12.5px;letter-spacing:.02em}.hero-copy h1{font-size:1.85rem}.hero-copy .lead{font-size:16px}.cta-row .btn{width:100%}}
+@media(min-width:901px){.hero-copy{--hx:0px;left:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)));transform:none;width:min(540px,44vw);text-align:left;padding:28px 32px 30px}.hero-copy h1{font-size:clamp(2rem,3.1vw,2.9rem);margin-inline:0;max-width:none}.hero-copy .lead{margin-inline:0;font-size:17px}.hero-copy .cta-row{justify-content:flex-start}}
 
 /* ---------- Proof row ---------- */
 .proof{background:#fff;border-bottom:1px solid var(--line)}
