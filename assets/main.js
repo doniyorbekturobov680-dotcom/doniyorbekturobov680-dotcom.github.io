@@ -41,12 +41,16 @@ if (hero && !reduce) {
     const p = clamp(scrollY / total);
     target = p;
     if (ready) { video.classList.toggle('on', p > .01 || innerWidth > 700); requestAnimationFrame(seek); }
-    const c = clamp(p / .22);
-    copy.style.opacity = 1 - c; copy.style.transform = `translate(var(--hx, -50%), ${-c * 50}px)`;
-    copy.style.pointerEvents = c > .5 ? 'none' : '';
-    const m = clamp((p - .62) / .2);
+    // Kirishda faqat rasm. Pastga aylantirilganda yozuv chiqadi, keyin ketadi, oxirida shior.
+    const cin = clamp((p - .04) / .14), cout = clamp((p - .46) / .12);
+    const c = cin * (1 - cout);
+    copy.style.opacity = c;
+    copy.style.transform = `translate(var(--hx, -50%), ${(1 - cin) * 36 - cout * 40}px)`;
+    copy.style.pointerEvents = c < .5 ? 'none' : '';
+    copy.style.visibility = c < .01 ? 'hidden' : '';
+    const m = clamp((p - .64) / .18);
     mission.style.opacity = m; mission.style.transform = `translateY(${(1 - m) * 24}px)`;
-    hint.style.opacity = 1 - clamp(p / .08);
+    hint.style.opacity = 1 - clamp(p / .05);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
   addEventListener('resize', frame);
