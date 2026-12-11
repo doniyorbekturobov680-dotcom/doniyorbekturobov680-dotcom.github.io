@@ -265,6 +265,7 @@ collections:
           - { name: telegram_nomi, label: "Telegram nomi (@...)", widget: string }
           - { name: email, label: Email, widget: string }
           - { name: telegram_kanal, label: "Telegram kanal havolasi", widget: string }
+          - { name: goatcounter, label: "GoatCounter kodi (statistika)", widget: string, required: false, hint: "goatcounter.com'dagi kod nomi, masalan talaba (talaba.goatcounter.com). Bo'sh bo'lsa statistika o'chiq." }
           - { name: joylashuv, label: "Qayerda (pastki qism)", widget: list, field: { name: q, label: Qator, widget: string } }
           - name: kanallar
             label: "Kanallar (pastki qismdagi havolalar)"

@@ -25,7 +25,7 @@ def head(title, desc, canon, p, noindex=False):
         extra = ('\n<meta name="robots" content="noindex, nofollow">'
                  '\n<meta name="referrer" content="no-referrer">'
                  '\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
-                 'style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; '
+                 'style-src \'self\' \'unsafe-inline\'; font-src \'self\'; '
                  'img-src \'self\' data: https:; connect-src \'self\' https://api.github.com; '
                  'form-action \'self\'; base-uri \'none\'; object-src \'none\'">')
     return page_head(title, desc, canon, p, extra=extra)

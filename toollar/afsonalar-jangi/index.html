@@ -1174,7 +1174,7 @@ async function makeTransport(code,role,gen){
   if(room){const rm=await room.join('aj-'+code);let ls=null;
    rm.onPeers(ch=>{for(const p of ch.peers){if(p.isMe)continue;const pr=p.presence||{};if(pr.role&&pr.role!==role&&pr.s&&pr.s!==ls){ls=pr.s;NET.recv(pr.s)}}});
    return{kind:'claude room',send:o=>{rm.presence({role,s:o}).catch(()=>{})},close:()=>{rm.leave().catch(()=>{})}}}}
- if(!window.Peer){try{await loadScript('peerjs.min.js')}catch(e){try{await loadScript('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js')}catch(e2){await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')}}}
+ if(!window.Peer){await loadScript('peerjs.min.js')}
  return await new Promise((res,rej)=>{
   const id='afsonalarjangi-'+code;let conn=null;const peer=role==='host'?new Peer(id):new Peer();
   const tr={kind:'Wi-Fi P2P',send:o=>{if(conn&&conn.open)try{conn.send(o)}catch(e){}},close:()=>{try{peer.destroy()}catch(e){}}};

@@ -93,16 +93,24 @@
       d._subject = "Start-up club: yangi ariza — " + (d.Ism || '');
       d._template = 'table'; d._captcha = 'false';
       btn.disabled = true; status(st, 'Yuborilmoqda...');
+      // FormSubmit ba'zan javobni juda kech qaytaradi (ariza esa yetib boradi). 25 soniyadan keyin kutishni to'xtatamiz.
+      var ctl = window.AbortController ? new AbortController() : null, kech = false;
+      var taymer = setTimeout(function () { kech = true; if (ctl) ctl.abort(); }, 25000);
+      var tg = forma.getAttribute('data-tg') || '@Longterm_pr_CEO';
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ep), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d)
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d),
+        signal: ctl ? ctl.signal : undefined
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
         .then(function () {
+          clearTimeout(taymer);
           forma.reset();
           forma.innerHTML = '<div class="k-done"><h3>Arizangiz qabul qilindi.</h3><p>Rahmat! Arizani o\'zim o\'qiyman va Telegram yoki email orqali javob beraman.</p></div>';
         })
         .catch(function () {
+          clearTimeout(taymer);
           btn.disabled = false;
-          status(st, "Yuborib bo'lmadi. Internetni tekshirib qayta urinib ko'ring yoki Telegram'da yozing: @Longterm_pr_CEO", 'xato');
+          if (kech) status(st, "Server javobi kechikyapti. Ariza yetib borgan bo'lishi mumkin; ishonch uchun qisqacha Telegram'da ham yozing: " + tg, 'xato');
+          else status(st, "Yuborib bo'lmadi. Internetni tekshirib qayta urinib ko'ring yoki Telegram'da yozing: " + tg, 'xato');
         });
     });
   }

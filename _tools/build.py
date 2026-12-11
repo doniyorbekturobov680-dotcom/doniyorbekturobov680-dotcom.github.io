@@ -6,7 +6,7 @@ Tartib:
   2. gen_tarix.py     -> yangi Flow fayllarini siqadi, tarix.html, bosh sahifadagi MY HISTORY bloki
   3. gen_maqolalar.py -> maqolalar/, rss.xml, bosh sahifadagi MAQOLALAR bloki
   3b. gen_klub.py     -> klub/ (Start-up club: ochiq sahifa, a'zolar qismi, boshqaruv)
-  4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi
+  4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi, GoatCounter statistikasini qo'shadi
   5. sitemap.xml
 Qo'lda: python3 _tools/build.py .
 """
@@ -35,6 +35,11 @@ def main():
            (DEFAULT_TG_NAME, a.get('telegram_nomi') or DEFAULT_TG_NAME),
            (DEFAULT_CHANNEL, a.get('telegram_kanal') or DEFAULT_CHANNEL)]
     rep = [(o, n) for o, n in rep if o != n]
+    # Statistika (GoatCounter): admin -> Aloqa -> "GoatCounter kodi". Skript saytning o'zida (assets/goatcounter.js),
+    # tashqariga faqat sahifa ko'rilgani haqida qisqa so'rov ketadi. Yopiq (noindex) sahifalarda statistika yo'q.
+    gc_code = re.sub(r'[^a-z0-9-]', '', (a.get('goatcounter') or '').strip().lower())
+    gc_tag = (f'<!--gc--><script data-goatcounter="https://{gc_code}.goatcounter.com/count" async src="/assets/goatcounter.js"></script><!--/gc-->'
+              if gc_code else '')
     pages = []
     for f in glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True):
         rel = os.path.relpath(f, SITE).replace(os.sep, '/')
@@ -43,12 +48,14 @@ def main():
         if re.fullmatch(r'google[0-9a-f]+\.html', rel):  # Search Console tasdiqlash fayli: o'chirmang, lekin sitemap'ga kirmaydi
             continue
         pages.append(rel)
-        if rep:
-            t = open(f, encoding='utf-8').read(); t2 = t
-            for o, n in rep:
-                t2 = t2.replace(o, n)
-            if t2 != t:
-                open(f, 'w', encoding='utf-8').write(t2)
+        t = open(f, encoding='utf-8').read(); t2 = t
+        for o, n in rep:
+            t2 = t2.replace(o, n)
+        t2 = re.sub(r'<!--gc-->.*?<!--/gc-->', '', t2, flags=re.S)
+        if gc_tag and 'name="robots" content="noindex' not in t2[:4000] and '</head>' in t2:
+            t2 = t2.replace('</head>', gc_tag + '\n</head>', 1)
+        if t2 != t:
+            open(f, 'w', encoding='utf-8').write(t2)
 
     # Maqolalar uchun <lastmod> = yangilangan sana (Google faqat aniq sanalarga ishonadi)
     lastmod = {}

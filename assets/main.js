@@ -45,7 +45,7 @@ if (hero && !reduce) {
     target = p;
     if (ready) { video.classList.toggle('on', p > .01 || innerWidth > 700); requestAnimationFrame(seek); }
     // Kirishda faqat rasm. Pastga aylantirilganda yozuv chiqadi, keyin ketadi, oxirida shior.
-    const cin = clamp((p - .04) / .14), cout = innerWidth > 900 ? clamp((p - .46) / .12) : clamp((p - .26) / .1);
+    const cin = clamp((p - .04) / .14), cout = innerWidth > 900 ? clamp((p - .46) / .12) : clamp((p - .30) / .08);
     const c = cin * (1 - cout);
     copy.style.opacity = c;
     copy.style.transform = `translate(var(--hx, -50%), ${(1 - cin) * 36 - cout * 40}px)`;
@@ -54,12 +54,12 @@ if (hero && !reduce) {
     if (panel) {
       // Kompyuterda panel karta bilan birga chiqadi, telefonda karta ketgandan keyin
       const wide = innerWidth > 900;
-      const pin = wide ? clamp((p - .07) / .14) : clamp((p - .38) / .1), pout = wide ? cout : clamp((p - .54) / .08);
+      const pin = wide ? clamp((p - .07) / .14) : clamp((p - .40) / .1), pout = wide ? cout : clamp((p - .66) / .08);
       const q = pin * (1 - pout);
       panel.style.opacity = q; panel.style.transform = `translateY(${(1 - pin) * 36 - pout * 40}px)`;
       panel.style.pointerEvents = q < .5 ? 'none' : ''; panel.style.visibility = q < .01 ? 'hidden' : 'visible';
     }
-    const m = clamp((p - .64) / .18);
+    const m = innerWidth > 900 ? clamp((p - .64) / .18) : clamp((p - .76) / .16);
     mission.style.opacity = m; mission.style.transform = `translateY(${(1 - m) * 24}px)`;
     hint.style.opacity = 1 - clamp(p / .05);
   };

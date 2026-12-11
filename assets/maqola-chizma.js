@@ -1,5 +1,5 @@
 /* Mermaid chizmalari: faqat maqolada ```mermaid bo'lsa yuklanadi. Ranglar sayt palitrasida. */
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
+import mermaid from './vendor/mermaid-11.17.2/mermaid.esm.min.mjs'; // saytning o'zida (tashqi CDN'siz)
 mermaid.initialize({
   startOnLoad: false, securityLevel: 'strict', theme: 'base',
   themeVariables: {

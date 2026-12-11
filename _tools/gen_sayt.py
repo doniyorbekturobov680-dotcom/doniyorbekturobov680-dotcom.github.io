@@ -478,6 +478,7 @@ def index_page(old, prj, pages):
     <span class="label">{E(mk.get("belgi", ""))}</span>
     <h2>{struck}<br>{E(mk.get("sarlavha", ""))}</h2>
     <p class="lead">{E(mk.get("matn", ""))}</p>
+    <p class="nots-more"><a class="link" href="#men-haqimda">Yo'lim haqida batafsil ↓</a></p>
   </div>
 </section>
 

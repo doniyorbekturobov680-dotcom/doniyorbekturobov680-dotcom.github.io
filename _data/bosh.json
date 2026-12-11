@@ -27,8 +27,8 @@
           "havola": "maqolalar/"
         },
         {
-          "nomi": "Kitob sharhlari",
-          "izoh": "O'qishga arziydigan kitoblar haqida",
+          "nomi": "Jahon adabiyoti",
+          "izoh": "Kitoblar va yozuvchilar haqida maqolalar",
           "havola": "maqolalar/bolim/jahon-adabiyoti/"
         },
         {
@@ -63,7 +63,7 @@
     }
   ],
   "men_kimman": {
-    "belgi": "Men kimman",
+    "belgi": "Farqi nimada",
     "ochirilgan": [
       "Agentlik emas.",
       "Shunchaki kurs emas."
