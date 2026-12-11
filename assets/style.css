@@ -514,3 +514,28 @@ button.link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-
 .kb-save .btn{border:0;cursor:pointer;font:inherit;font-weight:800}
 @media(max-width:860px){.k-grid,.kb-cols{grid-template-columns:1fr}.k-cards{grid-template-columns:1fr}}
 @media(max-width:600px){.k-row{grid-template-columns:1fr}}
+
+/* Hero: o'ng panel "Saytda nimalar bor" */
+.hero-panel{position:absolute;right:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)));top:clamp(96px,14vh,140px);width:min(380px,32vw);padding:24px 22px 14px;border-radius:24px;background:rgba(251,248,240,.82);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);box-shadow:0 20px 60px rgba(44,28,14,.22),inset 0 0 0 1px rgba(255,255,255,.6);opacity:0;visibility:hidden;will-change:transform,opacity}
+.hero-panel .who{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 6px}
+.hero-panel ul{list-style:none;margin:0;padding:0}
+.hero-panel li+li{border-top:1px solid rgba(44,28,14,.1)}
+.hero-panel a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:13px 6px;text-decoration:none;color:var(--coffee);border-radius:12px;transition:background .2s}
+.hero-panel a:hover{background:rgba(255,255,255,.6)}
+.hero-panel .n{font-family:var(--serif);font-size:15px;color:var(--muted)}
+.hero-panel b{display:block;font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.15}
+.hero-panel small{display:block;font-size:14px;color:#5f5547;margin-top:2px}
+.hero-panel i{font-style:normal;font-weight:800;transition:transform .2s}
+.hero-panel a:hover i{transform:translateX(4px)}
+@media(max-width:900px){.hero-panel{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:70px}}
+@media(prefers-reduced-motion:reduce){.hero-panel{position:relative;opacity:1;visibility:visible;inset:auto;width:auto;margin:16px var(--pad)}}
+
+/* Ochiq toollar (toollar/) */
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tl-card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;transition:transform .25s var(--ease),box-shadow .25s}
+.tl-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(44,28,14,.12)}
+.tl-card .tl-img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:6px}
+.tl-tur{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tl-card h2{font-size:1.45rem}
+.tl-card p{color:#3d382f;font-size:15.5px}
+.tl-card i{font-style:normal;font-weight:800;margin-top:auto;padding-top:8px;color:var(--coffee)}

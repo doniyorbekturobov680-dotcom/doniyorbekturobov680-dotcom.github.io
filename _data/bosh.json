@@ -17,7 +17,32 @@
       "havola": "klub/"
     },
     "shior": "Bismillah, bugun kechagi o'zingdan o'tib ket!",
-    "shior_izohi": "— har kungi qoidam"
+    "shior_izohi": "— har kungi qoidam",
+    "topasiz": {
+      "sarlavha": "Saytda nimalar bor",
+      "bandlar": [
+        {
+          "nomi": "Maqolalar",
+          "izoh": "Dolzarb mavzular: AI, biznes, Koreya",
+          "havola": "maqolalar/"
+        },
+        {
+          "nomi": "Kitob sharhlari",
+          "izoh": "O'qishga arziydigan kitoblar haqida",
+          "havola": "maqolalar/bolim/jahon-adabiyoti/"
+        },
+        {
+          "nomi": "Loyihalar",
+          "izoh": "Ilovalar, saytlar va AI loyihalar",
+          "havola": "#loyihalar"
+        },
+        {
+          "nomi": "Ochiq toollar",
+          "izoh": "Brauzerda ishlaydigan o'quv toollari",
+          "havola": "toollar/"
+        }
+      ]
+    }
   },
   "raqamlar": [
     {

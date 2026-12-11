@@ -220,7 +220,7 @@ def simple_pages():
         if str(meta.get('qoralama', '')).lower() in ('ha', 'true', 'yes', '1'):
             continue
         slug = G.slugify(meta.get('manzil') or meta.get('slug') or fn[:-3])
-        if slug in ('maqolalar', 'loyihalar', 'darslar', 'img', 'assets', 'admin', 'tarix', 'klub'):
+        if slug in ('maqolalar', 'loyihalar', 'darslar', 'img', 'assets', 'admin', 'tarix', 'klub', 'toollar'):
             print(f'  ! sahifa nomi band: {slug}'); continue
         p = '../'
         ctx = G.Ctx(slug, p)
@@ -254,6 +254,16 @@ def simple_pages():
 def keep_block(old, name):
     m = re.search(rf'<!-- {name}:START.*?<!-- {name}:END -->', old, flags=re.S)
     return m.group(0) if m else f'<!-- {name}:START -->\n<!-- {name}:END -->'
+
+
+def hero_panel(t):
+    """Kirishdagi o'ng panel: saytda nimalar bor (bosh.json -> hero.topasiz)."""
+    if not t or not t.get('bandlar'):
+        return ''
+    rows = ''.join(f'<li><a href="{E(href(x.get("havola", "")))}"><span class="n">{i:02d}</span><span><b>{E(x.get("nomi", ""))}</b>'
+                   f'<small>{E(x.get("izoh", ""))}</small></span><i aria-hidden="true">→</i></a></li>'
+                   for i, x in enumerate(t['bandlar'], 1))
+    return f'<nav class="hero-panel" id="heroPanel" aria-label="{E(t.get("sarlavha", "Saytda nimalar bor"))}"><p class="who">{E(t.get("sarlavha", ""))}</p><ul>{rows}</ul></nav>'
 
 
 def btn(b, cls='btn'):
@@ -411,6 +421,7 @@ def index_page(old, prj, pages):
         {btn(h.get("tugma2"), "btn ghost")}
       </div>
     </div>
+    {hero_panel(h.get("topasiz"))}
     <div class="mission" id="mission" aria-hidden="true">
       <p>{E(h.get("shior", ""))}</p>
       <span class="hand">{E(h.get("shior_izohi", ""))}</span>

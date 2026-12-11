@@ -27,6 +27,7 @@ def main():
     run('gen_tarix.py')
     run('gen_maqolalar.py')
     run('gen_klub.py')
+    run('gen_toollar.py')
 
     from umumiy import DEFAULT_TG, DEFAULT_TG_NAME, DEFAULT_CHANNEL
     a = json.load(open(os.path.join(SITE, '_data', 'aloqa.json'), encoding='utf-8'))
