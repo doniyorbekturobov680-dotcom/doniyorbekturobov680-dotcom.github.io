@@ -79,6 +79,22 @@
     return out.join('\n');
   }
 
+  /* Forma xizmati ishlamasa: ariza matnini nusxalab, Telegram'ni ochadigan tugma */
+  function zaxira(d, tg) {
+    var eski = $('.k-zaxira', forma); if (eski) eski.remove();
+    var matn = 'Start-up club arizasi\n' + Object.keys(d).filter(function (k) { return k.charAt(0) !== '_' && d[k]; })
+      .map(function (k) { return k + ': ' + d[k]; }).join('\n');
+    var u = 'https://t.me/' + String(tg).replace(/^@/, '');
+    var box = document.createElement('div'); box.className = 'k-zaxira';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = "Matnni nusxalash va Telegram'ni ochish";
+    b.addEventListener('click', function () {
+      var ochish = function () { window.open(u, '_blank', 'noopener'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(matn).then(function () { status($('.k-status', forma), "Matn nusxalandi. Telegram'da chatga joylang (Ctrl+V yoki uzoq bosing).", 'ok'); ochish(); }, ochish);
+      else ochish();
+    });
+    box.appendChild(b); var st = $('.k-status', forma); st.parentNode.insertBefore(box, st.nextSibling);
+  }
+
   /* ---------- 1. Ariza formasi ---------- */
   var forma = $('#klubForma');
   if (forma) {
@@ -109,8 +125,9 @@
         .catch(function () {
           clearTimeout(taymer);
           btn.disabled = false;
-          if (kech) status(st, "Server javobi kechikyapti. Ariza yetib borgan bo'lishi mumkin; ishonch uchun qisqacha Telegram'da ham yozing: " + tg, 'xato');
-          else status(st, "Yuborib bo'lmadi. Internetni tekshirib qayta urinib ko'ring yoki Telegram'da yozing: " + tg, 'xato');
+          if (kech) status(st, "Server javobi kechikyapti. Ariza yetib borgan bo'lishi mumkin; ishonch uchun uni Telegram'da ham yuboring.", 'xato');
+          else status(st, "Yuborib bo'lmadi. Arizani Telegram orqali yuboring: matn tayyor.", 'xato');
+          zaxira(d, tg);
         });
     });
   }
