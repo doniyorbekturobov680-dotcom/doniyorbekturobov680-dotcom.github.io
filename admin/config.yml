@@ -391,6 +391,25 @@ collections:
                   - { name: nomi, label: Nomi, widget: string }
                   - { name: tavsif, label: Tavsif, widget: text }
               - { name: tugma, label: Tugma, widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+      - name: klub
+        label: "Start-up club"
+        file: _data/klub.json
+        description: "talaba.me/klub sahifasi matnlari. A'zolar va yopiq bo'lim talaba.me/klub/boshqaruv/ sahifasida boshqariladi."
+        fields:
+          - { name: yoqilgan, label: "Klub sahifasi saytda bo'lsin", widget: boolean, default: true }
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - { name: kimlar_uchun, label: "Kimlar uchun", widget: list, field: { name: b, label: Band, widget: string } }
+          - name: nima_beradi
+            label: "Klub nima beradi"
+            widget: list
+            summary: "{{fields.sarlavha}}"
+            fields:
+              - { name: sarlavha, label: Sarlavha, widget: string }
+              - { name: matn, label: Matn, widget: text }
+          - { name: qabul_matni, label: "Forma tepasidagi matn", widget: text }
+          - { name: forma_manzili, label: "Forma manzili (ixtiyoriy)", widget: string, required: false, hint: "Bo'sh bo'lsa arizalar aloqa bo'limidagi emailga keladi. FormSubmit bergan maxfiy kodni shu yerga yozsangiz, email sahifa kodida ko'rinmaydi" }
       - name: fikrlar
         label: "O'quvchilar fikri"
         file: _data/fikrlar.json
