@@ -2,40 +2,40 @@
   "korsatilsin": true,
   "belgi": "OPUS kitoblari",
   "sarlavha": "TOPIK II'ning har bir bo'limi uchun alohida qo'llanma.",
-  "matn": "Kitoblarni OPUS Telegram boti orqali olasiz. To'rtalasi ham butunlay bepul.",
+  "matn": "Kitoblarni OPUS Telegram boti (@opuskorean_bot) orqali olasiz. To'rtalasi ham butunlay bepul.",
   "kitoblar": [
     {
       "muqova": "/img/kitob-oqish.webp",
       "alt": "읽기 — O'qish to'liq qo'llanma muqovasi",
       "nomi": "읽기 · O'qish",
       "tavsif": "1–50-savollar bo'yicha to'liq qo'llanma",
-      "havola": ""
+      "havola": "https://t.me/opuskorean_bot"
     },
     {
       "muqova": "/img/kitob-eshitish.webp",
       "alt": "듣기 — Eshitish to'liq qo'llanma muqovasi",
       "nomi": "듣기 · Eshitish",
       "tavsif": "1–50-savollar bo'yicha to'liq qo'llanma",
-      "havola": ""
+      "havola": "https://t.me/opuskorean_bot"
     },
     {
       "muqova": "/img/kitob-yozish.webp",
       "alt": "쓰기 — Yozish to'liq qo'llanma muqovasi",
       "nomi": "쓰기 · Yozish",
       "tavsif": "51–54-savollar bo'yicha to'liq qo'llanma",
-      "havola": ""
+      "havola": "https://t.me/opuskorean_bot"
     },
     {
       "muqova": "/img/kitob-lugat.webp",
       "alt": "TOPIK 2 mavzulashtirilgan lug'at kitobi muqovasi",
       "nomi": "Mavzulashtirilgan lug'at",
       "tavsif": "TOPIK 2 uchun eng foydali so'zlar turkumi",
-      "havola": ""
+      "havola": "https://t.me/opuskorean_bot"
     }
   ],
   "tugma": {
-    "matn": "OPUS saytida ko'rish",
-    "havola": "https://opuskoreanschool.xyz"
+    "matn": "Botdan bepul olish",
+    "havola": "https://t.me/opuskorean_bot"
   },
   "qoshimcha_havola": {
     "matn": "Bepul qo'llanmalar Telegram kanalda →",

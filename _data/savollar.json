@@ -15,7 +15,7 @@
     },
     {
       "savol": "OPUS kitoblarini qanday olaman?",
-      "javob": "OPUS Telegram boti orqali. To'rtala kitob (o'qish, eshitish, yozish va mavzulashtirilgan lug'at) butunlay bepul: botga kirasiz va kerakli kitobni olasiz."
+      "javob": "OPUS Telegram boti orqali: @opuskorean_bot. To'rtala kitob (o'qish, eshitish, yozish va mavzulashtirilgan lug'at) butunlay bepul: botga kirasiz va kerakli kitobni olasiz. Kitoblar bo'limidagi \"Botdan bepul olish\" tugmasi ham botni ochadi."
     },
     {
       "savol": "Bepul materiallar bormi?",
