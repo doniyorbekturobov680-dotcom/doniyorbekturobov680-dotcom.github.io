@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosila laboratoriyasi — Differensiallash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f1e9;--card:#fffdf8;--ink:#1c2230;--mut:#646b7a;--line:#e3ddcf;--blue:#2457c5;--orange:#d9711c;--green:#1f8a4c;--red:#c43131;--purple:#6b3fb8;--yellow:#d9a514;--side:#191f2d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;min-height:100vh;font-size:15.5px;line-height:1.62}
+a{color:var(--blue)}
+#side{width:288px;flex:none;background:var(--side);color:#d8dce6;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 30px}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px 16px;border-bottom:1px solid #2b3347;text-decoration:none;color:#fff}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#2457c5,#6b3fb8);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;color:#fff;flex:none}
+.brand b{display:block;font-size:15.5px;line-height:1.2}
+.brand small{color:#8b94a9;font-size:11.5px}
+nav .grp{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7b859b;margin:18px 10px 6px;font-weight:800}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:#c3c9d6;text-decoration:none;font-size:13.8px;line-height:1.35}
+nav a:hover{background:#232b3d;color:#fff}
+nav a.on{background:#2d3854;color:#fff}
+.pc{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7f8aa3;flex:none}
+.pc.full{color:#6fd39a}
+.side-prog{margin:22px 10px 0;font-size:12px;color:#8b94a9}
+.bar{height:6px;border-radius:4px;background:#2b3347;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2457c5,#6fd39a);width:0;transition:width .4s}
+main{flex:1;min-width:0;padding:34px 46px 90px;max-width:1160px}
+#top{display:none}
+.mh .kick{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);letter-spacing:.06em}
+h1{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:38px;line-height:1.12;margin:6px 0 4px;letter-spacing:-.01em}
+.en{color:var(--purple);font-weight:600;font-style:italic}
+h2{font-size:19px;margin:24px 0 8px;line-height:1.3}
+h3{font-size:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:22px 0}
+.sec-h{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.sec-h i{width:9px;height:9px;border-radius:50%;display:inline-block}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.fbig{font-family:'JetBrains Mono',monospace;font-size:19px;text-align:center;padding:16px 12px;margin:14px 0;background:#fbf4dc;border:1px solid #ecd99a;border-radius:12px;line-height:2}
+.izoh,.trap,.ex,.enb,.tip{padding:12px 16px;border-radius:0 11px 11px 0;margin:12px 0}
+.izoh{border-left:4px solid var(--orange);background:#fcf1e6}
+.izoh>b:first-child,.trap>b:first-child,.ex>b:first-child,.enb>b:first-child,.tip>b:first-child{display:block;margin-bottom:3px}
+.izoh>b:first-child{color:#b25a12}
+.trap{border-left:4px solid var(--red);background:#fbecec}
+.trap>b:first-child{color:var(--red)}
+.ex{border-left:4px solid var(--green);background:#ecf6ef}
+.ex>b:first-child{color:var(--green)}
+.enb{border-left:4px solid var(--purple);background:#f2edfa}
+.enb>b:first-child{color:var(--purple)}
+.tip{border-left:4px solid var(--blue);background:#edf2fb}
+.tip>b:first-child{color:var(--blue)}
+.term{color:var(--red);font-weight:700}
+.e{color:var(--purple);font-style:italic}
+.m{font-family:'JetBrains Mono',monospace;font-size:.93em;white-space:nowrap}
+.inner{background:#ffe3b8;border-radius:4px;padding:0 3px}
+.outer{background:#d8e4fb;border-radius:4px;padding:0 3px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.9em;line-height:1.35}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+canvas.cv{width:100%;height:370px;display:block;border-radius:12px;border:1px solid var(--line);background:#fffdf8;touch-action:none}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:14px 0}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:13.5px;font-weight:600}
+.sl-h{display:flex;justify-content:space-between;gap:8px}
+.sl-h b{font-family:'JetBrains Mono',monospace;color:var(--blue);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0}
+select,input.num{font:inherit;font-size:14.5px;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+input.num{font-family:'JetBrains Mono',monospace;width:210px}
+input.num.okb{border-color:var(--green)}
+.chk-l{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;line-height:1.3}
+.btn:hover{opacity:.88}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:default}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ro>div{background:#f3efe4;border-radius:10px;padding:8px 12px}
+.ro small{display:block;font-size:11px;color:var(--mut);letter-spacing:.04em;font-weight:700;line-height:1.3}
+.ro b{font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:600}
+.verdict{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:700}
+.v-ok{background:#e4f4ea;color:#17683a}.v-bad{background:#fbe6e6;color:#a32727}.v-warn{background:#fdf0dc;color:#9a5a0b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cap{font-size:12.5px;color:var(--mut);margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mut);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+table.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line)}
+table.t td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:middle}
+table.t td.mono,table.t .mono{font-family:'JetBrains Mono',monospace;font-size:13.5px}
+table.t tr.lim td{font-weight:700;color:var(--green)}
+.hideans td.ans{color:transparent;background:repeating-linear-gradient(45deg,#efe9da 0 6px,#f7f3ea 6px 12px);cursor:pointer;border-radius:4px}
+.hideans td.ans.shown{color:inherit;background:#eef7f1}
+.wrapx{overflow-x:auto}
+/* quiz */
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.q{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:12px 0;background:#fff}
+.q-n{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.q-n .tag{color:var(--purple);letter-spacing:.04em;text-transform:none;font-weight:700;margin-left:6px}
+.q-t{font-weight:600;margin:4px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.opt{text-align:left;font:inherit;font-size:14.5px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fcfbf7;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f3f6fd}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:#e5f4ea}
+.opt.no{border-color:var(--red);background:#fbe8e8}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.why{display:none;margin-top:10px;padding:10px 13px;border-radius:9px;background:#f3efe4;font-size:14.2px}
+.why.show{display:block}
+.g{color:var(--green)}.r{color:var(--red)}
+.okm{color:var(--green);margin-left:6px}
+/* stepper */
+.stp{border:1px dashed #cfc7b4;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffefb}
+.stp .st-h{font-weight:700;margin-bottom:6px}
+.stp .step{display:none;padding:7px 12px;border-left:3px solid var(--green);margin:6px 0;background:#f2f8f4;border-radius:0 8px 8px 0}
+.stp .step.show{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* game */
+.game{text-align:center;padding:10px 0}
+.game .expr{font-family:'JetBrains Mono',monospace;font-size:26px;margin:14px 0 18px;min-height:44px}
+.game .btns{justify-content:center}
+.game .fb{min-height:52px;margin-top:10px;font-size:14.5px}
+/* home */
+.hero{background:linear-gradient(135deg,#1c2436 0%,#27335a 60%,#3b2a6b 100%);color:#fff;border-radius:20px;padding:34px 36px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:44px}
+.hero p{color:#cfd5e4;max-width:640px}
+.hero .kick{color:#9fb0d8}
+.hero svg{position:absolute;right:-20px;top:0;opacity:.35}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{font-size:12.5px;padding:4px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);font-weight:600}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.mod{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .15s,border-color .15s}
+.mod:hover{transform:translateY(-2px);border-color:var(--blue)}
+.mod small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut)}
+.mod b{display:block;font-size:15.5px;margin:2px 0}
+.mod .en{font-size:13px}
+.mod .bar{background:#ece6d8;margin-top:10px;height:5px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.pager a{flex:1;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;color:var(--ink)}
+.pager a:hover{border-color:var(--blue)}
+.pager small{display:block;color:var(--mut);font-size:11.5px}
+.pager a.nx{text-align:right}
+/* glossary */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:84px;background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:background .2s}
+.fc .a{font-weight:700;color:var(--purple)}
+.fc .b{display:none;color:var(--ink);font-weight:600}
+.fc.flip{background:#eef7f1}
+.fc.flip .a{font-size:12.5px;font-weight:600;color:var(--mut)}
+.fc.flip .b{display:block}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.sum .card{margin:0}
+.sum li{font-size:14.5px}
+.phr{font-family:'JetBrains Mono',monospace;font-size:13.5px;background:#f2edfa;border-radius:8px;padding:7px 11px;margin:6px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+@media (max-width:860px){
+ body{display:block}
+ #side{position:fixed;left:-300px;z-index:30;transition:left .25s;box-shadow:0 0 40px rgba(0,0,0,.4)}
+ #side.open{left:0}
+ #top{display:flex;position:fixed;top:0;left:0;right:0;height:54px;background:var(--side);color:#fff;align-items:center;gap:12px;padding:0 14px;z-index:20;font-weight:700}
+ #top button{background:none;border:1px solid #3a4560;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+ main{padding:74px 16px 60px}
+ h1{font-size:30px}.hero h1{font-size:34px}
+ .card{padding:18px 16px}
+ canvas.cv{height:300px}
+}
+</style>
+<link rel="canonical" href="https://talaba.me/toollar/hosila-laboratoriyasi/"><meta name="description" content="Differensiallash qoidalari grafiklar va mashqlar bilan."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"></head>
+<body>
+<div id="top"><button id="menuBtn">☰ Bo'limlar</button><span>Hosila laboratoriyasi</span></div>
+<aside id="side">
+ <a class="brand" href="#home"><div class="logo">y′</div><div><b>Hosila laboratoriyasi</b><small>공학수학 I · Differentiation</small></div></a>
+ <nav id="nav"></nav>
+ <div class="side-prog">Umumiy natija: <b id="totp">0%</b><div class="bar"><i id="totb"></i></div></div>
+</aside>
+<main id="main"></main>
+<script>
+/* ===================== CORE ===================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const E = id => document.getElementById(id);
+const V = id => { const e = E(id); return e ? parseFloat(e.value) : NaN; };
+const set = (id, h) => { const e = E(id); if (e) e.innerHTML = h; };
+const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const C = { blue: '#2457c5', orange: '#d9711c', green: '#1f8a4c', red: '#c43131', purple: '#6b3fb8', ink: '#1c2230', mut: '#7a8090', teal: '#127c84', yellow: '#d9a514' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('hlab_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('hlab_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+function fmt(v, d = 3) {
+  if (v === undefined || v === null || !isFinite(v)) return '—';
+  let s = (+(+v).toFixed(d)).toString();
+  if (s === '-0') s = '0';
+  if (Math.abs(v) >= 1e6) s = (+v).toExponential(2);
+  return s.replace('-', '−');
+}
+const sgn = v => !isFinite(v) ? '?' : v > 1e-9 ? '+' : v < -1e-9 ? '−' : '0';
+function piFmt(v) {
+  const k = v / Math.PI, r = Math.round(k * 2) / 2;
+  if (Math.abs(k - r) < 1e-9) {
+    if (r === 0) return '0';
+    const s = r < 0 ? '−' : '', a = Math.abs(r);
+    if (a === .5) return s + 'π/2'; if (a === 1) return s + 'π'; if (a === 1.5) return s + '3π/2';
+    return s + a + 'π';
+  }
+  return fmt(v);
+}
+const nd = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
+function parseNum(s) {
+  s = String(s).trim().replace(/,/g, '.').replace(/[−–]/g, '-').replace(/\s/g, '');
+  if (!s) return NaN;
+  const m = s.match(/^([-+]?\d*\.?\d+)\/([-+]?\d*\.?\d+)$/);
+  if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+  if (!/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(s)) return NaN;
+  return parseFloat(s);
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; }
+function niceStep(r) { const raw = r / 8, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+function autoY(f, xmin, xmax, pad = .12, lo = .02, hi = .98) {
+  const v = []; for (let i = 0; i <= 400; i++) { const y = f(xmin + (xmax - xmin) * i / 400); if (isFinite(y)) v.push(y); }
+  if (!v.length) return [-1, 1];
+  v.sort((a, b) => a - b);
+  let a = v[Math.floor(lo * (v.length - 1))], b = v[Math.ceil(hi * (v.length - 1))];
+  if (b - a < 1e-9) { a -= 1; b += 1; }
+  const p = (b - a) * pad; return [a - p, b + p];
+}
+
+/* ---------- Plot ---------- */
+class Plot {
+  constructor(cv, v) { this.cv = cv; this.ctx = cv.getContext('2d'); this.view(v || { xmin: -5, xmax: 5, ymin: -5, ymax: 5 }); }
+  view(v) { Object.assign(this, v); return this; }
+  size() {
+    const r = this.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    this.W = r.width || 600; this.H = r.height || 360;
+    const w = Math.round(this.W * d), h = Math.round(this.H * d);
+    if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+    this.ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  equal(xmin, xmax, ymin, ymax, pad = .1) {
+    this.size();
+    const cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2;
+    const s = Math.max((xmax - xmin) / this.W, (ymax - ymin) / this.H) * (1 + 2 * pad);
+    this.view({ xmin: cx - s * this.W / 2, xmax: cx + s * this.W / 2, ymin: cy - s * this.H / 2, ymax: cy + s * this.H / 2 });
+  }
+  X(x) { return (x - this.xmin) / (this.xmax - this.xmin) * this.W; }
+  Y(y) { return this.H - (y - this.ymin) / (this.ymax - this.ymin) * this.H; }
+  px(X) { return this.xmin + X / this.W * (this.xmax - this.xmin); }
+  py(Y) { return this.ymin + (this.H - Y) / this.H * (this.ymax - this.ymin); }
+  begin(grid = true) {
+    this.size(); const c = this.ctx;
+    c.clearRect(0, 0, this.W, this.H); c.fillStyle = '#fffdf8'; c.fillRect(0, 0, this.W, this.H);
+    if (grid) this.grid();
+    return this;
+  }
+  grid() {
+    const c = this.ctx, sx = niceStep(this.xmax - this.xmin), sy = niceStep(this.ymax - this.ymin);
+    c.lineWidth = 1; c.strokeStyle = '#eee8da'; c.beginPath();
+    for (let x = Math.ceil(this.xmin / sx) * sx; x <= this.xmax; x += sx) { const X = Math.round(this.X(x)) + .5; c.moveTo(X, 0); c.lineTo(X, this.H); }
+    for (let y = Math.ceil(this.ymin / sy) * sy; y <= this.ymax; y += sy) { const Y = Math.round(this.Y(y)) + .5; c.moveTo(0, Y); c.lineTo(this.W, Y); }
+    c.stroke();
+    c.strokeStyle = '#a3a9b5'; c.lineWidth = 1.3; c.beginPath();
+    if (this.xmin < 0 && this.xmax > 0) { const X = this.X(0); c.moveTo(X, 0); c.lineTo(X, this.H); }
+    if (this.ymin < 0 && this.ymax > 0) { const Y = this.Y(0); c.moveTo(0, Y); c.lineTo(this.W, Y); }
+    c.stroke();
+    c.font = '10.5px JetBrains Mono, monospace'; c.fillStyle = '#8d93a0';
+    const ay = Math.min(Math.max(this.Y(0) + 13, 13), this.H - 4), ax = Math.min(Math.max(this.X(0) + 4, 4), this.W - 34);
+    c.textAlign = 'center';
+    for (let x = Math.ceil(this.xmin / sx) * sx; x <= this.xmax; x += sx) { if (Math.abs(x) < sx / 2) continue; c.fillText(fmt(+x.toFixed(6), 4), this.X(x), ay); }
+    c.textAlign = 'left';
+    for (let y = Math.ceil(this.ymin / sy) * sy; y <= this.ymax; y += sy) { if (Math.abs(y) < sy / 2) continue; c.fillText(fmt(+y.toFixed(6), 4), ax, this.Y(y) - 3); }
+  }
+  fn(f, col, w = 2.5, dash) {
+    const c = this.ctx, N = Math.max(300, this.W * 1.5); let pen = false, pY = 0;
+    c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.setLineDash(dash || []); c.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const x = this.xmin + (this.xmax - this.xmin) * i / N, y = f(x);
+      if (!isFinite(y)) { pen = false; continue; }
+      const Y = this.Y(y);
+      if (Y < -3 * this.H || Y > 4 * this.H) { pen = false; pY = Y; continue; }
+      if (pen && Math.abs(Y - pY) > this.H * 0.9) pen = false;
+      pen ? c.lineTo(this.X(x), Y) : c.moveTo(this.X(x), Y); pen = true; pY = Y;
+    }
+    c.stroke(); c.restore(); return this;
+  }
+  path(pts, col, w = 2.5, dash) {
+    const c = this.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.setLineDash(dash || []); c.beginPath();
+    let pen = false; for (const [x, y] of pts) { if (!isFinite(x) || !isFinite(y)) { pen = false; continue; } pen ? c.lineTo(this.X(x), this.Y(y)) : c.moveTo(this.X(x), this.Y(y)); pen = true; }
+    c.stroke(); c.restore(); return this;
+  }
+  seg(x1, y1, x2, y2, col, w = 2, dash) {
+    if (![x1, y1, x2, y2].every(isFinite)) return this;
+    const c = this.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath();
+    c.moveTo(this.X(x1), this.Y(y1)); c.lineTo(this.X(x2), this.Y(y2)); c.stroke(); c.restore(); return this;
+  }
+  tline(x0, y0, m, col, w = 2, dash) {
+    if (!isFinite(x0) || !isFinite(y0)) return this;
+    if (!isFinite(m) || Math.abs(m) > 1e7) return this.seg(x0, this.ymin, x0, this.ymax, col, w, dash);
+    return this.seg(this.xmin, y0 + m * (this.xmin - x0), this.xmax, y0 + m * (this.xmax - x0), col, w, dash);
+  }
+  vline(x, col, w = 1.5, dash = [5, 5]) { return this.seg(x, this.ymin, x, this.ymax, col, w, dash); }
+  hline(y, col, w = 1.5, dash = [5, 5]) { return this.seg(this.xmin, y, this.xmax, y, col, w, dash); }
+  shade(x1, x2, col) { const c = this.ctx; c.fillStyle = col; c.fillRect(this.X(x1), 0, this.X(x2) - this.X(x1), this.H); return this; }
+  rect(x1, y1, x2, y2, fill, stroke) {
+    const c = this.ctx, X = this.X(Math.min(x1, x2)), Y = this.Y(Math.max(y1, y2)), w = Math.abs(this.X(x2) - this.X(x1)), h = Math.abs(this.Y(y2) - this.Y(y1));
+    if (fill) { c.fillStyle = fill; c.fillRect(X, Y, w, h); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.5; c.strokeRect(X, Y, w, h); }
+    return this;
+  }
+  dot(x, y, col, r = 5, hollow = false) {
+    if (!isFinite(x) || !isFinite(y)) return this;
+    const c = this.ctx; c.beginPath(); c.arc(this.X(x), this.Y(y), r, 0, 7);
+    if (hollow) { c.fillStyle = '#fffdf8'; c.fill(); c.lineWidth = 2; c.strokeStyle = col; c.stroke(); }
+    else { c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fffdf8'; c.stroke(); }
+    return this;
+  }
+  text(x, y, s, col, o = {}) {
+    if (!isFinite(x) || !isFinite(y)) return this;
+    const c = this.ctx; c.font = o.font || '700 13px Manrope, sans-serif'; c.textAlign = o.align || 'left';
+    const X = this.X(x) + (o.dx || 0), Y = this.Y(y) + (o.dy || 0);
+    if (o.bg !== false) { const w = c.measureText(s).width, x0 = o.align === 'center' ? X - w / 2 : o.align === 'right' ? X - w : X; c.fillStyle = 'rgba(255,253,248,.88)'; c.fillRect(x0 - 3, Y - 12, w + 6, 16); }
+    c.fillStyle = col; c.fillText(s, X, Y); return this;
+  }
+  arrow(x1, y1, x2, y2, col, w = 2.5) {
+    if (![x1, y1, x2, y2].every(isFinite)) return this;
+    const c = this.ctx, X1 = this.X(x1), Y1 = this.Y(y1), X2 = this.X(x2), Y2 = this.Y(y2), a = Math.atan2(Y2 - Y1, X2 - X1), L = Math.hypot(X2 - X1, Y2 - Y1);
+    if (L < 2) return this;
+    const hl = Math.min(11, L * .45);
+    c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(X1, Y1); c.lineTo(X2 - hl * .7 * Math.cos(a), Y2 - hl * .7 * Math.sin(a)); c.stroke();
+    c.beginPath(); c.moveTo(X2, Y2); c.lineTo(X2 - hl * Math.cos(a - .42), Y2 - hl * Math.sin(a - .42)); c.lineTo(X2 - hl * Math.cos(a + .42), Y2 - hl * Math.sin(a + .42)); c.closePath(); c.fill(); c.restore();
+    return this;
+  }
+  contour(F, col, w = 2.5, nx = 240) {
+    const ny = Math.round(nx * this.H / this.W), dx = (this.xmax - this.xmin) / nx, dy = (this.ymax - this.ymin) / ny, g = [];
+    for (let j = 0; j <= ny; j++) { const r = []; for (let i = 0; i <= nx; i++) r.push(F(this.xmin + i * dx, this.ymin + j * dy)); g.push(r); }
+    const c = this.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath();
+    const P = (x, y) => [this.X(x), this.Y(y)];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v0 = g[j][i], v1 = g[j][i + 1], v2 = g[j + 1][i + 1], v3 = g[j + 1][i];
+      if (![v0, v1, v2, v3].every(isFinite)) continue;
+      const x0 = this.xmin + i * dx, y0 = this.ymin + j * dy, pts = [];
+      const ed = (va, vb, xa, ya, xb, yb) => { if ((va < 0) !== (vb < 0)) { const t = va / (va - vb); pts.push(P(xa + (xb - xa) * t, ya + (yb - ya) * t)); } };
+      ed(v0, v1, x0, y0, x0 + dx, y0); ed(v1, v2, x0 + dx, y0, x0 + dx, y0 + dy); ed(v3, v2, x0, y0 + dy, x0 + dx, y0 + dy); ed(v0, v3, x0, y0, x0, y0 + dy);
+      for (let k = 0; k + 1 < pts.length; k += 2) { c.moveTo(pts[k][0], pts[k][1]); c.lineTo(pts[k + 1][0], pts[k + 1][1]); }
+    }
+    c.stroke(); c.restore(); return this;
+  }
+}
+
+/* ---------- UI helpers ---------- */
+function sl(id, label, min, max, step, val, dec = 2, suf = '') { return `<label class="sl"><span class="sl-h"><span>${label}</span><b id="${id}_v"></b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-dec="${dec}" data-suf="${suf}"></label>`; }
+function sel(id, label, opts, val = 0) { return `<label class="sl"><span class="sl-h"><span>${label}</span></span><select id="${id}">${opts.map((o, i) => `<option value="${i}" ${i === val ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`; }
+function chk(id, label, on = true) { return `<label class="chk-l"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`; }
+function ro(items) { return items.map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join(''); }
+function keyL(items) { return `<div class="key">${items.map(([c, t]) => `<span style="--c:${c}">${t}</span>`).join('')}</div>`; }
+function updLabels(root = document) { $$('input[type=range]', root).forEach(e => { const o = E(e.id + '_v'); if (o) o.textContent = fmt(+e.value, +e.dataset.dec) + (e.dataset.suf || ''); }); }
+function bind(draw, root = E('main')) {
+  $$('input,select', root).forEach(e => { if (e.closest('.q') || e.dataset.nobind) return; e.addEventListener('input', () => { updLabels(root); draw(); }); });
+  updLabels(root);
+}
+let RAF = 0;
+function loop(fn) { cancelAnimationFrame(RAF); const tick = ts => { if (fn(ts) === false) return; RAF = requestAnimationFrame(tick); }; RAF = requestAnimationFrame(tick); }
+function stopLoop() { cancelAnimationFrame(RAF); }
+
+/* stepper: steps revealed one by one */
+function stepper(title, steps) {
+  return `<div class="stp"><div class="st-h">${title}</div>${steps.map(s => `<div class="step">${s}</div>`).join('')}<div class="btns"><button class="btn sm st-next">Keyingi qadam ▸</button><button class="btn sm o st-all">Hammasi</button><button class="btn sm o st-reset">Qayta</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.st-next,.st-all,.st-reset');
+  if (b) {
+    const s = b.closest('.stp'), st = $$('.step', s);
+    if (b.classList.contains('st-next')) { const n = st.find(x => !x.classList.contains('show')); if (n) n.classList.add('show'); }
+    if (b.classList.contains('st-all')) st.forEach(x => x.classList.add('show'));
+    if (b.classList.contains('st-reset')) st.forEach(x => x.classList.remove('show'));
+    return;
+  }
+  const a = e.target.closest('td.ans'); if (a) a.classList.toggle('shown');
+  const t = e.target.closest('.tgl-hide'); if (t) { const tb = E(t.dataset.t); tb.classList.toggle('hideans'); $$('td.ans', tb).forEach(x => x.classList.remove('shown')); t.textContent = tb.classList.contains('hideans') ? "Javoblarni ko'rsat" : "O'ng ustunni yashir (o'zingni tekshir)"; }
+});
+
+/* ---------- Quiz ---------- */
+const BANK = {};
+function renderQuiz(el, qs, key, onDone) {
+  let st = key ? store.get('q_' + key, {}) : {};
+  el.innerHTML = `<div class="qz-top"><span class="qz-sc"></span>${key ? `<button class="btn o sm qz-reset">Natijani tozalash</button>` : ''}</div>` + qs.map((q, i) => {
+    let body;
+    if (q.o) { const ord = shuffle(q.o.map((t, j) => j)); body = `<div class="opts">${ord.map(j => `<button class="opt" data-j="${j}">${q.o[j]}</button>`).join('')}</div>`; }
+    else body = `<div class="numrow"><input class="num" placeholder="javob: masalan 0.25 yoki 4/9" autocomplete="off"><button class="btn sm chk">Tekshir</button><span class="fb"></span></div>`;
+    return `<div class="q" data-i="${i}"><div class="q-n">${i + 1}-savol${q.tag ? `<span class="tag">${q.tag}</span>` : ''}${st[i] ? '<span class="okm">✓ yechilgan</span>' : ''}</div><div class="q-t">${q.q}</div>${body}<div class="why"></div></div>`;
+  }).join('');
+  let answered = 0;
+  const score = () => {
+    const n = qs.length, c = qs.filter((q, i) => st[i]).length;
+    $('.qz-sc', el).innerHTML = `To'g'ri javoblar: <b>${c} / ${n}</b>`;
+    if (key) { store.set('q_' + key, st); refreshProgress(); }
+    if (onDone && answered === n) onDone(c, n);
+  };
+  $$('.q', el).forEach(qe => {
+    const i = +qe.dataset.i, q = qs[i], why = $('.why', qe);
+    const show = (ok, extra = '') => { why.innerHTML = (ok ? `<b class="g">To'g'ri! </b>` : `<b class="r">Noto'g'ri. </b>`) + extra + (q.w || ''); why.classList.add('show'); };
+    if (q.o) {
+      $$('.opt', qe).forEach(b => b.onclick = () => {
+        if (qe.dataset.done) return; qe.dataset.done = 1; answered++;
+        const j = +b.dataset.j, ok = j === 0;
+        $$('.opt', qe).forEach(x => { if (+x.dataset.j === 0) x.classList.add('ok'); x.disabled = true; });
+        if (!ok) b.classList.add('no');
+        if (ok) st[i] = 1; else if (!key) st[i] = 0;
+        show(ok); score();
+      });
+    } else {
+      const inp = $('.num', qe), fb = $('.fb', qe), go = () => {
+        if (qe.dataset.done) return;
+        const v = parseNum(inp.value); if (isNaN(v)) { fb.innerHTML = `<span class="r">Son kiriting (masalan −0.75 yoki −3/4)</span>`; return; }
+        const tol = q.t ?? Math.max(.006, Math.abs(q.a) * .01), ok = Math.abs(v - q.a) <= tol;
+        qe.dataset.miss = (+qe.dataset.miss || 0) + (ok ? 0 : 1);
+        if (ok) { st[i] = 1; inp.classList.add('okb'); fb.innerHTML = `<b class="g">✓</b>`; qe.dataset.done = 1; answered++; show(true); }
+        else if (+qe.dataset.miss >= 2) { qe.dataset.done = 1; answered++; if (!key) st[i] = 0; fb.innerHTML = `<b class="r">✗</b>`; show(false, `To'g'ri javob: <b class="m">${q.as || fmt(q.a, 4)}</b>. `); }
+        else fb.innerHTML = `<span class="r">✗ Yana bir urinib ko'ring</span>`;
+        score();
+      };
+      $('.chk', qe).onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+    }
+  });
+  const rs = $('.qz-reset', el); if (rs) rs.onclick = () => { st = {}; store.set('q_' + key, st); refreshProgress(); renderQuiz(el, qs, key, onDone); };
+  score();
+}
+
+/* ---------- Modules & router ---------- */
+const MODS = []; let CUR = null;
+const CH = { I: 'I. Hosila asoslari · 9-hafta', II: 'II. Differensiallash usullari · 10-hafta', III: 'III. Hosilaning tatbiqlari · 11-hafta', X: 'Takrorlash' };
+function M(m) { MODS.push(m); }
+function page(m, theory, lab) {
+  const i = MODS.indexOf(m), pv = MODS[i - 1], nx = MODS[i + 1];
+  return `<header class="mh"><div class="kick">${m.k}</div><h1>${m.t}</h1><div class="en">${m.en}</div></header>
+  <section class="card"><div class="sec-h"><i style="background:var(--orange)"></i>Tushuntirish</div>${theory}</section>
+  <section class="card"><div class="sec-h"><i style="background:var(--blue)"></i>Laboratoriya — suring, o'zgartiring, kuzating</div>${lab}</section>
+  ${BANK[m.id] ? `<section class="card"><div class="sec-h"><i style="background:var(--green)"></i>Tekshir o'zingni — ${BANK[m.id].length} ta savol</div><div id="quiz"></div></section>` : ''}
+  <div class="pager">${pv ? `<a href="#${pv.id}"><small>◂ Oldingi</small>${pv.t}</a>` : '<span></span>'}${nx ? `<a class="nx" href="#${nx.id}"><small>Keyingi ▸</small>${nx.t}</a>` : '<span></span>'}</div>`;
+}
+function modProg(id) { const b = BANK[id]; if (!b) return null; const st = store.get('q_' + id, {}); const c = b.filter((q, i) => st[i]).length; return [c, b.length]; }
+function buildNav() {
+  let h = `<a href="#home" data-id="home"><span>Bosh sahifa</span></a>`, g = '';
+  MODS.forEach(m => {
+    if (m.ch !== g) { g = m.ch; h += `<div class="grp">${CH[g]}</div>`; }
+    h += `<a href="#${m.id}" data-id="${m.id}"><span>${m.t}</span><span class="pc" id="pc_${m.id}"></span></a>`;
+  });
+  E('nav').innerHTML = h; refreshProgress();
+}
+function refreshProgress() {
+  let c = 0, n = 0;
+  MODS.forEach(m => { const p = modProg(m.id); const e = E('pc_' + m.id); if (!p || !e) return; c += p[0]; n += p[1]; e.textContent = p[0] ? `${p[0]}/${p[1]}` : ''; e.className = 'pc' + (p[0] === p[1] ? ' full' : ''); });
+  const pct = n ? Math.round(100 * c / n) : 0; set('totp', pct + '%'); const b = E('totb'); if (b) b.style.width = pct + '%';
+}
+function go(id) {
+  stopLoop(); window.onresize = null;
+  const m = MODS.find(x => x.id === id) || HOME; CUR = m;
+  E('main').innerHTML = m.html();
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.id === (m.id || 'home')));
+  if (m.init) m.init();
+  const qz = E('quiz'); if (qz && BANK[m.id]) renderQuiz(qz, BANK[m.id], m.id);
+  window.scrollTo(0, 0); E('side').classList.remove('open');
+  document.title = (m.t ? m.t + ' — ' : '') + 'Hosila laboratoriyasi';
+}
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (CUR && CUR.draw) CUR.draw(); }, 80); });
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+/* ===================== I BOB ===================== */
+/* ---- 0. Hosila nima ---- */
+const F1 = [
+  { n: 'y = x²', f: x => x * x, d: x => 2 * x, v: [-3, 3, -1.5, 7] },
+  { n: 'y = x³ − 3x', f: x => x ** 3 - 3 * x, d: x => 3 * x * x - 3, v: [-3, 3, -5, 5] },
+  { n: 'y = sin x', f: Math.sin, d: Math.cos, v: [-4, 4, -2, 2] },
+  { n: 'y = eˣ', f: Math.exp, d: Math.exp, v: [-3, 2.5, -1, 7] },
+];
+M({
+  id: 'hosila', ch: 'I', k: 'I bob · 9-hafta · Differentiation', t: 'Hosila nima?', en: 'What is a derivative?',
+  html() {
+    return page(this, `
+    <p><span class="term">Hosila</span> (<span class="e">derivative</span>) funksiya qanchalik tez o'zgarayotganini ko'rsatadi. y(x) ning hosilasi <span class="m">dy/dx</span> (<span class="e">"dee-y by dee-x"</span>) yoki <span class="m">y′</span> (<span class="e">"y prime"</span>) deb yoziladi.</p>
+    <div class="fbig">${fr('dy', 'dx')} = lim<sub>δx→0</sub> ${fr('y(x+δx) − y(x)', 'δx')}</div>
+    <div class="izoh"><b>Formula izohi — har bir belgi nimani bildiradi?</b>
+      <ul><li><span class="m">x</span> — biz turgan nuqta (grafikdagi <b>A</b>).</li>
+      <li><span class="m">δx</span> ("delta x") — x ga qo'shilgan kichik qadam: A dan B ga o'tamiz, x → x+δx.</li>
+      <li><span class="m">δy = y(x+δx) − y(x)</span> — shu qadamda y qanchaga o'zgargani (balandlik farqi).</li>
+      <li><span class="m">δy/δx</span> — "balandlik ÷ eni", ya'ni AB <span class="term">kesuvchining</span> (<span class="e">chord</span>) qiyaligi = o'rtacha o'zgarish tezligi.</li>
+      <li><span class="m">lim δx→0</span> — B nuqta A ga "sirpanib" keladi va kesuvchi <span class="term">urinmaga</span> (<span class="e">tangent</span>) aylanadi.</li></ul>
+      ↳ <b>Natija:</b> hosila = urinmaning qiyaligi = shu nuqtadagi oniy o'zgarish tezligi. Avtomobilda: δy/δx — o'rtacha tezlik, dy/dx — spidometr ko'rsatkichi.</div>
+    <div class="ex"><b>Kichik misol (ta'rifdan): y = x²</b>
+      <span class="m">${fr('(x+δx)² − x²', 'δx')} = ${fr('2x·δx + δx²', 'δx')} = 2x + δx → 2x</span> (δx → 0).<br>
+      Demak <span class="m">(x²)′ = 2x</span>. Jadvaldagi <span class="m">xⁿ → n·xⁿ⁻¹</span> qoidasi aynan shunday keltirib chiqariladi. Laboratoriyada buni o'z ko'zingiz bilan ko'ring: jadvalda δx kichraygan sari δy/δx qiymati 2x ga yaqinlashadi.</div>
+    <div class="enb"><b>English for the exam</b>
+      <table class="t"><tr><td class="e">derivative / differentiate</td><td>hosila / differensiallamoq</td></tr><tr><td class="e">rate of change</td><td>o'zgarish tezligi</td></tr><tr><td class="e">gradient (slope)</td><td>qiyalik</td></tr><tr><td class="e">tangent / chord</td><td>urinma / kesuvchi</td></tr><tr><td class="e">"Differentiate y w.r.t. x"</td><td>y ni x bo'yicha differensiallang (w.r.t. = <i>with respect to</i>)</td></tr></table></div>`,
+      `<p>B nuqtani A ga yaqinlashtiring (<b>δx</b> slayderini chapga suring) — <span style="color:var(--orange);font-weight:700">to'q sariq kesuvchi</span> <span style="color:var(--green);font-weight:700">yashil urinmaga</span> aylanib boradi.</p>
+      <div class="ctrls">${sel('f1', 'Funksiya', F1.map(f => f.n))}${sl('x0', 'A nuqta: x', -2, 2, .01, 1)}${sl('dx', 'Qadam δx', .01, 2, .01, 1.5)}</div>
+      <div class="btns"><button class="btn" id="an1">▶ δx → 0 (animatsiya)</button>${chk('tg', 'Urinmani ko\'rsat')}</div>
+      <canvas class="cv" id="c1"></canvas>
+      ${keyL([[C.blue, 'y(x)'], [C.orange, 'kesuvchi AB (qiyaligi δy/δx)'], [C.green, 'urinma (qiyaligi dy/dx)']])}
+      <div class="ro" id="r1"></div>
+      <h3>δx kichrayganda kesuvchi qiyaligi nimaga intiladi?</h3>
+      <div class="wrapx"><table class="t"><thead><tr><th>δx</th><th>δy/δx (kesuvchi qiyaligi)</th></tr></thead><tbody id="tb1"></tbody></table></div>`);
+  },
+  init() {
+    const p = new Plot(E('c1'));
+    const draw = () => {
+      const F = F1[V('f1')], x0 = V('x0'), dx = V('dx'), [a, b, c, d] = F.v;
+      p.view({ xmin: a, xmax: b, ymin: c, ymax: d }).begin();
+      p.fn(F.f, C.blue, 2.8);
+      const y0 = F.f(x0), x1 = x0 + dx, y1 = F.f(x1), dy = y1 - y0, m = dy / dx, t = F.d(x0);
+      p.tline(x0, y0, m, C.orange, 2.2);
+      if (E('tg').checked) p.tline(x0, y0, t, C.green, 2.4, [8, 6]);
+      p.seg(x0, y0, x1, y0, C.mut, 1.6, [4, 4]).seg(x1, y0, x1, y1, C.mut, 1.6, [4, 4]);
+      if (dx > .15) { p.text((x0 + x1) / 2, y0, 'δx', '#555', { dy: 17, align: 'center' }); p.text(x1, (y0 + y1) / 2, 'δy', '#555', { dx: 7, dy: 4 }); }
+      p.dot(x0, y0, C.ink, 6).text(x0, y0, 'A', C.ink, { dx: -18, dy: -8 });
+      p.dot(x1, y1, C.orange, 6).text(x1, y1, 'B', C.orange, { dx: 9, dy: -8 });
+      set('r1', ro([['δy = y(x+δx) − y(x)', fmt(dy, 4)], ['kesuvchi: δy/δx', fmt(m, 4)], ["urinma: y′(x)", fmt(t, 4)], ['farq |δy/δx − y′|', fmt(Math.abs(m - t), 4)]]));
+      set('tb1', [1, .5, .1, .01, .001, .0001].map(h => `<tr><td class="mono">${h}</td><td class="mono">${fmt((F.f(x0 + h) - y0) / h, 6)}</td></tr>`).join('') + `<tr class="lim"><td class="mono">→ 0</td><td class="mono">${fmt(t, 6)} = y′(${fmt(x0)})</td></tr>`);
+    };
+    bind(draw); this.draw = draw; draw();
+    E('an1').onclick = () => { const s = E('dx'), v0 = Math.max(+s.value, .3), t0 = performance.now(); loop(ts => { const k = Math.min(1, (ts - t0) / 2400); s.value = v0 * Math.pow(.01 / v0, k); updLabels(); draw(); return k < 1; }); };
+  }
+});
+BANK.hosila = [
+  { q: `y = x² da x = 3 va δx = 0.1 bo'lsa, kesuvchi qiyaligi δy/δx = ?`, a: 6.1, w: `(3.1² − 3²)/0.1 = (9.61 − 9)/0.1 = 6.1. Ta'rifdagi 2x + δx = 6 + 0.1. δx → 0 da u 6 ga intiladi — bu y′(3).` },
+  { q: `Hosila geometrik jihatdan nimani bildiradi?`, o: [`Urinmaning qiyaligini (gradient of the tangent)`, `Kesuvchining qiyaligini`, `Grafik ostidagi yuzani`, `Funksiyaning eng katta qiymatini`], w: `Kesuvchi qiyaligi δy/δx — o'rtacha tezlik; limitda u urinma qiyaligiga aylanadi.` },
+  { q: `"Differentiate y w.r.t. x" nimani anglatadi?`, o: [`y ni x bo'yicha differensiallang`, `y ni x ga ko'paytiring`, `x ni y orqali ifodalang`, `y ning x dagi qiymatini toping`], w: `w.r.t. = with respect to = "... bo'yicha".` },
+  { q: `Avtomobil misolida δy/δx va dy/dx nimaga mos keladi?`, o: [`O'rtacha tezlik va spidometr (oniy tezlik)`, `Oniy tezlik va o'rtacha tezlik`, `Yo'l va vaqt`, `Tezlanish va tezlik`], w: `δy/δx — bir oraliqdagi o'rtacha; dy/dx — aynan bir lahzadagi (oniy) tezlik.` },
+  { q: `Ta'rifdan y = x² uchun δy/δx = 2x + δx chiqdi. x = 5 da hosila nechaga teng?`, a: 10, w: `δx → 0 da 2x + δx → 2x = 10.` },
+];
+
+/* ---- 1. Mavjudlik ---- */
+const F2 = [
+  { n: 'y = |t|', f: Math.abs, sp: [0], v: [-3, 3, -1, 3] },
+  { n: 'y = tan t', f: Math.tan, sp: [-Math.PI / 2, Math.PI / 2], v: [-4, 4, -5, 5] },
+  { n: 'y = 1/t', f: t => 1 / t, sp: [0], v: [-3, 3, -5, 5] },
+  { n: 'y = 1/(t − 1)', f: t => 1 / (t - 1), sp: [1], v: [-2, 4, -5, 5] },
+  { n: 'y = |sin t|', f: t => Math.abs(Math.sin(t)), sp: [-Math.PI, 0, Math.PI], v: [-4, 4, -.6, 1.6] },
+  { n: "birlik pog'ona u(t)", f: t => t >= 0 ? 1 : 0, sp: [0], v: [-3, 3, -.6, 1.8] },
+  { n: 'rampa f(t) = 1.5t (t ≥ 0)', f: t => t >= 0 ? 1.5 * t : 0, sp: [0], v: [-3, 3, -1, 3.5] },
+  { n: 'y = eᵗ', f: Math.exp, sp: [0], v: [-3, 2, -1, 6] },
+];
+function existVerdict(f, a) {
+  const e = 1e-6, fa = f(a), fl = f(a - e), fr_ = f(a + e);
+  if (!isFinite(fa) || !isFinite(fl) || !isFinite(fr_) || Math.abs(fr_ - fl) > 1e-3) return { t: 'uz' };
+  const L = (fa - fl) / e, R = (fr_ - fa) / e;
+  if (Math.abs(L - R) > 1e-2 * Math.max(1, Math.abs(L))) return { t: 'bur', L, R };
+  return { t: 'ok', d: (L + R) / 2 };
+}
+M({
+  id: 'mavjudlik', ch: 'I', k: 'I bob · 10.6', t: 'Hosilaning mavjudligi', en: 'Existence of derivatives',
+  html() {
+    return page(this, `
+    <p>Hosila har doim ham mavjud bo'lavermaydi. Urinmani chizib bo'lmaydigan nuqtada dy/dx <span class="e">does not exist</span>. Ikki asosiy holat:</p>
+    <ol><li><span class="term">Uzilish</span> (<span class="e">discontinuity</span>) — grafik x = a da sakraydi yoki cheksizlikka ketadi.</li>
+    <li><span class="term">Burchak yoki o'tkir uch</span> (<span class="e">corner / cusp</span>) — grafik uzluksiz, lekin x = a da "sinadi": chapdan kelgan qiyalik ≠ o'ngdan kelgan qiyalik.</li></ol>
+    <div class="izoh"><b>Nega burchakda hosila yo'q?</b> Ta'rifdagi limit <b>bitta son</b> bo'lishi kerak. Burchakda δx &lt; 0 (chapdan) olsak bir qiymat, δx &gt; 0 (o'ngdan) olsak boshqa qiymat chiqadi. Limit ikkita bo'lolmaydi — u mavjud emas.</div>
+    <div class="trap"><b>(!) Imtihonda tuzoq</b> Uzluksizlik hosila mavjudligi uchun <b>YETARLI EMAS</b> (<span class="e">continuity is not sufficient</span>). Teskarisi to'g'ri: hosila bor bo'lsa, funksiya albatta uzluksiz.</div>
+    <div class="ex"><b>Misol 10.10 — State the values of t for which the derivative does not exist.</b>
+    (a) <span class="m">y = |t|</span>: t &lt; 0 da (−t)′ = −1, t &gt; 0 da (t)′ = +1. t = 0 da <span class="e">left-hand derivative</span> −1, <span class="e">right-hand</span> +1 → teng emas → hosila yo'q (burchak).<br>
+    (b) <span class="m">(tan t)′ = sec²t = 1/cos²t</span>; cos t = 0 bo'lgan t = ±π/2, ±3π/2, … nuqtalarda grafik uziladi → hosila yo'q.<br>
+    (c) <span class="m">y = 1/t = t⁻¹ ⇒ y′ = −1/t²</span> — t = 0 dan boshqa hamma joyda bor.</div>
+    <div class="trap"><b>(!) Slayddagi xato</b> Slaydda y′ = 1/t² yozilgan. To'g'risi <span class="m">y′ = −1/t²</span>: n = −1, n·tⁿ⁻¹ = −1·t⁻².</div>`,
+      `<p>Nuqtani tanlang. <span style="color:var(--red);font-weight:700">Qizil</span> — chapdan kesuvchi, <span style="color:var(--blue);font-weight:700">ko'k</span> — o'ngdan kesuvchi. <b>h</b> ni kichraytiring: ular bitta urinmaga qo'shilsa — hosila bor; ikki xil chiziq qolsa — yo'q.</p>
+      <div class="ctrls">${sel('f2', 'Funksiya', F2.map(f => f.n))}${sl('a2', 'Nuqta t = a', -3, 3, .01, 1)}${sl('h2', 'Qadam h', .01, 1.5, .01, .8)}</div>
+      <div class="btns" id="sp2"></div>
+      <canvas class="cv" id="c2"></canvas>
+      <div class="ro" id="r2"></div><div id="vd2"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c2')); let a = 1;
+    const spBtns = () => { const F = F2[V('f2')]; set('sp2', `<span style="font-size:13px;font-weight:700;align-self:center">Shubhali nuqtaga o'tish:</span>` + F.sp.map((s, i) => `<button class="btn sm o" data-s="${i}">t = ${piFmt(s)}</button>`).join('') + `<button class="btn sm o" data-s="x">t = 1.2 (oddiy nuqta)</button>`); $$('#sp2 button').forEach(b => b.onclick = () => { a = b.dataset.s === 'x' ? 1.2 : F.sp[+b.dataset.s]; E('a2').value = a; set('a2_v', piFmt(a)); draw(); }); };
+    const draw = () => {
+      const F = F2[V('f2')], h = V('h2'), [x0, x1, y0, y1] = F.v;
+      p.view({ xmin: x0, xmax: x1, ymin: y0, ymax: y1 }).begin();
+      p.fn(F.f, C.ink, 2.8);
+      const fa = F.f(a), fl = F.f(a - h), fr_ = F.f(a + h), L = (fa - fl) / h, R = (fr_ - fa) / h, vd = existVerdict(F.f, a);
+      if (isFinite(fa)) {
+        p.tline(a, fa, L, 'rgba(196,49,49,.35)', 1.5, [6, 5]).tline(a, fa, R, 'rgba(36,87,197,.35)', 1.5, [6, 5]);
+        p.seg(a - h, fl, a, fa, C.red, 3).seg(a, fa, a + h, fr_, C.blue, 3);
+        p.dot(a - h, fl, C.red, 5).dot(a + h, fr_, C.blue, 5).dot(a, fa, C.ink, 6.5);
+      } else p.vline(a, C.red, 2);
+      set('r2', ro([['a', piFmt(a)], ['y(a)', fmt(fa, 4)], ['chap qiyalik (a−h → a)', fmt(L, 4)], ["o'ng qiyalik (a → a+h)", fmt(R, 4)]]));
+      set('vd2', vd.t === 'ok' ? `<div class="verdict v-ok">✓ Hosila mavjud: y′(${piFmt(a)}) ≈ ${fmt(vd.d, 4)} — chap va o'ng qiyaliklar h → 0 da bir xil songa intiladi.</div>`
+        : vd.t === 'bur' ? `<div class="verdict v-bad">✗ Hosila mavjud emas — BURCHAK (corner). Chap hosila ${fmt(vd.L, 3)}, o'ng hosila ${fmt(vd.R, 3)}: limit ikkita bo'lolmaydi. Funksiya esa uzluksiz!</div>`
+          : `<div class="verdict v-bad">✗ Hosila mavjud emas — UZILISH (discontinuity). Grafik bu nuqtada sakraydi yoki aniqlanmagan.</div>`);
+    };
+    E('f2').addEventListener('input', spBtns);
+    E('a2').addEventListener('input', () => { a = V('a2'); });
+    bind(draw); spBtns(); this.draw = draw; draw();
+  }
+});
+BANK.mavjudlik = [
+  { q: `<span class="m">y = 1/(t − 1)</span> — hosila qayerda mavjud emas?`, o: [`t = 1 (uzilish)`, `t = 0`, `t = −1`, `Hamma joyda mavjud`], w: `Maxraj t − 1 = 0 bo'lganda funksiya aniqlanmagan, grafik uziladi.` },
+  { q: `<span class="m">y = |sin t|</span> — hosila qayerda mavjud emas?`, o: [`t = nπ (sin t = 0 bo'lgan joylarda — burchak)`, `t = π/2 + nπ`, `Faqat t = 0`, `Hamma joyda mavjud`], w: `sin t ning manfiy qismi yuqoriga ag'dariladi; sin t = 0 nuqtalarda chap qiyalik −1, o'ng qiyalik +1 (yoki aksincha). Laboratoriyada tekshiring!` },
+  { q: `<span class="m">y = eᵗ</span> — hosila qayerda mavjud emas?`, o: [`Hech qayerda — hamma joyda mavjud`, `t = 0`, `t &lt; 0 da`, `Hamma joyda mavjud emas`], w: `eᵗ silliq, uzilish ham, burchak ham yo'q.` },
+  { q: `Rampa <span class="m">f(t) = ct (t ≥ 0), 0 (t &lt; 0)</span> — t = 0 da nima bo'ladi?`, o: [`Uzluksiz, lekin burchak: chap qiyalik 0, o'ng qiyalik c — hosila yo'q`, `Uzilish bor`, `Hosila mavjud va c ga teng`, `Hosila mavjud va 0 ga teng`], w: `Bu "uzluksizlik yetarli emas" ning klassik misoli.` },
+  { q: `Qaysi tasdiq to'g'ri?`, o: [`Hosila bor bo'lsa, funksiya albatta uzluksiz`, `Funksiya uzluksiz bo'lsa, hosila albatta bor`, `Burchakda chap va o'ng hosilalar teng`, `Uzilish nuqtasida hosila bor`], w: `Differentiable ⇒ continuous. Teskarisi noto'g'ri (|t| misoli).` },
+  { q: `<span class="m">y = 1/t</span> uchun y′ = ?`, o: [`−1/t²`, `1/t²`, `ln t`, `−1/t`], w: `t⁻¹ → (−1)t⁻². Slayddagi "1/t²" — xato.` },
+  { q: `<span class="m">y = |t|</span> uchun t = 0 dagi chap hosila (<i>left-hand derivative</i>) = ?`, a: -1, w: `t &lt; 0 da y = −t, (−t)′ = −1.` },
+];
+
+/* ---- 2. Jadval ---- */
+function abS(a, b, v = 'x') { const A = a === 1 ? '' : a === -1 ? '−' : fmt(a); let s = a === 0 ? '0' : A + v; if (b > 0) s += ' + ' + fmt(b); else if (b < 0) s += ' − ' + fmt(-b); return s; }
+function coS(a) { return a === 1 ? '' : a === -1 ? '−' : fmt(a) + '·'; }
+const F3 = [
+  { n: 'sin(ax + b)', f: (x, a, b) => Math.sin(a * x + b), d: (x, a, b) => a * Math.cos(a * x + b), s: (a, b) => [`y = sin(${abS(a, b)})`, `y′ = ${coS(a)}cos(${abS(a, b)})`] },
+  { n: 'cos(ax + b)', f: (x, a, b) => Math.cos(a * x + b), d: (x, a, b) => -a * Math.sin(a * x + b), s: (a, b) => [`y = cos(${abS(a, b)})`, `y′ = ${coS(-a)}sin(${abS(a, b)})`] },
+  { n: 'tan(ax + b)', f: (x, a, b) => Math.tan(a * x + b), d: (x, a, b) => a / Math.cos(a * x + b) ** 2, s: (a, b) => [`y = tan(${abS(a, b)})`, `y′ = ${coS(a)}sec²(${abS(a, b)})`] },
+  { n: 'eᵃˣ', nb: 1, f: (x, a) => Math.exp(a * x), d: (x, a) => a * Math.exp(a * x), s: a => [`y = e^(${abS(a, 0)})`, `y′ = ${coS(a)}e^(${abS(a, 0)})`] },
+  { n: 'xⁿ  (n = a)', nb: 1, f: (x, a) => Math.pow(x, a), d: (x, a) => a * Math.pow(x, a - 1), s: a => [`y = x^${fmt(a)}`, `y′ = ${fmt(a)}·x^${fmt(a - 1)}`] },
+  { n: 'ln x', nb: 1, na: 1, f: x => Math.log(x), d: x => 1 / x, s: () => ['y = ln x', 'y′ = 1/x'] },
+  { n: 'sinh(ax + b)', f: (x, a, b) => Math.sinh(a * x + b), d: (x, a, b) => a * Math.cosh(a * x + b), s: (a, b) => [`y = sinh(${abS(a, b)})`, `y′ = ${coS(a)}cosh(${abS(a, b)})`] },
+  { n: 'cosh(ax + b)', f: (x, a, b) => Math.cosh(a * x + b), d: (x, a, b) => a * Math.sinh(a * x + b), s: (a, b) => [`y = cosh(${abS(a, b)})`, `y′ = ${coS(a)}sinh(${abS(a, b)})`] },
+  { n: 'tan⁻¹(ax + b)', f: (x, a, b) => Math.atan(a * x + b), d: (x, a, b) => a / (1 + (a * x + b) ** 2), s: (a, b) => [`y = tan⁻¹(${abS(a, b)})`, `y′ = ${fmt(a)} / (1 + (${abS(a, b)})²)`] },
+  { n: 'sin⁻¹(ax + b)', f: (x, a, b) => Math.asin(a * x + b), d: (x, a, b) => a / Math.sqrt(1 - (a * x + b) ** 2), s: (a, b) => [`y = sin⁻¹(${abS(a, b)})`, `y′ = ${fmt(a)} / √(1 − (${abS(a, b)})²)`] },
+];
+const T10 = [['const', '0'], ['xⁿ', 'n·xⁿ⁻¹'], ['eˣ', 'eˣ'], ['eᵃˣ', 'a·eᵃˣ'], ['ln x', '1/x'], ['sin(ax+b)', 'a·cos(ax+b)'], ['cos(ax+b)', '−a·sin(ax+b)'], ['tan(ax+b)', 'a·sec²(ax+b)'], ['cosec(ax+b)', '−a·cosec(ax+b)·cot(ax+b)'], ['sec(ax+b)', 'a·sec(ax+b)·tan(ax+b)'], ['cot(ax+b)', '−a·cosec²(ax+b)'], ['sin⁻¹(ax+b)', 'a / √(1−(ax+b)²)'], ['cos⁻¹(ax+b)', '−a / √(1−(ax+b)²)'], ['tan⁻¹(ax+b)', 'a / (1+(ax+b)²)'], ['sinh(ax+b)', 'a·cosh(ax+b)'], ['cosh(ax+b)', 'a·sinh(ax+b)'], ['tanh(ax+b)', 'a·sech²(ax+b)'], ['sinh⁻¹(ax+b)', 'a / √((ax+b)²+1)'], ['cosh⁻¹(ax+b)', 'a / √((ax+b)²−1)'], ['tanh⁻¹(ax+b)', 'a / (1−(ax+b)²)']];
+M({
+  id: 'jadval', ch: 'I', k: 'I bob · 10.7 · Table 10.1', t: 'Asosiy hosilalar jadvali', en: 'Common derivatives',
+  html() {
+    return page(this, `
+    <p>Bu jadvalni <b>yod bilish shart</b> — keyingi barcha mavzular shunga tayanadi.</p>
+    <div class="wrapx"><table class="t" id="tt"><thead><tr><th>y(x)</th><th>y′</th><th>y(x)</th><th>y′</th></tr></thead><tbody>
+    ${Array.from({ length: 10 }, (_, i) => { const L = T10[i], R = T10[i + 10]; return `<tr><td class="mono">${L[0]}</td><td class="mono ans">${L[1]}</td><td class="mono">${R[0]}</td><td class="mono ans">${R[1]}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <div class="btns"><button class="btn sm o tgl-hide" data-t="tt">O'ng ustunni yashir (o'zingni tekshir)</button></div>
+    <div class="izoh"><b>Jadvalni qanday o'qish kerak?</b><ul>
+    <li><span class="m">a</span> — x oldidagi son, <span class="m">b</span> — qo'shilgan son. sin(3x − 2) da a = 3, b = −2.</li>
+    <li>Qoida: oddiy hosilani yozing va uni <b>a ga ko'paytiring</b>. b hech qachon ko'paytuvchi bo'lib chiqmaydi — u faqat qavs ichida qoladi.</li>
+    <li>Nega a ga? x ni a marta "tezroq" o'zgartirsak, funksiya ham a marta tez o'zgaradi (zanjir qoidasining eng sodda holi).</li>
+    <li><span class="m">sin⁻¹</span> — bu 1/sin <b>emas</b>, teskari funksiya (<span class="e">inverse sine</span>, arcsin). sinh, cosh — giperbolik (<span class="e">hyperbolic</span>).</li>
+    <li>sec = 1/cos, cosec = 1/sin, cot = 1/tan. <b>"co-"</b> bilan boshlanuvchilar (cos, cosec, cot, cos⁻¹) hosilasida <b>minus</b> bor.</li></ul></div>
+    <div class="ex"><b>Misol: Use Table 10.1 to find y′</b>
+    (a) <span class="m">e⁻⁷ˣ → −7e⁻⁷ˣ</span> · (b) <span class="m">x⁵ → 5x⁴</span> · (c) <span class="m">tan(3x−2) → 3sec²(3x−2)</span> · (d) <span class="m">sin(ωx+φ) → ω·cos(ωx+φ)</span><br>
+    (e) <span class="m">1/√x = x^(−1/2) → −½·x^(−3/2)</span> · (f) <span class="m">1/x⁵ = x⁻⁵ → −5x⁻⁶</span> · (g) <span class="m">cosh⁻¹5x → 5/√(25x²−1)</span></div>
+    <div class="trap"><b>(!) Ildiz va kasrni avval darajaga o'tkazing</b> <span class="m">√x = x^½, ∛x = x^⅓, 1/xⁿ = x⁻ⁿ</span>. Manfiy darajadan 1 ni ayirganda son "kattalashadi": −½ − 1 = −3/2.</div>`,
+      `<p>Funksiya turini va a, b ni tanlang. <span style="color:var(--blue);font-weight:700">Ko'k</span> — y, <span style="color:var(--orange);font-weight:700">to'q sariq</span> — jadvaldagi y′. Har bir x da to'q sariq chiziq balandligi ko'k grafik urinmasining qiyaligiga teng — buni pastdagi "sonli tekshiruv" tasdiqlaydi.</p>
+      <div class="ctrls">${sel('f3', 'Funksiya turi', F3.map(f => f.n))}${sl('a3', 'a', -3, 3, .5, 2, 1)}${sl('b3', 'b', -3, 3, .5, 0, 1)}${sl('x3', 'Tekshirish nuqtasi x₀', -3, 3, .01, .5)}</div>
+      <div class="fbig" id="fs3"></div>
+      <canvas class="cv" id="c3"></canvas>
+      ${keyL([[C.blue, 'y'], [C.orange, "y′ (jadvaldan)"], [C.green, 'y ga x₀ dagi urinma']])}
+      <div class="ro" id="r3"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c3'));
+    const draw = () => {
+      const F = F3[V('f3')], a = V('a3'), b = V('b3'), x0 = V('x3'), f = x => F.f(x, a, b), d = x => F.d(x, a, b);
+      E('b3').disabled = !!F.nb; E('a3').disabled = !!F.na;
+      const s = F.s(a, b); set('fs3', `${s[0]} &nbsp;⇒&nbsp; <b style="color:var(--orange)">${s[1]}</b>`);
+      p.view({ xmin: -4, xmax: 4, ymin: -5, ymax: 5 }).begin();
+      p.fn(d, C.orange, 2.4).fn(f, C.blue, 2.8);
+      const y0 = f(x0), m = d(x0), num = nd(f, x0);
+      p.tline(x0, y0, m, C.green, 2, [7, 5]).dot(x0, y0, C.blue, 6).dot(x0, m, C.orange, 6);
+      p.seg(x0, y0, x0, m, '#999', 1, [3, 3]);
+      set('r3', ro([['x₀', fmt(x0)], ['y(x₀)', fmt(y0, 4)], ["y′(x₀) jadvaldan", fmt(m, 4)], ['urinma qiyaligi (sonli)', fmt(num, 4)], ['mos keladimi?', isFinite(m) ? (Math.abs(m - num) < 1e-3 * Math.max(1, Math.abs(m)) ? '✓ ha' : '✗') : '—']]));
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.jadval = [
+  { q: `<span class="m">y = e⁻⁷ˣ</span>, y′ = ?`, o: [`−7e⁻⁷ˣ`, `e⁻⁷ˣ`, `−7x·e⁻⁸ˣ`, `7e⁻⁷ˣ`], w: `eᵃˣ → a·eᵃˣ, a = −7.` },
+  { q: `<span class="m">y = tan(3x − 2)</span>, y′ = ?`, o: [`3sec²(3x − 2)`, `sec²(3x − 2)`, `−2sec²(3x − 2)`, `3tan(3x − 2)`], w: `a = 3; b = −2 qavs ichida qoladi.` },
+  { q: `<span class="m">y = cos(4 − t)</span>, y′ = ?`, o: [`sin(4 − t)`, `−sin(4 − t)`, `−cos(4 − t)`, `4sin(4 − t)`], w: `a = −1: −a·sin = −(−1)·sin(4 − t) = sin(4 − t). Minus × minus = plyus.` },
+  { q: `<span class="m">y = 1/√x</span>, y′ = ?`, o: [`−½x^(−3/2)`, `−½x^(−1/2)`, `½x^(−3/2)`, `1/(2√x)`], w: `1/√x = x^(−½); n·xⁿ⁻¹ = −½·x^(−3/2).` },
+  { q: `<span class="m">y = 1/e⁵ᵗ</span>, y′ = ?`, o: [`−5e⁻⁵ᵗ`, `5e⁵ᵗ`, `−1/(5e⁵ᵗ)`, `e⁻⁵ᵗ`], w: `1/e⁵ᵗ = e⁻⁵ᵗ, a = −5.` },
+  { q: `<span class="m">y = cosh⁻¹(5x)</span>, y′ = ?`, o: [`5/√(25x² − 1)`, `5/√(25x² + 1)`, `1/√(25x² − 1)`, `5sinh 5x`], w: `a = 5, b = 0: a/√((ax+b)² − 1).` },
+  { q: `<span class="m">y = tan⁻¹(−2t − 1)</span>, y′ = ?`, o: [`−2/(1 + (−2t − 1)²)`, `2/(1 + (2t + 1)²)`, `−2/(1 − (−2t − 1)²)`, `−2sec²(−2t − 1)`], w: `a = −2: a/(1 + (ax+b)²).` },
+  { q: `<span class="m">sin⁻¹x</span> nimani bildiradi?`, o: [`Teskari sinus (arcsin)`, `1/sin x`, `sin x ning −1-darajasi`, `cosec x`], w: `1/sin x = cosec x. sin⁻¹ — teskari funksiya.` },
+  { q: `<span class="m">y = sec(2t − π)</span>, y′ = ?`, o: [`2sec(2t − π)tan(2t − π)`, `sec(2t − π)tan(2t − π)`, `−2sec(2t − π)tan(2t − π)`, `2sec²(2t − π)`], w: `sec → a·sec·tan, a = 2.` },
+  { q: `<span class="m">y = t⁹</span> bo'lsa, t = 1 da y′ = ?`, a: 9, w: `y′ = 9t⁸, t = 1 da 9.` },
+];
+
+/* ---- 3. Chiziqli operator ---- */
+M({
+  id: 'chiziqli', ch: 'I', k: 'I bob · 10.8', t: 'Chiziqli operator va chiziqli model', en: 'Differentiation as a linear operator',
+  html() {
+    return page(this, `
+    <div class="fbig">${fr('d', 'dx')}(f + g) = ${fr('df', 'dx')} + ${fr('dg', 'dx')} &nbsp;&nbsp;&nbsp; ${fr('d', 'dx')}(k·f) = k·${fr('df', 'dx')}</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li><span class="m">d/dx</span> — "x bo'yicha hosila ol" degan amal (<span class="e">operator</span>). Uni funksiya ustida ishlaydigan "mashina" deb tasavvur qiling.</li>
+    <li>1-qoida (<span class="e">sum rule</span>): har bir hadni alohida differensiallab, natijalarni qo'shamiz.</li>
+    <li>2-qoida (<span class="e">constant multiple</span>): k — o'zgarmas son (3, −7, π, ln 2…). U oldinga chiqariladi va oxirida ko'paytiriladi.</li>
+    <li>Yolg'iz turgan o'zgarmasning hosilasi <b>0</b> — o'zgarmas o'zgarmaydi.</li></ul></div>
+    <div class="ex"><b>Misollar</b>
+    <span class="m">(3x² + 9x + 7)′ = 3·2x + 9·1 + 0 = 6x + 9</span><br>
+    <span class="m">(3e²ˣ)′ = 3·2e²ˣ = 6e²ˣ</span> · <span class="m">(3 sin 4x)′ = 12cos 4x</span><br>
+    <span class="m">(sin 2x − cos 5x)′ = 2cos 2x − (−5sin 5x) = 2cos 2x + 5sin 5x</span><br>
+    <span class="m">(ln 2x)′</span>: ln 2x = ln 2 + ln x ⇒ 0 + 1/x = <b>1/x</b></div>
+    <div class="trap"><b>(!) Tuzoq</b> <span class="m">(ln 2x)′ = 2/x</span> emas, <span class="m">1/x</span>. ln 2 ≈ 0.693 — oddiy son, uning hosilasi 0.</div>
+    <h2>Tatbiq 10.3 — Idishga suyuqlik quyilishi (fluid flow into a tank)</h2>
+    <div class="fbig">${fr('dV', 'dt')} = q, &nbsp; V = A·h &nbsp;⇒&nbsp; A·${fr('dh', 'dt')} = q &nbsp;⇒&nbsp; ${fr('dh', 'dt')} = ${fr('q', 'A')}</div>
+    <div class="izoh"><b>Formula izohi</b> V — hajm, dV/dt — hajm sekundiga qanchaga oshyapti; kirgan suv yo'qolmaydi (<span class="e">conservation of mass</span>), shuning uchun bu kirish tezligi q ga teng. A — idish tubining yuzasi (o'zgarmas) → chiziqlilik bo'yicha oldinga chiqadi. q katta — sath tez, A katta (keng idish) — sekin ko'tariladi.</div>
+    <h2>Tatbiq 10.6 — Chiziqli model (linear model)</h2>
+    <p>Tizim: nasos → idish → klapan. Nasos chiziqli: <span class="m">qᵢ = kₚ·vᵢₙ</span> (kₚ = 0.03). Klapan chiziqli emas: <span class="m">p = 20000·q₀²</span>. ρ = 998 kg/m³, g = 9.81 m/s².</p>
+    <div class="ex"><b>(a) Muvozanat (equilibrium), h = 0.25 m</b> ① p = ρgh ≈ 2448 N/m² ② q₀ = √(2448/20000) ≈ 0.350 m³/s ③ qᵢ = q₀ ⇒ vᵢₙ = 0.350/0.03 ≈ 11.7 V</div>
+    <div class="fbig">δy ≈ ${fr('dy', 'dx')}·δx</div>
+    <div class="izoh"><b>Asosiy g'oya: linearisation</b> Egri chiziqni ishchi nuqta (<span class="e">operating point</span>) yaqinida urinma to'g'ri chiziq bilan almashtiramiz: "y ning o'zgarishi ≈ qiyalik × x ning o'zgarishi".</div>
+    <div class="ex"><b>(b) Kuchlanish 0.4 V ga oshirildi</b> ① dp/dq₀ = 40000·0.350 = 14000 ② δqᵢ = 0.03·0.4 = 0.012 ③ δq₀ = δqᵢ = 0.012 ④ δp = 14000·0.012 = 168 N/m² ⑤ δh = 168/(998·9.81) ≈ 0.0172 m ⇒ <b>h ≈ 0.267 m, q₀ ≈ 0.362 m³/s</b></div>
+    <div class="tip"><b>↳ Muhim</b> Ishchi nuqtadan uzoqlashgan sari urinma egri chiziqdan ajraladi va xatolik oshadi. Model faqat <b>kichik o'zgarishlar</b> uchun to'g'ri — buni 2-laboratoriyada ko'rasiz.</div>`,
+      `<h3>1. Idish: dh/dt = q/A</h3>
+      <div class="ctrls">${sl('q4', 'Kirish oqimi q (m³/s)', .1, 1, .05, .5)}${sl('A4', 'Tub yuzasi A (m²)', .5, 4, .1, 2)}</div>
+      <div class="btns"><button class="btn" id="go4">▶ Quyishni boshlash</button><button class="btn o" id="rs4">↺ Bo'shatish</button></div>
+      <div class="two"><canvas class="cv" id="c4a" style="height:300px"></canvas><canvas class="cv" id="c4b" style="height:300px"></canvas></div>
+      <div class="ro" id="r4a"></div>
+      <p class="cap">Quyish davomida q yoki A ni o'zgartiring — h(t) grafigining qiyaligi (= dh/dt) darhol o'zgaradi.</p>
+      <h3 style="margin-top:26px">2. Klapanni chiziqlashtirish: p = 20000·q²</h3>
+      <div class="ctrls">${sl('h4', 'Ishchi sath h₀ (m)', .1, .5, .01, .25)}${sl('dv4', 'Kuchlanish o\'zgarishi δvᵢₙ (V)', -4, 4, .1, .4)}</div>
+      <canvas class="cv" id="c4c"></canvas>
+      ${keyL([[C.blue, 'p = 20000q² (haqiqiy)'], [C.green, 'urinma (chiziqli model)'], [C.red, 'xatolik']])}
+      <div class="ro" id="r4c"></div>`);
+  },
+  init() {
+    const pa = new Plot(E('c4a')), pb = new Plot(E('c4b')), pc = new Plot(E('c4c'));
+    let h = 0, t = 0, hist = [[0, 0]], run = false, last = 0;
+    const drawTank = () => {
+      const q = V('q4'), A = V('A4'), Hm = 3;
+      pa.view({ xmin: 0, xmax: 10, ymin: -.4, ymax: 4 }).begin(false);
+      const w = 2 + A * 1.3, x0 = 5 - w / 2, x1 = 5 + w / 2, c = pa.ctx;
+      pa.rect(x0, 0, x1, h, 'rgba(36,87,197,.55)');
+      if (run && h < Hm) pa.rect(4.4 - q * .3, h, 4.4 + q * .3, 3.7, 'rgba(36,87,197,.45)');
+      pa.rect(3.6, 3.6, 4.7, 3.9, '#8a909c');
+      c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(pa.X(x0), pa.Y(Hm)); c.lineTo(pa.X(x0), pa.Y(0)); c.lineTo(pa.X(x1), pa.Y(0)); c.lineTo(pa.X(x1), pa.Y(Hm)); c.stroke();
+      pa.seg(x1 + .3, 0, x1 + .3, h, C.red, 2).text(x1 + .45, h / 2, 'h = ' + fmt(h, 2) + ' m', C.red);
+      pa.text(5, -.22, 'A = ' + fmt(A, 1) + ' m²', C.ink, { align: 'center' });
+      pa.text(4.6, 3.75, 'q', C.blue, { dx: 12 });
+      const tm = Math.max(20, t * 1.1);
+      pb.view({ xmin: -tm * .06, xmax: tm, ymin: -.25, ymax: 3.3 }).begin();
+      pb.path(hist, C.red, 2.8).dot(t, h, C.red, 5).text(t, h, 'h(t)', C.red, { dx: 8 }).text(tm * .02, 3.1, 't (s) →', C.mut, { font: '600 11px Manrope' });
+      set('r4a', ro([['dh/dt = q/A', fmt(q / A, 4) + ' m/s'], ['vaqt t', fmt(t, 1) + ' s'], ['sath h', fmt(h, 3) + ' m'], ['hajm V = A·h', fmt(A * h, 3) + ' m³']]));
+    };
+    const tick = ts => { const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts; if (run) { const r = V('q4') / V('A4'); h = Math.min(3, h + r * dt); t += dt; hist.push([t, h]); if (h >= 3) run = false; } drawTank(); };
+    E('go4').onclick = () => { run = !run; E('go4').textContent = run ? '⏸ To\'xtatish' : '▶ Davom ettirish'; last = 0; };
+    E('rs4').onclick = () => { h = 0; t = 0; hist = [[0, 0]]; run = false; E('go4').textContent = '▶ Quyishni boshlash'; };
+    loop(ts => { tick(ts); });
+    const drawLin = () => {
+      const rho = 998, g = 9.81, h0 = V('h4'), dv = V('dv4'), p0 = rho * g * h0, q0 = Math.sqrt(p0 / 20000), k = 40000 * q0, dq = .03 * dv, q1 = q0 + dq, p1 = 20000 * q1 * q1, dpl = k * dq;
+      pc.view({ xmin: -.02, xmax: .62, ymin: -600, ymax: 7600 }).begin();
+      pc.fn(q => q >= 0 ? 20000 * q * q : NaN, C.blue, 2.8).tline(q0, p0, k, C.green, 2.2, [8, 6]);
+      pc.dot(q0, p0, C.ink, 6).text(q0, p0, 'ishchi nuqta', C.ink, { dx: -95, dy: -10 });
+      pc.seg(q1, p0 + dpl, q1, p1, C.red, 4).dot(q1, p1, C.blue, 5.5).dot(q1, p0 + dpl, C.green, 5.5);
+      pc.text(.0, 7200, 'p (N/m²)', C.mut, { font: '600 11px Manrope' }).text(.55, 300, 'q₀ (m³/s)', C.mut, { font: '600 11px Manrope' });
+      set('r4c', ro([['q₀ (muvozanat)', fmt(q0, 4)], ['vᵢₙ (muvozanat)', fmt(q0 / .03, 2) + ' V'], ['qiyalik dp/dq = 40000q₀', fmt(k, 0)], ['δq = 0.03·δv', fmt(dq, 4)], ['δp (model)', fmt(dpl, 1)], ['δp (haqiqiy)', fmt(p1 - p0, 1)], ['δh (model)', fmt(dpl / (rho * g), 4) + ' m'], ['δh (haqiqiy)', fmt((p1 - p0) / (rho * g), 4) + ' m'], ['xatolik', dpl ? fmt(Math.abs((p1 - p0 - dpl) / (p1 - p0)) * 100, 1) + ' %' : '0 %']]));
+    };
+    bind(drawLin); this.draw = () => { drawTank(); drawLin(); }; drawLin();
+  }
+});
+BANK.chiziqli = [
+  { q: `<span class="m">y = 4x³ − 2x + 5</span>, y′ = ?`, o: [`12x² − 2`, `12x² − 2 + 5`, `4x² − 2`, `12x³ − 2`], w: `4·3x² − 2·1 + 0.` },
+  { q: `<span class="m">y = 2e⁻³ˣ + 5cos 2x</span>, y′ = ?`, o: [`−6e⁻³ˣ − 10sin 2x`, `−6e⁻³ˣ + 10sin 2x`, `2e⁻³ˣ − 5sin 2x`, `−6e⁻³ˣ − 5sin 2x`], w: `2·(−3)e⁻³ˣ + 5·(−2sin 2x).` },
+  { q: `<span class="m">(ln 2x)′</span> = ?`, o: [`1/x`, `2/x`, `1/(2x)`, `ln 2`], w: `ln 2x = ln 2 + ln x; ln 2 — o'zgarmas, hosilasi 0.` },
+  { q: `<span class="m">y = ln 5x − 3√x</span>, y′ = ?`, o: [`1/x − 3/(2√x)`, `5/x − 3/(2√x)`, `1/x − 3√x/2`, `1/(5x) − 3/(2√x)`], w: `ln 5x = ln 5 + ln x; (√x)′ = 1/(2√x).` },
+  { q: `Idishda A = 2 m², q = 0.5 m³/s. dh/dt = ? (m/s)`, a: .25, w: `dh/dt = q/A = 0.5/2.` },
+  { q: `Klapan <span class="m">p = 20000q²</span>, q₀ = 0.35 da dp/dq = ?`, a: 14000, t: 1, w: `dp/dq = 40000·q = 40000·0.35.` },
+  { q: `Chiziqli model <span class="m">δy ≈ y′·δx</span> qachon yaxshi ishlaydi?`, o: [`Ishchi nuqta yaqinida, kichik o'zgarishlarda`, `Har qanday katta o'zgarishda`, `Faqat q = 0 da`, `Hech qachon`], w: `Laboratoriyada δv ni katta qilsangiz, xatolik foizi oshib ketadi.` },
+];
+
+/* ===================== II BOB ===================== */
+const RULES = `<div class="wrapx"><table class="t"><thead><tr><th>Qoida</th><th>Qachon?</th><th>Funksiya</th><th>Hosila</th></tr></thead><tbody>
+<tr><td><b>Product rule</b></td><td>ikki funksiya ko'paytmasi</td><td class="mono">y = u·v</td><td class="mono">y′ = u′v + uv′</td></tr>
+<tr><td><b>Quotient rule</b></td><td>ikki funksiya nisbati</td><td class="mono">y = u/v</td><td class="mono">y′ = (vu′ − uv′)/v²</td></tr>
+<tr><td><b>Chain rule</b></td><td>funksiya ichida funksiya</td><td class="mono">y = f(g(x))</td><td class="mono">dy/dx = (dy/dz)·(dz/dx)</td></tr></tbody></table></div>
+<div class="tip"><b>↳ Qaysi qoidani tanlash kerak?</b> So'rang: "Bu ifodada <b>eng oxirgi bajariladigan amal</b> nima?" Ko'paytirish → product, bo'lish → quotient, funksiyani qo'llash (sin, ln, ( )ⁿ, e^( ), √ …) → chain rule.</div>`;
+
+/* ---- Product ---- */
+M({
+  id: 'kopaytma', ch: 'II', k: 'II bob · 10-hafta · 11.2.1', t: "Ko'paytma qoidasi", en: 'The product rule',
+  html() {
+    return page(this, `${RULES}
+    <div class="fbig">y = u(x)·v(x) &nbsp;⇒&nbsp; ${fr('dy', 'dx')} = ${fr('du', 'dx')}·v + u·${fr('dv', 'dx')} = u′v + uv′</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li>u — birinchi ko'paytuvchi, v — ikkinchi; u′, v′ — ularning alohida hosilalari (jadvaldan).</li>
+    <li>1-hadda faqat u o'zgaradi (v o'z holicha), 2-hadda faqat v o'zgaradi (u o'z holicha).</li>
+    <li><b>Nega?</b> Eni u, bo'yi v bo'lgan to'g'ri to'rtburchak yuzasi u·v. Eni δu ga, bo'yi δv ga oshsa, ikki tasma qo'shiladi: <span style="color:var(--orange);font-weight:700">v·δu</span> va <span style="color:var(--green);font-weight:700">u·δv</span>. Burchakdagi <span style="color:var(--red);font-weight:700">δu·δv</span> juda kichik — tashlab yuboramiz: δ(uv) ≈ v·δu + u·δv. Laboratoriyada ko'ring!</li></ul></div>
+    <p><b>Algoritm (To use this rule):</b> ① u va v ni tanlang (<span class="e">choose</span>) ② u′ va v′ ni hisoblang ③ formulaga qo'ying (<span class="e">apply</span>).</p>
+    <div class="ex"><b>Misol: Find y′</b>
+    (a) <span class="m">y = x sin x</span>: u = x, v = sin x | u′ = 1, v′ = cos x ⇒ <span class="m">y′ = sin x + x cos x</span><br>
+    (b) <span class="m">y = t²eᵗ</span>: u = t², v = eᵗ | u′ = 2t, v′ = eᵗ ⇒ <span class="m">y′ = 2teᵗ + t²eᵗ = teᵗ(2 + t)</span></div>
+    <div class="tip"><b>↳ Amaliy maslahat</b> Qog'ozda u, v, u′, v′ ni 2×2 jadval qilib yozing va "kesishtirib" ko'paytiring: u′ bilan v, u bilan v′.</div>
+    <div class="trap"><b>(!) Eng ko'p uchraydigan xato</b> <span class="m">(u·v)′ ≠ u′·v′</span>. Tekshiring: (x·x)′ = (x²)′ = 2x, lekin 1·1 = 1.</div>
+    <h2>Tatbiq — so'nuvchi sinusoidal signal (damped signal)</h2>
+    <p><span class="m">f(t) = e^(−0.1t)·cos t</span> — so'nuvchi eksponenta × sinusoida. Mashina notekislikdan o'tgandan keyingi kuzov tebranishi: amortizatorlar amplitudani kamaytiradi. ±e^(−0.1t) — signalning <span class="term">o'rovchisi</span> (<span class="e">envelope</span>).</p>
+    <div class="ex"><b>Hosilasi</b> u = e^(−0.1t) → u′ = −0.1e^(−0.1t); v = cos t → v′ = −sin t<br><span class="m">f′(t) = −0.1e^(−0.1t)cos t − e^(−0.1t)sin t = −e^(−0.1t)(0.1cos t + sin t)</span> — kuzovning vertikal tezligi.</div>`,
+      `<h3>1. Yuza modeli: δ(uv) ≈ v·δu + u·δv</h3>
+      <div class="ctrls">${sl('u5', 'u (eni)', 1, 5, .1, 3, 1)}${sl('v5', 'v (bo\'yi)', 1, 4, .1, 2, 1)}${sl('du5', 'δu', 0, 1.5, .05, .6)}${sl('dv5', 'δv', 0, 1.5, .05, .5)}</div>
+      <canvas class="cv" id="c5a" style="height:330px"></canvas>
+      <div class="ro" id="r5a"></div>
+      <p class="cap">δu va δv ni kichraytiring: qizil burchak (δu·δv) qolgan ikki tasmaga nisbatan juda tez yo'qoladi — shuning uchun hosilada faqat u′v + uv′ qoladi.</p>
+      <h3 style="margin-top:26px">2. So'nuvchi signal va uning hosilasi</h3>
+      <div class="ctrls">${sl('t5', 'Vaqt t', 0, 30, .05, 3)}${chk('fd5', "f′(t) ni ko'rsat")}</div>
+      <canvas class="cv" id="c5b" style="height:320px"></canvas>
+      ${keyL([[C.blue, 'f(t) = e^(−0.1t)cos t'], [C.mut, '±e^(−0.1t) (envelope)'], [C.orange, "f′(t)"], [C.green, 'urinma']])}
+      <div class="ro" id="r5b"></div>`);
+  },
+  init() {
+    const pa = new Plot(E('c5a')), pb = new Plot(E('c5b'));
+    const draw = () => {
+      const u = V('u5'), v = V('v5'), du = V('du5'), dv = V('dv5');
+      pa.equal(-.3, 6.8, -.3, 5.8, .02); pa.begin();
+      pa.rect(0, 0, u, v, 'rgba(36,87,197,.25)', C.blue);
+      pa.rect(u, 0, u + du, v, 'rgba(217,113,28,.45)', C.orange);
+      pa.rect(0, v, u, v + dv, 'rgba(31,138,76,.4)', C.green);
+      pa.rect(u, v, u + du, v + dv, 'rgba(196,49,49,.6)', C.red);
+      pa.text(u / 2, v / 2, 'u·v', C.blue, { align: 'center', font: '700 16px Manrope' });
+      if (du > .2) pa.text(u + du / 2, v / 2, 'v·δu', '#a2520f', { align: 'center' });
+      if (dv > .2) pa.text(u / 2, v + dv / 2, 'u·δv', '#17683a', { align: 'center', dy: 5 });
+      pa.text(u / 2, 0, 'u = ' + fmt(u, 1), C.ink, { align: 'center', dy: 16 }).text(0, v / 2, 'v = ' + fmt(v, 1), C.ink, { align: 'right', dx: -6 });
+      const ex = (u + du) * (v + dv) - u * v, ap = v * du + u * dv;
+      set('r5a', ro([['haqiqiy δ(uv)', fmt(ex, 4)], ['v·δu (to\'q sariq)', fmt(v * du, 4)], ['u·δv (yashil)', fmt(u * dv, 4)], ['δu·δv (qizil)', fmt(du * dv, 4)], ['v·δu + u·δv', fmt(ap, 4)], ['qizilning ulushi', ex ? fmt(du * dv / ex * 100, 1) + ' %' : '—']]));
+      const t0 = V('t5'), f = t => Math.exp(-.1 * t) * Math.cos(t), fd = t => -Math.exp(-.1 * t) * (.1 * Math.cos(t) + Math.sin(t));
+      pb.view({ xmin: -1, xmax: 30, ymin: -1.25, ymax: 1.25 }).begin();
+      pb.fn(t => t >= 0 ? Math.exp(-.1 * t) : NaN, C.mut, 1.5, [6, 5]).fn(t => t >= 0 ? -Math.exp(-.1 * t) : NaN, C.mut, 1.5, [6, 5]);
+      if (E('fd5').checked) pb.fn(t => t >= 0 ? fd(t) : NaN, C.orange, 2);
+      pb.fn(t => t >= 0 ? f(t) : NaN, C.blue, 2.8).tline(t0, f(t0), fd(t0), C.green, 2, [7, 5]).dot(t0, f(t0), C.blue, 6);
+      if (E('fd5').checked) pb.dot(t0, fd(t0), C.orange, 5);
+      set('r5b', ro([['t', fmt(t0, 2)], ['f(t)', fmt(f(t0), 4)], ["f′(t) (formuladan)", fmt(fd(t0), 4)], ['urinma qiyaligi (sonli)', fmt(nd(f, t0), 4)]]));
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.kopaytma = [
+  { q: `<span class="m">y = x sin x</span>, y′ = ?`, o: [`sin x + x cos x`, `cos x`, `x cos x`, `sin x − x cos x`], w: `u′v + uv′ = 1·sin x + x·cos x.` },
+  { q: `<span class="m">y = t²eᵗ</span>, y′ = ?`, o: [`teᵗ(2 + t)`, `2teᵗ`, `t²eᵗ`, `2t + eᵗ`], w: `2t·eᵗ + t²·eᵗ, teᵗ ni qavsdan chiqaramiz.` },
+  { q: `<span class="m">(u·v)′ = u′·v′</span> — to'g'rimi?`, o: [`Yo'q: (x·x)′ = 2x, lekin 1·1 = 1`, `Ha, doim`, `Faqat polinomlar uchun`, `Faqat u = v bo'lsa`], w: `Eng ko'p uchraydigan xato.` },
+  { q: `<span class="m">y = sin x cos x</span>, y′ = ?`, o: [`cos²x − sin²x`, `−sin x cos x`, `cos²x + sin²x`, `−sin²x`], w: `cos x·cos x + sin x·(−sin x). (Bu cos 2x ga teng.)` },
+  { q: `<span class="m">y = (t³ + 1)e²ᵗ</span>, y′ = ?`, o: [`e²ᵗ(2t³ + 3t² + 2)`, `3t²·2e²ᵗ`, `e²ᵗ(3t² + 2)`, `e²ᵗ(2t³ + 3t²)`], w: `3t²e²ᵗ + (t³+1)·2e²ᵗ = e²ᵗ(2t³ + 3t² + 2).` },
+  { q: `<span class="m">y = √x·eˣ</span>, y′ = ?`, o: [`eˣ(√x + 1/(2√x))`, `eˣ/(2√x)`, `√x·eˣ`, `eˣ(√x − 1/(2√x))`], w: `(√x)′ = 1/(2√x): eˣ/(2√x) + √x·eˣ.` },
+  { q: `<span class="m">y = ln t · tan t</span>, y′ = ?`, o: [`(1/t)tan t + ln t·sec²t`, `(1/t)·sec²t`, `tan t/t − ln t·sec²t`, `ln t·sec²t`], w: `u = ln t, v = tan t.` },
+  { q: `<span class="m">f(t) = e^(−0.1t)cos t</span> uchun f′(0) = ?`, a: -.1, w: `f′ = −e^(−0.1t)(0.1cos t + sin t); t = 0: −1·(0.1 + 0) = −0.1.` },
+];
+
+/* ---- Quotient + rule game ---- */
+const GAME = [
+  ['x·sin x', 2, 'Oxirgi amal — ko\'paytirish: u = x, v = sin x.'],
+  ['sin x / x', 3, 'Oxirgi amal — bo\'lish.'],
+  ['(x² + 1)⁶', 4, 'Oxirgi amal — ( )⁶ darajaga ko\'tarish: ichki z = x² + 1.'],
+  ['e⁻⁷ˣ', 1, 'Jadvaldagi eᵃˣ ko\'rinishi, a = −7 (bu zanjirning eng sodda holi, jadval yetarli).'],
+  ['ln(3x² + 5x + 7)', 4, 'ln ni qo\'llash oxirgi amal ⇒ zanjir: f′/f.'],
+  ['t² / (2t + 1)', 3, 'Kasr: surat t², maxraj 2t + 1.'],
+  ['t²·eᵗ', 2, 'Ikki funksiya ko\'paytmasi.'],
+  ['√(1 + t²)', 4, '√ — oxirgi amal; ichki z = 1 + t².'],
+  ['3 sin 4x', 1, 'O\'zgarmas × jadval funksiyasi: 3·4cos 4x (chiziqlilik + jadval).'],
+  ['e^(sin x)', 4, 'Ichki z = sin x, tashqi e^z.'],
+  ['e²ᵗ / (t² + 1)', 3, 'Bo\'lish oxirgi amal.'],
+  ['e^(−0.1t)·cos t', 2, 'So\'nuvchi signal — ko\'paytma.'],
+  ['sin³x', 4, 'sin³x = (sin x)³: tashqi z³, ichki z = sin x.'],
+  ['ln 2x', 1, 'ln 2x = ln 2 + ln x ⇒ jadval: 1/x.'],
+  ['tan(3x − 2)', 1, 'Jadval: tan(ax+b), a = 3.'],
+  ['sin(x³)', 4, 'Ichki z = x³ — bu ax+b emas, shuning uchun zanjir.'],
+  ['ln t · tan t', 2, 'Ko\'paytma.'],
+  ['(x² + 1)/(x − 3)', 3, 'Bo\'linma.'],
+];
+M({
+  id: 'bolinma', ch: 'II', k: 'II bob · 11.2.2', t: "Bo'linma qoidasi va qoida tanlash", en: 'The quotient rule',
+  html() {
+    return page(this, `
+    <div class="fbig">y = ${fr('u', 'v')} &nbsp;⇒&nbsp; y′ = ${fr('v·u′ − u·v′', 'v²')}</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li>u — surat (<span class="e">numerator</span>, yuqori), v — maxraj (<span class="e">denominator</span>, pastki).</li>
+    <li>Suratda <b>ayirish</b> bor, shuning uchun tartib muhim: avval <b>v·u′</b> (pastki × yuqorining hosilasi), keyin <b>− u·v′</b>.</li>
+    <li>Maxraj — pastkining kvadrati v². Uni ochib o'tirmang: (2t+1)² ko'rinishida qoldiring.</li>
+    <li>Ko'paytma qoidasidan farqi: "+" o'rniga "−" va pastda v².</li>
+    <li>Yodlash usuli: <span class="e">"low d-high minus high d-low, over low squared"</span>.</li></ul></div>
+    <div class="ex"><b>Misol (a): y = sin x / x</b> u = sin x, v = x | u′ = cos x, v′ = 1 ⇒ <span class="m">y′ = (x cos x − sin x)/x²</span></div>
+    ${stepper('Misol (b): y = t²/(2t + 1) — qadamma-qadam', [
+      `u = t², v = 2t + 1`, `u′ = 2t, v′ = 2`,
+      `y′ = ${fr('(2t+1)·2t − t²·2', '(2t+1)²')}`,
+      `surat: 4t² + 2t − 2t² = 2t² + 2t = 2t(t + 1)`,
+      `<b>y′ = ${fr('2t(t+1)', '(2t+1)²')}</b>`])}
+    ${stepper('Misol (c): y = e²ᵗ/(t² + 1)', [
+      `u = e²ᵗ, v = t² + 1 | u′ = 2e²ᵗ, v′ = 2t`,
+      `y′ = ${fr('(t²+1)·2e²ᵗ − e²ᵗ·2t', '(t²+1)²')}`,
+      `2e²ᵗ ni qavsdan chiqaramiz: <b>y′ = ${fr('2e²ᵗ(t² − t + 1)', '(t²+1)²')}</b>`])}
+    <div class="trap"><b>(!) Tuzoq</b> Tartibni almashtirsangiz (uv′ − vu′), javob ishorasi teskari chiqadi.</div>`,
+      `<h3>1. O'yin: "Qaysi qoida?"</h3>
+      <p>Ifodaga qarab, eng oxirgi bajariladigan amalni aniqlang va qoidani tanlang.</p>
+      <div class="game"><div class="expr" id="gx"></div>
+      <div class="btns"><button class="btn o" data-g="1">Jadval (+ chiziqlilik)</button><button class="btn o" data-g="2">Product rule</button><button class="btn o" data-g="3">Quotient rule</button><button class="btn o" data-g="4">Chain rule</button></div>
+      <div class="fb" id="gfb"></div><div class="btns" style="justify-content:center"><button class="btn" id="gnx">Keyingi ifoda ▸</button></div>
+      <div class="ro" id="gsc" style="max-width:420px;margin:12px auto 0"></div></div>
+      <h3 style="margin-top:26px">2. Natijani ko'z bilan tekshirish: y = sin x / x</h3>
+      <div class="ctrls">${sl('x6', 'Nuqta x₀', -12, 12, .05, 2)}</div>
+      <canvas class="cv" id="c6"></canvas>
+      ${keyL([[C.blue, 'y = sin x / x'], [C.orange, "y′ = (x cos x − sin x)/x²"], [C.green, 'urinma']])}
+      <div class="ro" id="r6"></div>`);
+  },
+  init() {
+    let ord = shuffle(GAME.map((g, i) => i)), gi = 0, ok = 0, tot = 0, done = false;
+    const names = { 1: 'Jadval', 2: 'Product rule', 3: 'Quotient rule', 4: 'Chain rule' };
+    const show = () => { const g = GAME[ord[gi % ord.length]]; set('gx', 'y = ' + g[0]); set('gfb', ''); done = false; $$('.game [data-g]').forEach(b => { b.disabled = false; b.style.background = ''; b.style.color = ''; }); set('gsc', ro([["to'g'ri", ok], ['jami', tot], ['aniqlik', tot ? Math.round(100 * ok / tot) + '%' : '—']])); };
+    $$('.game [data-g]').forEach(b => b.onclick = () => {
+      if (done) return; done = true; const g = GAME[ord[gi % ord.length]], c = +b.dataset.g === g[1]; tot++; if (c) ok++;
+      $$('.game [data-g]').forEach(x => { x.disabled = true; if (+x.dataset.g === g[1]) { x.style.background = C.green; x.style.color = '#fff'; } });
+      if (!c) { b.style.background = C.red; b.style.color = '#fff'; }
+      set('gfb', (c ? `<b class="g">To'g'ri!</b> ` : `<b class="r">Javob: ${names[g[1]]}.</b> `) + g[2]);
+      set('gsc', ro([["to'g'ri", ok], ['jami', tot], ['aniqlik', Math.round(100 * ok / tot) + '%']]));
+    });
+    E('gnx').onclick = () => { gi++; show(); }; show();
+    const p = new Plot(E('c6')), f = x => Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x, d = x => Math.abs(x) < 1e-6 ? 0 : (x * Math.cos(x) - Math.sin(x)) / (x * x);
+    const draw = () => {
+      const x0 = V('x6'); p.view({ xmin: -13, xmax: 13, ymin: -.6, ymax: 1.25 }).begin();
+      p.fn(d, C.orange, 2.2).fn(f, C.blue, 2.8).tline(x0, f(x0), d(x0), C.green, 2, [7, 5]).dot(x0, f(x0), C.blue, 6).dot(x0, d(x0), C.orange, 5);
+      set('r6', ro([['x₀', fmt(x0, 2)], ['y(x₀)', fmt(f(x0), 4)], ["y′ (quotient rule)", fmt(d(x0), 4)], ['urinma qiyaligi (sonli)', fmt(nd(f, x0), 4)]]));
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.bolinma = [
+  { q: `<span class="m">y = sin x / x</span>, y′ = ?`, o: [`(x cos x − sin x)/x²`, `cos x`, `(sin x − x cos x)/x²`, `(x cos x + sin x)/x²`], w: `v·u′ − u·v′ = x·cos x − sin x·1.` },
+  { q: `<span class="m">y = t²/(2t + 1)</span>, y′ = ?`, o: [`2t(t + 1)/(2t + 1)²`, `2t/2`, `(2t² + 2t)/(2t + 1)`, `−2t(t + 1)/(2t + 1)²`], w: `(2t+1)·2t − t²·2 = 2t² + 2t.` },
+  { q: `<span class="m">y = (x² + 1)/(x − 3)</span>, y′ = ?`, o: [`(x² − 6x − 1)/(x − 3)²`, `(x² + 6x + 1)/(x − 3)²`, `2x`, `(3x² − 6x − 1)/(x − 3)²`], w: `(x − 3)·2x − (x² + 1)·1 = 2x² − 6x − x² − 1 = x² − 6x − 1.` },
+  { q: `Bo'linma qoidasida suratning to'g'ri tartibi?`, o: [`v·u′ − u·v′`, `u·v′ − v·u′`, `u′·v′`, `v′·u + u′·v`], w: `"low d-high minus high d-low".` },
+  { q: `<span class="m">y = e²ᵗ/(t² + 1)</span>, y′ = ?`, o: [`2e²ᵗ(t² − t + 1)/(t² + 1)²`, `2e²ᵗ/(2t)`, `2e²ᵗ(t² + t + 1)/(t² + 1)²`, `e²ᵗ(t² − 2t + 1)/(t² + 1)`], w: `(t²+1)·2e²ᵗ − e²ᵗ·2t = 2e²ᵗ(t² + 1 − t).` },
+  { q: `<span class="m">y = t²/(2t + 1)</span> uchun t = 1 da y′ = ?`, a: 4 / 9, as: '4/9 ≈ 0.444', w: `2·1·2/3² = 4/9.` },
+];
+
+/* ---- Chain ---- */
+M({
+  id: 'zanjir', ch: 'II', k: 'II bob · 11.2.3', t: 'Zanjir qoidasi', en: 'The chain rule',
+  html() {
+    return page(this, `
+    <div class="fbig">y = y(z), z = z(x) &nbsp;⇒&nbsp; ${fr('dy', 'dx')} = ${fr('dy', 'dz')} × ${fr('dz', 'dx')}</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li>Funksiya ichida boshqa funksiya bo'lsa (<span class="e">composite function</span>), ichki qismni yangi harf z bilan belgilaymiz (<span class="e">substitution, "let z = …"</span>).</li>
+    <li><span class="m">dy/dz</span> — <span class="outer">tashqi</span> funksiyaning z bo'yicha hosilasi (z ni oddiy o'zgaruvchi deb qaraymiz).</li>
+    <li><span class="m">dz/dx</span> — <span class="inner">ichki</span> funksiyaning x bo'yicha hosilasi.</li>
+    <li>Ko'paytiramiz va oxirida z o'rniga yana x dagi ifodasini qo'yamiz.</li>
+    <li><b>Mantiq (tishli g'ildiraklar):</b> z x dan 2 marta tez aylansa, y z dan 3 marta tez aylansa, y x dan 2·3 = 6 marta tez aylanadi. <b>Tezliklar ko'paytiriladi</b> — laboratoriyada ko'ring.</li></ul></div>
+    ${stepper('Misol 1: y = z⁶, z = x² + 1. Find dy/dx', [
+      `y = (<span class="inner">x² + 1</span>)⁶ — ichki qism <span class="inner">z = x² + 1</span>, tashqi <span class="outer">y = z⁶</span>`,
+      `tashqi: dy/dz = 6z⁵ &nbsp;|&nbsp; ichki: dz/dx = 2x`,
+      `dy/dx = 6z⁵ · 2x = 12x·z⁵`, `z ni qaytarib qo'yamiz: <b>dy/dx = 12x(x² + 1)⁵</b>`,
+      `Qavsni 6-darajaga ochib o'tirsak, juda uzun ish bo'lardi — zanjir qoidasi vaqtni tejaydi.`])}
+    ${stepper('Misol 2: y = ln(3x² + 5x + 7)', [
+      `<span class="inner">z = 3x² + 5x + 7</span> → y = ln z`, `dy/dz = 1/z, dz/dx = 6x + 5`, `<b>y′ = ${fr('6x + 5', '3x² + 5x + 7')}</b>`])}
+    <div class="fbig">y = ln f(x) &nbsp;⇒&nbsp; y′ = ${fr("f′(x)", 'f(x)')} &nbsp; <span style="font-size:14px">"ichkining hosilasi ÷ ichkining o'zi"</span></div>
+    <div class="ex"><b>Misol 3 (shu qoida bilan)</b>
+    <span class="m">ln(x⁵ + 8) → 5x⁴/(x⁵ + 8)</span> · <span class="m">ln(1 − t) → −1/(1 − t) = 1/(t − 1)</span><br>
+    <span class="m">8 ln(2 − 3t) → 8·(−3)/(2 − 3t) = 24/(3t − 2)</span> · <span class="m">ln(1 + cos x) → −sin x/(1 + cos x)</span></div>
+    <div class="ex"><b>Misol 4 (z ni o'zimiz tanlaymiz)</b>
+    (a) <span class="m">y = 3e^(<span class="inner">sin x</span>)</span>: dy/dz = 3eᶻ, dz/dx = cos x ⇒ <span class="m">y′ = 3e^(sin x)·cos x</span><br>
+    (b) <span class="m">y = (<span class="inner">3t² + 2t − 9</span>)¹⁰</span>: y′ = 10z⁹·(6t + 2) = <span class="m">20(3t + 1)(3t² + 2t − 9)⁹</span><br>
+    (c) <span class="m">y = √(<span class="inner">1 + t²</span>) = z^½</span>: dy/dz = 1/(2√z), dz/dt = 2t ⇒ <span class="m">y′ = t/√(1 + t²)</span></div>
+    <div class="tip"><b>↳ z ni qanday tanlash kerak?</b> Qavs ichidagi, daraja ko'rsatkichidagi yoki ildiz ostidagi ifoda — shu z bo'ladi.</div>
+    <div class="trap"><b>(!) Farqiga e'tibor</b> <span class="m">sin(x³)</span> da z = x³ ⇒ 3x²cos(x³); <span class="m">sin³x = (sin x)³</span> da z = sin x ⇒ 3sin²x·cos x.</div>`,
+      `<p>Uchta tishli g'ildirak: <b>x</b> → <b>z</b> → <b>y</b>. Har bir juftlikdagi tezlik nisbatini o'zgartiring va y ning x ga nisbatan tezligini kuzating.</p>
+      <div class="ctrls">${sl('k1', 'dz/dx (z x dan necha marta tez)', .5, 3, .1, 2, 1)}${sl('k2', 'dy/dz (y z dan necha marta tez)', .5, 3, .1, 1.5, 1)}${sl('sp7', 'Aylanish tezligi', 0, 2, .1, .6, 1)}</div>
+      <canvas class="cv" id="c7" style="height:320px"></canvas>
+      <div class="ro" id="r7"></div>
+      <p class="cap">Kichik g'ildirak tezroq aylanadi: radiuslar nisbati tezliklar nisbatiga teskari. Har bir qo'shni juftlik qarama-qarshi tomonga aylanadi.</p>`);
+  },
+  init() {
+    const p = new Plot(E('c7')); let th = 0, last = 0;
+    const gear = (cx, cy, r, ang, col, lab) => {
+      const c = p.ctx, n = Math.max(8, Math.round(r / 7)), N = n * 4;
+      c.beginPath();
+      for (let i = 0; i <= N; i++) { const a = ang + i * 2 * Math.PI / N, rr = (i % 4 < 2) ? r : r * .84; const X = cx + rr * Math.cos(a), Y = cy + rr * Math.sin(a); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+      c.closePath(); c.fillStyle = col + '33'; c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + r * .78 * Math.cos(ang), cy + r * .78 * Math.sin(ang)); c.lineWidth = 4; c.strokeStyle = col; c.stroke();
+      c.beginPath(); c.arc(cx, cy, 6, 0, 7); c.fillStyle = col; c.fill();
+      c.font = '800 18px Manrope'; c.fillStyle = col; c.textAlign = 'center'; c.fillText(lab, cx, cy + r + 24);
+    };
+    const draw = () => {
+      p.begin(false); const k1 = V('k1'), k2 = V('k2'), W = p.W, H = p.H;
+      let rx = 1, rz = 1 / k1, ry = rz / k2; const s = Math.min((W - 60) / (2 * (rx + rz + ry)), (H - 70) / (2 * Math.max(rx, rz, ry)));
+      rx *= s; rz *= s; ry *= s; const cy = (H - 30) / 2 + 4, x0 = (W - 2 * (rx + rz + ry)) / 2 + rx;
+      gear(x0, cy, rx, th, C.blue, 'x'); gear(x0 + rx + rz, cy, rz, -k1 * th + Math.PI / Math.max(8, Math.round(rz / 7)), C.orange, 'z'); gear(x0 + rx + 2 * rz + ry, cy, ry, k1 * k2 * th, C.green, 'y');
+      const n = th / (2 * Math.PI);
+      set('r7', ro([['x aylanishlari', fmt(n, 2)], ['z aylanishlari', fmt(n * k1, 2)], ['y aylanishlari', fmt(n * k1 * k2, 2)], ['dy/dx = (dy/dz)·(dz/dx)', fmt(k2, 1) + ' × ' + fmt(k1, 1) + ' = ' + fmt(k1 * k2, 2)]]));
+    };
+    bind(draw); this.draw = draw;
+    loop(ts => { const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts; th += V('sp7') * dt; draw(); });
+  }
+});
+BANK.zanjir = [
+  { q: `<span class="m">y = sin(x³)</span>, y′ = ?`, o: [`3x²cos(x³)`, `cos(x³)`, `3x²cos x`, `3sin²x cos x`], w: `z = x³: cos z · 3x².` },
+  { q: `<span class="m">y = sin³x</span>, y′ = ?`, o: [`3sin²x·cos x`, `3x²cos(x³)`, `cos³x`, `3sin²x`], w: `y = z³, z = sin x: 3z²·cos x.` },
+  { q: `<span class="m">y = e^(x²)</span>, y′ = ?`, o: [`2x·e^(x²)`, `e^(x²)`, `x²e^(x² − 1)`, `2e^(x²)`], w: `z = x²: eᶻ·2x.` },
+  { q: `<span class="m">y = ln(x² + 4)</span>, y′ = ?`, o: [`2x/(x² + 4)`, `1/(x² + 4)`, `2x·ln(x² + 4)`, `1/(2x)`], w: `f′/f qoidasi.` },
+  { q: `<span class="m">y = (3t² + 2t − 9)¹⁰</span>, y′ = ?`, o: [`20(3t + 1)(3t² + 2t − 9)⁹`, `10(3t² + 2t − 9)⁹`, `10(6t + 2)`, `20(3t² + 2t − 9)⁹`], w: `10z⁹·(6t + 2), 6t + 2 = 2(3t + 1).` },
+  { q: `<span class="m">y = √(1 + t²)</span>, y′ = ?`, o: [`t/√(1 + t²)`, `1/(2√(1 + t²))`, `2t√(1 + t²)`, `t·√(1 + t²)`], w: `1/(2√z)·2t.` },
+  { q: `<span class="m">y = 8 ln(2 − 3t)</span>, y′ = ?`, o: [`24/(3t − 2)`, `8/(2 − 3t)`, `−24/(3t − 2)`, `−8/(3t)`], w: `8·(−3)/(2 − 3t) = −24/(2 − 3t) = 24/(3t − 2).` },
+  { q: `<span class="m">y = 3e^(sin x)</span>, y′ = ?`, o: [`3e^(sin x)·cos x`, `3e^(cos x)`, `3e^(sin x)`, `3cos x·e^x`], w: `z = sin x.` },
+  { q: `Tishli g'ildirak: z x dan 2 marta, y z dan 3 marta tez aylansa, dy/dx = ?`, a: 6, w: `Tezliklar ko'paytiriladi: 2·3.` },
+];
+
+/* ---- Parametric ---- */
+const F8 = [
+  { n: 'x = 2t, y = (1 + t)²', x: t => 2 * t, y: t => (1 + t) ** 2, dx: () => 2, dy: t => 2 * (1 + t), r: [-3, 1.5], s: 'dy/dx = 2(1+t)/2 = 1 + t' },
+  { n: 'x = t² + 1, y = eᵗ + t', x: t => t * t + 1, y: t => Math.exp(t) + t, dx: t => 2 * t, dy: t => Math.exp(t) + 1, r: [-2, 1.5], s: 'dy/dx = (eᵗ + 1)/(2t)' },
+  { n: 'x = sin t + cos t, y = t² − t + 1', x: t => Math.sin(t) + Math.cos(t), y: t => t * t - t + 1, dx: t => Math.cos(t) - Math.sin(t), dy: t => 2 * t - 1, r: [-2, 2.6], s: 'dy/dx = (2t − 1)/(cos t − sin t)' },
+  { n: 'x = t², y = 1 + t³', x: t => t * t, y: t => 1 + t ** 3, dx: t => 2 * t, dy: t => 3 * t * t, r: [-1.5, 1.5], s: 'dy/dx = 3t²/(2t) = 3t/2' },
+  { n: 'aylana: x = cos t, y = sin t', x: Math.cos, y: Math.sin, dx: t => -Math.sin(t), dy: Math.cos, r: [0, 2 * Math.PI], s: 'dy/dx = cos t/(−sin t) = −cot t' },
+  { n: 'sikloida: x = t − sin t, y = 1 − cos t', x: t => t - Math.sin(t), y: t => 1 - Math.cos(t), dx: t => 1 - Math.cos(t), dy: Math.sin, r: [0, 4 * Math.PI], s: 'dy/dx = sin t/(1 − cos t)' },
+];
+M({
+  id: 'parametrik', ch: 'II', k: 'II bob · 11.3.1', t: 'Parametrik differensiallash', en: 'Parametric differentiation',
+  html() {
+    return page(this, `
+    <p>Ba'zan x ham, y ham uchinchi o'zgaruvchi t ga bog'liq: <span class="m">x = x(t), y = y(t)</span>. t — <span class="term">parametr</span> (<span class="e">parameter</span>). t vaqt bo'lsa, (x, y) — jismning har lahzadagi o'rni.</p>
+    <p>Ba'zan t ni yo'qotish (<span class="e">eliminate t</span>) oson: y = (1+t)², x = 2t ⇒ t = x/2 ⇒ y = (1 + x/2)². Lekin y = sin t + t, x = t² + eᵗ da t ni x orqali ifodalab bo'lmaydi. Shunda:</p>
+    <div class="fbig">${fr('dy', 'dx')} = ${fr('dy', 'dt')} × ${fr('dt', 'dx')} = ${fr('dy/dt', 'dx/dt')}</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li><span class="m">dy/dt</span> — y vaqt bo'yicha qanchalik tez o'zgaradi (tezlikning vertikal qismi); <span class="m">dx/dt</span> — gorizontal qismi.</li>
+    <li>Ularning nisbati — "x 1 birlik o'zgarganda y qancha o'zgaradi", ya'ni dy/dx. Bu zanjir qoidasi: dt/dx = 1/(dx/dt).</li>
+    <li>Javob odatda t orqali chiqadi — bu normal. Muayyan nuqta so'ralsa, t ning qiymatini qo'yasiz.</li>
+    <li>dx/dt = 0 bo'lsa (va dy/dt ≠ 0), urinma vertikal — dy/dx mavjud emas.</li></ul></div>
+    <p><b>Algoritm:</b> ① dy/dt ② dx/dt ③ birinchisini ikkinchisiga bo'ling.</p>
+    <div class="ex"><b>Misol 1: y = (1+t)², x = 2t</b> 1-usul: y = 1 + x + x²/4 ⇒ y′ = 1 + x/2. 2-usul: dy/dt = 2(1+t), dx/dt = 2 ⇒ dy/dx = 1 + t = 1 + x/2 ✓</div>
+    <div class="ex"><b>Misol 2: y = eᵗ + t, x = t² + 1</b> ⇒ <span class="m">dy/dx = (eᵗ + 1)/(2t)</span></div>
+    <div class="ex"><b>Misol 3: x = sin t + cos t, y = t² − t + 1. Find dy/dx at t = 0</b> dy/dx = (2t − 1)/(cos t − sin t); t = 0: (0 − 1)/(1 − 0) = <b>−1</b></div>`,
+      `<p>Nuqta egri chiziq bo'ylab harakatlanadi. <span style="color:var(--red);font-weight:700">Qizil strelka</span> — dx/dt, <span style="color:var(--blue);font-weight:700">ko'k</span> — dy/dt, <span style="color:var(--green);font-weight:700">yashil</span> — ularning yig'indisi (tezlik vektori). U har doim urinma bo'ylab yo'naladi: qiyaligi = (dy/dt)/(dx/dt).</p>
+      <div class="ctrls">${sel('f8', 'Egri chiziq', F8.map(f => f.n), 2)}${sl('t8', 'Parametr t', 0, 1, .001, .5, 3)}</div>
+      <div class="btns"><button class="btn" id="pl8">▶ Harakat</button></div>
+      <canvas class="cv" id="c8" style="height:400px"></canvas>
+      <div class="fbig" id="fs8" style="font-size:16px"></div>
+      <div class="ro" id="r8"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c8')); let play = false;
+    const tval = () => { const F = F8[V('f8')]; return F.r[0] + (F.r[1] - F.r[0]) * V('t8'); };
+    const draw = () => {
+      const F = F8[V('f8')], t = tval(), pts = [];
+      let xa = 1e9, xb = -1e9, ya = 1e9, yb = -1e9, vm = 0;
+      for (let i = 0; i <= 600; i++) { const s = F.r[0] + (F.r[1] - F.r[0]) * i / 600, x = F.x(s), y = F.y(s); pts.push([x, y]); xa = Math.min(xa, x); xb = Math.max(xb, x); ya = Math.min(ya, y); yb = Math.max(yb, y); vm = Math.max(vm, Math.hypot(F.dx(s), F.dy(s))); }
+      p.equal(xa, xb, ya, yb, .08); p.begin(); p.path(pts, C.ink, 2.6);
+      const x = F.x(t), y = F.y(t), dx = F.dx(t), dy = F.dy(t), m = dy / dx, k = .22 * Math.max(xb - xa, yb - ya) / vm;
+      p.tline(x, y, Math.abs(dx) < 1e-9 ? Infinity : m, C.green, 1.8, [7, 5]);
+      p.arrow(x, y, x + dx * k, y, C.red, 3).arrow(x + dx * k, y, x + dx * k, y + dy * k, C.blue, 3).arrow(x, y, x + dx * k, y + dy * k, C.green, 3.2);
+      p.dot(x, y, C.ink, 6.5).text(x, y, 't = ' + fmt(t, 2), C.ink, { dx: -60, dy: -10 });
+      set('fs8', F.s);
+      set('r8', ro([['t', fmt(t, 3)], ['(x, y)', '(' + fmt(x, 2) + ', ' + fmt(y, 2) + ')'], ['dx/dt', fmt(dx, 4)], ['dy/dt', fmt(dy, 4)], ['dy/dx = (dy/dt)/(dx/dt)', Math.abs(dx) < 1e-9 ? 'mavjud emas (vertikal)' : fmt(m, 4)]]));
+    };
+    E('pl8').onclick = () => { play = !play; E('pl8').textContent = play ? '⏸ To\'xtatish' : '▶ Harakat'; };
+    let last = 0;
+    loop(ts => { const dt = last ? (ts - last) / 1000 : 0; last = ts; if (play) { let v = V('t8') + dt * .08; if (v > 1) v -= 1; E('t8').value = v; updLabels(); draw(); } });
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.parametrik = [
+  { q: `<span class="m">x = t², y = 1 + t³</span>, dy/dx = ?`, o: [`3t/2`, `3t²`, `2t/(3t²)`, `t`], w: `3t²/(2t) = 3t/2.` },
+  { q: `<span class="m">x = sin t, y = eᵗ</span>, dy/dx = ?`, o: [`eᵗ/cos t`, `eᵗ·cos t`, `cos t/eᵗ`, `eᵗ/sin t`], w: `(dy/dt)/(dx/dt) = eᵗ/cos t.` },
+  { q: `<span class="m">x = cos 2t, y = 3t</span>, dy/dx = ?`, o: [`−3/(2sin 2t)`, `3/(2sin 2t)`, `−2sin 2t/3`, `3/cos 2t`], w: `dx/dt = −2sin 2t.` },
+  { q: `<span class="m">x = eᵗ − e⁻ᵗ, y = eᵗ + e⁻ᵗ</span>, dy/dx = ?`, o: [`(eᵗ − e⁻ᵗ)/(eᵗ + e⁻ᵗ)`, `(eᵗ + e⁻ᵗ)/(eᵗ − e⁻ᵗ)`, `1`, `eᵗ`], w: `dy/dt = eᵗ − e⁻ᵗ, dx/dt = eᵗ + e⁻ᵗ.` },
+  { q: `<span class="m">x = (1+t)³, y = 1 + t³</span>, dy/dx = ?`, o: [`(t/(1+t))²`, `t²/(1+t)`, `3t²`, `(1+t)²/t²`], w: `3t²/(3(1+t)²).` },
+  { q: `<span class="m">x = sin t + cos t, y = t² − t + 1</span>. t = 0 da dy/dx = ?`, a: -1, w: `(2·0 − 1)/(cos 0 − sin 0) = −1.` },
+  { q: `<span class="m">x = 2t, y = (1+t)²</span>. t = 1 da dy/dx = ?`, a: 2, w: `dy/dx = 1 + t.` },
+  { q: `<span class="m">x = 3/t, y = e²ᵗ</span>, dy/dx = ?`, o: [`−2t²e²ᵗ/3`, `2t²e²ᵗ/3`, `−3/(2t²e²ᵗ)`, `−6e²ᵗ/t²`], w: `dx/dt = −3/t²: 2e²ᵗ ÷ (−3/t²).` },
+];
+
+/* ---- Implicit ---- */
+const F9 = [
+  { n: 'x² + y² = 4 (aylana)', F: (x, y) => x * x + y * y - 4, Fx: (x, y) => 2 * x, Fy: (x, y) => 2 * y, yp: (x, y) => -x / y, s: "y′ = −x/y", p0: [1.2, 1.6], v: [-2.6, 2.6, -2.6, 2.6] },
+  { n: '1 + xy = x² + y²', F: (x, y) => x * x + y * y - x * y - 1, Fx: (x, y) => 2 * x - y, Fy: (x, y) => 2 * y - x, yp: (x, y) => (2 * x - y) / (x - 2 * y), y2: (x, y) => 6 / (x - 2 * y) ** 3, s: "y′ = (2x − y)/(x − 2y), &nbsp; y″ = 6/(x − 2y)³", p0: [1, 1], v: [-1.8, 1.8, -1.8, 1.8] },
+  { n: 'x³ + y = 1 + y³', F: (x, y) => x ** 3 + y - 1 - y ** 3, Fx: (x, y) => 3 * x * x, Fy: (x, y) => 1 - 3 * y * y, yp: (x, y) => 3 * x * x / (3 * y * y - 1), s: "y′ = 3x²/(3y² − 1)", p0: [1, 1], v: [-2.5, 2.5, -2.5, 2.5] },
+  { n: 'ln y = y − x²', F: (x, y) => y > 0 ? Math.log(y) - y + x * x : NaN, Fx: (x, y) => 2 * x, Fy: (x, y) => 1 / y - 1, yp: (x, y) => 2 * x * y / (y - 1), s: "y′ = 2xy/(y − 1)", p0: [1.143, 2], v: [-2.5, 2.5, -.3, 4] },
+  { n: 'y³ + x³ = 5sin x + 10cos y', F: (x, y) => y ** 3 + x ** 3 - 5 * Math.sin(x) - 10 * Math.cos(y), Fx: (x, y) => 3 * x * x - 5 * Math.cos(x), Fy: (x, y) => 3 * y * y + 10 * Math.sin(y), yp: (x, y) => (5 * Math.cos(x) - 3 * x * x) / (3 * y * y + 10 * Math.sin(y)), s: "y′ = (5cos x − 3x²)/(3y² + 10sin y)", p0: [0, 1.3], v: [-3.5, 3.5, -3, 3] },
+];
+function proj(F, x, y) { for (let i = 0; i < 40; i++) { const f = F.F(x, y), gx = F.Fx(x, y), gy = F.Fy(x, y), n = gx * gx + gy * gy; if (!isFinite(f) || n < 1e-14) break; x -= f * gx / n; y -= f * gy / n; if (Math.abs(f) < 1e-12) break; } return [x, y]; }
+M({
+  id: 'oshkormas', ch: 'II', k: 'II bob · 11.3.2', t: 'Oshkormas differensiallash', en: 'Implicit differentiation',
+  html() {
+    return page(this, `
+    <p><span class="m">y³ + x³ = 5sin x + 10cos y</span> tenglamada y ni y = f(x) ko'rinishida ifodalab bo'lmaydi: y x orqali <span class="term">oshkormas</span> berilgan (<span class="e">implicitly</span>). y = x² + 1 esa oshkor (<span class="e">explicit</span>).</p>
+    <div class="fbig">${fr('d', 'dx')}(f(y)) = ${fr('df', 'dy')} × ${fr('dy', 'dx')}</div>
+    <div class="izoh"><b>Eng muhim g'oya</b><ul>
+    <li>y ham x ning funksiyasi, faqat formulasini bilmaymiz. Shuning uchun y li ifoda (y³, eʸ, ln y …) — murakkab funksiya: tashqi f, ichki y(x).</li>
+    <li>Zanjir qoidasi: tashqi qismni y bo'yicha differensiallaymiz va <b>oxiriga y′ ni ko'paytiramiz</b>.</li>
+    <li>x li hadlarga hech narsa qo'shilmaydi.</li></ul></div>
+    <div class="wrapx"><table class="t" id="it"><thead><tr><th>ifoda</th><th>x bo'yicha hosila</th><th>izoh</th></tr></thead><tbody>
+    <tr><td class="mono">x⁴</td><td class="mono ans">4x³</td><td>oddiy, y′ yo'q</td></tr>
+    <tr><td class="mono">y⁴</td><td class="mono ans">4y³·y′</td><td>y′ qo'shiladi!</td></tr>
+    <tr><td class="mono">y⁻³</td><td class="mono ans">−3y⁻⁴·y′</td><td></td></tr>
+    <tr><td class="mono">ln y</td><td class="mono ans">(1/y)·y′</td><td></td></tr>
+    <tr><td class="mono">eʸ</td><td class="mono ans">eʸ·y′</td><td></td></tr>
+    <tr><td class="mono">y</td><td class="mono ans">y′</td><td>dy/dy = 1, so'ng ×y′</td></tr>
+    <tr><td class="mono">x²y³</td><td class="mono ans">2xy³ + x²·3y²y′</td><td>ko'paytma + zanjir</td></tr></tbody></table></div>
+    <div class="btns"><button class="btn sm o tgl-hide" data-t="it">O'ng ustunni yashir (o'zingni tekshir)</button></div>
+    <p><b>Algoritm:</b> ① ikkala tomonni x bo'yicha differensiallang ② y′ li hadlarni bir tomonga, qolganlarini ikkinchi tomonga ③ y′ ni qavsdan chiqaring ④ bo'ling.</p>
+    ${stepper('Misol 1: x³ + y = 1 + y³', [`① chap: 3x² + y′ &nbsp;|&nbsp; o'ng: 0 + 3y²·y′`, `② 3x² = 3y²y′ − y′`, `③ 3x² = y′(3y² − 1)`, `④ <b>y′ = ${fr('3x²', '3y² − 1')}</b> — javobda x ham, y ham bor, bu normal.`])}
+    ${stepper('Misol 2: ln y = y − x²', [`① (1/y)·y′ = y′ − 2x`, `② 2x = y′ − y′/y`, `③ 2x = y′(1 − 1/y) = y′·(y − 1)/y`, `④ <b>y′ = ${fr('2xy', 'y − 1')}</b>`])}
+    ${stepper('Misol 3: x²y³ − eʸ = e²ˣ', [`x²y³ — ko'paytma: u = x², v = y³ ⇒ u′ = 2x, v′ = 3y²y′ ⇒ 2xy³ + 3x²y²y′`, `eʸ → eʸy′; e²ˣ → 2e²ˣ`, `2xy³ + 3x²y²y′ − eʸy′ = 2e²ˣ ⇒ y′(3x²y² − eʸ) = 2e²ˣ − 2xy³`, `<b>y′ = ${fr('2e²ˣ − 2xy³', '3x²y² − eʸ')}</b>`])}
+    <div class="trap"><b>(!) Eng katta xato</b> <span class="m">d/dx(y³) = 3y²</span> deb yozish XATO. To'g'risi <span class="m">3y²·y′</span>. y′ ni unutsangiz, butun javob noto'g'ri.</div>`,
+      `<p>Egri chiziqqa <b>bosing yoki suring</b> — nuqta chiziqqa "yopishadi". Yashil urinmaning qiyaligi oshkormas differensiallash bilan topilgan y′ ga teng.</p>
+      <div class="ctrls">${sel('f9', 'Tenglama', F9.map(f => f.n), 1)}</div>
+      <canvas class="cv" id="c9" style="height:400px;cursor:crosshair"></canvas>
+      <div class="fbig" id="fs9" style="font-size:16px"></div>
+      <div class="ro" id="r9"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c9')); let P = null, drag = false;
+    const draw = () => {
+      const F = F9[V('f9')]; if (!P) P = proj(F, ...F.p0);
+      p.equal(...F.v, .02); p.begin(); p.contour(F.F, C.ink, 2.6);
+      const [x, y] = P, m = F.yp(x, y);
+      p.tline(x, y, m, C.green, 2.2, [8, 6]).dot(x, y, C.red, 7).text(x, y, '(' + fmt(x, 2) + ', ' + fmt(y, 2) + ')', C.red, { dx: 10, dy: -10 });
+      set('fs9', F.s);
+      const it = [['nuqta (x, y)', '(' + fmt(x, 3) + ', ' + fmt(y, 3) + ')'], ['tenglama qoldig\'i', fmt(F.F(x, y), 6)], ["y′ formuladan", fmt(m, 4)], ["tekshiruv: −Fₓ/F_y", fmt(-F.Fx(x, y) / F.Fy(x, y), 4)]];
+      if (F.y2) it.push(['y″ = 6/(x−2y)³', fmt(F.y2(x, y), 4) + (F.y2(x, y) > 0 ? ' (U)' : ' (∩)')]);
+      set('r9', ro(it));
+    };
+    const pick = e => { const r = E('c9').getBoundingClientRect(), F = F9[V('f9')]; const q = proj(F, p.px(e.clientX - r.left), p.py(e.clientY - r.top)); if (q.every(isFinite) && Math.abs(F.F(...q)) < 1e-6) { P = q; draw(); } };
+    const cv = E('c9');
+    cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); pick(e); });
+    cv.addEventListener('pointermove', e => { if (drag) pick(e); });
+    cv.addEventListener('pointerup', () => drag = false);
+    E('f9').addEventListener('input', () => { P = null; });
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.oshkormas = [
+  { q: `<span class="m">d/dx (y³)</span> = ?`, o: [`3y²·y′`, `3y²`, `3x²`, `y³·y′`], w: `Tashqi z³ → 3z², ichki y(x) → y′.` },
+  { q: `<span class="m">d/dx (eʸ)</span> = ?`, o: [`eʸ·y′`, `eʸ`, `eˣ`, `y·eʸ⁻¹`], w: `Zanjir: eʸ × y′.` },
+  { q: `<span class="m">d/dx (ln y)</span> = ?`, o: [`(1/y)·y′`, `1/y`, `1/x`, `ln y′`], w: `Logarifmik differensiallashda ham aynan shu kerak bo'ladi.` },
+  { q: `<span class="m">d/dx (x²y³)</span> = ?`, o: [`2xy³ + 3x²y²y′`, `6xy²y′`, `2xy³ + 3x²y²`, `2x·3y²`], w: `Ko'paytma qoidasi + zanjir.` },
+  { q: `<span class="m">x³ + y = 1 + y³</span> ⇒ y′ = ?`, o: [`3x²/(3y² − 1)`, `3x²/(3y²)`, `(3y² − 1)/(3x²)`, `3x² − 3y²`], w: `3x² + y′ = 3y²y′.` },
+  { q: `<span class="m">ln y = y − x²</span> ⇒ y′ = ?`, o: [`2xy/(y − 1)`, `2x/(y − 1)`, `−2xy/(y − 1)`, `2xy`], w: `(1/y)y′ = y′ − 2x.` },
+  { q: `<span class="m">x² + y² = 25</span> aylanada (3, 4) nuqtada y′ = ?`, a: -.75, as: '−3/4', w: `2x + 2yy′ = 0 ⇒ y′ = −x/y = −3/4.` },
+];
+
+/* ---- Logarithmic ---- */
+const F10 = [
+  { n: 'y = x⁴(2x + 1)³', f: x => x ** 4 * (2 * x + 1) ** 3, d: x => x ** 4 * (2 * x + 1) ** 3 * (4 / x + 6 / (2 * x + 1)), r: [-1, .6], x0: .3, s: 'y′ = x⁴(2x+1)³·(4/x + 6/(2x+1))' },
+  { n: 'y = t²(1 − t)⁸', f: t => t * t * (1 - t) ** 8, d: t => t * t * (1 - t) ** 8 * (2 / t - 8 / (1 - t)), r: [-.3, 1.15], x0: .1, s: 'y′ = t²(1−t)⁸·(2/t − 8/(1−t))' },
+  { n: 'y = √(1 + t²)·sin²t', f: t => Math.sqrt(1 + t * t) * Math.sin(t) ** 2, d: t => Math.sqrt(1 + t * t) * Math.sin(t) ** 2 * (t / (1 + t * t) + 2 / Math.tan(t)), r: [-4, 4], x0: 1, s: 'y′ = √(1+t²)·sin²t·(t/(1+t²) + 2cot t)' },
+  { n: 'y = x²e³ˣsin x', f: x => x * x * Math.exp(3 * x) * Math.sin(x), d: x => x * x * Math.exp(3 * x) * Math.sin(x) * (2 / x + 3 + 1 / Math.tan(x)), r: [-2.5, 1], x0: .5, s: 'y′ = x²e³ˣsin x·(2/x + 3 + cot x)' },
+];
+M({
+  id: 'logarifmik', ch: 'II', k: 'II bob · 11.3.3', t: 'Logarifmik differensiallash', en: 'Logarithmic differentiation',
+  html() {
+    return page(this, `
+    <p>Ko'p ko'paytuvchili noqulay ko'paytma (<span class="e">cumbersome product</span>) uchun qulay usul. G'oya: <b>logarifm ko'paytmani yig'indiga aylantiradi</b>, yig'indini differensiallash esa oson.</p>
+    <div class="fbig" style="font-size:16px">ln(a·b) = ln a + ln b · ln(a/b) = ln a − ln b · ln aⁿ = n·ln a · ln eᵏˣ = kx</div>
+    <div class="izoh"><b>Qadamlar va ma'nosi</b><ol>
+    <li>Ikkala tomonni ln qilamiz (<span class="e">take the natural logarithm of both sides</span>): ln y = ln(…).</li>
+    <li>Log qonunlari bilan yoyamiz: ko'paytma → yig'indi, daraja → ko'paytuvchi.</li>
+    <li>x bo'yicha differensiallaymiz. Chapda ln y oshkormas: (ln y)′ = (1/y)·y′. O'ngda har bir ln f uchun f′/f.</li>
+    <li>Ikkala tomonni y ga ko'paytiramiz: y′ = y·(…).</li>
+    <li>y o'rniga asl ifodani qo'yamiz.</li></ol></div>
+    ${stepper('Misol 1: y = t²(1 − t)⁸, find dy/dt', [`① ln y = ln(t²(1−t)⁸)`, `② = ln t² + ln(1−t)⁸ = 2ln t + 8ln(1−t)`, `③ (1/y)·y′ = 2·(1/t) + 8·(−1)/(1−t) = 2/t − 8/(1−t)`, `④⑤ <b>y′ = t²(1−t)⁸·(2/t − 8/(1−t))</b>`])}
+    ${stepper('Misol 2: y = x³(1+x)⁹e⁶ˣ', [`ln y = 3ln x + 9ln(1+x) + 6x &nbsp; (ln e⁶ˣ = 6x)`, `(1/y)y′ = 3/x + 9/(1+x) + 6`, `<b>y′ = x³(1+x)⁹e⁶ˣ·(3/x + 9/(1+x) + 6)</b>`])}
+    ${stepper('Misol 3: y = √(1+t²)·sin²t', [`ln y = ½ln(1+t²) + 2ln(sin t) &nbsp; (√ = daraja ½, sin² = daraja 2)`, `(1/y)y′ = ½·2t/(1+t²) + 2·cos t/sin t = t/(1+t²) + 2cot t`, `<b>y′ = √(1+t²)·sin²t·(t/(1+t²) + 2cot t)</b>`])}`,
+      `<p>Logarifmik usulda olingan "uzun" formulani tekshiramiz: har bir nuqtada u grafik urinmasining qiyaligiga teng chiqishi kerak.</p>
+      <div class="ctrls">${sel('f10', 'Funksiya', F10.map(f => f.n))}${sl('x10', 'Nuqta (oraliqda ulush)', 0, 1, .002, .5, 3)}</div>
+      <canvas class="cv" id="c10"></canvas>
+      <div class="fbig" id="fs10" style="font-size:15px"></div>
+      <div class="ro" id="r10"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c10'));
+    E('f10').addEventListener('input', () => { const F = F10[V('f10')]; E('x10').value = (F.x0 - F.r[0]) / (F.r[1] - F.r[0]); });
+    const draw = () => {
+      const F = F10[V('f10')], x0 = F.r[0] + (F.r[1] - F.r[0]) * V('x10'), [a, b] = autoY(F.f, F.r[0], F.r[1], .15, 0, 1);
+      p.view({ xmin: F.r[0], xmax: F.r[1], ymin: a, ymax: b }).begin().fn(F.f, C.blue, 2.8);
+      const y0 = F.f(x0), m = F.d(x0); p.tline(x0, y0, isFinite(m) ? m : nd(F.f, x0), C.green, 2, [7, 5]).dot(x0, y0, C.blue, 6);
+      set('fs10', F.s);
+      set('r10', ro([['x', fmt(x0, 3)], ['y', fmt(y0, 5)], ["y′ (log. usul)", isFinite(m) ? fmt(m, 5) : "— (y = 0, ln y yo'q)"], ['urinma qiyaligi (sonli)', fmt(nd(F.f, x0), 5)]]));
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.logarifmik = [
+  { q: `<span class="m">y = x⁴(2x + 1)³</span>: ln y = ?`, o: [`4ln x + 3ln(2x + 1)`, `ln 4x + ln 3(2x + 1)`, `4ln x · 3ln(2x + 1)`, `x⁴·ln(2x + 1)`], w: `Ko'paytma → yig'indi, daraja → ko'paytuvchi.` },
+  { q: `<span class="m">y = x⁴(2x + 1)³</span> ⇒ y′ = ?`, o: [`x⁴(2x+1)³(4/x + 6/(2x+1))`, `x⁴(2x+1)³(4/x + 3/(2x+1))`, `4x³·6(2x+1)²`, `4/x + 6/(2x+1)`], w: `(ln(2x+1))′ = 2/(2x+1), ×3 = 6/(2x+1). Oxirida y ga ko'paytirishni unutmang!` },
+  { q: `<span class="m">y = x²e³ˣsin x</span> ⇒ y′ = ?`, o: [`x²e³ˣsin x·(2/x + 3 + cot x)`, `x²e³ˣsin x·(2/x + 3x + cot x)`, `2x·3e³ˣ·cos x`, `x²e³ˣsin x·(2/x + 3 + tan x)`], w: `ln y = 2ln x + 3x + ln(sin x).` },
+  { q: `<span class="m">y = (x + 1)⁵/√(x − 2)</span> ⇒ y′ = ?`, o: [`y·(5/(x+1) − 1/(2(x−2)))`, `y·(5/(x+1) + 1/(2(x−2)))`, `y·(5/(x+1) − 1/(x−2))`, `5(x+1)⁴/(½(x−2)^(−½))`], w: `Bo'linma → ayirma: 5ln(x+1) − ½ln(x−2).` },
+  { q: `Logarifmlagandan keyin chap tomon <span class="m">(ln y)′</span> = ?`, o: [`(1/y)·y′`, `1/y`, `y′/x`, `ln y′`], w: `ln y oshkormas — zanjir qoidasi.` },
+  { q: `<span class="m">ln e⁶ˣ</span> = ?`, o: [`6x`, `e⁶ˣ`, `6`, `ln 6x`], w: `ln eᵏˣ = kx.` },
+];
+
+/* ---- Higher derivatives ---- */
+const F11 = [
+  { n: 'y = x⁴ − x³', f: x => x ** 4 - x ** 3, d: x => 4 * x ** 3 - 3 * x * x, d2: x => 12 * x * x - 6 * x, r: [-.8, 1.2], s: ["y′ = 4x³ − 3x²", "y″ = 12x² − 6x = 6x(2x − 1)"] },
+  { n: 'y = 2sin 3t', f: t => 2 * Math.sin(3 * t), d: t => 6 * Math.cos(3 * t), d2: t => -18 * Math.sin(3 * t), r: [-2.2, 2.2], s: ["y′ = 6cos 3t", "y″ = −18sin 3t"] },
+  { n: 'y = x³ + 2x²', f: x => x ** 3 + 2 * x * x, d: x => 3 * x * x + 4 * x, d2: x => 6 * x + 4, r: [-2.3, 1], s: ["y′ = 3x² + 4x", "y″ = 6x + 4"] },
+  { n: 'y = x³ − 12x', f: x => x ** 3 - 12 * x, d: x => 3 * x * x - 12, d2: x => 6 * x, r: [-4.5, 4.5], s: ["y′ = 3x² − 12", "y″ = 6x"] },
+  { n: 'y = sin²t', f: t => Math.sin(t) ** 2, d: t => Math.sin(2 * t), d2: t => 2 * Math.cos(2 * t), r: [-3.2, 3.2], s: ["y′ = 2sin t cos t = sin 2t", "y″ = 2cos 2t"] },
+  { n: 'y = t·eᵗ', f: t => t * Math.exp(t), d: t => Math.exp(t) * (t + 1), d2: t => Math.exp(t) * (t + 2), r: [-5, 1], s: ["y′ = eᵗ(t + 1)", "y″ = eᵗ(t + 2)"] },
+];
+function concShade(p, d2) { const N = 200; for (let i = 0; i < N; i++) { const a = p.xmin + (p.xmax - p.xmin) * i / N, b = p.xmin + (p.xmax - p.xmin) * (i + 1) / N, v = d2((a + b) / 2); if (!isFinite(v) || Math.abs(v) < 1e-12) continue; p.shade(a, b + (p.xmax - p.xmin) / N * .02, v > 0 ? 'rgba(31,138,76,.08)' : 'rgba(196,49,49,.08)'); } }
+M({
+  id: 'yuqori', ch: 'II', k: 'II bob · 11.4', t: 'Yuqori tartibli hosilalar', en: 'Higher derivatives',
+  html() {
+    return page(this, `
+    <p>y′ ham x ning funksiyasi — uni yana differensiallash mumkin. Natija <span class="term">ikkinchi tartibli hosila</span> (<span class="e">second derivative</span>):</p>
+    <div class="fbig">y″ = ${fr('d²y', 'dx²')} = ${fr('d', 'dx')}(${fr('dy', 'dx')}) &nbsp;→ so'ng y‴, y⁽ⁱᵛ⁾, y⁽ᵛ⁾, …</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li>d²y/dx² — <span class="e">"d-two-y by d-x squared"</span>. "2" — daraja emas, "ikki marta differensiallangan" belgisi.</li>
+    <li><b>Fizik ma'nosi:</b> y — yo'l, y′ — tezlik, y″ — tezlanish.</li>
+    <li><b>Geometrik ma'nosi:</b> y″ qiyalikning o'zgarishini, ya'ni grafik qaysi tomonga egilganini ko'rsatadi.</li></ul></div>
+    <div class="ex"><b>Misollar</b>
+    <span class="m">y = 3x² + 8x + 9 → y′ = 6x + 8 → y″ = 6</span><br>
+    <span class="m">y = 2sin 3t → y′ = 6cos 3t → y″ = −18sin 3t</span><br>
+    <span class="m">z = 2t³ + sin t → 6t² + cos t → 12t − sin t → 12 − cos t → sin t → cos t</span><br>
+    <span class="m">y = x⁴ − x³: y″ = 12x² − 6x = 6x(2x − 1) = 0 ⇒ x = 0, ½</span></div>
+    <div class="wrapx"><table class="t"><tr><td class="mono">y′ &gt; 0</td><td>y <b>o'sadi</b> (<span class="e">increasing</span>)</td><td class="mono">y′ &lt; 0</td><td>y <b>kamayadi</b> (<span class="e">decreasing</span>)</td></tr>
+    <tr><td class="mono" style="color:var(--green)">y″ &gt; 0</td><td>y′ o'sadi ⇒ <b>pastdan qavariq "U"</b> (<span class="e">concave up</span>)</td><td class="mono" style="color:var(--red)">y″ &lt; 0</td><td>y′ kamayadi ⇒ <b>yuqoridan qavariq "∩"</b> (<span class="e">concave down</span>)</td></tr></table></div>
+    <div class="tip"><b>↳ Eslab qolish</b> y″ musbat — "jilmayish" (U), manfiy — "qovoq solish" (∩).</div>
+    ${stepper('Misol (oshkormas + y″): Find y″ given 1 + xy = x² + y²', [
+      `① xy ga ko'paytma qoidasi: y + xy′ = 2x + 2yy′ ⇒ y′ = ${fr('2x − y', 'x − 2y')}`,
+      `② y′ ni yana differensiallaymiz (bo'linma): u = 2x − y, v = x − 2y, u′ = 2 − y′, v′ = 1 − 2y′`,
+      `y″ = ${fr('(x−2y)(2−y′) − (2x−y)(1−2y′)', '(x−2y)²')} ; surat = 3xy′ − 3y`,
+      `③ y′ ni qo'yamiz: 3x·${fr('2x−y', 'x−2y')} − 3y = ${fr('6x² − 6xy + 6y²', 'x − 2y')} ⇒ y″ = ${fr('6(x² − xy + y²)', '(x−2y)³')}`,
+      `④ Shartdan: x² − xy + y² = 1 ⇒ <b>y″ = ${fr('6', '(x − 2y)³')}</b> — berilgan tenglamani qayta ishlatish hiylasi! (Oshkormas laboratoriyasida tekshiring.)`])}`,
+      `<p>Uchta grafik bitta x o'qida. Fon: <span style="color:var(--green);font-weight:700">yashil — y″ &gt; 0 (U)</span>, <span style="color:var(--red);font-weight:700">qizil — y″ &lt; 0 (∩)</span>. Nuqtani suring va belgilarni kuzating: y′ ning ishorasi y o'sishini, y″ ning ishorasi egilishni aytadi.</p>
+      <div class="ctrls">${sel('f11', 'Funksiya', F11.map(f => f.n))}${sl('x11', 'Nuqta x (ulush)', 0, 1, .002, .7, 3)}</div>
+      <div class="fbig" id="fs11" style="font-size:15px"></div>
+      <canvas class="cv" id="c11a" style="height:220px"></canvas><div class="cap">y — funksiya (urinma bilan)</div>
+      <canvas class="cv" id="c11b" style="height:150px;margin-top:8px"></canvas><div class="cap">y′ — qiyalik (tezlik)</div>
+      <canvas class="cv" id="c11c" style="height:150px;margin-top:8px"></canvas><div class="cap">y″ — qiyalikning o'zgarishi (tezlanish)</div>
+      <div class="ro" id="r11"></div><div id="vd11"></div>`);
+  },
+  init() {
+    const P = ['c11a', 'c11b', 'c11c'].map(i => new Plot(E(i)));
+    const draw = () => {
+      const F = F11[V('f11')], x0 = F.r[0] + (F.r[1] - F.r[0]) * V('x11'), fs = [F.f, F.d, F.d2], cols = [C.blue, C.orange, C.purple];
+      set('fs11', F.n + ' &nbsp;→&nbsp; ' + F.s[0] + ' &nbsp;→&nbsp; ' + F.s[1]);
+      P.forEach((p, i) => { const [a, b] = autoY(fs[i], F.r[0], F.r[1], .15, 0, 1); p.view({ xmin: F.r[0], xmax: F.r[1], ymin: Math.min(a, -(b - a) * .08), ymax: Math.max(b, (b - a) * .08) }).begin(); concShade(p, F.d2); p.fn(fs[i], cols[i], 2.6); p.vline(x0, '#999', 1, [3, 4]); p.dot(x0, fs[i](x0), cols[i], 5.5); });
+      P[0].tline(x0, F.f(x0), F.d(x0), C.green, 2, [7, 5]);
+      const d = F.d(x0), d2 = F.d2(x0);
+      set('r11', ro([['x', fmt(x0, 3)], ['y', fmt(F.f(x0), 4)], ["y′", fmt(d, 4)], ["y″", fmt(d2, 4)]]));
+      set('vd11', `<div class="verdict ${d2 > 0 ? 'v-ok' : d2 < 0 ? 'v-bad' : 'v-warn'}">${Math.abs(d) < 1e-6 ? 'y′ = 0 — urinma gorizontal (statsionar nuqta)' : d > 0 ? "y′ > 0 ⇒ y o'sadi ↗" : "y′ < 0 ⇒ y kamayadi ↘"} &nbsp;·&nbsp; ${Math.abs(d2) < 1e-6 ? "y″ = 0 — egilish haqida ma'lumot yo'q" : d2 > 0 ? "y″ > 0 ⇒ pastdan qavariq (U), qiyalik o'sib bormoqda" : "y″ < 0 ⇒ yuqoridan qavariq (∩), qiyalik kamayib bormoqda"}</div>`);
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.yuqori = [
+  { q: `<span class="m">y = 2t³ − t² + 1</span>: y″ = ?`, o: [`12t − 2`, `6t² − 2t`, `12t`, `6t − 2`], w: `y′ = 6t² − 2t, y″ = 12t − 2.` },
+  { q: `<span class="m">y = sin kt</span> (k const): y″ = ?`, o: [`−k² sin kt`, `k² sin kt`, `−k cos kt`, `−sin kt`], w: `Har gal k ga ko'paytiriladi: k cos kt → −k² sin kt.` },
+  { q: `<span class="m">y = t/(t + 1)</span>: y″ = ?`, o: [`−2/(t + 1)³`, `1/(t + 1)²`, `2/(t + 1)³`, `−1/(t + 1)²`], w: `y′ = (t+1)⁻² ⇒ y″ = −2(t+1)⁻³.` },
+  { q: `<span class="m">y = t·eᵗ</span>: y″ = ?`, o: [`eᵗ(t + 2)`, `eᵗ(t + 1)`, `eᵗ`, `2eᵗ`], w: `Product rule ikki marta.` },
+  { q: `<span class="m">y = sin²t</span>: y″ = ?`, o: [`2cos 2t`, `sin 2t`, `−2sin 2t`, `2sin t cos t`], w: `y′ = 2sin t cos t = sin 2t ⇒ y″ = 2cos 2t.` },
+  { q: `<span class="m">y = 4cos(t/2)</span>: y″ = ?`, o: [`−cos(t/2)`, `−2sin(t/2)`, `cos(t/2)`, `−4cos(t/2)`], w: `y′ = −2sin(t/2), y″ = −cos(t/2).` },
+  { q: `y″ &gt; 0 bo'lsa, grafik qanday?`, o: [`Pastdan qavariq — "U" (concave up)`, `Yuqoridan qavariq — "∩"`, `To'g'ri chiziq`, `Albatta kamayuvchi`], w: `Qiyalik o'sib boradi.` },
+  { q: `<span class="m">y = x⁴ − x³</span>: y″ = 0 bo'ladigan musbat x = ?`, a: .5, w: `6x(2x − 1) = 0 ⇒ x = 0, ½.` },
+];
+
+/* ===================== III BOB ===================== */
+const F12 = [
+  { n: 'y = x²', f: x => x * x, d: x => 2 * x, r: [-3, 3], pts: [[0, 'min']] },
+  { n: 'y = −t² + t + 1', f: t => -t * t + t + 1, d: t => -2 * t + 1, r: [-2, 3], pts: [[.5, 'max']] },
+  { n: 'y = x³/3 + x²/2 − 2x + 1', f: x => x ** 3 / 3 + x * x / 2 - 2 * x + 1, d: x => x * x + x - 2, r: [-4, 3], pts: [[-2, 'max'], [1, 'min']] },
+  { n: 'y = |t|', f: Math.abs, d: t => t === 0 ? NaN : Math.sign(t), r: [-3, 3], pts: [[0, 'min', 1]] },
+  { n: 'y = x³ − 12x', f: x => x ** 3 - 12 * x, d: x => 3 * x * x - 12, r: [-4.5, 4.5], pts: [[-2, 'max'], [2, 'min']] },
+  { n: 'y = t·e⁻ᵗ', f: t => t * Math.exp(-t), d: t => Math.exp(-t) * (1 - t), r: [-.8, 5], pts: [[1, 'max']] },
+  { n: 'y = x⁴ − 2x²', f: x => x ** 4 - 2 * x * x, d: x => 4 * x ** 3 - 4 * x, r: [-1.8, 1.8], pts: [[-1, 'min'], [0, 'max'], [1, 'min']] },
+  { n: 'y = x³', f: x => x ** 3, d: x => 3 * x * x, r: [-1.6, 1.6], pts: [[0, 'none']] },
+  { n: 'y = x⁴', f: x => x ** 4, d: x => 4 * x ** 3, r: [-1.5, 1.5], pts: [[0, 'min']] },
+];
+const TN = { max: 'Maksimum', min: 'Minimum', none: 'Hech biri' };
+M({
+  id: 'maxmin', ch: 'III', k: 'III bob · 11-hafta · 12.2', t: 'Maksimum va minimum', en: 'Maximum and minimum points',
+  html() {
+    return page(this, `
+    <p>Muhandis doimo eng yaxshi qiymatni qidiradi: eng katta mustahkamlik, eng kichik xarajat, eng katta quvvat. Hosila aynan shunday nuqtalarni topadi.</p>
+    <div class="fbig">Maksimum yoki minimum nuqtada urinma gorizontal: ${fr('dy', 'dx')} = 0</div>
+    <div class="izoh"><b>Nega dy/dx = 0?</b> Tog' cho'qqisida bir qadam oldin yo'l tepaga ko'tarilardi (qiyalik +), bir qadam keyin pastga tushadi (qiyalik −). Aynan cho'qqida yer tekis — qiyalik 0. Vodiy tubida ham xuddi shunday.</div>
+    <p>y′ = 0 bo'lgan nuqtalar — <span class="term">ekstremum / statsionar nuqtalar</span> (<span class="e">turning points / stationary values</span>). "Lokal" (<span class="e">local</span>) — butun grafikdagi emas, faqat o'z atrofidagi eng baland/past nuqta.</p>
+    <div class="trap"><b>(!) Max/min nuqtada quyidagilardan biri bajariladi</b> (i) dy/dx <b>mavjud emas</b> (masalan |t| dagi burchak), yoki (ii) dy/dx = 0. <b>Ikkala shartni ham tekshiring</b> (<span class="e">we must check both conditions</span>).</div>
+    <h2>1-usul: birinchi hosila testi (first-derivative test)</h2>
+    <div class="wrapx"><table class="t"><thead><tr><th>chapda y′</th><th>nuqta</th><th>o'ngda y′</th><th>xulosa</th></tr></thead><tbody>
+    <tr><td>+ (o'sish)</td><td>↗ ● ↘</td><td>− (kamayish)</td><td><b>MAKSIMUM</b></td></tr>
+    <tr><td>− (kamayish)</td><td>↘ ● ↗</td><td>+ (o'sish)</td><td><b>MINIMUM</b></td></tr>
+    <tr><td>bir xil ishora</td><td>—</td><td>bir xil ishora</td><td>max ham, min ham emas</td></tr></tbody></table></div>
+    <p>Amaliyot: statsionar nuqtadan sal chaproqdagi va sal o'ngroqdagi qulay sonni y′ ga qo'ying — faqat <b>ishora</b> kerak.</p>
+    <div class="trap"><b>(!)</b> Tanlangan sonlar keyingi statsionar nuqtadan o'tib ketmasin, aks holda ishora noto'g'ri chiqadi.</div>
+    <h2>2-usul: ikkinchi hosila testi (second-derivative test)</h2>
+    <div class="fbig" style="font-size:16px;text-align:left">y′ = 0 va y″ &lt; 0 ⇒ MAKSIMUM (∩)<br>y′ = 0 va y″ &gt; 0 ⇒ MINIMUM (U)<br>y′ = 0 va y″ = 0 ⇒ test ishlamaydi (<i>the test fails</i>) → 1-usulga qayting!</div>
+    <div class="izoh"><b>Nega ishlaydi?</b> y″ &lt; 0 — grafik "∩", tekis nuqta tepada (cho'qqi). y″ &gt; 0 — "U", tekis nuqta pastda (vodiy). y″ = 0 da egilish haqida ma'lumot yo'q: −x⁴ (max), x⁴ (min) yoki x³ (bukilish). Afzalligi: chap-o'ngni tekshirish shart emas.</div>
+    ${stepper('Misol (c): y = x³/3 + x²/2 − 2x + 1 — Determine the position and nature', [
+      `y′ = x² + x − 2 = (x − 1)(x + 2) = 0 ⇒ x = 1 yoki x = −2`,
+      `1-test, x = 1: y′(0) = −2 (−), y′(2) = 4 (+) ⇒ − ● + ⇒ <b>min</b>; x = −2: y′(−3) = 4 (+), y′(−1) = −2 (−) ⇒ <b>max</b>`,
+      `2-test: y″ = 2x + 1; y″(1) = 3 &gt; 0 ⇒ min; y″(−2) = −3 &lt; 0 ⇒ max`,
+      `y koordinatalar: y(−2) = 13/3 ≈ 4.33, y(1) = −1/6. <b>(−2, 13/3) max, (1, −1/6) min</b>`])}
+    <div class="ex"><b>Misol (d): y = |t|</b> y′ = −1 (t &lt; 0), +1 (t &gt; 0) — y′ = 0 bo'ladigan nuqta yo'q! Lekin t = 0 da y′ mavjud emas ⇒ tekshiramiz: chapda −, o'ngda + ⇒ <b>t = 0 minimum</b>. 2-testni qo'llab bo'lmaydi.</div>
+    <div class="trap"><b>(!)</b> Faqat y′ = 0 ni yechib to'xtasangiz, |t| dagi minimumni yo'qotasiz.</div>
+    <div class="enb"><b>Python (slayddan) — javobni tekshirish</b><span class="m" style="white-space:pre-wrap">import sympy as sp; x = sp.symbols('x')
+y = x**3 - 12*x
+y1 = sp.diff(y, x); y2 = sp.diff(y1, x)
+for cp in sp.solve(y1, x): print(cp, y.subs(x, cp), y2.subs(x, cp))</span><br>(!) Kodda "y″ = 0 ⇒ bukilish nuqtasi" deyilgan — bu har doim to'g'ri emas (x⁴ ga qarang).</div>`,
+      `<p>Grafik ostidagi chiziq — <b>y′ ning ishora xaritasi</b> (<span style="color:var(--green);font-weight:700">+ yashil</span>, <span style="color:var(--red);font-weight:700">− qizil</span>). Jadvalda har bir statsionar nuqta turini <b>o'zingiz taxmin qiling</b>, so'ng ikkala test natijasi ochiladi.</p>
+      <div class="ctrls">${sel('f12', 'Funksiya', F12.map(f => f.n), 2)}${sl('x12', 'Urinma nuqtasi (ulush)', 0, 1, .002, .2, 3)}</div>
+      <canvas class="cv" id="c12a" style="height:300px"></canvas>
+      <canvas class="cv" id="c12b" style="height:64px;margin-top:6px"></canvas>
+      <div class="ro" id="r12"></div>
+      <div class="wrapx"><table class="t"><thead><tr><th>Nuqta x</th><th>Sizning javobingiz</th><th>y</th><th>1-test (chap ● o'ng)</th><th>2-test: y″</th><th>Xulosa</th></tr></thead><tbody id="tb12"></tbody></table></div>`);
+  },
+  init() {
+    const pa = new Plot(E('c12a')), pb = new Plot(E('c12b'));
+    const info = (F, i) => {
+      const [x, ty, ndv] = F.pts[i], xs = F.pts.map(q => q[0]).filter(v => v !== x);
+      const dl = Math.min(.5, ...xs.map(v => Math.abs(v - x) / 2)), L = F.d(x - dl), R = F.d(x + dl);
+      const d2 = ndv ? NaN : (F.d(x + 1e-4) - F.d(x - 1e-4)) / 2e-4;
+      const t2 = ndv ? "y′ mavjud emas ⇒ qo'llab bo'lmaydi" : Math.abs(d2) < 1e-4 ? "y″ = 0 ⇒ test ishlamaydi" : d2 > 0 ? `y″ = ${fmt(d2, 3)} &gt; 0 ⇒ min` : `y″ = ${fmt(d2, 3)} &lt; 0 ⇒ max`;
+      return { x, ty, dl, L, R, d2, t2, y: F.f(x) };
+    };
+    const table = () => {
+      const F = F12[V('f12')];
+      set('tb12', F.pts.map((q, i) => { const I = info(F, i); return `<tr data-i="${i}"><td class="mono">${fmt(I.x, 3)}</td><td><div class="btns" style="margin:0">${['max', 'min', 'none'].map(k => `<button class="btn sm o" data-k="${k}">${TN[k]}</button>`).join('')}</div></td><td class="mono rv">?</td><td class="mono rv">?</td><td class="mono rv">?</td><td class="rv">?</td></tr>`; }).join(''));
+      $$('#tb12 tr').forEach(tr => $$('button', tr).forEach(b => b.onclick = () => {
+        const I = info(F, +tr.dataset.i), ok = b.dataset.k === I.ty, c = $$('td.rv', tr);
+        $$('button', tr).forEach(x => { x.disabled = true; if (x.dataset.k === I.ty) { x.style.background = C.green; x.style.color = '#fff'; } }); if (!ok) { b.style.background = C.red; b.style.color = '#fff'; }
+        c[0].textContent = fmt(I.y, 4);
+        c[1].innerHTML = `y′(${fmt(I.x - I.dl, 2)}) ${sgn(I.L)} &nbsp;●&nbsp; y′(${fmt(I.x + I.dl, 2)}) ${sgn(I.R)}`;
+        c[2].innerHTML = I.t2; c[3].innerHTML = `<b class="${ok ? 'g' : 'r'}">${TN[I.ty]}</b>`;
+      }));
+    };
+    const draw = () => {
+      const F = F12[V('f12')], [a, b] = autoY(F.f, F.r[0], F.r[1], .15, 0, 1), x0 = F.r[0] + (F.r[1] - F.r[0]) * V('x12');
+      pa.view({ xmin: F.r[0], xmax: F.r[1], ymin: a, ymax: b }).begin().fn(F.f, C.blue, 2.8);
+      F.pts.forEach(([x, ty]) => pa.dot(x, F.f(x), ty === 'max' ? C.red : ty === 'min' ? C.green : C.mut, 6.5, true));
+      const y0 = F.f(x0), m = F.d(x0); if (isFinite(m)) pa.tline(x0, y0, m, C.orange, 2, [7, 5]); pa.dot(x0, y0, C.orange, 6).vline(x0, '#aaa', 1, [3, 4]);
+      pb.view({ xmin: F.r[0], xmax: F.r[1], ymin: 0, ymax: 1 }).begin(false);
+      const N = 300; for (let i = 0; i < N; i++) { const u = F.r[0] + (F.r[1] - F.r[0]) * i / N, v = F.d(u + (F.r[1] - F.r[0]) / N / 2); pb.rect(u, .25, u + (F.r[1] - F.r[0]) / N * 1.02, .75, v > 1e-9 ? 'rgba(31,138,76,.55)' : v < -1e-9 ? 'rgba(196,49,49,.55)' : '#bbb'); }
+      let prev = null; for (let i = 0; i <= 24; i++) { const u = F.r[0] + (F.r[1] - F.r[0]) * (i + .5) / 25, s = sgn(F.d(u)); pb.text(u, .5, s, '#fff', { align: 'center', dy: 5, bg: false, font: '800 14px Manrope' }); }
+      F.pts.forEach(([x]) => { pb.seg(x, 0, x, 1, C.ink, 2.5); pb.text(x, .9, '●', C.ink, { align: 'center', dy: 4, bg: false }); });
+      pb.seg(x0, 0, x0, 1, C.orange, 2);
+      pb.text(F.r[0], .5, "y′:", C.ink, { dx: 4, dy: 5, font: '800 12px Manrope' });
+      set('r12', ro([['x', fmt(x0, 3)], ['y', fmt(y0, 4)], ["y′ (urinma qiyaligi)", fmt(m, 4)], ['holat', !isFinite(m) ? "y′ yo'q" : Math.abs(m) < .02 ? 'urinma ≈ gorizontal' : m > 0 ? "o'smoqda ↗" : 'kamaymoqda ↘']]));
+    };
+    E('f12').addEventListener('input', table);
+    bind(draw); table(); this.draw = draw; draw();
+  }
+});
+BANK.maxmin = [
+  { q: `<span class="m">y = x² − x + 6</span>: minimum nuqtaning y koordinatasi = ?`, a: 5.75, as: '23/4 = 5.75', w: `y′ = 2x − 1 = 0 ⇒ x = ½; y = ¼ − ½ + 6 = 5¾.` },
+  { q: `<span class="m">y = x³ − 12x</span> ning statsionar nuqtalari:`, o: [`(−2, 16) max, (2, −16) min`, `(2, 16) max, (−2, −16) min`, `Faqat (0, 0)`, `(±2, 0)`], w: `3x² − 12 = 0 ⇒ x = ±2; y″ = 6x.` },
+  { q: `<span class="m">y = x − 1</span> ning ekstremumlari:`, o: [`Yo'q — y′ = 1 hech qachon 0 emas`, `(1, 0) min`, `(0, −1) max`, `Cheksiz ko'p`], w: `To'g'ri chiziqda burilish yo'q.` },
+  { q: `<span class="m">y = te⁻ᵗ</span>:`, o: [`(1, 1/e) max`, `(1, 1/e) min`, `(0, 0) min`, `(−1, −e) max`], w: `y′ = e⁻ᵗ(1 − t); e⁻ᵗ ≠ 0 ⇒ t = 1; chapda +, o'ngda −.` },
+  { q: `y′ = 0 va y″ = 0 bo'lsa…`, o: [`2-test ishlamaydi — 1-testga qaytamiz`, `Albatta bukilish nuqtasi`, `Albatta maksimum`, `Albatta minimum`], w: `x³ (bukilish), x⁴ (min), −x⁴ (max) — uchalasida ham y″ = 0.` },
+  { q: `<span class="m">y = |t|</span> uchun t = 0 nima?`, o: [`Minimum — y′ mavjud emas, lekin chapda −, o'ngda +`, `Bunday nuqta yo'q, chunki y′ ≠ 0`, `Maksimum`, `Bukilish nuqtasi`], w: `Max/min y′ mavjud bo'lmagan joyda ham bo'lishi mumkin.` },
+  { q: `<span class="m">y = 1 + x − 2x²</span>: maksimal qiymat y = ?`, a: 1.125, as: '9/8 = 1.125', w: `y′ = 1 − 4x = 0 ⇒ x = ¼; y = 1 + ¼ − ⅛ = 1.125.` },
+  { q: `<span class="m">y = x³/3 − 3x² + 8x + 1</span>: maksimum nuqtaning x koordinatasi = ?`, a: 2, w: `x² − 6x + 8 = (x − 2)(x − 4); y″ = 2x − 6: y″(2) = −2 &lt; 0 ⇒ max.` },
+  { q: `Chapda y′ &gt; 0, o'ngda y′ &lt; 0 bo'lsa, nuqta…`, o: [`Maksimum`, `Minimum`, `Bukilish nuqtasi`, `Hech biri`], w: `+ ● − ⇒ max.` },
+];
+
+/* ---- Inflexion ---- */
+const F13 = [
+  { n: 'y = x³', f: x => x ** 3, d2: x => 6 * x, r: [-1.6, 1.6], c: [[0, 1]] },
+  { n: 'y = x⁴', f: x => x ** 4, d2: x => 12 * x * x, r: [-1.5, 1.5], c: [[0, 0, 'aslida minimum']] },
+  { n: 'y = x³ + 2x²', f: x => x ** 3 + 2 * x * x, d2: x => 6 * x + 4, r: [-2.3, 1], c: [[-2 / 3, 1]] },
+  { n: 'y = t⁵', f: t => t ** 5, d2: t => 20 * t ** 3, r: [-1.3, 1.3], c: [[0, 1]] },
+  { n: 'y = t⁶', f: t => t ** 6, d2: t => 30 * t ** 4, r: [-1.3, 1.3], c: [[0, 0, 'aslida minimum']] },
+  { n: 'y = x⁴ − 2x²', f: x => x ** 4 - 2 * x * x, d2: x => 12 * x * x - 4, r: [-1.8, 1.8], c: [[-1 / Math.sqrt(3), 1], [1 / Math.sqrt(3), 1]] },
+  { n: 'y = x³/3 − x²/2 + 10', f: x => x ** 3 / 3 - x * x / 2 + 10, d2: x => 2 * x - 1, r: [-1.2, 2], c: [[.5, 1]] },
+  { n: 'y = t^(1/3)', f: Math.cbrt, d2: t => t === 0 ? NaN : -(2 / 9) / Math.cbrt(t) ** 5, r: [-2, 2], c: [[0, 1, "y″ mavjud emas"]] },
+];
+M({
+  id: 'bukilish', ch: 'III', k: 'III bob · 12.3', t: 'Bukilish nuqtalari', en: 'Points of inflexion',
+  html() {
+    return page(this, `
+    <p><span class="term">Bukilish nuqtasi</span> — grafik qavariqlik yo'nalishini o'zgartiradigan nuqta: U → ∩ yoki ∩ → U.<br><span class="e">"A point on a curve where the concavity changes from concave up to concave down or vice versa."</span> Bunday nuqtada y″ = 0 yoki (kamdan-kam) y″ mavjud emas.</p>
+    <div class="izoh"><b>Nega y″ = 0?</b> Bir tomonda y″ &gt; 0 (U), ikkinchi tomonda y″ &lt; 0 (∩). Ishora + dan − ga o'tishi uchun y″ 0 orqali o'tishi (yoki uzilishi) kerak. Lekin <b>teskarisi doim to'g'ri emas</b>: y″ = 0 bo'lib, ishora o'zgarmasligi mumkin (x⁴).</div>
+    <p><b>Algoritm:</b> ① y″ ni toping ② y″ = 0 (yoki mavjud emas) nuqtalarni toping ③ <b>ikki tomonda y″ ishorasini tekshiring</b>. Ishora o'zgarsa — bukilish nuqtasi.</p>
+    <div class="ex"><b>Misol 1: y = x³</b> y″ = 6x = 0 ⇒ x = 0; chapda y″ = −6 (∩), o'ngda +6 (U) ⇒ <b>bukilish</b>. Bu yerda y′ = 0 ham, lekin nuqta max ham, min ham emas.</div>
+    <div class="ex"><b>Misol 2: y = x⁴</b> y′ = 4x³ = 0 ⇒ x = 0; y″(0) = 0 ⇒ 2-test yordam bermaydi. 1-test: − ● + ⇒ <b>minimum</b>. y″ = 12x² ikki tomonda musbat ⇒ <b>bukilish emas</b>.</div>
+    <div class="ex"><b>Misol 3: y = x³ + 2x²</b> y′ = x(3x + 4) = 0 ⇒ x = 0, −4/3; y″ = 6x + 4: y″(0) = 4 ⇒ min (0, 0); y″(−4/3) = −4 ⇒ max (−4/3, 32/27). y″ = 0 ⇒ x = −2/3, ishora − dan + ga ⇒ <b>bukilish</b>.</div>
+    <div class="trap"><b>(!) Common error: y′ = y″ = 0 bukilish nuqtasini bildirmaydi</b><ol style="margin:4px 0 0">
+    <li>y″ = 0 <b>yetarli emas</b> (<span class="e">not sufficient</span>): ikki tomondagi qavariqlikni tekshiring.</li>
+    <li>Bukilish nuqtasida y′ = 0 bo'lishi <b>shart emas</b> (<span class="e">not necessary</span>): x³ + 2x² da x = −2/3 da y′ ≠ 0.</li>
+    <li>Bukilish nuqtasida y″ = 0 yoki y″ mavjud emas (masalan, t^(1/3)).</li></ol></div>`,
+      `<p>Yuqorida y, pastda y″. Fon rangi qavariqlikni ko'rsatadi. Har bir shubhali nuqta uchun avval <b>taxmin qiling</b>, keyin ishoralarni ko'ring.</p>
+      <div class="ctrls">${sel('f13', 'Funksiya', F13.map(f => f.n))}</div>
+      <canvas class="cv" id="c13a" style="height:270px"></canvas><div class="cap">y — funksiya. Yashil fon: U (y″ &gt; 0), qizil fon: ∩ (y″ &lt; 0)</div>
+      <canvas class="cv" id="c13b" style="height:170px;margin-top:8px"></canvas><div class="cap">y″ — nolni kesib o'tadimi yoki faqat tegib ketadimi?</div>
+      <div class="wrapx"><table class="t"><thead><tr><th>Shubhali nuqta</th><th>Taxminingiz</th><th>y″ chapda</th><th>y″ o'ngda</th><th>Xulosa</th></tr></thead><tbody id="tb13"></tbody></table></div>`);
+  },
+  init() {
+    const pa = new Plot(E('c13a')), pb = new Plot(E('c13b'));
+    const table = () => {
+      const F = F13[V('f13')];
+      set('tb13', F.c.map(([x], i) => `<tr data-i="${i}"><td class="mono">x = ${fmt(x, 4)}</td><td><div class="btns" style="margin:0"><button class="btn sm o" data-k="1">Bukilish</button><button class="btn sm o" data-k="0">Bukilish emas</button></div></td><td class="mono rv">?</td><td class="mono rv">?</td><td class="rv">?</td></tr>`).join(''));
+      $$('#tb13 tr').forEach(tr => $$('button', tr).forEach(b => b.onclick = () => {
+        const [x, ty, note] = F.c[+tr.dataset.i], xs = F.c.map(q => q[0]).filter(v => v !== x), dl = Math.min(.3, ...xs.map(v => Math.abs(v - x) / 2)), L = F.d2(x - dl), R = F.d2(x + dl), ok = +b.dataset.k === ty, c = $$('td.rv', tr);
+        $$('button', tr).forEach(q => { q.disabled = true; if (+q.dataset.k === ty) { q.style.background = C.green; q.style.color = '#fff'; } }); if (!ok) { b.style.background = C.red; b.style.color = '#fff'; }
+        c[0].innerHTML = `${sgn(L)} ${L > 0 ? '(U)' : '(∩)'}`; c[1].innerHTML = `${sgn(R)} ${R > 0 ? '(U)' : '(∩)'}`;
+        c[2].innerHTML = `<b class="${ok ? 'g' : 'r'}">${ty ? 'Bukilish nuqtasi — ishora o\'zgardi' : 'Bukilish emas — ishora o\'zgarmadi'}</b>${note ? ' · ' + note : ''}`;
+      }));
+    };
+    const draw = () => {
+      const F = F13[V('f13')], [a, b] = autoY(F.f, F.r[0], F.r[1], .15, 0, 1), [c, d] = autoY(F.d2, F.r[0], F.r[1], .15, .04, .96);
+      pa.view({ xmin: F.r[0], xmax: F.r[1], ymin: a, ymax: b }).begin(); concShade(pa, F.d2); pa.fn(F.f, C.blue, 2.8);
+      pb.view({ xmin: F.r[0], xmax: F.r[1], ymin: Math.min(c, -(d - c) * .1), ymax: Math.max(d, (d - c) * .1) }).begin(); concShade(pb, F.d2); pb.hline(0, C.ink, 1.5, []); pb.fn(F.d2, C.purple, 2.6);
+      F.c.forEach(([x]) => { pa.dot(x, F.f(x), C.orange, 6.5, true); pb.vline(x, C.orange, 1.5); });
+    };
+    E('f13').addEventListener('input', table);
+    bind(draw); table(); this.draw = draw; draw();
+  }
+});
+BANK.bukilish = [
+  { q: `<span class="m">y = x³</span> da x = 0 —`, o: [`Bukilish nuqtasi`, `Minimum`, `Maksimum`, `Oddiy nuqta`], w: `y″ = 6x: − dan + ga.` },
+  { q: `<span class="m">y = x⁴</span> da x = 0 —`, o: [`Minimum (bukilish emas: y″ ishorasi o'zgarmaydi)`, `Bukilish nuqtasi`, `Maksimum`, `Hech narsa emas`], w: `y″ = 12x² ≥ 0 ikki tomonda.` },
+  { q: `<span class="m">y = x³ + 2x²</span> ning bukilish nuqtasi x = ?`, a: -2 / 3, as: '−2/3', w: `y″ = 6x + 4 = 0.` },
+  { q: `<span class="m">y = t⁶</span> da t = 0 —`, o: [`Minimum`, `Bukilish`, `Maksimum`, `Statsionar emas`], w: `y″ = 30t⁴ ishorasini o'zgartirmaydi; y′ = 6t⁵: − ● +.` },
+  { q: `<span class="m">y = t^(1/3)</span> da t = 0 —`, o: [`Bukilish (y″ mavjud emas, lekin ishora o'zgaradi)`, `Minimum`, `Maksimum`, `Hech narsa`], w: `y″ = −(2/9)t^(−5/3): t &lt; 0 da +, t &gt; 0 da −.` },
+  { q: `Bukilish nuqtasida y′ = 0 bo'lishi shartmi?`, o: [`Yo'q, shart emas (not necessary)`, `Ha, doim`, `Faqat x³ uchun`, `Ha, y″ bilan birga`], w: `x³ + 2x² da x = −2/3: y′ = 4/3 − 8/3 ≠ 0.` },
+  { q: `<span class="m">y = x⁴ − 2x²</span> ning bukilish nuqtalari:`, o: [`x = ±1/√3`, `x = ±1`, `x = 0`, `x = ±√3`], w: `y″ = 12x² − 4 = 0.` },
+];
+
+/* ---- Max power ---- */
+M({
+  id: 'quvvat', ch: 'III', k: 'III bob · Muhandislik tatbiqi', t: 'Maksimal quvvat uzatish', en: 'Maximum power transfer',
+  html() {
+    return page(this, `
+    <p>Manba (<span class="e">non-ideal voltage source</span>) kuchlanishi V, ichki qarshiligi R<sub>S</sub>. Unga o'zgaruvchan yuklama R<sub>L</sub> (<span class="e">variable load resistor</span>) ulangan. Qanday R<sub>L</sub> da yuklamaga eng ko'p quvvat uzatiladi?</p>
+    <div class="fbig">i = ${fr('V', 'R<sub>S</sub> + R<sub>L</sub>')} &nbsp;&nbsp; P = i²R<sub>L</sub> = ${fr('V²R<sub>L</sub>', '(R<sub>S</sub> + R<sub>L</sub>)²')}</div>
+    <div class="izoh"><b>Belgilar va mantiq</b><ul>
+    <li>Ikki qarshilik ketma-ket: umumiy qarshilik R<sub>S</sub> + R<sub>L</sub>, Om qonuni V = i·R.</li>
+    <li>V va R<sub>S</sub> o'zgarmas. Faqat R<sub>L</sub> o'zgaradi ⇒ P ni <b>R<sub>L</sub> bo'yicha</b> differensiallaymiz (<span class="e">w.r.t. R<sub>L</sub></span>).</li>
+    <li>R<sub>L</sub> juda kichik — P ≈ 0 (qisqa tutashuv); R<sub>L</sub> juda katta — tok ≈ 0, P ≈ 0. O'rtada qayerdadir maksimum bor.</li></ul></div>
+    ${stepper('Yechim qadamma-qadam', [
+      `<b>1-qadam (quotient rule):</b> u = R<sub>L</sub> (u′ = 1), v = (R<sub>S</sub>+R<sub>L</sub>)² (v′ = 2(R<sub>S</sub>+R<sub>L</sub>), zanjir qoidasi). V² oldinga chiqadi.`,
+      `dP/dR<sub>L</sub> = V²·${fr('(R<sub>S</sub>+R<sub>L</sub>)² − R<sub>L</sub>·2(R<sub>S</sub>+R<sub>L</sub>)', '(R<sub>S</sub>+R<sub>L</sub>)⁴')} = V²·${fr('R<sub>S</sub> − R<sub>L</sub>', '(R<sub>S</sub>+R<sub>L</sub>)³')} &nbsp;(R<sub>S</sub>+R<sub>L</sub> ga qisqartirdik)`,
+      `<b>2-qadam:</b> kasr 0 bo'lishi uchun surat 0: R<sub>S</sub> − R<sub>L</sub> = 0 ⇒ <b>R<sub>L</sub> = R<sub>S</sub></b>`,
+      `<b>3-qadam (y″ testi):</b> d²P/dR<sub>L</sub>² = 2V²·${fr('R<sub>L</sub> − 2R<sub>S</sub>', '(R<sub>S</sub>+R<sub>L</sub>)⁴')}; R<sub>L</sub> = R<sub>S</sub> da surat −R<sub>S</sub> &lt; 0 ⇒ <b>MAKSIMUM</b>`,
+      `P<sub>max</sub> = V²R<sub>S</sub>/(2R<sub>S</sub>)² = <b>V²/(4R<sub>S</sub>)</b>`])}
+    <div class="enb"><b>Inglizcha xulosa</b> "Maximum power transfer occurs when the load resistance equals the source resistance."</div>`,
+      `<div class="ctrls">${sl('V14', 'Kuchlanish V (V)', 1, 24, .5, 12, 1)}${sl('S14', 'Manba qarshiligi R_S (Ω)', 1, 10, .5, 4, 1)}${sl('L14', 'Yuklama R_L (Ω)', .1, 30, .1, 2, 1)}</div>
+      <div class="two"><canvas class="cv" id="c14a" style="height:300px"></canvas><canvas class="cv" id="c14b" style="height:300px"></canvas></div>
+      <div class="ro" id="r14"></div><div id="vd14"></div>`);
+  },
+  init() {
+    const pa = new Plot(E('c14a')), pb = new Plot(E('c14b'));
+    const res = (c, x1, y1, x2, y2, col) => { const n = 8, dx = (x2 - x1) / n; c.beginPath(); c.moveTo(x1, y1); for (let i = 1; i < n; i++) c.lineTo(x1 + dx * i, y1 + (i % 2 ? -9 : 9)); c.lineTo(x2, y2); c.strokeStyle = col; c.lineWidth = 2.5; c.stroke(); };
+    const draw = () => {
+      const V0 = V('V14'), RS = V('S14'), RL = V('L14'), i = V0 / (RS + RL), P = i * i * RL, Pm = V0 * V0 / (4 * RS);
+      pa.begin(false); const c = pa.ctx, W = pa.W, H = pa.H, L = W * .12, R = W * .86, T = H * .22, B = H * .78;
+      c.setLineDash([6, 5]); c.strokeStyle = '#b9b2a2'; c.lineWidth = 1.5; c.strokeRect(L - 30, T - 34, W * .44, B - T + 62); c.setLineDash([]);
+      c.font = '700 12px Manrope'; c.fillStyle = C.mut; c.fillText('manba', L - 24, T - 18);
+      c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(L, B); c.lineTo(L, (T + B) / 2 + 14); c.moveTo(L, (T + B) / 2 - 14); c.lineTo(L, T); c.lineTo(L + 30, T); c.moveTo(L + W * .26, T); c.lineTo(R, T); c.lineTo(R, T + 20); c.moveTo(R, B - 20); c.lineTo(R, B); c.lineTo(L, B); c.stroke();
+      c.lineWidth = 3; c.beginPath(); c.moveTo(L - 16, (T + B) / 2 - 14); c.lineTo(L + 16, (T + B) / 2 - 14); c.stroke(); c.beginPath(); c.moveTo(L - 9, (T + B) / 2 + 14); c.lineTo(L + 9, (T + B) / 2 + 14); c.stroke();
+      c.fillStyle = C.ink; c.font = '700 14px Manrope'; c.fillText('V = ' + fmt(V0, 1) + ' V', L + 20, (T + B) / 2 + 5);
+      res(c, L + 30, T, L + W * .26, T, C.purple); c.fillStyle = C.purple; c.fillText('R_S = ' + fmt(RS, 1) + ' Ω', L + 40, T - 16);
+      c.save(); c.translate(R, 0); c.beginPath(); c.moveTo(0, T + 20); for (let k = 1; k < 8; k++) c.lineTo(k % 2 ? -9 : 9, T + 20 + (B - T - 40) * k / 8); c.lineTo(0, B - 20); c.strokeStyle = C.orange; c.lineWidth = 2.5; c.stroke(); c.restore();
+      c.fillStyle = C.orange; c.textAlign = 'right'; c.fillText('R_L = ' + fmt(RL, 1) + ' Ω', R - 16, (T + B) / 2); c.textAlign = 'left';
+      const glow = Math.min(1, P / Pm); c.beginPath(); c.arc(R, (T + B) / 2, 26 + 18 * glow, 0, 7); c.fillStyle = `rgba(217,165,20,${.12 + .35 * glow})`; c.fill();
+      c.fillStyle = C.blue; c.font = '700 13px Manrope'; c.fillText('i = ' + fmt(i, 3) + ' A →', (L + R) / 2 + 10, T - 10);
+      const xm = Math.max(30, RS * 4);
+      pb.view({ xmin: -xm * .05, xmax: xm, ymin: -Pm * .08, ymax: Pm * 1.25 }).begin();
+      pb.fn(r => r >= 0 ? V0 * V0 * r / (RS + r) ** 2 : NaN, C.blue, 2.8).hline(Pm, C.green, 1.5).vline(RS, C.green, 1.5);
+      pb.dot(RS, Pm, C.green, 6).text(RS, Pm, 'Pmax: R_L = R_S', C.green, { dx: 8, dy: -10 });
+      pb.dot(RL, P, C.orange, 7).text(xm * .02, Pm * 1.17, 'P (W) ↑   R_L (Ω) →', C.mut, { font: '600 11px Manrope' });
+      set('r14', ro([['tok i', fmt(i, 3) + ' A'], ['quvvat P', fmt(P, 3) + ' W'], ['P_max = V²/(4R_S)', fmt(Pm, 3) + ' W'], ['P / P_max', fmt(100 * P / Pm, 1) + ' %'], ['dP/dR_L', fmt(V0 * V0 * (RS - RL) / (RS + RL) ** 3, 4)]]));
+      set('vd14', Math.abs(RL - RS) < .05 ? `<div class="verdict v-ok">✓ R_L = R_S — maksimal quvvat! dP/dR_L = 0.</div>` : RL < RS ? `<div class="verdict v-warn">R_L &lt; R_S: dP/dR_L &gt; 0 — R_L ni oshirsangiz, quvvat oshadi.</div>` : `<div class="verdict v-warn">R_L &gt; R_S: dP/dR_L &lt; 0 — R_L ni kamaytirsangiz, quvvat oshadi.</div>`);
+    };
+    bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.quvvat = [
+  { q: `V = 12 V, R<sub>S</sub> = 4 Ω. P<sub>max</sub> = ? (W)`, a: 9, w: `R_L = 4 Ω, P_max = 144/16 = 9 W.` },
+  { q: `Shu zanjirda R<sub>L</sub> = 2 Ω bo'lsa P = ? (W)`, a: 8, w: `P = 144·2/(4+2)² = 288/36 = 8 W.` },
+  { q: `Shu zanjirda R<sub>L</sub> = 8 Ω bo'lsa P = ? (W)`, a: 8, w: `P = 144·8/144 = 8 W — R_L = 2 Ω bilan bir xil, ikkalasi ham 9 W dan kam.` },
+  { q: `Maksimal quvvat qachon uzatiladi?`, o: [`R<sub>L</sub> = R<sub>S</sub>`, `R<sub>L</sub> = 0`, `R<sub>L</sub> → ∞`, `R<sub>L</sub> = 2R<sub>S</sub>`], w: `dP/dR_L = V²(R_S − R_L)/(R_S + R_L)³ = 0.` },
+  { q: `P<sub>max</sub> formulasi:`, o: [`V²/(4R<sub>S</sub>)`, `V²/R<sub>S</sub>`, `V²/(2R<sub>S</sub>)`, `V/(4R<sub>S</sub>)`], w: `V²R_S/(2R_S)².` },
+  { q: `R<sub>L</sub> = R<sub>S</sub> da d²P/dR<sub>L</sub>² ning ishorasi:`, o: [`Manfiy ⇒ maksimum`, `Musbat ⇒ minimum`, `Nol`, `Aniqlanmagan`], w: `Surat R_L − 2R_S = −R_S &lt; 0.` },
+];
+
+/* ---- Newton–Raphson ---- */
+const F15 = [
+  { n: 'x³ − 2x² − 5 = 0', f: x => x ** 3 - 2 * x * x - 5, d: x => 3 * x * x - 4 * x, x1: 3, r: [1, 4], v: [0, 4, -8, 22] },
+  { n: '3sin x = x', f: x => 3 * Math.sin(x) - x, d: x => 3 * Math.cos(x) - 1, x1: 2.5, r: [.5, 3.5], v: [0, 4, -3, 2.5] },
+  { n: 'eˣ = 6x³', f: x => Math.exp(x) - 6 * x ** 3, d: x => Math.exp(x) - 18 * x * x, x1: 7.5, r: [6, 9.5], v: [5.5, 10, -3500, 9000] },
+  { n: 'x³ − x − 1 = 0', f: x => x ** 3 - x - 1, d: x => 3 * x * x - 1, x1: 1.5, r: [.2, 2.5], v: [0, 2.5, -2, 6] },
+  { n: 'x² − 5 = 0 (√5)', f: x => x * x - 5, d: x => 2 * x, x1: 2, r: [.5, 4], v: [0, 4, -6, 11] },
+  { n: 'cos x = x', f: x => Math.cos(x) - x, d: x => -Math.sin(x) - 1, x1: .7, r: [.1, 1.5], v: [0, 1.6, -1.6, 1.1] },
+];
+M({
+  id: 'nyuton', ch: 'III', k: 'III bob · 12.4', t: 'Nyuton–Rafson usuli', en: 'The Newton–Raphson method',
+  html() {
+    return page(this, `
+    <p>Ba'zi tenglamalarni (eˣ = 6x³, 3sin x = x) algebraik yechib bo'lmaydi. Nyuton–Rafson usuli ularning <span class="term">ildizini</span> (<span class="e">root</span>) hosila yordamida <b>taqribiy</b> topadi va har qadamda aniqlikni oshiradi.</p>
+    <p><b>G'oya:</b> f(x) = 0 ning ildizi — grafik x o'qini kesgan nuqta (<span class="e">where the curve cuts the x axis</span>). Taxminiy yechim x₁ dagi B(x₁, f(x₁)) nuqtaga urinma o'tkazamiz; u x o'qini x₂ da kesadi — x₂ ildizga yaqinroq. Takrorlaymiz.</p>
+    <div class="ex"><b>Formulani keltirib chiqarish (ABC uchburchakdan)</b> AB = f(x₁) (balandlik), CA = x₁ − x₂ (asos). Urinma qiyaligi = balandlik/asos: f′(x₁) = f(x₁)/(x₁ − x₂) ⇒ x₂ = x₁ − f(x₁)/f′(x₁)</div>
+    <div class="fbig">x<sub>n+1</sub> = x<sub>n</sub> − ${fr('f(x<sub>n</sub>)', "f′(x<sub>n</sub>)")}</div>
+    <div class="izoh"><b>Formula izohi</b><ul>
+    <li>xₙ — hozirgi taxmin, xₙ₊₁ — yaxshilangan taxmin (<span class="e">improved estimate</span>).</li>
+    <li>f(xₙ) — ildizdan qanchalik "uzoqdamiz". Ildizda f = 0 va tuzatish ham 0.</li>
+    <li>f′(xₙ) — urinma qiyaligi: tik urinma — kichik qadam, yotiq urinma — katta qadam.</li>
+    <li>f/f′ — tuzatish miqdori. Har bir hisoblash — <span class="term">iteratsiya</span> (<span class="e">iteration</span>).</li></ul></div>
+    <p><b>Tartib (jadval usuli):</b> ① tenglamani f(x) = 0 ko'rinishiga keltiring ② f′(x) ni toping ③ jadval: xₙ | f(xₙ) | f′(xₙ) | xₙ₊₁ ④ ketma-ket ikki qiymat talab qilingan aniqlikda bir xil chiqquncha takrorlang.</p>
+    <div class="trap"><b>(!) Kalkulyator — RADIAN rejimida!</b> Trigonometrik funksiyalarni graduslarda hisoblasangiz, butun javob noto'g'ri.</div>
+    <div class="ex"><b>Misol 2: 3sin x = x, x₁ = 2.5</b> f = 3sin x − x, f′ = 3cos x − 1.
+    <table class="t"><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr><tr><td>1</td><td class="mono">2.5</td><td class="mono">−0.705</td><td class="mono">−3.403</td><td class="mono">2.293</td></tr><tr><td>2</td><td class="mono">2.293</td><td class="mono">−0.042</td><td class="mono">−2.983</td><td class="mono">2.279</td></tr></table>Javob: x ≈ 2.28</div>
+    <div class="trap"><b>(!) f′(xₙ) ≈ 0 bo'lsa</b> (urinma deyarli gorizontal), f/f′ juda katta chiqadi va usul ildizdan uzoqlashib ketadi. Boshlang'ich taxmin ildizga yaqin bo'lishi kerak. Laboratoriyada sinab ko'ring!</div>`,
+      `<div class="ctrls">${sel('f15', 'Tenglama', F15.map(f => f.n))}${sl('x15', 'Boshlang\'ich taxmin x₁', 1, 4, .01, 3)}${sl('z15', 'Kattalashtirish (oxirgi xₙ atrofida)', 1, 60, 1, 1, 0, '×')}</div>
+      <div class="btns"><button class="btn" id="nx15">Keyingi iteratsiya ▸</button><button class="btn o" id="rs15">↺ Qayta boshlash</button></div>
+      <canvas class="cv" id="c15" style="height:380px"></canvas>
+      ${keyL([[C.blue, 'f(x)'], [C.orange, 'urinmalar'], [C.red, 'xₙ ketma-ketligi']])}
+      <div class="wrapx"><table class="t"><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁ = xₙ − f/f′</th></tr></thead><tbody id="tb15"></tbody></table></div><div id="vd15"></div>`);
+  },
+  init() {
+    const p = new Plot(E('c15')); let xs = [];
+    const setup = () => { const F = F15[V('f15')], s = E('x15'); s.min = F.r[0]; s.max = F.r[1]; s.value = F.x1; xs = [F.x1]; E('z15').value = 1; updLabels(); };
+    const reset = () => { xs = [V('x15')]; };
+    const draw = () => {
+      const F = F15[V('f15')], [a, b, c, d] = F.v, z = V('z15'), cx = xs[xs.length - 1], w = (b - a) / z, h = (d - c) / z;
+      const vw = z === 1 ? { xmin: a, xmax: b, ymin: c, ymax: d } : { xmin: cx - w / 2, xmax: cx + w / 2, ymin: -h * .45, ymax: h * .55 };
+      p.view(vw).begin(); p.hline(0, C.ink, 1.6, []); p.fn(F.f, C.blue, 2.8);
+      xs.forEach((x, i) => {
+        const y = F.f(x), al = Math.max(.35, 1 - (xs.length - 1 - i) * .15);
+        p.seg(x, 0, x, y, `rgba(122,128,144,${al})`, 1.4, [4, 4]).dot(x, y, C.blue, 5);
+        if (i < xs.length - 1) p.seg(x, y, xs[i + 1], 0, `rgba(217,113,28,${al})`, 2.4);
+        p.dot(x, 0, C.red, 5).text(x, 0, 'x' + '₁₂₃₄₅₆₇₈₉'[i] || 'x', C.red, { dy: 18, align: 'center' });
+      });
+      set('tb15', xs.slice(0, -1).map((x, i) => `<tr><td>${i + 1}</td><td class="mono">${fmt(x, 6)}</td><td class="mono">${fmt(F.f(x), 6)}</td><td class="mono">${fmt(F.d(x), 6)}</td><td class="mono">${fmt(xs[i + 1], 6)}</td></tr>`).join('') || `<tr><td colspan="5" style="color:var(--mut)">x₁ = ${fmt(xs[0], 4)}. "Keyingi iteratsiya" ni bosing.</td></tr>`);
+      const n = xs.length, last = xs[n - 1], dl = F.d(last);
+      set('vd15', Math.abs(dl) < .3 && Math.abs(F.f(last)) > 1e-6 ? `<div class="verdict v-bad">⚠ f′(xₙ) = ${fmt(dl, 4)} ≈ 0 — urinma deyarli gorizontal, keyingi qadam juda katta bo'ladi!</div>` : n > 1 && Math.abs(xs[n - 1] - xs[n - 2]) < 5e-7 ? `<div class="verdict v-ok">✓ Qiymat o'zgarmay qoldi (no change) — ildiz x ≈ ${fmt(last, 6)}</div>` : n > 1 ? `<div class="verdict v-warn">Oxirgi tuzatish |xₙ₊₁ − xₙ| = ${fmt(Math.abs(xs[n - 1] - xs[n - 2]), 6)}. Ikki ketma-ket qiymat talab qilingan aniqlikda bir xil chiqquncha davom eting.</div>` : '');
+    };
+    E('nx15').onclick = () => { const F = F15[V('f15')], x = xs[xs.length - 1], dv = F.d(x); if (xs.length > 8 || !isFinite(dv) || dv === 0) return; xs.push(x - F.f(x) / dv); draw(); };
+    E('rs15').onclick = () => { reset(); draw(); };
+    E('f15').addEventListener('input', setup); E('x15').addEventListener('input', reset);
+    setup(); bind(draw); this.draw = draw; draw();
+  }
+});
+BANK.nyuton = [
+  { q: `<span class="m">x³ − x − 1 = 0</span>, x₁ = 1.5. x₂ = ? (3 o'nli xona)`, a: 1.348, t: .0015, w: `x₂ = 1.5 − 0.875/5.75 ≈ 1.348.` },
+  { q: `√5 ni toping: x² − 5 = 0, x₁ = 2 ⇒ x₂ = ?`, a: 2.25, w: `x₂ = 2 − (4 − 5)/(2·2) = 2 + 0.25.` },
+  { q: `<span class="m">cos x = x</span>, x₁ = 0.7 (radian). Ildiz ≈ ? (3 o'nli xona)`, a: .739, t: .0015, w: `0.7 → 0.7394 → 0.7391.` },
+  { q: `<span class="m">x³ − 2x² − 5 = 0</span>, x₁ = 3 ⇒ x₂ = ? (3 o'nli xona)`, a: 2.733, t: .0015, w: `f(3) = 4, f′(3) = 15 ⇒ 3 − 4/15 = 2.733.` },
+  { q: `Nyuton–Rafson formulasi:`, o: [`xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)`, `xₙ₊₁ = xₙ + f(xₙ)/f′(xₙ)`, `xₙ₊₁ = xₙ − f′(xₙ)/f(xₙ)`, `xₙ₊₁ = f(xₙ)/f′(xₙ)`], w: `Urinmaning x o'qini kesishidan.` },
+  { q: `Trigonometrik tenglamada kalkulyator rejimi:`, o: [`Radian (RAD)`, `Gradus (DEG)`, `Farqi yo'q`, `GRAD`], w: `Hosilalar (sin x)′ = cos x faqat radianda to'g'ri.` },
+  { q: `f′(xₙ) ≈ 0 bo'lsa nima bo'ladi?`, o: [`Qadam juda katta bo'lib, ildizdan uzoqlashishi mumkin`, `Usul tezlashadi`, `Ildiz topildi`, `Hech narsa o'zgarmaydi`], w: `f/f′ — 0 ga yaqin songa bo'lish.` },
+];
+
+/* ===================== TRENER ===================== */
+M({
+  id: 'trener', ch: 'X', k: 'Takrorlash · aralash savollar', t: 'Imtihon trener', en: 'Mixed exam practice',
+  html() {
+    const n = Object.values(BANK).reduce((s, b) => s + b.length, 0), best = store.get('tr_best', null);
+    return `<header class="mh"><div class="kick">${this.k}</div><h1>${this.t}</h1><div class="en">${this.en}</div></header>
+    <section class="card"><p>Barcha ${n} ta savoldan tasodifiy to'plam. Har bir savol qaysi mavzudan ekani belgilangan — xato qilsangiz, o'sha laboratoriyaga qayting.</p>
+    <div class="ctrls" style="max-width:520px">${sel('trn', 'Savollar soni', ['10 ta', '15 ta', '20 ta'])}${sel('trc', 'Mavzu', ['Hammasi', 'I bob', 'II bob', 'III bob'])}</div>
+    <div class="btns"><button class="btn" id="trgo">▶ Boshlash</button></div>${best ? `<p class="cap">Eng yaxshi natija: <b>${best}</b></p>` : ''}</section>
+    <section class="card" id="trbox" style="display:none"><div id="trq"></div><div id="trres"></div></section>`;
+  },
+  init() {
+    E('trgo').onclick = () => {
+      const n = [10, 15, 20][V('trn')], ch = ['', 'I', 'II', 'III'][V('trc')];
+      let pool = []; MODS.forEach(m => { if (BANK[m.id] && (!ch || m.ch === ch)) BANK[m.id].forEach(q => pool.push({ ...q, tag: m.t })); });
+      const qs = shuffle(pool).slice(0, n); E('trbox').style.display = ''; set('trres', '');
+      renderQuiz(E('trq'), qs, null, (c, N) => {
+        const pct = Math.round(100 * c / N), prev = store.get('tr_best', null); if (!prev || pct > parseInt(prev)) store.set('tr_best', pct + '% (' + c + '/' + N + ')');
+        set('trres', `<div class="verdict ${pct >= 80 ? 'v-ok' : pct >= 50 ? 'v-warn' : 'v-bad'}" style="font-size:17px">Natija: ${c} / ${N} — ${pct}%. ${pct >= 80 ? 'Ajoyib! Imtihonga tayyorsiz.' : pct >= 50 ? 'Yaxshi, lekin xatolar bo\'lgan mavzularni takrorlang.' : 'Laboratoriyalarga qaytib, tushuntirishlarni qayta o\'qing.'}</div><div class="btns"><button class="btn" id="trag">Yangi to'plam</button></div>`); E('trag').onclick = () => E('trgo').click();
+        E('trres').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      E('trbox').scrollIntoView({ behavior: 'smooth' });
+    };
+  }
+});
+
+/* ===================== SHPARGALKA + LUG'AT ===================== */
+const GLOSS = [['derivative', 'hosila'], ['differentiate', 'differensiallamoq'], ['gradient / slope', 'qiyalik'], ['tangent', 'urinma'], ['chord', 'kesuvchi'], ['limit', 'limit'], ['rate of change', "o'zgarish tezligi"], ['continuous', 'uzluksiz'], ['discontinuity', 'uzilish'], ['corner / cusp', "burchak / o'tkir uch"], ['left-hand / right-hand derivative', "chap / o'ng hosila"], ['constant', "o'zgarmas"], ['constant multiple', "o'zgarmas ko'paytuvchi"], ['linear operator', 'chiziqli operator'], ['operating point', 'ishchi nuqta'], ['power', 'daraja (ham quvvat)'], ['inverse function', 'teskari funksiya'], ['hyperbolic function', 'giperbolik funksiya'], ['numerator / denominator', 'surat / maxraj'], ['composite function', 'murakkab funksiya'], ['substitution', 'almashtirish'], ['parameter', 'parametr'], ['eliminate t', "t ni yo'qotmoq"], ['implicit / explicit', 'oshkormas / oshkor'], ['natural logarithm', 'natural logarifm (ln)'], ['laws of logarithms', 'logarifm qonunlari'], ['second derivative', 'ikkinchi tartibli hosila'], ['increasing / decreasing', "o'suvchi / kamayuvchi"], ['concave up / down', 'pastdan (U) / yuqoridan (∩) qavariq'], ['turning point', 'ekstremum nuqta'], ['stationary point', 'statsionar nuqta'], ['local maximum / minimum', 'lokal maksimum / minimum'], ['point of inflexion', 'bukilish nuqtasi'], ['sufficient / necessary', 'yetarli / zarur'], ['root', 'ildiz (tenglama yechimi)'], ['iteration', 'iteratsiya (takrorlash)'], ['approximation / estimate', 'taqribiy qiymat'], ['decimal places (d.p.)', "o'nli xonalar"], ['resistance / voltage / current', 'qarshilik / kuchlanish / tok'], ['load / source resistance', 'yuklama / manba qarshiligi'], ['envelope', "o'rovchi"]];
+const PHR = [["Let u = x and v = sin x. Then u′ = 1 and v′ = cos x.", 'u va v ni tanlash'], ["Applying the product rule, y′ = u′v + uv′ = …", 'qoidani qo\'llash'], ["Setting dy/dx = 0 gives x = 1 or x = −2.", 'statsionar nuqtalar'], ["Since y″(1) = 3 > 0, the point (1, −1/6) is a minimum.", '2-test xulosasi'], ["To the left of x = 0, y′ < 0; to the right, y′ > 0. Hence x = 0 is a minimum point.", '1-test xulosasi'], ["The concavity changes at x = −2/3, so it is a point of inflexion.", 'bukilish'], ["There is no change in the value, so the root is x = 2.69 (2 d.p.).", 'Nyuton–Rafson yakuni']];
+M({
+  id: 'lugat', ch: 'X', k: 'Takrorlash · Summary sheet', t: "Shpargalka va lug'at", en: 'Cheat sheet & glossary',
+  html() {
+    return `<header class="mh"><div class="kick">${this.k}</div><h1>${this.t}</h1><div class="en">${this.en} — imtihondan oldin bir marta o'qib chiqing</div></header>
+    <div class="sum" style="margin-top:20px">
+      <div class="card"><div class="sec-h"><i style="background:var(--yellow)"></i>Asosiy qoidalar</div><ul class="m" style="white-space:normal">
+      <li>(f + g)′ = f′ + g′ · (kf)′ = kf′ — linearity</li><li>(uv)′ = u′v + uv′ — product</li><li>(u/v)′ = (vu′ − uv′)/v² — quotient</li><li>dy/dx = dy/dz · dz/dx — chain</li><li>(ln f)′ = f′/f</li><li>dy/dx = (dy/dt)/(dx/dt) — parametric</li><li>d/dx f(y) = f′(y)·y′ — implicit</li><li>ln olib → (1/y)y′ = … → y′ = y·(…) — logarithmic</li><li>δy ≈ (dy/dx)·δx — linear model</li></ul></div>
+      <div class="card"><div class="sec-h"><i style="background:var(--yellow)"></i>Eng muhim hosilalar</div><ul class="m" style="white-space:normal">
+      <li>(xⁿ)′ = nxⁿ⁻¹ · (eᵃˣ)′ = aeᵃˣ · (ln x)′ = 1/x</li><li>(sin ax)′ = a cos ax · (cos ax)′ = −a sin ax</li><li>(tan ax)′ = a sec²ax</li><li>(1/x)′ = −1/x² · (√x)′ = 1/(2√x)</li></ul>
+      <div class="sec-h" style="margin-top:14px"><i style="background:var(--red)"></i>Hosila mavjud emas</div><p style="font-size:14.5px">uzilish, burchak (|t|, tan t, 1/t)</p></div>
+      <div class="card"><div class="sec-h"><i style="background:var(--yellow)"></i>Max / min</div><ol style="font-size:14.5px"><li>y′ ni top</li><li>y′ = 0 <b>va</b> y′ mavjud bo'lmagan joylar</li><li>1-test: + ● − max, − ● + min<br>2-test: y″ &lt; 0 max, y″ &gt; 0 min, y″ = 0 → 1-test</li><li>y koordinatani hisoblashni unutma!</li></ol>
+      <div class="sec-h" style="margin-top:12px"><i style="background:var(--yellow)"></i>Bukilish nuqtasi</div><p style="font-size:14.5px">y″ = 0 (yoki yo'q) + ishora O'ZGARISHI shart. x³ → bukilish; x⁴ → min (bukilish emas)</p></div>
+      <div class="card"><div class="sec-h"><i style="background:var(--yellow)"></i>Nyuton–Rafson · Quvvat</div><p style="font-size:14.5px">f(x) = 0 ga keltir → xₙ₊₁ = xₙ − f/f′. Radian! Qiymat takrorlanguncha davom et.</p><p style="font-size:14.5px">R<sub>L</sub> = R<sub>S</sub> ⇒ P<sub>max</sub> = V²/(4R<sub>S</sub>)</p></div>
+    </div>
+    <div class="trap" style="margin-top:18px"><b>Top-5 tuzoq</b> ① (uv)′ ≠ u′v′ &nbsp;② bo'linmada tartib: vu′ − uv′ &nbsp;③ (y³)′ = 3y²·y′ &nbsp;④ (ln 2x)′ = 1/x &nbsp;⑤ y″ = 0 bukilish nuqtasini kafolatlamaydi</div>
+    <section class="card"><div class="sec-h"><i style="background:var(--purple)"></i>Imtihon savollari qanday yoziladi</div>
+    <div class="wrapx"><table class="t"><tr><th>Inglizcha</th><th>Nima qilish kerak</th></tr>
+    ${[['Find dy/dx / Find y′', 'hosilani toping'], ['Differentiate w.r.t. t', "t bo'yicha hosila oling"], ['Use the product (quotient, chain) rule', "aynan shu qoidani ishlating, yechimda ko'rsating"], ['Find dy/dx at t = 0', "umumiy hosilani topib, t = 0 ni qo'ying"], ['Determine the nature of the turning points', 'har bir nuqta max yoki min ekanini isbotlang'], ['Show that…', 'berilgan javobga qadamma-qadam keling'], ['Hence…', 'oldingi natijadan foydalaning'], ['Correct to 3 s.f. / 2 d.p.', "3 ta qiymatli raqam / 2 o'nli xona aniqlikda"], ['Sketch the graph', "muhim nuqtalari ko'rsatilgan taxminiy grafik chizing"]].map(r => `<tr><td class="e">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+    <h3>Javobni inglizcha yozish uchun tayyor iboralar</h3>${PHR.map(p => `<div class="phr"><span>${p[0]}</span><button class="btn sm o cp" data-t="${p[0].replace(/"/g, '&quot;')}">Nusxa</button></div>`).join('')}</section>
+    <section class="card"><div class="sec-h"><i style="background:var(--purple)"></i>Lug'at kartochkalari — bosib aylantiring</div>
+    <div class="btns"><input class="num" id="gs" placeholder="qidirish…" style="width:240px;font-family:Manrope"><button class="btn sm o" id="gsh">Aralashtirish</button><button class="btn sm o" id="gfl">Hammasini aylantirish</button></div>
+    <div class="cards" id="gc"></div></section>`;
+  },
+  init() {
+    let list = GLOSS.slice();
+    const render = () => { const q = (E('gs').value || '').toLowerCase(); set('gc', list.filter(g => !q || (g[0] + g[1]).toLowerCase().includes(q)).map(g => `<div class="fc"><div class="a">${g[0]}</div><div class="b">${g[1]}</div></div>`).join('')); $$('#gc .fc').forEach(c => c.onclick = () => c.classList.toggle('flip')); };
+    E('gs').dataset.nobind = 1; E('gs').oninput = render; E('gsh').onclick = () => { list = shuffle(list); render(); }; E('gfl').onclick = () => $$('#gc .fc').forEach(c => c.classList.toggle('flip'));
+    $$('.cp').forEach(b => b.onclick = () => { try { navigator.clipboard.writeText(b.dataset.t).then(() => { b.textContent = '✓'; setTimeout(() => b.textContent = 'Nusxa', 1200); }, () => { b.textContent = '✗'; }); } catch (e) { b.textContent = '✗'; } });
+    render();
+  }
+});
+
+/* ===================== HOME ===================== */
+const HOME = {
+  id: 'home',
+  html() {
+    const grp = ['I', 'II', 'III', 'X'].map(ch => `<h2 style="margin-top:30px">${CH[ch]}</h2><div class="mods">${MODS.filter(m => m.ch === ch).map(m => { const p = modProg(m.id); return `<a class="mod" href="#${m.id}"><small>${m.k}</small><b>${m.t}</b><span class="en">${m.en}</span>${p ? `<div class="bar"><i style="width:${Math.round(100 * p[0] / p[1])}%"></i></div>` : ''}</a>`; }).join('')}</div>`).join('');
+    return `<div class="hero"><svg width="420" height="260" viewBox="0 0 420 260"><path d="M0 220 C 90 220 120 40 210 40 S 330 200 420 120" fill="none" stroke="#8fb0ff" stroke-width="3"/><line x1="120" y1="10" x2="300" y2="70" stroke="#6fd39a" stroke-width="3" stroke-dasharray="8 6"/><circle cx="210" cy="40" r="7" fill="#fff"/></svg>
+    <div class="kick">Mathematics for Engineers I · 공학수학 I · Prof. Algabri Redhwan · Sejong University</div>
+    <h1>Hosila laboratoriyasi</h1>
+    <p>Differensiallash mavzusi (9 → 10 → 11-haftalar) bo'yicha interaktiv laboratoriya. Har bir xonada: <b>tushuntirish</b> (konspekt asosida, inglizcha atamalar bilan), <b>laboratoriya</b> — slayderlarni surib, formulaning "ichini" ko'rasiz, va <b>savollar</b> — javob bersangiz, darhol izoh chiqadi.</p>
+    <div class="btns" style="margin-top:16px"><a class="btn" href="#hosila" style="background:#fff;color:#1c2436;border-color:#fff;text-decoration:none">Boshlash: Hosila nima? ▸</a><a class="btn o" href="#trener" style="color:#fff;border-color:#8b94a9;text-decoration:none">Imtihon trener</a></div></div>
+    <div class="legend"><span style="color:var(--red)">qizil — atama</span><span style="color:var(--purple)">binafsha — inglizcha (imtihon tili)</span><span style="background:#fbf4dc">sariq — yodlash shart</span><span style="color:var(--green)">yashil — misol</span><span style="color:#b25a12">to'q sariq — formula izohi</span><span style="color:var(--red)">(!) — imtihonda tuzoq</span></div>
+    ${grp}`;
+  }
+};
+
+/* ===================== BOOT ===================== */
+E('menuBtn').onclick = () => E('side').classList.toggle('open');
+buildNav();
+go(location.hash.slice(1) || 'home');
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (CUR && CUR.draw) CUR.draw(); });
+
+</script>
+<a href="/toollar/" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;font:700 13px/1 system-ui,sans-serif;background:#261608;color:#fbf6ec;padding:9px 12px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.9">← talaba.me</a></body>
+</html>

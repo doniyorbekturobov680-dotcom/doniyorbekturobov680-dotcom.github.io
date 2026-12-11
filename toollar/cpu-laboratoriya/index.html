@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU Laboratoriya — Core i7 ichida</title>
+<style>
+:root{--bg:#0a0e13;--panel:#111821;--panel2:#16202c;--line:#243142;--text:#d9e2ec;--dim:#7f8c9b;--acc:#4fc3f7;--acc2:#ffb74d;--ok:#66bb6a;--bad:#ef5350;--vio:#ce93d8;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0d141c,#101b26)}
+h1{font-size:17px;margin:0;letter-spacing:.2px}
+h3{margin:0 0 8px;font-size:13px;color:var(--acc);text-transform:uppercase;letter-spacing:.6px}
+h4{margin:14px 0 6px;font-size:13px;color:var(--acc2)}
+.sub{color:var(--dim);font-size:12px}
+.zoom{display:flex;gap:4px;flex-wrap:wrap}
+.zoom button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:600 14px var(--mono);display:flex;flex-direction:column;align-items:center;min-width:76px}
+.zoom button small{font:400 10px system-ui;color:var(--dim)}
+.zoom button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#0f2533}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{order:1}.side{order:2}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+textarea{width:100%;height:230px;background:#070b10;color:#cfe8ff;border:1px solid var(--line);border-radius:8px;padding:8px;font:12.5px/1.5 var(--mono);resize:vertical}
+select,button{font:inherit}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px;margin-bottom:8px}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctrl button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.ctrl button.pri{background:#0e3a52;border-color:#2a7aa3;color:#e6f7ff;font-weight:600}
+.ctrl button:active{transform:translateY(1px)}
+.err{color:var(--bad);font-size:12px;white-space:pre-wrap}
+label.spd,label.chk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--dim);margin-top:8px}
+label.spd input{flex:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stat{background:var(--panel2);border-radius:7px;padding:6px 8px}
+.stat b{display:block;font:600 16px var(--mono);color:#fff}
+.stat span{font-size:11px;color:var(--dim)}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:4px;font:12px var(--mono)}
+.regs div{background:var(--panel2);border-radius:6px;padding:4px 7px;display:flex;justify-content:space-between}
+.regs div.ch{outline:1px solid var(--acc2)}
+.regs i{color:var(--dim);font-style:normal}
+.viewhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+#vtitle{font-weight:700;font-size:15px}
+.scale{font-size:12px;color:var(--dim)}
+.cyc{font:600 13px var(--mono);color:var(--acc2)}
+.view{display:none}.view.on{display:block}
+.svgwrap{background:#05080c;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(max-width:700px){.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.svgwrap svg{width:860px;max-width:none}.svgwrap::after{content:'← surib ko\'ring →';display:block;position:sticky;left:0;text-align:center;font-size:11px;color:var(--dim);padding:4px}}
+svg{display:block;width:100%;height:auto}
+.info{color:var(--dim);font-size:13px;margin:8px 2px}
+.info b{color:var(--text)}
+#coreInfo{background:var(--panel2);border-left:3px solid var(--acc);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13px;min-height:40px}
+.fe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(max-width:700px){.fe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fes{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;min-height:70px;font-size:11px}
+.fes b{display:block;color:var(--acc);font-size:10.5px;margin-bottom:4px}
+.fes code{display:block;font:11px var(--mono);color:#e3f2fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fes i{color:#4a5868}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font:12px var(--mono)}
+th,td{padding:4px 7px;border-bottom:1px solid #1c2735;text-align:left;white-space:nowrap}
+th{background:#142030;color:var(--dim);font:600 11px system-ui;position:sticky;top:0}
+tr.wait td:nth-child(4){color:var(--acc2)}
+tr.exec td:nth-child(4){color:var(--acc)}
+tr.done td:nth-child(4){color:var(--ok)}
+tr.head td{background:#122318}
+.ports{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(max-width:700px){.ports{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.port{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:11px;min-height:64px}
+.port.hot{border-color:var(--acc);box-shadow:0 0 10px #4fc3f755}
+.port b{font:600 12px var(--mono)}
+.port small{color:var(--dim);display:block}
+.port code{display:block;font:10.5px var(--mono);color:#e3f2fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 6px;border-radius:9px;font:600 10.5px var(--mono)}
+.L1{background:#1b5e20;color:#c8e6c9}.L2{background:#33691e;color:#dcedc8}.L3{background:#e65100;color:#fff3e0}.RAM{background:#b71c1c;color:#ffebee}.MSHR{background:#4a148c;color:#f3e5f5}.FWD{background:#01579b;color:#e1f5fe}
+#log{max-height:180px;overflow:auto;font:12px var(--mono)}
+#log div{padding:2px 0;border-bottom:1px solid #18222e}
+#log .bad{color:#ff8a80}#log .ok{color:#a5d6a7}#log .mem{color:#ffcc80}
+#gateInfo{background:var(--panel2);border-radius:8px;padding:10px;font-size:13px;margin-bottom:8px}
+#gateInfo code{font:12.5px var(--mono)}
+.bin{font:13px var(--mono);letter-spacing:2px}
+.row2{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:12px;margin-top:10px;align-items:start}
+@media(max-width:700px){.row2{grid-template-columns:1fr}}
+.cmosbox{background:#05080c;border:1px solid var(--line);border-radius:10px}
+.note{font-size:12px;color:var(--dim)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+</style>
+<link rel="canonical" href="https://talaba.me/toollar/cpu-laboratoriya/"><meta name="description" content="Core i7 ichiga kirib ko'ring: protsessor qismlari qanday ishlashi interaktiv sxemada."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"></head>
+<body>
+<header>
+  <div>
+    <h1>CPU Laboratoriya · Intel Core i7 ichida</h1>
+    <div class="sub">Model: i7-13700K (Raptor Lake) · 8 P-yadro + 8 E-yadro · Intel 7 jarayoni · x86-64</div>
+  </div>
+  <nav class="zoom" id="zoom">
+    <button data-v="0" class="on">1×<small>Kristall</small></button>
+    <button data-v="1">10×<small>P-yadro</small></button>
+    <button data-v="2">1 000×<small>Konveyer</small></button>
+    <button data-v="3">10 000×<small>Ventillar</small></button>
+  </nav>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="card">
+      <div class="viewhead">
+        <div><div id="vtitle"></div><div id="vscale" class="scale"></div></div>
+        <div class="ctrl">
+          <span class="cyc" id="cyc">Takt 0</span>
+          <button id="run" class="pri">▶ Ishga tushirish</button>
+          <button id="stepB">+1 takt</button>
+          <button id="step10">+10</button>
+          <button id="resetB">↺ Qayta</button>
+        </div>
+      </div>
+
+      <div id="v0" class="view on">
+        <div class="svgwrap"><svg id="chip" viewBox="0 0 1000 440"></svg></div>
+        <p class="info">Bu — butun kremniy kristall (die). Dastur <b>P-yadro 0</b> da ishlaydi, qolgan yadrolar uyqu (C6) holatida. Xotiraga murojaat L1/L2 dan o'tib ketsa, so'rov <b>halqa shinasi</b> orqali L3 bo'lagiga, keyin <b>xotira kontrolleri</b> orqali DDR5 ga boradi — buni harakatlanuvchi nuqtalarda ko'rasiz. <b>P-yadro 0 ni bosing</b> → 10× ga kirasiz.</p>
+      </div>
+
+      <div id="v1" class="view">
+        <div class="svgwrap"><svg id="core" viewBox="0 0 1000 550"></svg></div>
+        <div id="coreInfo">Istalgan blokni bosing — u nima qilishini o'qing. Ijro portlarini bosish → 1 000× konveyer ko'rinishi.</div>
+        <div class="legend"><span style="--c:#4fc3f7">hozir faol</span><span style="--c:#ffb74d">xotira kutmoqda</span><span style="--c:#ef5350">noto'g'ri bashorat / tozalash</span></div>
+      </div>
+
+      <div id="v2" class="view"><div id="pipe"></div></div>
+
+      <div id="v3" class="view">
+        <div id="gateInfo"></div>
+        <div class="svgwrap"><svg id="gates" viewBox="-30 -70 990 360"></svg></div>
+        <div class="row2">
+          <div class="cmosbox"><svg id="cmos" viewBox="0 0 320 300"></svg></div>
+          <div id="cmosInfo" class="note"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><h3>Hodisalar jurnali</h3><div id="log"></div></div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h3>Dastur (x86 assembler)</h3>
+      <select id="preset"></select>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div id="err" class="err"></div>
+      <label class="spd">Tezlik <input type="range" id="speed" min="0" max="100" value="28"><span id="spdv"></span></label>
+      <label class="chk"><input type="checkbox" id="ffwd" checked> Xotira kutish taktlarini tez o'tkazish</label>
+      <p class="note">Buyruqlar: MOV, ADD, SUB, IMUL, AND, OR, XOR, INC, DEC, CMP, JMP, JZ/JE, JNZ/JNE, JL, JG, JLE, JGE, NOP, HLT. Xotira: <code>[RSI+RCX*8+16]</code>. Ma'lumot: <code>DATA 0x1000: 1, 2, 3</code></p>
+    </section>
+    <section class="card"><h3>Statistika</h3><div id="stats" class="stats"></div></section>
+    <section class="card"><h3>Registrlar (tasdiqlangan holat)</h3><div id="regs" class="regs"></div>
+      <p class="note">Bu — faqat <i>retire</i> qilingan (yakuniy) qiymatlar. Spekulyativ qiymatlar ROB ichida (1 000× ko'rinish).</p></section>
+  </aside>
+</main>
+
+<script id="engine">
+// =================== SIMULYATOR YADROSI ===================
+const CFG={fetchW:6,renameW:6,retireW:8,robSize:512,rsSize:97,feDepth:6,freqGHz:5.4,
+  lat:{alu:1,imul:3,branch:1,store:1,fwd:5,L1:5,L2:15,L3:55,RAM:300}};
+const REGS=['RAX','RBX','RCX','RDX','RSI','RDI','R8','R9'];
+const FE_NAMES=['IF1 · BPU bashorat','IF2 · L1i / µop kesh','PD · Oldindan dekod','ID · Dekod','UQ · µop navbati','RN · Rename/Alloc'];
+const PORTS=[{id:'P0',k:['alu','branch'],d:'ALU · BR'},{id:'P1',k:['alu','imul'],d:'ALU · MUL'},{id:'P5',k:['alu'],d:'ALU'},{id:'P6',k:['alu','branch'],d:'ALU · BR'},{id:'P10',k:['alu'],d:'ALU'},{id:'P2',k:['load'],d:'LOAD'},
+  {id:'P3',k:['load'],d:'LOAD'},{id:'P11',k:['load'],d:'LOAD'},{id:'P7',k:['sta'],d:'STA'},{id:'P8',k:['sta'],d:'STA'},{id:'P4',k:['std'],d:'STD'},{id:'P9',k:['std'],d:'STD'}];
+const COND={JZ:f=>f===0,JE:f=>f===0,JNZ:f=>f!==0,JNE:f=>f!==0,JL:f=>f<0,JGE:f=>f>=0,JG:f=>f>0,JLE:f=>f<=0};
+const ALU={ADD:(a,b)=>(a+b)|0,SUB:(a,b)=>(a-b)|0,IMUL:(a,b)=>Math.imul(a,b),AND:(a,b)=>a&b,OR:(a,b)=>a|b,XOR:(a,b)=>a^b,INC:a=>(a+1)|0,DEC:a=>(a-1)|0,CMP:(a,b)=>(a-b)|0};
+
+function num(t){t=String(t).trim();if(!/^-?(0x[0-9a-f]+|\d+)$/i.test(t))throw Error(`"${t}" — son yoki registr emas`);return parseInt(t,/0x/i.test(t)?16:10)|0}
+function isReg(t){return REGS.includes(String(t).trim().toUpperCase())}
+function parseMem(t){const m=t.trim().match(/^\[(.*)\]$/);if(!m)return null;const inner=m[1].replace(/\s+/g,'');
+  const terms=inner.match(/[+-]?[^+-]+/g)||[];const r={base:null,index:null,scale:1,disp:0};
+  for(let term of terms){let sign=1;if(term[0]==='+')term=term.slice(1);else if(term[0]==='-'){sign=-1;term=term.slice(1)}
+    const sm=term.match(/^(\w+)\*(\d+)$/);
+    if(sm&&isReg(sm[1])){r.index=sm[1].toUpperCase();r.scale=+sm[2]}
+    else if(isReg(term)){if(!r.base)r.base=term.toUpperCase();else r.index=term.toUpperCase()}
+    else r.disp+=sign*num(term)}
+  return r}
+function decodeIns(ins,labels){
+  const o=ins.ops,op=ins.op;const d={kind:'alu',dst:null,srcs:[],imm:null,wf:false,fn:null};
+  const regOrImm=t=>{if(isReg(t))d.srcs.push(t.trim().toUpperCase());else d.imm=num(t)};
+  const need=n=>{if(o.length!==n)throw Error(`${op} uchun ${n} ta operand kerak`)};
+  const reg0=()=>{if(!isReg(o[0]))throw Error(`Birinchi operand registr bo'lishi kerak`);return o[0].trim().toUpperCase()};
+  if(op==='MOV'){need(2);const m0=parseMem(o[0]),m1=parseMem(o[1]);
+    if(m0){d.kind='store';d.mem=m0;if(m0.base)d.srcs.push(m0.base);if(m0.index)d.srcs.push(m0.index);
+      if(isReg(o[1])){d.dataReg=o[1].trim().toUpperCase();d.srcs.push(d.dataReg)}else d.imm=num(o[1])}
+    else{d.dst=reg0();if(m1){d.kind='load';d.mem=m1;if(m1.base)d.srcs.push(m1.base);if(m1.index)d.srcs.push(m1.index)}else{d.fn='MOV';regOrImm(o[1])}}}
+  else if(['ADD','SUB','IMUL','AND','OR','XOR'].includes(op)){need(2);d.dst=reg0();d.srcs.push(d.dst);regOrImm(o[1]);d.wf=true;d.fn=op;if(op==='IMUL')d.kind='imul'}
+  else if(op==='INC'||op==='DEC'){need(1);d.dst=reg0();d.srcs.push(d.dst);d.wf=true;d.fn=op}
+  else if(op==='CMP'){need(2);d.srcs.push(reg0());regOrImm(o[1]);d.wf=true;d.fn='CMP'}
+  else if(op==='JMP'||COND[op]){need(1);const t=labels[o[0].trim().toLowerCase()];if(t===undefined)throw Error(`"${o[0].trim()}" belgisi topilmadi`);
+    d.kind='branch';d.target=t;d.cond=op==='JMP'?null:op;if(d.cond)d.srcs.push('FLAGS')}
+  else if(op==='HLT')d.kind='halt';else if(op==='NOP')d.kind='nop';
+  else throw Error(`Noma'lum buyruq: ${op}`);
+  Object.assign(ins,d)}
+function parse(src){
+  const prog=[],labels={},data=[],errors=[];
+  src.split('\n').forEach((raw,ln)=>{
+    let s=raw.replace(/;.*$/,'').trim();if(!s)return;let m;
+    if(m=s.match(/^DATA\s+([^:]+):\s*(.*)$/i)){try{const base=num(m[1]);m[2].split(',').forEach((v,i)=>{if(v.trim())data.push([base+i*8,num(v)])})}catch(e){errors.push(`${ln+1}-qator: ${e.message}`)}return}
+    while(m=s.match(/^([A-Za-z_]\w*):\s*(.*)$/)){labels[m[1].toLowerCase()]=prog.length;s=m[2].trim()}
+    if(!s)return;const sp=s.match(/^(\w+)\s*(.*)$/);if(!sp){errors.push(`${ln+1}-qator: tushunarsiz`);return}
+    prog.push({op:sp[1].toUpperCase(),ops:sp[2]?sp[2].split(','):[],text:s.replace(/\s+/g,' '),line:ln+1})});
+  prog.forEach((ins,i)=>{ins.pc=i;try{decodeIns(ins,labels)}catch(e){errors.push(`${ins.line}-qator: ${e.message}`)}});
+  if(!prog.length)errors.push('Dastur bo\'sh');
+  return{prog,labels,data,errors}}
+
+class Cache{constructor(sets,ways){this.sets=sets;this.ways=ways;this.s=Array.from({length:sets},()=>[])}
+  has(l){return this.s[l%this.sets].includes(l)}
+  touch(l){const s=this.s[l%this.sets];const i=s.indexOf(l);if(i>=0)s.splice(i,1);s.unshift(l);if(s.length>this.ways)s.pop()}
+  count(){return this.s.reduce((a,b)=>a+b.length,0)}}
+
+let P=null,S=null;
+function newState(){
+  const arch={};REGS.forEach(r=>arch[r]=0);arch.FLAGS=0;
+  S={cycle:0,pc:0,fetchHalted:false,fe:Array(CFG.feDepth).fill(null),rob:[],rat:{},arch,mem:new Map(P.data),seq:0,done:false,
+    bp:new Map(),inflight:[],L1:new Cache(4,2),L2:new Cache(16,4),L3:new Cache(64,8),pending:new Map(),ring:[],log:[],
+    st:{retired:0,branches:0,mispred:0,L1:0,L2:0,L3:0,RAM:0,MSHR:0,FWD:0,stall:0,flushed:0},
+    act:{ports:{}},lastAlu:null,changed:{},touched:new Set(P.data.map(d=>d[0]))};
+}
+function log(msg,cls=''){S.log.unshift({c:S.cycle,msg,cls});if(S.log.length>120)S.log.pop()}
+const hex=v=>'0x'+(v>>>0).toString(16).toUpperCase();
+const rdy=o=>!o.ent||o.ent.state==='done';
+const opVal=o=>o.ent?(o.flags?o.ent.fval:o.ent.val):o.val;
+function bpGet(pc,I){return S.bp.has(pc)?S.bp.get(pc):(I.target<=pc?2:1)}
+function touchAll(addr){const l=Math.floor(addr/64);S.L1.touch(l);S.L2.touch(l);S.L3.touch(l)}
+function calcAddr(I,vals){let i=0;const b=I.mem.base?vals[i++]:0;const x=I.mem.index?vals[i++]:0;return(b+x*I.mem.scale+I.mem.disp)|0}
+
+function memAccess(addr,c){
+  const line=Math.floor(addr/64);let level,lat;const p=S.pending.get(line);
+  if(p!==undefined&&p>c){level='MSHR';lat=Math.max(CFG.lat.L1,p-c)}
+  else if(S.L1.has(line)){level='L1';lat=CFG.lat.L1}
+  else if(S.L2.has(line)){level='L2';lat=CFG.lat.L2}
+  else if(S.L3.has(line)){level='L3';lat=CFG.lat.L3}
+  else{level='RAM';lat=CFG.lat.RAM}
+  S.st[level]++;
+  if(level!=='L1'&&level!=='MSHR')S.pending.set(line,c+lat);
+  touchAll(addr);
+  if(level==='L3'||level==='RAM')S.ring.push({s:c,e:c+lat,level,slice:((line*2654435761)>>>0)%10});
+  S.act.mem=level;
+  if(level==='RAM')log(`LOAD ${hex(addr)}: L1, L2, L3 — hammasida yo'q (miss) → DDR5 xotiradan ~${lat} takt (${(lat/CFG.freqGHz).toFixed(0)} ns)`,'mem');
+  else if(level==='L3')log(`LOAD ${hex(addr)}: L1/L2 miss, L3 da topildi → ${lat} takt`,'mem');
+  else if(level==='L2')log(`LOAD ${hex(addr)}: L1 miss, L2 hit → ${lat} takt`,'mem');
+  else if(level==='MSHR')log(`LOAD ${hex(addr)}: shu kesh qatori allaqachon yo'lda (fill buffer) — ${lat} takt kutadi`,'mem');
+  return{level,lat}}
+
+function recordAlu(e,I,a,b,r,port){
+  if(!['ADD','SUB','INC','DEC','CMP'].includes(I.fn))return;
+  const sub=I.fn==='SUB'||I.fn==='CMP'||I.fn==='DEC';const bb=(I.fn==='INC'||I.fn==='DEC')?1:b;
+  S.lastAlu={fn:I.fn,a,b:bb,r,sub,port,c:S.cycle,text:I.text,seq:e.seq}}
+
+function tryIssue(e,used,c){
+  const I=e.ins;const vals=e.ops.map(opVal);
+  const pick=k=>PORTS.find(p=>p.k.includes(k)&&!used.has(p.id));
+  let port,lat;
+  switch(I.kind){
+    case'alu':{port=pick('alu');if(!port)return false;lat=CFG.lat.alu;
+      const a=vals[0],b=vals.length>1?vals[1]:I.imm;
+      const r=I.fn==='MOV'?(I.srcs.length?vals[0]:I.imm):ALU[I.fn](a,b);
+      if(I.dst)e.val=r;if(I.wf)e.fval=r;recordAlu(e,I,a,b,r,port.id);break}
+    case'imul':{port=pick('imul');if(!port)return false;lat=CFG.lat.imul;const r=Math.imul(vals[0],vals.length>1?vals[1]:I.imm);e.val=r;e.fval=r;break}
+    case'branch':{port=pick('branch');if(!port)return false;lat=CFG.lat.branch;e.taken=COND[I.cond](vals[0]);break}
+    case'load':{port=pick('load');if(!port)return false;const addr=calcAddr(I,vals);let fwd=null;
+      for(const o of S.rob){if(o.seq>=e.seq)break;if(o.ins.kind==='store'){if(o.state==='wait'){e.blocked=`ROB#${o.seq} store manzili noma'lum`;return false}if(o.addr===addr)fwd=o}}
+      e.blocked=null;e.addr=addr;
+      if(fwd){e.val=fwd.sval;lat=CFG.lat.fwd;e.level='FWD';S.st.FWD++;log(`LOAD ${hex(addr)}: qiymat keshdan emas, to'g'ridan-to'g'ri store buferidan olindi (store→load forwarding)`,'mem')}
+      else{const r=memAccess(addr,c);lat=r.lat;e.level=r.level;e.val=S.mem.get(addr)??0}
+      break}
+    case'store':{const sta=pick('sta'),std=pick('std');if(!sta||!std)return false;used.add(std.id);S.act.ports[std.id]=e;port=sta;lat=CFG.lat.store;
+      e.addr=calcAddr(I,vals);e.sval=I.dataReg?vals[vals.length-1]:I.imm;break}
+    default:return false}
+  used.add(port.id);S.act.ports[port.id]=e;e.port=port.id;e.state='exec';e.issueAt=c;e.doneAt=c+lat;e.lat=lat;S.inflight.push(e);return true}
+
+function flushAfter(e,next){
+  const idx=S.rob.indexOf(e);const killed=S.rob.splice(idx+1);killed.forEach(k=>k.squashed=true);
+  let fen=0;S.fe.forEach(b=>{if(b)fen+=b.length});S.fe.fill(null);
+  S.inflight=S.inflight.filter(x=>!x.squashed);
+  S.pc=next;S.fetchHalted=false;
+  S.rat={};for(const x of S.rob){if(x.ins.dst)S.rat[x.ins.dst]=x;if(x.ins.wf)S.rat.FLAGS=x}
+  S.st.flushed+=killed.length+fen;S.act.flush=true;
+  log(`⚠ Noto'g'ri bashorat: "${e.ins.text}" (pc ${e.pc}) ${e.taken?'o\'tdi':'o\'tmadi'}, lekin BPU aksini taxmin qilgan. ${killed.length+fen} ta spekulyativ buyruq bekor qilindi, olish pc ${next} dan qayta boshlanadi`,'bad')}
+
+function resolveBranch(e){
+  const I=e.ins;S.st.branches++;
+  const ctr=bpGet(e.pc,I);S.bp.set(e.pc,e.taken?Math.min(3,ctr+1):Math.max(0,ctr-1));
+  const actual=e.taken?I.target:e.pc+1;
+  if(actual!==e.predNext){S.st.mispred++;flushAfter(e,actual)}}
+
+function rename(f){
+  const I=f.ins;const e={seq:++S.seq,ins:I,pc:f.pc,predNext:f.predNext,state:'wait',ops:[],val:0,fval:0,renameAt:S.cycle};
+  for(const s of I.srcs){const flags=s==='FLAGS';const ent=S.rat[s]||null;e.ops.push({name:s,flags,ent,val:ent?0:S.arch[s]})}
+  if(I.kind==='halt'||I.kind==='nop'||(I.kind==='branch'&&!I.cond)){e.state='done';e.taken=true}
+  if(I.dst)S.rat[I.dst]=e;if(I.wf)S.rat.FLAGS=e;
+  S.rob.push(e)}
+
+function step(){
+  if(S.done)return;
+  const c=++S.cycle;const A=S.act={ports:{},fe:0,ren:0,iss:0,ret:0,comp:0,mem:null,flush:false,stall:false};S.changed={};
+  // 1) Retire — dastur tartibida tasdiqlash
+  let n=0;
+  while(n<CFG.retireW&&S.rob.length&&S.rob[0].state==='done'){
+    const e=S.rob.shift();n++;const I=e.ins;
+    if(I.kind==='store'){S.mem.set(e.addr,e.sval);S.touched.add(e.addr);touchAll(e.addr)}
+    if(I.dst){S.arch[I.dst]=e.val;S.changed[I.dst]=1;if(S.rat[I.dst]===e)delete S.rat[I.dst]}
+    if(I.wf){S.arch.FLAGS=e.fval;if(S.rat.FLAGS===e)delete S.rat.FLAGS}
+    e.retired=true;S.st.retired++;
+    if(I.kind==='halt'){S.done=true;log(`✔ HLT tasdiqlandi — dastur tugadi: ${S.st.retired} buyruq, ${c} takt, IPC = ${(S.st.retired/c).toFixed(2)}, vaqt ≈ ${(c/CFG.freqGHz).toFixed(1)} ns`,'ok');break}}
+  A.ret=n;if(S.done)return;
+  // 2) Complete — bajarilib bo'lganlar
+  const fin=S.inflight.filter(e=>e.doneAt<=c).sort((a,b)=>a.seq-b.seq);
+  S.inflight=S.inflight.filter(e=>e.doneAt>c);
+  for(const e of fin){if(e.squashed)continue;e.state='done';A.comp++;if(e.ins.kind==='branch')resolveBranch(e)}
+  // 3) Issue — tayyorlarini portlarga (eng eskisi birinchi)
+  const used=new Set();let iss=0;
+  for(const e of S.rob){if(e.state!=='wait')continue;if(!e.ops.every(rdy))continue;if(tryIssue(e,used,c))iss++}
+  A.iss=iss;
+  // 4) Rename/Allocate
+  const L=CFG.feDepth-1,last=S.fe[L];
+  if(last){let k=0;
+    while(last.length&&k<CFG.renameW){
+      let rs=0;for(const x of S.rob)if(x.state==='wait')rs++;
+      if(S.rob.length>=CFG.robSize||rs>=CFG.rsSize){S.st.stall++;A.stall=true;break}
+      rename(last.shift());k++}
+    A.ren=k;if(!last.length)S.fe[L]=null}
+  // 5) Front-end bosqichlarini surish
+  for(let i=L-1;i>=0;i--)if(S.fe[i]&&!S.fe[i+1]){S.fe[i+1]=S.fe[i];S.fe[i]=null}
+  // 6) Fetch + branch prediction
+  if(!S.fe[0]&&!S.fetchHalted){const b=[];let pc=S.pc;
+    while(b.length<CFG.fetchW){
+      if(pc<0||pc>=P.prog.length){S.fetchHalted=true;break}
+      const I=P.prog[pc];const f={ins:I,pc,predNext:pc+1};
+      if(I.kind==='branch'){const t=I.cond?bpGet(pc,I)>=2:true;f.predTaken=t;if(t)f.predNext=I.target}
+      b.push(f);pc=f.predNext;
+      if(I.kind==='halt'){S.fetchHalted=true;break}
+      if(f.predNext!==f.pc+1)break}
+    S.pc=pc;if(b.length){S.fe[0]=b;A.fe=b.length}}
+  S.ring=S.ring.filter(r=>r.e>c);
+  if(S.fetchHalted&&!S.rob.length&&S.fe.every(x=>!x)){S.done=true;log('Dastur oxiriga yetdi (HLT yo\'q).','ok')}
+  if(c>=200000){S.done=true;log('Takt chegarasi (200 000) — cheksiz sikl bo\'lishi mumkin.','bad')}
+}
+function isIdle(){const A=S.act;return!A.fe&&!A.ren&&!A.iss&&!A.ret&&!A.comp}
+</script>
+
+<script>
+// =================== DASTURLAR ===================
+const PRESETS=[
+{n:'1) 1 dan 100 gacha yig\'indi — shoxlanish bashorati',c:`; 1 dan 100 gacha sonlar yig'indisi
+; Kuzating: BPU siklni "o'tadi" deb o'rganadi,
+; oxirgi aylanishda esa xato qiladi (mispredict).
+    MOV RAX, 0        ; yig'indi
+    MOV RCX, 100      ; hisoblagich
+sikl:
+    ADD RAX, RCX
+    DEC RCX
+    JNZ sikl
+    HLT               ; natija: RAX = 5050`},
+{n:'2) Massiv yig\'indisi — kesh ierarxiyasi',c:`; 16 ta sonni xotiradan o'qib qo'shish
+; Kuzating: birinchi o'qish DDR5 gacha boradi (~300 takt),
+; OoO yadro keyingi o'qishlarni ham darhol yuboradi — ular
+; yo'ldagi o'sha 64 baytli qatorni kutadi (MSHR). Ikkinchi
+; marta ishga tushirsangiz — keshlar tozalanadi.
+DATA 0x1000: 5, 12, 7, 3, 9, 14, 2, 8, 11, 6, 4, 10, 13, 1, 15, 20
+    MOV RSI, 0x1000   ; massiv manzili
+    MOV RCX, 0        ; indeks
+    MOV RAX, 0        ; yig'indi
+keyingi:
+    MOV RDX, [RSI+RCX*8]
+    ADD RAX, RDX
+    INC RCX
+    CMP RCX, 16
+    JL keyingi
+    MOV [RSI+128], RAX ; natijani xotiraga yozish
+    MOV RBX, [RSI+128] ; store→load forwarding
+    HLT               ; RAX = 140`},
+{n:'3) Faktorial — IMUL kechikishi (bog\'liqlik zanjiri)',c:`; 10! = 3 628 800
+; IMUL 3 takt davom etadi va har bir ko'paytma
+; oldingisiga bog'liq — CPU parallellasha olmaydi.
+    MOV RAX, 1
+    MOV RCX, 10
+fakt:
+    IMUL RAX, RCX
+    DEC RCX
+    JNZ fakt
+    HLT`},
+{n:'4) Mustaqil zanjirlar — ILP (IPC > 4)',c:`; 4 ta bir-biriga bog'liq bo'lmagan yig'indi.
+; Out-of-order yadro ularni 5 ta ALU portida
+; bir vaqtda bajaradi — IPC ni kuzating!
+    MOV RCX, 50
+    MOV RAX, 0
+    MOV RBX, 0
+    MOV RDX, 0
+    MOV RSI, 0
+ilp:
+    ADD RAX, 3
+    ADD RBX, 5
+    ADD RDX, 7
+    ADD RSI, 9
+    DEC RCX
+    JNZ ilp
+    HLT`},
+{n:'5) Fibonachchi — registrlarni qayta nomlash',c:`; F(20) = 6765
+; Bir xil registrlarga qayta-qayta yoziladi,
+; lekin Rename ularni turli fizik registrlarga ajratadi.
+    MOV RAX, 0
+    MOV RBX, 1
+    MOV RCX, 20
+fib:
+    MOV RDX, RAX
+    ADD RDX, RBX
+    MOV RAX, RBX
+    MOV RBX, RDX
+    DEC RCX
+    JNZ fib
+    HLT`}];
+
+// =================== UI ===================
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+let view=0,running=false,acc=0,lastT=0;
+const VIEWS=[
+ {t:'1× · Butun kristall (die)',s:'Ko\'rinish kengligi ≈ 24 mm · maydon ≈ 257 mm² · o\'n milliardlab tranzistor'},
+ {t:'10× · Bitta P-yadro (Raptor Cove)',s:'Ko\'rinish kengligi ≈ 2.4 mm · yadro + 2 MB L2 kesh'},
+ {t:'1 000× · Konveyer ichida',s:'Ko\'rinish ≈ 24 µm · har bir buyruqni takt-ma-takt kuzating · 1 takt ≈ 185 ps (5.4 GHz)'},
+ {t:'10 000× · Mantiqiy ventillar',s:'Ko\'rinish ≈ 2.4 µm · ALU qo\'shuvchisining ventillari va CMOS tranzistorlari'}];
+const heat={};
+
+PRESETS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.n;$('preset').appendChild(o)});
+$('preset').onchange=()=>{$('code').value=PRESETS[$('preset').value].c;load()};
+$('code').value=PRESETS[0].c;
+
+function load(){
+  const r=parse($('code').value);
+  if(r.errors.length){$('err').textContent=r.errors.join('\n');stop();return false}
+  $('err').textContent='';P=r;newState();Object.keys(heat).forEach(k=>heat[k]=0);gateSeq=-1;
+  log(`Dastur yuklandi: ${P.prog.length} buyruq. "▶ Ishga tushirish" yoki "+1 takt" ni bosing.`,'ok');render();return true}
+
+function speed(){return Math.round(Math.pow(10,$('speed').value/100*3))}
+$('speed').oninput=()=>$('spdv').textContent=speed()+' takt/s';$('speed').oninput();
+function stop(){running=false;$('run').textContent='▶ Ishga tushirish'}
+$('run').onclick=()=>{if(!P||S.done){if(!load())return}
+  running=!running;$('run').textContent=running?'⏸ Pauza':'▶ Davom etish';if(running){lastT=performance.now();acc=0;requestAnimationFrame(loop)}};
+function doStep(k){if(!P)return;for(let i=0;i<k&&!S.done;i++){step();updHeat()}render();if(S.done)stop()}
+$('stepB').onclick=()=>doStep(1);$('step10').onclick=()=>doStep(10);
+$('resetB').onclick=()=>{stop();load()};
+function loop(t){if(!running)return;const dt=Math.min(.25,(t-lastT)/1000);lastT=t;acc+=dt*speed();let n=0;
+  while(acc>=1&&!S.done&&n<3000){acc--;step();updHeat();n++;
+    if($('ffwd').checked){let k=0;while(isIdle()&&!S.done&&k<400){step();updHeat();k++}}}
+  render();if(S.done){stop();$('run').textContent='▶ Qayta ishga tushirish'}else requestAnimationFrame(loop)}
+
+function updHeat(){const A=S.act;const set=(k,v)=>heat[k]=Math.max((heat[k]||0)*.55,v);
+  set('bpu',A.fe?1:0);set('l1i',A.fe?1:0);set('uop',A.fe?.8:0);
+  set('dec',(S.fe[2]||S.fe[3])?1:0);set('uq',S.fe[4]?1:0);set('ren',A.ren?1:0);
+  set('rob',Math.min(1,S.rob.length/40));let w=0;for(const e of S.rob)if(e.state==='wait')w++;set('rs',Math.min(1,w/16));
+  set('prf',A.iss?Math.min(1,A.iss/4):0);set('vrf',0);
+  PORTS.forEach(p=>set(p.id,A.ports[p.id]?1:0));
+  const ls=['P2','P3','P11','P7','P8','P4','P9'].some(p=>A.ports[p]);set('lsu',ls?1:0);set('tlb',ls?.8:0);
+  set('l1d',A.mem?1:(ls?.7:0));set('l2',A.mem&&A.mem!=='L1'&&A.mem!=='MSHR'?1:0);
+  set('ring',S.ring.length?.9:0);set('flush',A.flush?1:0);
+  heat.core=Math.max((heat.core||0)*.9,A.iss?Math.min(1,.3+A.iss/5):(S.rob.length?.25:0))}
+
+document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>setView(+b.dataset.v));
+function setView(v){view=v;document.querySelectorAll('#zoom button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));
+  document.querySelectorAll('.view').forEach((d,i)=>d.classList.toggle('on',i===v));$('vtitle').textContent=VIEWS[v].t;$('vscale').textContent=VIEWS[v].s;
+  if(v===3)gateSeq=-1;render();window.scrollTo({top:0,behavior:'smooth'})}
+
+// ---------- tekstura (kremniy fotosuratiga o'xshash) ----------
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function sram(ctx,x,y,w,h,col,seed){const r=rng(seed);ctx.fillStyle=col[0];ctx.fillRect(x,y,w,h);
+  const bx=Math.max(2,Math.round(w/60)),by=Math.max(1,Math.round(h/60));const gw=w/bx,gh=h/by;
+  for(let i=0;i<bx;i++)for(let j=0;j<by;j++){const X=x+i*gw+2,Y=y+j*gh+2,W=gw-4,H=gh-4;
+    ctx.fillStyle=col[1];ctx.fillRect(X,Y,W,H);ctx.fillStyle=col[2];
+    for(let k=0;k<H;k+=2.2)ctx.fillRect(X,Y+k,W,.9);
+    ctx.fillStyle=col[3];ctx.fillRect(X+W*(.45+r()*.1),Y,2,H)}}
+function logic(ctx,x,y,w,h,pal,seed,dens=26){const r=rng(seed);ctx.fillStyle=pal[0];ctx.fillRect(x,y,w,h);
+  const n=w*h/dens;for(let i=0;i<n;i++){const cw=2+r()*14,ch=1.5+r()*7;ctx.globalAlpha=.25+r()*.5;ctx.fillStyle=pal[1+Math.floor(r()*(pal.length-1))];
+    ctx.fillRect(x+r()*(w-cw),y+r()*(h-ch),cw,ch)}ctx.globalAlpha=1}
+function stripes(ctx,x,y,w,h,col,vert){ctx.fillStyle=col[0];ctx.fillRect(x,y,w,h);ctx.fillStyle=col[1];
+  if(vert)for(let i=0;i<w;i+=5)ctx.fillRect(x+i,y,2.2,h);else for(let i=0;i<h;i+=5)ctx.fillRect(x,y+i,w,2.2)}
+const SR=['#1b2a3a','#22364b','#2f4b66','#556f88'],SR2=['#2a2238','#352a49','#4a3b66','#6d5a8a'],SR3=['#1e3328','#264536','#33604a','#5c8a73'];
+const LG=['#1a2230','#3a5a7a','#6a4a7a','#7a6a3a','#2f6a6a','#8a5a5a'],LG2=['#1d1f2c','#5a4a8a','#3a6a8a','#8a7a4a','#4a8a6a'];
+
+// ---------- 1× KRISTALL ----------
+const CHIP={P:[],E:[],slices:[]};
+function buildChip(){
+  const W=1000,H=440,sc=2;const cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const g=cv.getContext('2d');g.scale(sc,sc);
+  g.fillStyle='#0d1118';g.fillRect(0,0,W,H);
+  // iGPU
+  logic(g,15,15,170,410,['#1c1a28','#5a3a7a','#7a4a6a','#3a3a7a','#6a6a8a'],7,22);
+  for(let i=0;i<4;i++)for(let j=0;j<8;j++){logic(g,22+i*41,22+j*50,36,44,['#251f36','#8a5aa8','#5a4a9a','#a07ab8'],100+i*8+j,14)}
+  // P-yadrolar
+  for(let row=0;row<2;row++)for(let i=0;i<4;i++){const x=200+i*112,y=row?255:15;const id=row*4+i;CHIP.P.push({x,y,w:104,h:170,id});
+    const ly=row?y+64:y,sy=row?y:y+106;
+    logic(g,x,ly,104,106,LG,20+id,18);sram(g,x+4,ly+(row?84:4),40,18,SR3,30+id);sram(g,x+60,ly+(row?84:4),40,18,SR3,40+id);
+    sram(g,x,sy,104,64,SR,50+id)}
+  // E-klasterlar
+  for(let row=0;row<2;row++){const x=648,y=row?255:15;CHIP.E.push({x,y,w:112,h:170});
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++)logic(g,x+2+i*55,(row?y+66:y)+j*52,52,48,LG2,60+row*4+i*2+j,16);
+    sram(g,x,row?y:y+108,112,60,SR2,70+row)}
+  // L3 bo'laklari + halqa
+  for(let j=0;j<10;j++){const x=200+j*56;CHIP.slices.push({x,y:192,w:52,h:56});sram(g,x+1,194,50,52,['#192430','#203243','#2c4a64','#4c6a88'],80+j)}
+  // Tizim agenti
+  logic(g,775,15,210,180,['#1a2026','#4a6a5a','#6a7a4a','#3a5a6a'],90,20);stripes(g,955,15,30,180,['#2a2a1a','#8a7a3a'],true);
+  logic(g,775,205,210,90,['#1c1e26','#5a5a8a','#3a6a7a','#7a5a4a'],91,20);stripes(g,775,280,210,15,['#2a2a1a','#7a6a3a'],false);
+  logic(g,775,305,210,120,['#20202a','#6a4a6a','#4a6a8a','#8a6a4a'],92,20);
+  // chegara (seal ring)
+  g.strokeStyle='#3a4a5a';g.lineWidth=3;g.strokeRect(4,4,W-8,H-8);
+  const img=cv.toDataURL('image/jpeg',.85);
+  let s=`<image href="${img}" x="0" y="0" width="1000" height="440"/>`;
+  const lab=(x,y,t,size=11,col='#e8f0f8')=>`<text x="${x}" y="${y}" fill="${col}" font-size="${size}" font-family="system-ui" font-weight="600" paint-order="stroke" stroke="#000" stroke-width="3">${t}</text>`;
+  s+=`<rect x="15" y="15" width="170" height="410" fill="none" stroke="#7a5aa0" stroke-width="1"/>`+lab(24,210,'Intel UHD 770',13)+lab(24,226,'grafika · 32 EU',11,'#c8b8e0');
+  CHIP.P.forEach(p=>{s+=`<rect class="pcore" data-id="${p.id}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#000" fill-opacity="${p.id?0.35:0}" stroke="#4a6a8a"/>`
+    +lab(p.x+6,p.y+(p.y>200?100:60),`P-yadro ${p.id}`,12)+lab(p.x+6,p.y+(p.y>200?116:76),p.id?'C6 · uyqu':'',10,'#8899aa')+lab(p.x+6,p.y+(p.y>200?30:150),'L2 2 MB',10,'#9fc3e0')});
+  CHIP.E.forEach((e,i)=>{s+=`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" fill="#000" fill-opacity=".35" stroke="#6a5a8a"/>`+lab(e.x+6,e.y+(i?100:60),`E-klaster ${i}`,12)+lab(e.x+6,e.y+(i?116:76),'4 E-yadro',10,'#c8b8e0')+lab(e.x+6,e.y+(i?30:150),'L2 4 MB',10,'#c8b8e0')});
+  CHIP.slices.forEach((l,j)=>s+=lab(l.x+6,l.y+33,`L3·${j}`,10,'#a8c8e8'));
+  s+=lab(205,188,'Halqa shina (ring bus) + L3 kesh 30 MB',10,'#ffd27f');
+  s+=`<rect x="775" y="15" width="210" height="180" fill="none" stroke="#5a7a6a"/>`+lab(785,95,'Xotira kontrolleri',13)+lab(785,111,'DDR5 / DDR4 · 2 kanal',11,'#b8d8c8');
+  s+=`<rect x="775" y="205" width="210" height="90" fill="none" stroke="#5a5a8a"/>`+lab(785,245,'PCIe 5.0 ×16 + 4.0',12)+lab(785,261,'kiritish/chiqarish',10,'#b8c8e0');
+  s+=`<rect x="775" y="305" width="210" height="120" fill="none" stroke="#7a5a6a"/>`+lab(785,360,'Displey + Media',12)+lab(785,376,'dvigatellari',10,'#e0c8d8');
+  s+=`<path d="M195 190 H770 M195 250 H770" stroke="#ffb74d" stroke-opacity=".35" stroke-width="2" fill="none" stroke-dasharray="6 4"/>`;
+  s+=`<g id="chipDyn"></g>`;
+  $('chip').innerHTML=s;
+  $('chip').querySelectorAll('.pcore').forEach(r=>{r.style.cursor='pointer';r.onclick=()=>{if(+r.dataset.id===0)setView(1);else log(`P-yadro ${r.dataset.id} uyquda — dastur P-yadro 0 da ishlayapti.`)}})}
+function renderChipDyn(){
+  const h=heat.core||0;const p=CHIP.P[0];
+  let s=`<rect x="${p.x-2}" y="${p.y-2}" width="${p.w+4}" height="${p.h+4}" fill="#4fc3f7" fill-opacity="${(h*.28).toFixed(2)}" stroke="#4fc3f7" stroke-width="${1.5+h*2.5}" pointer-events="none"/>`;
+  s+=`<text x="${p.x+6}" y="${p.y+92}" fill="#7fdfff" font-size="10" font-family="system-ui" font-weight="700" paint-order="stroke" stroke="#000" stroke-width="3" pointer-events="none">${S&&!S.done&&S.cycle?'▶ ishlamoqda · 5.4 GHz':(S&&S.done?'✔ tugadi':'▶ dastur shu yerda')}</text>`;
+  if(S)S.ring.forEach(r=>{const t=Math.min(1,(S.cycle-r.s)/Math.max(1,r.e-r.s));const sl=CHIP.slices[r.slice];
+    const pts=[[p.x+52,190],[sl.x+26,205]];if(r.level==='RAM')pts.push([775,105]);
+    const f=t<.5?t*2:(1-t)*2;const seg=pts.length-1;let u=f*seg;const i=Math.min(seg-1,Math.floor(u));u-=i;
+    const x=pts[i][0]+(pts[i+1][0]-pts[i][0])*u,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*u;const col=r.level==='RAM'?'#ff5252':'#ffb74d';
+    s+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-opacity=".5" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="${col}"><title>${r.level}</title></circle>`;
+    s+=`<rect x="${sl.x}" y="192" width="52" height="56" fill="${col}" fill-opacity=".25" stroke="${col}"/>`;
+    if(r.level==='RAM')s+=`<rect x="775" y="15" width="210" height="180" fill="#ff5252" fill-opacity=".15" stroke="#ff5252" stroke-width="2"/>`});
+  $('chipDyn').innerHTML=s}
+
+// ---------- 10× YADRO ----------
+const CB=[
+ {id:'bpu',x:20,y:20,w:300,h:70,l:'Shoxlanish bashoratchisi (BPU)',t:'logic',d:'Keyingi qaysi buyruq bajarilishini oldindan taxmin qiladi. Shartli o\'tish (JNZ, JL...) natijasi ma\'lum bo\'lishidan 10+ takt oldin CPU taxmin bo\'yicha ishlashni davom ettiradi. Real chipda TAGE tipidagi murakkab bashoratchi; bu modelda har bir o\'tish uchun 2 bitli hisoblagich.'},
+ {id:'l1i',x:20,y:100,w:145,h:80,l:'L1i kesh · 32 KB',t:'sram',d:'Buyruqlarning mashina kodlari saqlanadigan birinchi daraja kesh.'},
+ {id:'uop',x:175,y:100,w:145,h:80,l:'µop kesh · 4K',t:'sram',d:'Allaqachon dekodlangan µop\'lar keshi. Sikllarda dekoderlarni chetlab o\'tadi — tezroq va energiya tejaydi.'},
+ {id:'dec',x:20,y:190,w:300,h:70,l:'x86 dekoderlar · 6 ta',t:'logic',d:'O\'zgaruvchan uzunlikdagi x86 buyruqlarini oddiy ichki mikro-operatsiyalarga (µop) aylantiradi. Taktiga 6 tagacha.'},
+ {id:'uq',x:20,y:270,w:300,h:50,l:'µop navbati (IDQ)',t:'sram',d:'Front-end va out-of-order qism orasidagi bufer.'},
+ {id:'ren',x:340,y:20,w:300,h:70,l:'Rename / Allocate · 6/takt',t:'logic',d:'RAX, RBX kabi 16 ta arxitektura registrini yuzlab fizik registrlarga moslaydi (RAT jadvali). Shu sababli bir xil registrga yozadigan buyruqlar bir-birini kutmaydi. Har bir µop ROB\'dan joy oladi.'},
+ {id:'rob',x:340,y:100,w:300,h:80,l:'ROB · 512 yozuv',t:'sram',d:'Qayta tartiblash buferi: buyruqlar dastur tartibida turadi. Ular istalgan tartibda bajarilishi mumkin, lekin natija faqat tartib bilan tasdiqlanadi (retire) — shuning uchun dastur tashqaridan ketma-ket ishlagandek ko\'rinadi.'},
+ {id:'rs',x:340,y:190,w:300,h:70,l:'Scheduler (RS) · 97',t:'logic',d:'Operandlari tayyor bo\'lgan µop\'larni topib, bo\'sh ijro portiga jo\'natadi (eng eski tayyori birinchi). Out-of-order bajarilishning yuragi.'},
+ {id:'prf',x:340,y:270,w:145,h:50,l:'Butun son RF · 280',t:'sram',d:'Spekulyativ va tasdiqlangan butun son qiymatlari saqlanadigan fizik registrlar fayli.'},
+ {id:'vrf',x:495,y:270,w:145,h:50,l:'Vektor RF · 332',t:'sram',d:'AVX/SSE va suzuvchi nuqta registrlari (bu dasturlarda ishlatilmaydi).'},
+ {id:'lsu',x:660,y:180,w:320,h:60,l:'Load/Store · LB 192 · SB 114',t:'logic',d:'Yuklash va saqlash buferlari: xotira operatsiyalari tartibini kuzatadi. Agar load o\'qiyotgan manzilga yaqinda store yozgan bo\'lsa, qiymat to\'g\'ridan-to\'g\'ri uzatiladi (forwarding).'},
+ {id:'tlb',x:660,y:250,w:95,h:70,l:'DTLB',t:'sram',d:'Virtual manzilni fizik manzilga tez tarjima qiladigan kesh.'},
+ {id:'l1d',x:765,y:250,w:215,h:70,l:'L1d kesh · 48 KB',t:'sram',d:'Eng tez ma\'lumot keshi: ~5 takt. 12 yo\'lli, 64 baytli qatorlar.'},
+ {id:'l2',x:20,y:340,w:960,h:140,l:'L2 kesh · 2 MB (har bir P-yadroning o\'zi uchun)',t:'sram',d:'Ikkinchi daraja kesh: ~15 takt. Kristall maydonining katta qismini egallaydi — SRAM yacheykalari muntazam to\'r kabi ko\'rinadi.'},
+ {id:'ring',x:20,y:490,w:960,h:44,l:'Halqa shina to\'xtashi → L3 (30 MB, umumiy) → DDR5',t:'logic',d:'Yadroni L3 bo\'laklari, boshqa yadrolar, grafika va xotira kontrolleri bilan bog\'laydi. L3 ~50+ takt, DDR5 ~300+ takt.'}];
+PORTS.forEach((p,i)=>CB.push({id:p.id,x:660+(i%6)*53,y:i<6?20:100,w:49,h:70,l:p.id,sub:p.d,t:'logic',port:1,d:`Ijro porti ${p.id} (${p.d}). Har taktda bitta yangi µop qabul qiladi. ALU: 1 takt, IMUL: 3 takt (konveyerlangan), LOAD: kesh darajasiga qarab 5–300+ takt.`}));
+function buildCore(){
+  const W=1000,H=550,sc=2;const cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const g=cv.getContext('2d');g.scale(sc,sc);
+  g.fillStyle='#0b0f15';g.fillRect(0,0,W,H);
+  CB.forEach((b,i)=>{if(b.t==='sram')sram(g,b.x,b.y,b.w,b.h,b.id==='l2'?SR:SR3,200+i);else logic(g,b.x,b.y,b.w,b.h,b.port?['#1a2230','#4a8aaa','#3a6a8a','#7aaaca']:LG,300+i,14)});
+  let s=`<image href="${cv.toDataURL('image/jpeg',.85)}" x="0" y="0" width="1000" height="550"/>`;
+  CB.forEach(b=>{s+=`<g class="cb" data-id="${b.id}" style="cursor:pointer"><rect id="hl_${b.id}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#4fc3f7" fill-opacity="0" stroke="#5a7a9a" stroke-width="1"/>`
+    +`<text x="${b.x+(b.port?4:8)}" y="${b.y+(b.port?16:18)}" fill="#eef6ff" font-size="${b.port?12:12.5}" font-family="system-ui" font-weight="700" paint-order="stroke" stroke="#000" stroke-width="3">${b.l}</text>`
+    +(b.sub?`<text x="${b.x+4}" y="${b.y+30}" fill="#9fc3e0" font-size="9" font-family="system-ui" paint-order="stroke" stroke="#000" stroke-width="2.5">${b.sub}</text>`:'')
+    +`<text id="tx_${b.id}" x="${b.x+(b.port?4:8)}" y="${b.y+(b.port?50:36)}" fill="#ffe0a0" font-size="${b.port?9.5:11}" font-family="ui-monospace,monospace" paint-order="stroke" stroke="#000" stroke-width="3"></text></g>`});
+  s+=`<text x="660" y="14" fill="#7f8c9b" font-size="11" font-family="system-ui">Ijro portlari (12 ta) — bosing → 1 000×</text>`;
+  $('core').innerHTML=s;
+  $('core').querySelectorAll('.cb').forEach(gr=>gr.onclick=()=>{const b=CB.find(x=>x.id===gr.dataset.id);$('coreInfo').innerHTML=`<b>${b.l}</b> — ${b.d}`;if(b.port)setTimeout(()=>setView(2),900)})}
+function renderCore(){
+  const A=S.act;const fl=heat.flush||0;
+  CB.forEach(b=>{const h=heat[b.id]||0;const r=$('hl_'+b.id);let col='#4fc3f7';
+    if((b.id==='l2'||b.id==='ring')&&S.ring.length)col='#ffb74d';if(fl>.3&&['bpu','l1i','uop','dec','uq','ren'].includes(b.id))col='#ef5350';
+    r.setAttribute('fill',col);r.setAttribute('fill-opacity',(Math.max(h,b.id==='bpu'||b.id==='dec'?fl:0)*.5).toFixed(2));r.setAttribute('stroke',h>.5?col:'#5a7a9a');
+    let t='';
+    if(b.port){const e=A.ports[b.id];t=e?e.ins.op:''}
+    else if(b.id==='rob')t=`${S.rob.length}/512 band`;
+    else if(b.id==='rs'){let w=0;for(const e of S.rob)if(e.state==='wait')w++;t=`${w}/97 kutmoqda`}
+    else if(b.id==='ren')t=A.ren?`${A.ren} µop nomlandi`:(A.stall?'to\'xtadi: ROB to\'la':'');
+    else if(b.id==='bpu')t=A.flush?'✖ xato bashorat!':(A.fe?`pc ${S.pc} ni bashorat qildi`:'');
+    else if(b.id==='dec')t=S.fe[3]?S.fe[3].map(f=>f.ins.op).join(' '):'';
+    else if(b.id==='l1d')t=`L1 hit ${S.st.L1}`;
+    else if(b.id==='l2')t=`L2 hit ${S.st.L2} · L3 ${S.st.L3} · DDR5 ${S.st.RAM}${S.ring.length?'  ⏳ '+S.ring.length+' ta so\'rov yo\'lda':''}`;
+    else if(b.id==='lsu'){const st=S.rob.filter(e=>e.ins.kind==='store').length,ld=S.rob.filter(e=>e.ins.kind==='load').length;t=`LB ${ld} · SB ${st}`}
+    $('tx_'+b.id).textContent=t})}
+
+// ---------- 1 000× KONVEYER ----------
+function stateTxt(e){
+  if(e.state==='wait'){const nr=e.ops.filter(o=>!rdy(o)).map(o=>`${o.name}←#${o.ent.seq}`);return nr.length?`⏳ kutadi: ${nr.join(', ')}`:(e.blocked?`⏳ ${e.blocked}`:'⏳ tayyor, port kutmoqda')}
+  if(e.state==='exec')return`⚙ ${e.port} · ${e.doneAt-S.cycle} takt qoldi`+(e.level?` <span class="pill ${e.level}">${e.level}</span>`:'');
+  return'✔ bajarildi → retire kutadi'}
+function resTxt(e){const I=e.ins;if(e.state!=='done'&&!(e.state==='exec'&&I.kind!=='load'))return'';
+  if(I.kind==='branch')return I.cond?(e.taken?'o\'tadi':'o\'tmaydi'):'o\'tadi';
+  if(I.kind==='store')return`[${hex(e.addr)}]←${e.sval}`;if(I.dst)return`${I.dst}=${e.val}`;if(I.wf)return`FLAGS: ${e.fval}`;return''}
+function renderPipe(){
+  let h=`<p class="info">Front-end buyruqlarni <b>dastur tartibida</b> oladi va bashorat qiladi → ROB'da ular <b>tartibsiz</b> (out-of-order) bajariladi → yakunda yana <b>tartib bilan</b> tasdiqlanadi.</p><div class="fe">`;
+  S.fe.forEach((b,i)=>{h+=`<div class="fes"><b>${FE_NAMES[i]}</b>${b?b.map(f=>`<code>${esc(f.ins.text)}${f.ins.kind==='branch'&&f.ins.cond?(f.predTaken?' ↺':' ↓'):''}</code>`).join(''):'<i>bo\'sh</i>'}</div>`});
+  h+=`</div><h4>ROB — qayta tartiblash buferi (${S.rob.length}/${CFG.robSize}) · yuqoridagi = eng eski</h4><div class="tbl" style="max-height:330px"><table><tr><th>ROB#</th><th>pc</th><th>Buyruq</th><th>Holat</th><th>Natija</th></tr>`;
+  S.rob.slice(0,30).forEach((e,i)=>{h+=`<tr class="${e.state}${i===0?' head':''}"><td>#${e.seq}</td><td>${e.pc}</td><td>${esc(e.ins.text)}</td><td>${stateTxt(e)}</td><td>${resTxt(e)}</td></tr>`});
+  if(S.rob.length>30)h+=`<tr><td colspan="5">… yana ${S.rob.length-30} ta</td></tr>`;
+  if(!S.rob.length)h+=`<tr><td colspan="5" style="color:#7f8c9b">bo'sh</td></tr>`;
+  h+=`</table></div><h4>Ijro portlari (shu takt)</h4><div class="ports">`;
+  PORTS.forEach(p=>{const now=S.act.ports[p.id];const fl=S.inflight.filter(e=>e.port===p.id&&!e.squashed);
+    h+=`<div class="port ${now?'hot':''}"><b>${p.id}</b><small>${p.d}</small>${fl.slice(0,4).map(e=>`<code>${esc(e.ins.op)} #${e.seq} · ${e.doneAt-S.cycle}t</code>`).join('')||'<small>—</small>'}${fl.length>4?`<small>+${fl.length-4} ta konveyerda</small>`:''}</div>`});
+  h+=`</div><div class="grid2"><div><h4>RAT — registrlarni qayta nomlash jadvali</h4><div class="tbl"><table><tr><th>Registr</th><th>Eng so'nggi qiymat qayerda</th></tr>`;
+  [...REGS,'FLAGS'].forEach(r=>{const e=S.rat[r];h+=`<tr><td>${r}</td><td>${e?`ROB#${e.seq} (spekulyativ${e.state==='done'?' = '+(r==='FLAGS'?e.fval:e.val):''})`:`arxitektura = ${S.arch[r]}`}</td></tr>`});
+  h+=`</table></div></div><div><h4>Shoxlanish bashoratchisi (2 bitli hisoblagich)</h4><div class="tbl"><table><tr><th>pc</th><th>Buyruq</th><th>Holat</th></tr>`;
+  const BN=['Kuchli: o\'tmaydi','Kuchsiz: o\'tmaydi','Kuchsiz: o\'tadi','Kuchli: o\'tadi'];
+  P.prog.forEach(I=>{if(I.kind==='branch'&&I.cond){const v=bpGet(I.pc,I);h+=`<tr><td>${I.pc}</td><td>${esc(I.text)}</td><td>${v} · ${BN[v]}</td></tr>`}});
+  h+=`</table></div><h4>L1d kesh (vizual uchun 4 to'plam × 2 yo'l)</h4><div class="tbl"><table><tr><th>To'plam</th><th>Yo'l 0 (MRU)</th><th>Yo'l 1</th></tr>`;
+  S.L1.s.forEach((set,i)=>{const cell=l=>l===undefined?'—':`${hex(l*64)}${S.pending.get(l)>S.cycle?' ⏳':''}`;h+=`<tr><td>${i}</td><td>${cell(set[0])}</td><td>${cell(set[1])}</td></tr>`});
+  h+=`</table></div><p class="note">L2: ${S.L2.count()} qator · L3: ${S.L3.count()} qator · har bir qator 64 bayt = 8 ta qword. ⏳ = qator DDR5/L3 dan yo'lda.</p></div></div>`;
+  if(S.touched.size){h+=`<h4>Xotira (tasdiqlangan qiymatlar)</h4><div class="tbl"><table><tr><th>Manzil</th><th>Qiymat</th><th>Kesh qatori</th></tr>`;
+    [...S.touched].sort((a,b)=>a-b).slice(0,40).forEach(a=>{h+=`<tr><td>${hex(a)}</td><td>${S.mem.get(a)??0}</td><td>${hex(Math.floor(a/64)*64)}</td></tr>`});h+=`</table></div>`}
+  $('pipe').innerHTML=h}
+
+// ---------- 10 000× VENTILLAR ----------
+let gateSeq=-1,reveal=8,gateTimer=null;
+function gatePath(type,cx,top){const x=cx-14,y=top;
+  if(type==='AND')return`<path d="M${x} ${y} h28 v12 a14 14 0 0 1 -28 0 z"/>`;
+  const or=`<path d="M${x} ${y} q14 7 28 0 q0 20 -14 30 q-14 -10 -14 -30 z"/>`;
+  return type==='XOR'?or+`<path d="M${x} ${y-5} q14 7 28 0" fill="none"/>`:or}
+function renderGates(){
+  const L=S.lastAlu;
+  if(!L){$('gateInfo').innerHTML='ALU hali qo\'shish/ayirish bajarmadi. Dasturni ishga tushiring — har bir <code>ADD / SUB / INC / DEC / CMP</code> shu yerda bitlar darajasida ko\'rsatiladi.';$('gates').innerHTML='';renderCmos(0,0);return}
+  if(L.seq!==gateSeq){gateSeq=L.seq;reveal=-1;clearInterval(gateTimer);gateTimer=setInterval(()=>{reveal++;drawGates();if(reveal>=8)clearInterval(gateTimer)},running?60:260)}
+  drawGates()}
+function drawGates(){
+  const L=S.lastAlu;if(!L)return;
+  const A=L.a&255,Bo=L.b&255,B=(L.sub?~Bo:Bo)&255;let c=L.sub?1:0;const cin0=c;
+  const bits=[];for(let i=0;i<8;i++){const a=(A>>i)&1,b=(B>>i)&1,p=a^b,s=p^c,g=a&b,t=p&c,co=g|t;bits.push({a,b,c,p,s,g,t,co});c=co}
+  const sum=bits.reduce((v,x,i)=>v|(x.s<<i),0);const bin=v=>v.toString(2).padStart(8,'0');
+  $('gateInfo').innerHTML=`Port <b>${L.port}</b> dagi ALU, takt ${L.c}: <code>${esc(L.text)}</code><br>
+  <span class="bin">A = ${bin(A)}</span> (${A})<br><span class="bin">B = ${bin(B)}</span> ${L.sub?`(ayirish: B ning bitlari teskari qilinadi, ~${Bo}, va kirish tashuvchisi C₀=1 — ikkining to'ldiruvchisi)`:`(${Bo})`}<br>
+  <span class="bin">S = ${bin(sum)}</span> (${sum}) ${reveal<8?'<b style="color:#ffb74d">⏳ tashuvchi (carry) bitlar bo\'ylab tarqalmoqda…</b>':'✔ barcha bitlar barqarorlashdi'}
+  <div class="note">Pastki 8 bit ko'rsatilgan. Real 64-bitli ALU tez qo'shuvchi (carry-lookahead / Kogge-Stone) ishlatadi va butun amal 1 taktdan (≈185 ps) kam vaqtda tugaydi; bu yerda tushunish uchun oddiy ketma-ket (ripple-carry) sxema. <a href="#" id="replay" style="color:#4fc3f7">↺ to'lqinni qayta ko'rsatish</a></div>`;
+  $('replay').onclick=ev=>{ev.preventDefault();gateSeq=-1;renderGates()};
+  const ON='#ffcc33',OFF='#3d4b5c',UNK='#6a5a3a';
+  let s='';
+  for(let i=0;i<8;i++){const ox=(7-i)*120;const b=bits[i];const ok=i<=reveal;
+    const w=(v,pts,stable=true)=>`<polyline points="${pts.map(q=>(q[0]+ox)+','+q[1]).join(' ')}" fill="none" stroke="${stable?(v?ON:OFF):UNK}" stroke-width="${stable&&v?3:2}" ${stable?'':'stroke-dasharray="4 3"'} ${stable&&v?'filter="url(#glow)"':''}/>`;
+    s+=`<rect x="${ox}" y="0" width="110" height="240" rx="6" fill="#0d141d" stroke="#2a3a4c"/>`;
+    s+=`<text x="${ox+55}" y="-40" text-anchor="middle" fill="#7f8c9b" font-size="12">bit ${i}</text>`;
+    s+=`<text x="${ox+25}" y="-14" text-anchor="middle" fill="${b.a?ON:'#8aa'}" font-size="13" font-family="monospace">A=${b.a}</text><text x="${ox+60}" y="-14" text-anchor="middle" fill="${b.b?ON:'#8aa'}" font-size="13" font-family="monospace">B=${b.b}</text>`;
+    // kirish simlari
+    s+=w(b.a,[[25,-6],[25,40],[32,40],[32,55]])+w(b.a,[[25,40],[77,40],[77,55]]);
+    s+=w(b.b,[[55,-6],[55,46],[48,46],[48,55]])+w(b.b,[[55,46],[93,46],[93,55]]);
+    // p, g
+    s+=w(b.p,[[40,85],[40,105],[32,105],[32,125]])+w(b.p,[[40,105],[77,105],[77,125]]);
+    const cs=i===0||i-1<=reveal;
+    s+=w(b.c,[[115,112],[48,112],[48,125]],cs)+w(b.c,[[93,112],[93,125]],cs);
+    s+=w(b.g,[[85,85],[103,85],[103,168],[93,168],[93,178]]);
+    s+=w(b.t,[[85,155],[85,165],[77,165],[77,178]],ok)+w(b.s,[[40,155],[40,232]],ok);
+    s+=w(b.co,[[85,206],[85,226],[-5,226],[-5,112],[-10,112]],ok);
+    s+=`<g transform="translate(${ox},0)" fill="#1f2b3a" stroke="#9fc3e0" stroke-width="1.4">${gatePath('XOR',40,55)}${gatePath('AND',85,55)}${gatePath('XOR',40,125)}${gatePath('AND',85,125)}${gatePath('OR',85,178)}</g>`;
+    s+=`<g fill="#9fc3e0" font-size="8" font-family="system-ui" text-anchor="middle"><text x="${ox+40}" y="70">XOR</text><text x="${ox+85}" y="70">AND</text><text x="${ox+40}" y="140">XOR</text><text x="${ox+85}" y="140">AND</text><text x="${ox+85}" y="193">OR</text></g>`;
+    s+=`<text x="${ox+40}" y="256" text-anchor="middle" fill="${ok?(b.s?ON:'#8aa'):'#6a5a3a'}" font-size="15" font-weight="700" font-family="monospace">S=${ok?b.s:'?'}</text>`}
+  s+=`<text x="${7*120+118}" y="104" fill="#9fc3e0" font-size="11" text-anchor="end">C₀=${cin0}</text>`;
+  s+=`<text x="-26" y="270" fill="#7f8c9b" font-size="11">← C₈ (chiqish tashuvchisi) = ${reveal>=7?bits[7].co:'?'}</text>`;
+  s+=`<text x="960" y="270" fill="#7f8c9b" font-size="11" text-anchor="end">Har bir blok — to'liq qo'shuvchi (full adder): 5 ventil ≈ 28 tranzistor</text>`;
+  $('gates').innerHTML=`<defs><filter id="glow"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`+s;
+  renderCmos(bits[0].a,bits[0].b)}
+function renderCmos(a,b){
+  const out=(a&&b)?0:1;const ON='#66bb6a',OFF='#455a64';const pa=!a,pb=!b,na=a,nb=b;
+  const tr=(x,y,on,lab,p)=>`<rect x="${x-22}" y="${y-16}" width="44" height="32" rx="5" fill="${on?'#1b3a24':'#151c24'}" stroke="${on?ON:OFF}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${on?'#c8f0cf':'#90a4ae'}" font-size="11" font-family="monospace">${p?'p':'n'}MOS ${lab}</text><text x="${x}" y="${y+28}" text-anchor="middle" fill="${on?ON:'#78909c'}" font-size="9">${on?'ochiq':'yopiq'}</text>`;
+  const V='#ff7043',G='#42a5f5',O=out?'#ffcc33':'#3d4b5c';
+  let s=`<text x="160" y="20" text-anchor="middle" fill="#d9e2ec" font-size="13" font-weight="700">CMOS NAND ventili (bit 0)</text>
+  <line x1="40" y1="40" x2="280" y2="40" stroke="${V}" stroke-width="3"/><text x="290" y="44" fill="${V}" font-size="11">Vdd</text>
+  <line x1="90" y1="40" x2="90" y2="64" stroke="${pa?V:OFF}" stroke-width="2"/><line x1="230" y1="40" x2="230" y2="64" stroke="${pb?V:OFF}" stroke-width="2"/>
+  ${tr(90,80,pa,'A',1)}${tr(230,80,pb,'B',1)}
+  <polyline points="90,108 90,130 230,130 230,108" fill="none" stroke="${O}" stroke-width="3"/>
+  <line x1="160" y1="130" x2="160" y2="160" stroke="${O}" stroke-width="3"/><line x1="160" y1="145" x2="300" y2="145" stroke="${O}" stroke-width="3"/><text x="262" y="138" fill="${O}" font-size="12" font-weight="700">Y=${out}</text>
+  ${tr(160,176,na,'A',0)}<line x1="160" y1="204" x2="160" y2="220" stroke="${na&&nb?G:OFF}" stroke-width="2"/>${tr(160,236,nb,'B',0)}
+  <line x1="160" y1="264" x2="160" y2="280" stroke="${G}" stroke-width="2"/><line x1="100" y1="280" x2="220" y2="280" stroke="${G}" stroke-width="3"/><text x="228" y="284" fill="${G}" font-size="11">GND</text>
+  <text x="20" y="84" fill="#d9e2ec" font-size="12">A=${a}</text><text x="20" y="180" fill="#d9e2ec" font-size="12">B=${b}</text>`;
+  $('cmos').innerHTML=s;
+  $('cmosInfo').innerHTML=`<b style="color:#d9e2ec">Eng pastki daraja — tranzistorlar.</b> Har bir ventil CMOS tranzistorlardan quriladi. pMOS kirish 0 bo'lganda ochiladi va chiqishni Vdd ga (1) tortadi; nMOS kirish 1 bo'lganda ochiladi va chiqishni GND ga (0) tortadi. Ikkala nMOS ketma-ket — faqat A=1 <i>va</i> B=1 bo'lsa chiqish 0 bo'ladi: bu NAND. Yuqoridagi AND = NAND + invertor (6 tranzistor).<br><br>Hozir bit 0 kirishlari: A=${a}, B=${b} → Y = ${out}, demak AND chiqishi g₀ = ${1-out}.<br><br>Intel 7 jarayonida bitta tranzistor zatvori bir necha o'n nanometr; bitta ventil kechikishi bir necha pikosekund. Ushbu i7 kristallida shunday tranzistorlar o'n milliardlab.`}
+
+// ---------- chap panel ----------
+function renderSide(){
+  const st=S.st,c=S.cycle;$('cyc').textContent=`Takt ${c.toLocaleString()} · ${(c/CFG.freqGHz).toFixed(1)} ns`;
+  const loads=st.L1+st.L2+st.L3+st.RAM+st.MSHR+st.FWD;
+  const cell=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  $('stats').innerHTML=cell(c.toLocaleString(),'takt')+cell(st.retired,'tasdiqlangan buyruq')+cell(c?(st.retired/c).toFixed(2):'0','IPC (buyruq/takt)')+cell(S.rob.length,'ROB da (spekulyativ)')
+   +cell(`${st.mispred}/${st.branches}`,'xato bashorat / o\'tishlar')+cell(st.flushed,'bekor qilingan µop')
+   +cell(loads?`${st.L1}/${loads}`:'—','L1 hit / jami load')+cell(`${st.L2}·${st.L3}·${st.RAM}`,'L2 · L3 · DDR5 murojaati');
+  $('regs').innerHTML=REGS.map(r=>`<div class="${S.changed[r]?'ch':''}"><i>${r}</i><span>${S.arch[r]}</span></div>`).join('')+`<div><i>FLAGS</i><span>ZF=${S.arch.FLAGS===0?1:0} SF=${S.arch.FLAGS<0?1:0}</span></div>`;
+  $('log').innerHTML=S.log.slice(0,60).map(l=>`<div class="${l.cls}">T${l.c}: ${esc(l.msg)}</div>`).join('')}
+function render(){if(!S)return;renderSide();if(view===0)renderChipDyn();else if(view===1)renderCore();else if(view===2)renderPipe();else renderGates()}
+
+buildChip();buildCore();setView(0);load();
+</script>
+<a href="/toollar/" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;font:700 13px/1 system-ui,sans-serif;background:#261608;color:#fbf6ec;padding:9px 12px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.9">← talaba.me</a></body>
+</html>

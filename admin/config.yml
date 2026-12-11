@@ -410,6 +410,24 @@ collections:
               - { name: matn, label: Matn, widget: text }
           - { name: qabul_matni, label: "Forma tepasidagi matn", widget: text }
           - { name: forma_manzili, label: "Forma manzili (ixtiyoriy)", widget: string, required: false, hint: "Bo'sh bo'lsa arizalar aloqa bo'limidagi emailga keladi. FormSubmit bergan maxfiy kodni shu yerga yozsangiz, email sahifa kodida ko'rinmaydi" }
+      - name: toollar
+        label: "Ochiq toollar"
+        file: _data/toollar.json
+        description: "talaba.me/toollar ro'yxati. Toolning o'zi toollar/<nom>/index.html faylida turadi."
+        fields:
+          - { name: belgi, label: "Kichik yozuv", widget: string }
+          - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: matn, label: Matn, widget: text }
+          - name: toollar
+            label: Toollar
+            widget: list
+            summary: "{{fields.nomi}}"
+            fields:
+              - { name: nomi, label: Nomi, widget: string }
+              - { name: turi, label: "Turi (Matematika, Dasturlash...)", widget: string }
+              - { name: tavsif, label: Tavsif, widget: text }
+              - { name: havola, label: "Havola", widget: string, hint: "Masalan toollar/c-trener/ yoki https://..." }
+              - { name: rasm, label: Rasm, widget: image, required: false }
       - name: fikrlar
         label: "O'quvchilar fikri"
         file: _data/fikrlar.json

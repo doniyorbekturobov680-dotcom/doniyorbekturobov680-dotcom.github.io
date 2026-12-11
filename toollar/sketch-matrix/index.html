@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="canonical" href="https://talaba.me/toollar/sketch-matrix/"><meta name="description" content="Rangli suratni brauzerning o'zida qalam chizmasiga aylantiradi. Rasm hech qayerga yuborilmaydi."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"></head><body>
+<title>Sketch Matrix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#111316;--panel:#171a1f;--line:#2a2f37;--line2:#3a414c;--text:#e7e5e0;--dim:#8d929c;--acc:#ff6a3d;
+--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--text);font:13px/1.5 var(--mono)}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 40px;padding-inline:16px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:.9;margin:0;text-transform:uppercase}
+.sub{color:var(--dim);max-width:80ch;margin:6px 0 0;font-size:12.5px}
+.lang{display:inline-flex;border:1px solid var(--line2)}
+.lang button{border:0;border-radius:0;background:transparent;color:var(--dim);padding:7px 12px}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--wall)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.file,select{font:500 12px var(--mono);color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:2px;padding:9px 14px;cursor:pointer}
+button:hover,.file:hover{border-color:var(--text)}
+.primary{background:var(--acc);border-color:var(--acc);color:#1a0b05}
+.file input{display:none}
+.sl{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);border:1px solid var(--line);padding:5px 10px}
+.sl b{color:var(--text);min-width:3ch;text-align:right;font-weight:500}
+.chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);border:1px solid var(--line);padding:8px 10px;cursor:pointer}
+input[type=range]{accent-color:var(--acc);width:84px}input[type=checkbox]{accent-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,.file:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.prog{height:3px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc);transition:width .1s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pane small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+canvas{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--line);background:#f3f1ea}
+#drop.over{outline:2px dashed var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px}
+.step canvas{background:#000}.step b{font-size:12px}.step span{font-size:11px;color:var(--dim)}
+code{color:var(--text)}
+#msg{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <header><h1>Sketch Matrix</h1><p class="sub" data-i="sub"></p></header>
+    <div class="lang" role="group" aria-label="Language"><button id="lUz" aria-pressed="true">O‘zbekcha</button><button id="lEn" aria-pressed="false">English</button></div>
+  </div>
+  <div class="bar">
+    <label class="file primary"><span data-i="upload"></span><input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <select id="q" aria-label="Quality"><option value="std" data-i="qStd"></option><option value="high" data-i="qHigh" selected></option><option value="ultra" data-i="qUltra"></option></select>
+    <select id="mode" aria-label="Medium"><option value="graphite" data-i="mG"></option><option value="color" data-i="mC"></option><option value="ink" data-i="mI"></option></select>
+    <label class="sl" for="prec"><span data-i="prec"></span> <input id="prec" type="range" min="1" max="10" value="6"><b id="precV">6</b></label>
+    <label class="sl" for="dens"><span data-i="dens"></span> <input id="dens" type="range" min="1" max="10" value="7"><b id="densV">7</b></label>
+    <label class="sl" for="cell"><span data-i="cell"></span> <input id="cell" type="range" min="4" max="24" value="10"><b id="cellV">10</b></label>
+    <label class="sl" for="hat"><span data-i="hat"></span> <input id="hat" type="range" min="0" max="10" value="6"><b id="hatV">6</b></label>
+    <label class="sl" for="wob"><span data-i="wob"></span> <input id="wob" type="range" min="0" max="10" value="3"><b id="wobV">3</b></label>
+    <label class="chk"><input id="ovl" type="checkbox"> <span data-i="ovl"></span></label>
+    <button id="redraw" data-i="redraw"></button><button id="save" data-i="save"></button>
+  </div>
+  <div><div class="prog"><i id="pbar"></i></div><div id="msg"></div></div>
+  <div class="grid" id="drop">
+    <div class="pane"><small data-i="orig"></small><canvas id="src"></canvas></div>
+    <div class="pane"><small data-i="out"></small><canvas id="out"></canvas></div>
+  </div>
+  <div class="steps">
+    <div class="step"><b data-i="s1t"></b><canvas id="s1"></canvas><span data-i="s1d"></span></div>
+    <div class="step"><b data-i="s2t"></b><canvas id="s2"></canvas><span data-i="s2d"></span></div>
+    <div class="step"><b data-i="s3t"></b><canvas id="s3"></canvas><span data-i="s3d"></span></div>
+    <div class="step"><b data-i="s4t"></b><canvas id="s4"></canvas><span data-i="s4d"></span></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const TXT={
+uz:{sub:"PNG yoki JPG rasm yuklang, rang-barang fotolar ham bo‘ladi. Rasm Lab rang matritsalariga ajratiladi, struktura tenzori yorqinligi bir xil ranglar orasidagi qirralarni ham topadi, Canny har bir qirrani bitta aniq chiziqqa keltiradi. Moslashuvchan panjara detal ko‘p joyda kataklarni 2 pikselgacha maydalaydi va shtrixlarni shakl bo‘ylab yotqizadi.",
+upload:"PNG / JPG yuklash",qStd:"Standart · 900 px",qHigh:"Yuqori · 1500 px",qUltra:"Ultra · 2200 px",mG:"Grafit qalam",mC:"Rangli qalam",mI:"Faqat siyoh chiziqlar",
+prec:"Aniqlik",dens:"Panjara zichligi",cell:"Asosiy katak",hat:"Soya",wob:"Qo‘l",ovl:"Panjarani ko‘rsatish",redraw:"Qayta chizish",save:"PNG saqlash",
+orig:"Asl rasm (rasmni shu yerga tashlang)",out:"Eskiz",
+s1t:"1 · Lab matritsalari",s1d:"RGB → CIE Lab. L — ton, a va b — rang. Kontrast 2- va 98-persentil orasida cho‘ziladi.",
+s2t:"2 · Struktura tenzori",s2d:"J = Σ ∇c·∇cᵀ (L, a, b bo‘yicha Sobel). Qirra kuchi = √λ₁, shuning uchun bir xil yorqin qizil va yashil chegarasi ham ko‘rinadi.",
+s3t:"3 · Canny konturlari",s3d:"Maksimum bo‘lmaganlar bostiriladi, qirra 1 px bo‘ladi. Gisterezis kuchsiz piksellarni faqat kuchlisiga ulangan bo‘lsa saqlaydi. Piksellar siniq chiziqlarga ulanadi.",
+s4t:"4 · Moslashuvchan panjara",s4d:"Katakda ton o‘zgarishi yoki qirra kuchli bo‘lsa, u 4 ga bo‘linadi (kvadrat daraxt). Har katak o‘rtacha ton, rang va tenzor yo‘nalishini saqlaydi.",
+scanning:"Skanerlanmoqda: matritsalar hisoblanmoqda…",bad:"PNG yoki JPG rasm tanlang.",fail:"Rasmni o‘qib bo‘lmadi. Boshqa PNG yoki JPG sinab ko‘ring.",
+stat:(c,k,h,w,hh,o)=>`${c} kontur · ${k} katak (eng kichigi ${h} px) · matritsa ${w}×${hh} · eskiz ${o}`,done:"tayyor",drawing:"chizilmoqda"},
+en:{sub:"Upload a PNG or JPG, including photos with rich color. The image is split into Lab color matrices, a structure tensor finds edges even between colors of equal brightness, and Canny keeps one precise line per edge. An adaptive grid subdivides cells down to 2 pixels wherever detail is dense and lays hatching along the form.",
+upload:"Upload PNG / JPG",qStd:"Standard · 900 px",qHigh:"High · 1500 px",qUltra:"Ultra · 2200 px",mG:"Graphite",mC:"Colored pencil",mI:"Ink lines only",
+prec:"Precision",dens:"Grid density",cell:"Base cell",hat:"Shading",wob:"Hand",ovl:"Show grid",redraw:"Redraw",save:"Save PNG",
+orig:"Original (drop an image here)",out:"Sketch",
+s1t:"1 · Lab matrices",s1d:"RGB → CIE Lab. L carries tone; a and b carry color. Contrast is stretched between the 2nd and 98th percentile.",
+s2t:"2 · Structure tensor",s2d:"J = Σ ∇c·∇cᵀ over L, a, b with Sobel kernels. Edge strength = √λ₁, so red beside green of equal brightness still shows.",
+s3t:"3 · Canny contours",s3d:"Non-maximum suppression thins edges to 1 px; hysteresis keeps weak pixels only when linked to strong ones. Pixels are traced into polylines.",
+s4t:"4 · Adaptive grid",s4d:"A cell with changing tone or strong edges splits into four (a quadtree). Each cell stores mean tone, mean color and the tensor's edge direction.",
+scanning:"Scanning: computing matrices…",bad:"Please choose a PNG or JPG image.",fail:"This image could not be read. Try another PNG or JPG.",
+stat:(c,k,h,w,hh,o)=>`${c} contours · ${k} cells (smallest ${h} px) · ${w}×${hh} matrix · sketch ${o}`,done:"done",drawing:"drawing"}};
+let lang="uz";try{const s=localStorage.getItem("sm-lang");if(s==="en"||s==="uz")lang=s}catch(e){}
+const t=k=>TXT[lang][k];
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  $("lUz").setAttribute("aria-pressed",lang==="uz");$("lEn").setAttribute("aria-pressed",lang==="en");if(lastStat)status(...lastStat)}
+function setLang(l){lang=l;try{localStorage.setItem("sm-lang",l)}catch(e){}applyLang()}
+$("lUz").onclick=()=>setLang("uz");$("lEn").onclick=()=>setLang("en");
+let lastStat=null;function status(a,b,c){lastStat=[a,b,c];$("msg").textContent=t("stat")(...a)+` · ${t(b)}${c?" "+c:""}`}
+
+const QUAL={std:{max:900,min:4},high:{max:1500,min:3},ultra:{max:2200,min:2}};
+let W=0,H=0,N=0,D=null,anim=0,source=null;
+
+/* ---------- matrix helpers ---------- */
+function gaussK(s){const r=Math.ceil(s*3),k=[];let tt=0;for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/(2*s*s));k.push(v);tt+=v}return k.map(v=>v/tt)}
+function blur(A,s){const k=gaussK(s),r=k.length>>1,T=new Float32Array(N),R=new Float32Array(N);
+  for(let y=0;y<H;y++){const o=y*W;for(let x=0;x<W;x++){let v=0;for(let i=-r;i<=r;i++){const xx=x+i<0?0:x+i>=W?W-1:x+i;v+=A[o+xx]*k[i+r]}T[o+x]=v}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=0;for(let i=-r;i<=r;i++){const yy=y+i<0?0:y+i>=H?H-1:y+i;v+=T[yy*W+x]*k[i+r]}R[y*W+x]=v}
+  return R}
+function sobel(A){const gx=new Float32Array(N),gy=new Float32Array(N);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const p=y*W+x,a=A[p-W-1],b=A[p-W],c=A[p-W+1],d=A[p-1],f=A[p+1],g=A[p+W-1],h=A[p+W],i=A[p+W+1];
+    gx[p]=(c+2*f+i)-(a+2*d+g);gy[p]=(g+2*h+i)-(a+2*b+c)}return [gx,gy]}
+function pct(A,q){const step=Math.max(1,Math.floor(A.length/200000)),s=[];for(let i=0;i<A.length;i+=step)s.push(A[i]);s.sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.floor(q*s.length))]}
+function lab(r,g,b){const f=c=>(c/=255)<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);const R=f(r),G=f(g),B=f(b);
+  let X=(R*.4124+G*.3576+B*.1805)/.95047,Y=R*.2126+G*.7152+B*.0722,Z=(R*.0193+G*.1192+B*.9505)/1.08883;
+  const h=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;X=h(X);Y=h(Y);Z=h(Z);return [116*Y-16,500*(X-Y),200*(Y-Z)]}
+const tick=()=>new Promise(r=>setTimeout(r,16));
+const prog=v=>$("pbar").style.width=(v*100).toFixed(1)+"%";
+
+/* ---------- analysis ---------- */
+async function analyse(src){
+  source=src;cancelAnimationFrame(anim);$("msg").textContent=t("scanning");prog(.02);await tick();
+  const Q=QUAL[$("q").value],sc=Math.min(1,Q.max/Math.max(src.width,src.height));
+  W=Math.max(8,Math.round(src.width*sc));H=Math.max(8,Math.round(src.height*sc));N=W*H;
+  const s=$("src");s.width=W;s.height=H;const g=s.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(src,0,0,W,H);
+  const px=g.getImageData(0,0,W,H).data;
+  const L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),RGB=new Uint8ClampedArray(N*3);
+  for(let p=0;p<N;p++){const[l,a,b]=lab(px[4*p],px[4*p+1],px[4*p+2]);L[p]=l;A[p]=a;B[p]=b;RGB[3*p]=px[4*p];RGB[3*p+1]=px[4*p+1];RGB[3*p+2]=px[4*p+2]}
+  prog(.2);await tick();
+  const lo=pct(L,.02),hi=pct(L,.98),T=new Float32Array(N);for(let p=0;p<N;p++)T[p]=Math.min(1,Math.max(0,(L[p]-lo)/((hi-lo)||1)));
+  const sig=Math.max(.8,Math.min(W,H)/600);
+  let Jxx=new Float32Array(N),Jxy=new Float32Array(N),Jyy=new Float32Array(N);
+  for(const[C,w]of[[L,1],[A,.8],[B,.8]]){const[gx,gy]=sobel(blur(C,sig));for(let p=0;p<N;p++){Jxx[p]+=w*gx[p]*gx[p];Jxy[p]+=w*gx[p]*gy[p];Jyy[p]+=w*gy[p]*gy[p]}prog(.2+.15*(C===L?1:C===A?2:3));await tick()}
+  Jxx=blur(Jxx,1.2);Jxy=blur(Jxy,1.2);Jyy=blur(Jyy,1.2);
+  const M=new Float32Array(N),TH=new Float32Array(N);let mx=0;
+  for(let p=0;p<N;p++){const a=Jxx[p],b=Jxy[p],c=Jyy[p],l1=(a+c+Math.sqrt((a-c)*(a-c)+4*b*b))/2;M[p]=Math.sqrt(l1);TH[p]=.5*Math.atan2(2*b,a-c);if(M[p]>mx)mx=M[p]}
+  for(let p=0;p<N;p++)M[p]/=mx||1;
+  D={T,M,TH,RGB};
+  show("s1",p=>T[p]*255);show("s2",p=>255-Math.min(1,M[p]*3)*255);
+  prog(.75);await tick();sketch();
+}
+function show(id,f){const c=$(id),s=Math.min(1,600/Math.max(W,H)),w=Math.round(W*s),h=Math.round(H*s);c.width=w;c.height=h;
+  const g=c.getContext("2d"),im=g.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=Math.min(H-1,Math.floor(y/s))*W+Math.min(W-1,Math.floor(x/s)),v=f(p),o=4*(y*w+x);im.data[o]=im.data[o+1]=im.data[o+2]=v;im.data[o+3]=255}
+  g.putImageData(im,0,0)}
+
+function canny(prec){
+  const{M,TH}=D,nms=new Float32Array(N);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const p=y*W+x,m=M[p];if(!m)continue;const ox=Math.round(Math.cos(TH[p])),oy=Math.round(Math.sin(TH[p]));
+    if(m>=M[p+oy*W+ox]&&m>=M[p-oy*W-ox])nms[p]=m}
+  const nz=[];for(let p=0;p<N;p+=3)if(nms[p]>0)nz.push(nms[p]);nz.sort((a,b)=>a-b);
+  const hi=Math.max(nz[Math.floor(nz.length*(.93-prec*.045))]||.1,.2-prec*.014),low=hi*.4;
+  const E=new Uint8Array(N),st=[];for(let p=0;p<N;p++)if(nms[p]>=hi){E[p]=1;st.push(p)}
+  while(st.length){const p=st.pop(),x=p%W,y=(p/W)|0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=yy*W+xx;if(!E[q]&&nms[q]>=low){E[q]=1;st.push(q)}}}
+  const seen=new Uint8Array(N),chains=[];
+  const nb=p=>{const x=p%W,y=(p/W)|0,o=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const xx=x+i,yy=y+j;if(xx>=0&&yy>=0&&xx<W&&yy<H){const q=yy*W+xx;if(E[q])o.push(q)}}return o};
+  const orth=(a,p)=>Math.abs(a-p)===1||Math.abs(a-p)===W?0:1;
+  const trace=s=>{const ch=[s];seen[s]=1;let p=s;for(;;){const n=nb(p).filter(q=>!seen[q]);if(!n.length)break;n.sort((a,b)=>orth(a,p)-orth(b,p));p=n[0];seen[p]=1;ch.push(p)}return ch};
+  for(let p=0;p<N;p++)if(E[p]&&!seen[p]&&nb(p).length===1)chains.push(trace(p));
+  for(let p=0;p<N;p++)if(E[p]&&!seen[p])chains.push(trace(p));
+  const minLen=Math.max(4,Math.round(Math.min(W,H)/150));
+  return {E,chains:chains.filter(c=>c.length>=minLen)};
+}
+
+/* adaptive quadtree grid: split a cell into four while its tone varies or edges are strong */
+function buildCells(base,minS,dens){
+  const{T,M,TH,RGB}=D,cells=[];
+  const stdLim=.02+(10-dens)*.014,edgeLim=.05+(10-dens)*.02;
+  const visit=(x0,y0,s)=>{const x1=Math.min(W,x0+s),y1=Math.min(H,y0+s);if(x1<=x0||y1<=y0)return;
+    let n=0,t=0,t2=0,m=0,r=0,g=0,b=0,jx=0,jy=0;
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const p=y*W+x,v=T[p];n++;t+=v;t2+=v*v;m+=M[p];r+=RGB[3*p];g+=RGB[3*p+1];b+=RGB[3*p+2];jx+=M[p]*Math.cos(2*TH[p]);jy+=M[p]*Math.sin(2*TH[p])}
+    t/=n;const sd=Math.sqrt(Math.max(0,t2/n-t*t));m/=n;
+    if(s>minS&&(sd>stdLim||m>edgeLim)){const h=Math.ceil(s/2);visit(x0,y0,h);visit(x0+h,y0,h);visit(x0,y0+h,h);visit(x0+h,y0+h,h);return}
+    const coh=Math.hypot(jx,jy)/n;
+    cells.push({x:(x0+x1)/2,y:(y0+y1)/2,s:Math.max(x1-x0,y1-y0),t,c:[r/n,g/n,b/n],ang:coh>.01?.5*Math.atan2(jy,jx)+Math.PI/2:Math.PI/4})};
+  for(let y=0;y<H;y+=base)for(let x=0;x<W;x+=base)visit(x,y,base);
+  return cells;
+}
+
+/* ---------- drawing ---------- */
+function sketch(){
+  if(!D)return;cancelAnimationFrame(anim);
+  const Q=QUAL[$("q").value],prec=+$("prec").value,hat=+$("hat").value,base=+$("cell").value,dens=+$("dens").value,wob=+$("wob").value,mode=$("mode").value,ovl=$("ovl").checked;
+  const{M}=D,{E,chains}=canny(prec),cells=buildCells(base,Q.min,dens);
+  const minS=cells.reduce((a,c)=>Math.min(a,c.s),1e9);
+  show("s3",p=>E[p]?20:245);drawGrid(cells);
+  const K=Math.max(1,Math.min(2,4400/Math.max(W,H))),c=$("out");c.width=Math.round(W*K);c.height=Math.round(H*K);
+  const g=c.getContext("2d");g.setTransform(K,0,0,K,0,0);
+  g.fillStyle="#f4f2eb";g.fillRect(0,0,W,H);
+  g.globalAlpha=.05;g.fillStyle="#6b6254";for(let k=0;k<N*.01;k++)g.fillRect(Math.random()*W,Math.random()*H,.8,.8);
+  g.lineCap="round";g.lineJoin="round";
+  const jit=wob*.12,J=()=>(Math.random()-.5)*jit,ink=mode==="ink"?"#111317":"#2a2c31";
+  const order=Uint32Array.from(cells.keys());for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const lay=[[.72,0],[.5,Math.PI/2],[.32,Math.PI/4],[.16,-Math.PI/4]];
+  const doHatch=mode!=="ink"&&hat>0,cellsPer=Math.max(200,Math.ceil(cells.length/120)),chainsPer=Math.max(20,Math.ceil(chains.length/40));
+  let ci=0,ki=0;const stat=[chains.length,cells.length,minS,W,H,`${c.width}×${c.height}`];
+  const frame=()=>{
+    if(doHatch&&ci<cells.length){
+      const groups=new Map();
+      for(const end=Math.min(cells.length,ci+cellsPer);ci<end;ci++){const cl=cells[order[ci]],d=1-cl.t;
+        for(const[lim,off]of lay){if(cl.t>lim)continue;const dn=Math.min(1,(lim-cl.t)/lim*1.4)*hat/9;
+          const n=Math.round(dn*cl.s/2.2+(Math.random()<(dn*cl.s/2.2)%1?1:0));if(!n)continue;
+          const a=cl.ang+off,dx=Math.cos(a),dy=Math.sin(a),Ln=cl.s*.8,ab=Math.min(5,Math.floor(d*6));
+          const key=mode==="color"?`${ab}|${cl.c[0]>>4}|${cl.c[1]>>4}|${cl.c[2]>>4}`:`${ab}`;
+          let path=groups.get(key);if(!path){path=new Path2D();groups.set(key,path)}
+          for(let k=0;k<n;k++){const o=(k-(n-1)/2)*cl.s/Math.max(1,n),x=cl.x-dy*o+J(),y=cl.y+dx*o+J();path.moveTo(x-dx*Ln,y-dy*Ln);path.lineTo(x+dx*Ln,y+dy*Ln)}}}
+      g.lineWidth=.45;
+      for(const[key,path]of groups){const p=key.split("|"),ab=+p[0];
+        if(mode==="color"){g.strokeStyle=`rgb(${(+p[1]*16+8)*.85|0},${(+p[2]*16+8)*.85|0},${(+p[3]*16+8)*.85|0})`;g.globalAlpha=Math.min(.7,(.1+ab/6*.28)*1.8)}
+        else{g.strokeStyle=ink;g.globalAlpha=.1+ab/6*.28}
+        g.stroke(path)}
+      prog(.75+.15*ci/cells.length);status(stat,"drawing",`${Math.round(ci/cells.length*100)}%`);
+    }else if(ki<chains.length){
+      g.strokeStyle=ink;
+      for(const end=Math.min(chains.length,ki+chainsPer);ki<end;ki++){const ch=chains[ki];let s=0;
+        const pts=ch.map(p=>{s+=M[p];return[p%W+.5,((p/W)|0)+.5]});const str=s/ch.length;
+        g.globalAlpha=Math.min(.95,.45+str*1.6);g.lineWidth=.5+Math.min(1.4,str*3)*(mode==="ink"?1.2:1);
+        const pass=amp=>{g.beginPath();for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],q=pts[i],b=pts[Math.min(pts.length-1,i+1)],x=(a[0]+q[0]+b[0])/3+J()*amp,y=(a[1]+q[1]+b[1])/3+J()*amp;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
+        pass(1);if(wob>0&&pts.length>6){g.globalAlpha*=.35;pass(2.5)}}
+      prog(.9+.1*ki/chains.length);status(stat,"drawing",`${Math.round(ki/chains.length*100)}%`);
+    }else{
+      if(ovl){g.globalAlpha=.4;g.strokeStyle="#ff6a3d";g.lineWidth=.25;const p=new Path2D();for(const cl of cells)p.rect(cl.x-cl.s/2,cl.y-cl.s/2,cl.s,cl.s);g.stroke(p)}
+      g.globalAlpha=1;prog(1);status(stat,"done");return}
+    anim=requestAnimationFrame(frame)};
+  frame();
+}
+function drawGrid(cells){const c=$("s4"),s=Math.min(1,600/Math.max(W,H));c.width=Math.round(W*s);c.height=Math.round(H*s);const g=c.getContext("2d");
+  g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);g.scale(s,s);
+  for(const cl of cells){g.fillStyle=`rgb(${cl.c[0]|0},${cl.c[1]|0},${cl.c[2]|0})`;g.fillRect(cl.x-cl.s/2,cl.y-cl.s/2,cl.s,cl.s)}
+  g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=.6/s;const p=new Path2D();for(const cl of cells)if(cl.s*s>=2)p.rect(cl.x-cl.s/2,cl.y-cl.s/2,cl.s,cl.s);g.stroke(p)}
+
+/* ---------- demo & input ---------- */
+function sample(){const c=document.createElement("canvas");c.width=1200;c.height=900;const g=c.getContext("2d");g.scale(1.875,1.875);
+  let gr=g.createLinearGradient(0,0,0,480);gr.addColorStop(0,"#2d6a8f");gr.addColorStop(1,"#e8c38a");g.fillStyle=gr;g.fillRect(0,0,640,480);
+  g.fillStyle="#6b3f2a";g.fillRect(0,360,640,120);
+  gr=g.createRadialGradient(220,220,20,250,260,150);gr.addColorStop(0,"#9fe3c1");gr.addColorStop(1,"#1f5e46");
+  g.fillStyle=gr;g.beginPath();g.moveTo(200,90);g.lineTo(260,90);g.bezierCurveTo(260,150,350,200,330,290);g.bezierCurveTo(320,360,140,360,130,290);g.bezierCurveTo(110,200,200,150,200,90);g.fill();
+  g.strokeStyle="#174a37";g.lineWidth=2;for(let k=0;k<6;k++){g.beginPath();g.ellipse(230,150+k*30,40+k*14,6,0,0,Math.PI);g.stroke()}
+  [["#d7263d",430,300,55],["#3cb44b",505,320,45],["#f2b134",470,250,40]].forEach(([col,x,y,r])=>{gr=g.createRadialGradient(x-r*.35,y-r*.35,4,x,y,r);gr.addColorStop(0,"#fff");gr.addColorStop(.25,col);gr.addColorStop(1,"#222");g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+  g.fillStyle="#b0605f";g.fillRect(40,390,120,60);g.fillStyle="#6a7f5a";g.fillRect(160,390,120,60);
+  return c}
+function load(file){if(!file||!/image\/(png|jpeg|webp)/.test(file.type)){$("msg").textContent=t("bad");return}
+  const im=new Image();im.onload=()=>analyse(im);im.onerror=()=>$("msg").textContent=t("fail");im.src=URL.createObjectURL(file)}
+$("file").onchange=e=>load(e.target.files[0]);
+const dz=$("drop");dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");load(e.dataTransfer.files[0])};
+["prec","hat","cell","wob","dens"].forEach(id=>{$(id).oninput=e=>$(id+"V").textContent=e.target.value;$(id).onchange=sketch});
+$("mode").onchange=sketch;$("ovl").onchange=sketch;$("redraw").onclick=sketch;$("q").onchange=()=>source&&analyse(source);
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+if(framed)$("save").hidden=true;
+$("save").onclick=()=>$("out").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sketch-matrix.png";a.click()});
+applyLang();analyse(sample());
+})();
+</script>
+
+<a href="/toollar/" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;font:700 13px/1 system-ui,sans-serif;background:#261608;color:#fbf6ec;padding:9px 12px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.9">← talaba.me</a></body></html>

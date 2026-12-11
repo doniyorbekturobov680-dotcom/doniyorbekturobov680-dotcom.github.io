@@ -2,5 +2,48 @@
   "belgi": "Ochiq toollar",
   "sarlavha": "Brauzerda ishlaydigan o'quv toollari va tajribalar.",
   "matn": "O'qish va ishlash jarayonida o'zim uchun yasagan narsalar. Hammasi bepul, ro'yxatdan o'tish shart emas.",
-  "toollar": []
+  "toollar": [
+    {
+      "nomi": "C Trener: kesh simulyatori sari",
+      "turi": "Dasturlash",
+      "tavsif": "C tilini bosqichma-bosqich: o'zgaruvchilardan kesh simulyatorigacha, kod misollari bilan.",
+      "havola": "toollar/c-trener/",
+      "rasm": "img/toollar/c-trener.webp"
+    },
+    {
+      "nomi": "CPU Laboratoriya",
+      "turi": "Kompyuter arxitekturasi",
+      "tavsif": "Core i7 ichiga kirib ko'ring: protsessor qismlari qanday ishlashi interaktiv sxemada.",
+      "havola": "toollar/cpu-laboratoriya/",
+      "rasm": "img/toollar/cpu-laboratoriya.webp"
+    },
+    {
+      "nomi": "Arxitektura Laboratoriyasi",
+      "turi": "Kompyuter arxitekturasi",
+      "tavsif": "Bitta qator kod protsessorgacha qanday tushishini qadam-baqadam kuzating.",
+      "havola": "toollar/arxitektura-laboratoriyasi/",
+      "rasm": "img/toollar/arxitektura-laboratoriyasi.webp"
+    },
+    {
+      "nomi": "Hosila laboratoriyasi",
+      "turi": "Matematika",
+      "tavsif": "Differensiallash qoidalari grafiklar va mashqlar bilan.",
+      "havola": "toollar/hosila-laboratoriyasi/",
+      "rasm": "img/toollar/hosila-laboratoriyasi.webp"
+    },
+    {
+      "nomi": "Chiziqli Algebra Trener",
+      "turi": "Matematika",
+      "tavsif": "Matritsa, vektor va tenglamalar sistemasi bo'yicha interaktiv mashqlar.",
+      "havola": "toollar/chiziqli-algebra/",
+      "rasm": "img/toollar/chiziqli-algebra.webp"
+    },
+    {
+      "nomi": "Sketch Matrix",
+      "turi": "Rasm",
+      "tavsif": "Rangli suratni brauzerning o'zida qalam chizmasiga aylantiradi. Rasm hech qayerga yuborilmaydi.",
+      "havola": "toollar/sketch-matrix/",
+      "rasm": "img/toollar/sketch-matrix.webp"
+    }
+  ]
 }

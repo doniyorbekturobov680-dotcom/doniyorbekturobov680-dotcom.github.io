@@ -1,0 +1,653 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="canonical" href="https://talaba.me/toollar/arxitektura-laboratoriyasi/"><meta name="description" content="Bitta qator kod protsessorgacha qanday tushishini qadam-baqadam kuzating."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"></head><body>
+<title>Arxitektura Laboratoriyasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: recording stage — thin scene bar on top, one scene fills the rest: visual left, controls right. Single dark look = channel identity. */
+:root{
+  --bg:#040817; --panel:#0A1330; --panel-2:#0F1B40; --line:#1D2C58;
+  --fg:#E8F1FF; --dim:#8C9CC6; --cyan:#41D3FF; --gold:#F5B83D;
+  --red:#FF5D6C; --green:#4BE3A0; --violet:#A98BFF;
+  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-hand:"Caveat","Comic Sans MS","Segoe Print",cursive;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.5;margin:0}
+*{box-sizing:border-box}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.app{height:100%;display:flex;flex-direction:column;padding-inline:16px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
+.brand b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
+.brand span{font-size:12px;color:var(--dim)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--dim);cursor:pointer;display:flex;gap:6px;align-items:center}
+.tab kbd{font-family:var(--f-mono);font-size:11px;color:var(--dim);opacity:.8}
+.tab[aria-selected="true"]{background:var(--panel-2);border-color:var(--cyan);color:var(--fg)}
+.tab[aria-selected="true"] kbd{color:var(--cyan)}
+.hint{font-size:12px;color:var(--dim);width:100%;display:none}
+@media (min-width:1100px){.hint{display:block;width:auto}}
+body.clean .bar{display:none}
+
+.scene{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding-block:18px}
+.head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+h1{margin:2px 0 0;font-size:clamp(24px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan)}
+.note{font-family:var(--f-hand);font-size:clamp(22px,2.4vw,30px);color:var(--gold);line-height:1.1;transform:rotate(-1.5deg);margin-left:auto}
+
+.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+.vis{min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.vis svg{width:100%;height:100%;display:block}
+.side{min-width:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono)}
+.muted{color:var(--dim);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.row + .row{margin-top:4px}
+.row span:first-child{color:var(--dim);font-size:13px}
+.row b{font-weight:700}
+
+.ctl{display:grid;gap:4px}
+.ctl + .ctl{margin-top:10px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.ctl label output{color:var(--fg);font-family:var(--f-mono);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--cyan);height:22px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--bg);font-weight:700}
+.formula{font-family:var(--f-mono);font-size:13px;line-height:1.7;color:var(--fg);overflow-x:auto;white-space:nowrap}
+.formula .k{color:var(--gold)}
+.verdict{font-size:18px;font-weight:700;line-height:1.3}
+.verdict .g{color:var(--gold)}
+.verdict .c{color:var(--cyan)}
+.bad{color:var(--red)}
+.good{color:var(--green)}
+
+/* scene 1 */
+.codebox{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:120px}
+.codebox .lvl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.codebox .code{font-family:var(--f-mono);font-size:24px;font-weight:600;margin-top:6px;word-break:break-word}
+.bits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.field{display:flex;flex-direction:column;align-items:center;gap:2px}
+.field code{font-family:var(--f-mono);font-size:16px;font-weight:600;padding:3px 5px;border-radius:6px;background:var(--bg);border:1px solid currentColor}
+.field small{font-size:11px;color:var(--dim);text-align:center;line-height:1.2}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--cyan)}
+
+/* scene 3 */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* amdahl bars */
+.tbar{display:flex;height:28px;border-radius:6px;overflow:hidden;background:var(--panel-2)}
+.tbar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--f-mono);white-space:nowrap;overflow:hidden;transition:width .25s}
+
+@media (max-width:900px){
+  .app{height:auto}
+  .scene{grid-template-rows:auto auto}
+  .body{grid-template-columns:minmax(0,1fr)}
+  .vis{aspect-ratio:16/10;max-width:100%}
+  .vis.sq{aspect-ratio:1/1}
+  .note{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="bar">
+    <div class="brand"><b>3-dars · Computer Architecture</b><span>AI and Data Scientists</span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="hint">1–6 sahna · H menyuni yashirish · F to'liq ekran</div>
+  </div>
+
+  <!-- SCENE 1: ABSTRACTION -->
+  <section class="scene" id="s1" data-name="Abstraction">
+    <div class="head">
+      <div><div class="eyebrow">Blok 4 · Dastur ostida</div><h1>Bitta qator kod <em>pastga</em> tushadi</h1></div>
+      <div class="note" id="s1note">har qatlam pastdagini yashiradi</div>
+    </div>
+    <div class="body">
+      <div class="vis"><svg id="ladder" viewBox="0 0 900 560" role="img" aria-label="Abstraction qatlamlari"></svg></div>
+      <div class="side">
+        <div class="codebox" id="codebox"></div>
+        <div class="card"><h3>Izoh</h3><div id="s1text"></div></div>
+        <div class="btns">
+          <button class="btn" id="s1prev">← Yuqoriga</button>
+          <button class="btn primary" id="s1next">Pastga tushish →</button>
+        </div>
+        <div class="dots" id="s1dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: FIVE COMPONENTS -->
+  <section class="scene" id="s2" data-name="5 komponent" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Blok 6 · Qopqoq ostida</div><h1>Har qanday kompyuter = <em>5 komponent</em></h1></div>
+      <div class="note">Processor = Datapath + Control</div>
+    </div>
+    <div class="body">
+      <div class="vis"><svg id="five" viewBox="0 0 1000 560" role="img" aria-label="Kompyuterning 5 klassik komponenti"></svg></div>
+      <div class="side">
+        <div class="card"><h3 id="s2title">Komponentni tanlang</h3><div id="s2text" class="muted">Diagrammadagi blokni bosing. Ko'k nuqtalar — ma'lumot, oltin chiziqlar — boshqaruv signallari.</div></div>
+        <div class="btns"><button class="btn primary" id="s2play">Pauza</button></div>
+        <div class="card"><h3>Oqim</h3><div class="muted">Input → Memory → Datapath → Memory → Output. Control har bir qadamda kim, nima va qachon qilishini aytadi.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: WAFER -->
+  <section class="scene" id="s3" data-name="Wafer va Yield" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Blok 7 · Tranzistordan chipgacha</div><h1>Katta chip — <em>ko'proq</em> defekt</h1></div>
+      <div class="note">4× maydon ≠ 4× narx</div>
+    </div>
+    <div class="body">
+      <div class="vis sq"><canvas id="wafer" aria-label="300 mm wafer simulyatsiyasi"></canvas></div>
+      <div class="side">
+        <div class="card">
+          <div class="ctl"><label for="dieA">Die maydoni <output id="dieAo"></output></label><input type="range" id="dieA" min="20" max="600" step="5" value="100"></div>
+          <div class="ctl"><label for="defD">Defekt zichligi <output id="defDo"></output></label><input type="range" id="defD" min="0" max="0.5" step="0.01" value="0.1"></div>
+          <div class="ctl"><label for="wCost">Wafer narxi <output id="wCosto"></output></label><input type="range" id="wCost" min="2000" max="20000" step="500" value="10000"></div>
+          <div class="btns" style="margin-top:12px"><button class="btn" data-die="100">100 mm²</button><button class="btn" data-die="400">400 mm²</button><button class="btn" id="reroll">Yangi wafer</button></div>
+        </div>
+        <div class="card">
+          <h3>Yaxshi die narxi (formula)</h3>
+          <div class="big" id="costF"></div>
+          <div class="row"><span>Dies per wafer ≈ maydon / die</span><b id="diesF"></b></div>
+          <div class="row"><span>Yield (formula)</span><b id="yieldF"></b></div>
+        </div>
+        <div class="card">
+          <h3>Simulyatsiya (wafer chetini hisobga olib)</h3>
+          <div class="row"><span>To'liq sig'gan die'lar</span><b id="diesS"></b></div>
+          <div class="row"><span>Ishlaydigan / defektli</span><b id="goodS"></b></div>
+          <div class="row"><span>Yield (simulyatsiya)</span><b id="yieldS"></b></div>
+          <div class="legend" style="margin-top:8px"><span><i style="background:var(--cyan)"></i>ishlaydi</span><span><i style="background:var(--red)"></i>defekt</span><span><i style="background:var(--line)"></i>chetda isrof</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: CPU TIME -->
+  <section class="scene" id="s4" data-name="CPU Time" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Blok 8 · Performance</div><h1>CPU Time = <em>IC × CPI × T<sub>c</sub></em></h1></div>
+      <div class="note">bitta ko'rsatkich aldaydi</div>
+    </div>
+    <div class="body">
+      <div class="vis"><svg id="cpuChart" viewBox="0 0 900 520" role="img" aria-label="Ikki kompyuterning CPU vaqti"></svg></div>
+      <div class="side" id="cpuSide">
+        <div class="btns"><button class="btn" data-preset="ex1">1-misol</button><button class="btn" data-preset="ex2">2-misol</button><button class="btn" data-preset="mips">MIPS tuzog'i</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: POWER WALL -->
+  <section class="scene" id="s5" data-name="Power Wall" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Blok 9 · Power Wall</div><h1>Chastota <em>devorga</em> urildi</h1></div>
+      <div class="note">P ∝ C · V² · f</div>
+    </div>
+    <div class="body">
+      <div class="vis"><svg id="power" viewBox="0 0 1000 540" role="img" aria-label="Intel protsessorlari chastotasi va quvvati 1982–2018"></svg></div>
+      <div class="side">
+        <div class="btns"><button class="btn primary" id="pPlay">Yillar bo'yicha ko'rsatish</button><button class="btn" id="pAll">Hammasi</button></div>
+        <div class="card">
+          <h3>Quvvat kalkulyatori (eski = 100%)</h3>
+          <div class="ctl"><label for="pc">Capacitive load <output id="pco"></output></label><input type="range" id="pc" min="50" max="120" value="85"></div>
+          <div class="ctl"><label for="pv">Voltage <output id="pvo"></output></label><input type="range" id="pv" min="50" max="120" value="85"></div>
+          <div class="ctl"><label for="pf">Frequency <output id="pfo"></output></label><input type="range" id="pf" min="50" max="200" value="85"></div>
+        </div>
+        <div class="card">
+          <h3>Yangi quvvat / eski quvvat</h3>
+          <div class="big" id="pRes"></div>
+          <div class="formula" id="pForm"></div>
+        </div>
+        <div class="card muted">Ma'lumot: Patterson & Hennessy, 1-bob (Intel x86, 1982–2018). Grafik kanal uchun qayta chizilgan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: AMDAHL -->
+  <section class="scene" id="s6" data-name="Amdahl" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Blok 10 · Tuzoqlar</div><h1>Amdahl qonuni: <em>qolgan qism</em> hal qiladi</h1></div>
+      <div class="note">make the common case fast</div>
+    </div>
+    <div class="body">
+      <div class="vis"><svg id="amdahl" viewBox="0 0 900 520" role="img" aria-label="Umumiy tezlanish egri chizig'i"></svg></div>
+      <div class="side">
+        <div class="card">
+          <h3>Dastur: 100 soniya</h3>
+          <div class="ctl"><label for="ap">Tezlashtiriladigan qism <output id="apo"></output></label><input type="range" id="ap" min="0" max="100" value="80"></div>
+          <div class="ctl"><label for="an">Shu qism necha marta tezlashadi <output id="ano"></output></label><input type="range" id="an" min="0" max="18" step="1" value="10"></div>
+          <div style="display:grid;gap:6px;margin-top:12px">
+            <div class="muted">Oldin</div><div class="tbar" id="barOld"></div>
+            <div class="muted">Keyin</div><div class="tbar" id="barNew"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Umumiy tezlanish</h3>
+          <div class="big" id="aRes"></div>
+          <div class="row"><span>Yangi vaqt</span><b id="aT"></b></div>
+          <div class="row"><span>Maksimum (cheksiz tezlashtirsa)</span><b id="aMax"></b></div>
+        </div>
+        <div class="card">
+          <div class="ctl"><label for="at">Maqsad: umumiy tezlanish <output id="ato"></output></label><input type="range" id="at" min="1.5" max="10" step="0.5" value="5"></div>
+          <div class="verdict" id="aNeed" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+const C = {bg:'#040817',panel:'#0A1330',panel2:'#0F1B40',line:'#1D2C58',fg:'#E8F1FF',dim:'#8C9CC6',cyan:'#41D3FF',gold:'#F5B83D',red:'#FF5D6C',green:'#4BE3A0',violet:'#A98BFF'};
+function el(tag, attrs, parent, text){
+  const e = document.createElementNS(NS, tag);
+  for (const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmt = (x, d=1) => x.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}).replace(/,/g,' ');
+
+/* ---------- navigation ---------- */
+const scenes = [...document.querySelectorAll('.scene')];
+const tabs = $('#tabs');
+const onShow = [];
+scenes.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.setAttribute('role','tab');
+  b.innerHTML = `<kbd>${i+1}</kbd>${s.dataset.name}`;
+  b.addEventListener('click', () => show(i));
+  tabs.appendChild(b);
+});
+let cur = 0;
+function show(i){
+  cur = i;
+  scenes.forEach((s,k) => s.hidden = k !== i);
+  [...tabs.children].forEach((b,k) => b.setAttribute('aria-selected', k === i));
+  try { history.replaceState(null, '', '#s' + (i+1)); } catch(e) {}
+  onShow[i] && onShow[i]();
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (/^[1-6]$/.test(e.key)) show(+e.key - 1);
+  else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+  else if (e.key === 'f' || e.key === 'F') {
+    const d = document.documentElement;
+    if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(()=>{});
+    else if (document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  }
+  else if (cur === 0 && e.key === 'ArrowRight') step(1);
+  else if (cur === 0 && e.key === 'ArrowLeft') step(-1);
+});
+
+/* ---------- 1. Abstraction ladder ---------- */
+const layers = [
+  {t:'Application software', s:'Python, C, brauzer, Telegram', c:C.cyan},
+  {t:'System software', s:'Compiler · Operating System', c:C.violet},
+  {t:'ISA', s:'hardware ↔ software shartnomasi', c:C.gold},
+  {t:'Hardware', s:'Processor (Datapath + Control), Memory, I/O', c:C.green},
+  {t:'Tranzistorlar', s:'milliardlab ON / OFF kalitlar', c:C.red},
+];
+const steps = [
+  {on:[0], lvl:'High-level language (C)', html:'<div class="code">a = b + c;</div>', text:'Odam uchun yozilgan. Masala tilida: «b va c ni qo\'sh, a ga yoz». Hali hech qanday registr yoki bit yo\'q.'},
+  {on:[1], lvl:'Assembly (MIPS)', html:'<div class="code">add $t0, $s1, $s2</div>', text:'Compiler tarjima qildi. Faraz: b → $s1, c → $s2 registrida, natija a → $t0. Assembly — mashina buyrug\'ining matn ko\'rinishi.'},
+  {on:[2], lvl:'Machine code · R-type · 32 bit', html:'', text:'ISA har bir buyruq qanday kodlanishini belgilaydi: 6+5+5+5+5+6 = 32 bit. Protsessor faqat shu nol va birlarni tushunadi. Binary va hex — 5-darsda.'},
+  {on:[3,4], lvl:'Elektr signali', html:'', text:'Har bir bit — kuchlanish darajasi: 1 ≈ yuqori, 0 ≈ past. Uni tranzistorlar hosil qiladi va boshqaradi. Datapath qo\'shadi, Control boshqaradi.'},
+];
+const fields = [
+  {b:'000000', n:'op', d:'R-type', c:C.green},
+  {b:'10001', n:'rs', d:'$s1 = 17 (b)', c:C.cyan},
+  {b:'10010', n:'rt', d:'$s2 = 18 (c)', c:C.cyan},
+  {b:'01000', n:'rd', d:'$t0 = 8 (a)', c:C.gold},
+  {b:'00000', n:'shamt', d:'shift yo\'q', c:C.dim},
+  {b:'100000', n:'funct', d:'32 = add', c:C.violet},
+];
+const bitStr = fields.map(f => f.b).join('');
+const ladder = $('#ladder');
+const layerEls = layers.map((L, i) => {
+  const y = 30 + i * 102, g = el('g', {}, ladder);
+  const r = el('rect', {x:120, y, width:660, height:84, rx:14, fill:C.panel, stroke:C.line, 'stroke-width':2}, g);
+  el('rect', {x:120, y, width:10, height:84, rx:5, fill:L.c}, g);
+  el('text', {x:156, y:y+38, fill:C.fg, 'font-size':28, 'font-weight':700, 'font-family':'Inter, sans-serif'}, g, L.t);
+  el('text', {x:156, y:y+66, fill:C.dim, 'font-size':18, 'font-family':'Inter, sans-serif'}, g, L.s);
+  if (i === 2) r.setAttribute('stroke-dasharray', '10 8');
+  return {g, r, c:L.c};
+});
+el('text', {x:60, y:290, fill:C.dim, 'font-size':18, 'font-family':'Inter, sans-serif', transform:'rotate(90 60 290)', 'text-anchor':'middle'}, ladder, 'abstraction darajasi pasayadi →');
+const marker = el('path', {d:'M 0 0 L 22 14 L 0 28 Z', fill:C.gold}, ladder);
+let si = 0;
+function waveSVG(){
+  const w = 300, h = 60, n = bitStr.length, dx = w / n;
+  let d = `M0 ${bitStr[0]==='1'?8:h-8}`;
+  for (let i = 0; i < n; i++){
+    const y = bitStr[i] === '1' ? 8 : h-8;
+    d += ` L${(i*dx).toFixed(1)} ${y} L${((i+1)*dx).toFixed(1)} ${y}`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;margin-top:10px" aria-hidden="true"><path d="${d}" fill="none" stroke="${C.green}" stroke-width="2.5"/></svg>`;
+}
+function step(dir){ si = Math.max(0, Math.min(steps.length-1, si + dir)); render1(); }
+function render1(){
+  const S = steps[si];
+  layerEls.forEach((L, i) => {
+    const on = S.on.includes(i);
+    L.r.setAttribute('stroke', on ? L.c : C.line);
+    L.r.setAttribute('fill', on ? C.panel2 : C.panel);
+    L.g.style.opacity = on ? 1 : .45;
+    L.g.style.transition = 'opacity .3s';
+  });
+  const y = 30 + S.on[0] * 102 + 28;
+  marker.setAttribute('transform', `translate(84 ${y})`);
+  marker.style.transition = 'transform .35s';
+  let html = S.html;
+  if (si === 2) html = '<div class="bits">' + fields.map(f => `<div class="field" style="color:${f.c}"><code>${f.b}</code><small>${f.n}<br>${f.d}</small></div>`).join('') + '</div>' + '<div class="muted" style="margin-top:10px">Hex: <span class="mono" style="color:var(--gold);font-size:18px">0x02324020</span></div>';
+  if (si === 3) html = `<div class="code" style="font-size:15px;letter-spacing:.04em">${bitStr}</div>` + waveSVG();
+  $('#codebox').innerHTML = `<div class="lvl">${S.lvl}</div>${html}`;
+  $('#s1text').textContent = S.text;
+  $('#s1dots').innerHTML = steps.map((_, i) => `<i class="${i<=si?'on':''}"></i>`).join('');
+  $('#s1prev').disabled = si === 0; $('#s1next').disabled = si === steps.length-1;
+}
+$('#s1prev').onclick = () => step(-1);
+$('#s1next').onclick = () => step(1);
+render1();
+
+/* ---------- 2. Five components ---------- */
+const five = $('#five');
+const comps = {
+  input:{x:30,y:200,w:200,h:130,t:'Input',s:'Kiritish',c:C.cyan,d:'Ma\'lumot kompyuterga kiradi.',ex:'Klaviatura, sichqoncha, sensorli ekran, mikrofon, kamera. Disk va tarmoq adapteri ham I/O.'},
+  control:{x:340,y:50,w:320,h:110,t:'Control',s:'Boshqaruv',c:C.gold,d:'Datapath, xotira va qurilmalarga nima va qachon qilishni aytadi.',ex:'Buyruqni o\'qiydi, uni signallarga aylantiradi, ketma-ketlikni boshqaradi.'},
+  datapath:{x:340,y:190,w:320,h:120,t:'Datapath',s:'Hisoblash yo\'li',c:C.green,d:'Ma\'lumot ustida amallarni bajaradi.',ex:'Qo\'shish, ayirish, solishtirish. Registrlar va ALU shu yerda.'},
+  memory:{x:340,y:400,w:320,h:120,t:'Memory',s:'Xotira',c:C.violet,d:'Dastur va ma\'lumot saqlanadi.',ex:'RAM (DRAM) — tez, lekin tok o\'chsa o\'chadi. Protsessor ichida kichik va juda tez cache (SRAM) bor.'},
+  output:{x:770,y:200,w:200,h:130,t:'Output',s:'Chiqarish',c:C.cyan,d:'Natija tashqariga chiqadi.',ex:'Ekran, karnay, printer. Ekrandagi tasvir xotirada — frame buffer\'da saqlanadi.'},
+};
+el('rect', {x:320, y:30, width:360, height:300, rx:18, fill:'none', stroke:C.dim, 'stroke-dasharray':'6 6', 'stroke-width':1.5}, five);
+el('text', {x:500, y:22, fill:C.dim, 'font-size':17, 'text-anchor':'middle', 'font-family':'Inter, sans-serif'}, five, 'Processor (CPU)');
+const compEls = {};
+for (const k in comps){
+  const o = comps[k], g = el('g', {tabindex:0, role:'button', 'aria-label':o.t, style:'cursor:pointer'}, five);
+  const r = el('rect', {x:o.x, y:o.y, width:o.w, height:o.h, rx:14, fill:C.panel, stroke:o.c, 'stroke-width':2}, g);
+  el('text', {x:o.x+o.w/2, y:o.y+o.h/2-2, fill:C.fg, 'font-size':28, 'font-weight':700, 'text-anchor':'middle', 'font-family':'Inter, sans-serif'}, g, o.t);
+  el('text', {x:o.x+o.w/2, y:o.y+o.h/2+26, fill:o.c, 'font-size':24, 'text-anchor':'middle', 'font-family':'Caveat, cursive'}, g, o.s);
+  const pick = () => selectComp(k);
+  g.addEventListener('click', pick);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }});
+  compEls[k] = r;
+}
+function selectComp(k){
+  const o = comps[k];
+  for (const j in compEls) compEls[j].setAttribute('fill', j === k ? C.panel2 : C.panel), compEls[j].setAttribute('stroke-width', j === k ? 4 : 2);
+  $('#s2title').textContent = `${o.t} · ${o.s}`;
+  $('#s2text').innerHTML = `<div style="font-size:17px;font-weight:600;margin-bottom:6px">${o.d}</div><div class="muted">${o.ex}</div>`;
+}
+const dataPaths = [
+  'M230 290 C 290 290, 280 460, 340 460',
+  'M460 400 L 460 310',
+  'M540 310 L 540 400',
+  'M660 460 C 720 460, 710 290, 770 290',
+].map(d => el('path', {d, fill:'none', stroke:C.cyan, 'stroke-width':2.5, opacity:.35}, five));
+const ctlPaths = [
+  'M340 105 C 240 105, 150 140, 130 200',
+  'M660 105 C 760 105, 850 140, 870 200',
+  'M500 160 L 500 190',
+  'M660 130 C 720 200, 720 380, 660 430',
+].map(d => el('path', {d, fill:'none', stroke:C.gold, 'stroke-width':2, 'stroke-dasharray':'7 7', opacity:.8}, five));
+const pts = [];
+dataPaths.forEach((p, i) => { for (let k = 0; k < 3; k++) pts.push({p, len:p.getTotalLength(), off:k/3, c:el('circle', {r:7, fill:C.cyan}, five)}); });
+let playing = true, t0 = performance.now(), dashOff = 0;
+function anim2(now){
+  if (cur === 1 && playing){
+    const t = (now - t0) / 2600;
+    pts.forEach(o => { const q = o.p.getPointAtLength(((t + o.off) % 1) * o.len); o.c.setAttribute('cx', q.x); o.c.setAttribute('cy', q.y); });
+    dashOff = (dashOff - 0.6) % 28; ctlPaths.forEach(p => p.setAttribute('stroke-dashoffset', dashOff));
+  }
+  requestAnimationFrame(anim2);
+}
+pts.forEach(o => { const q = o.p.getPointAtLength(o.off * o.len); o.c.setAttribute('cx', q.x); o.c.setAttribute('cy', q.y); });
+requestAnimationFrame(anim2);
+$('#s2play').onclick = () => { playing = !playing; $('#s2play').textContent = playing ? 'Pauza' : 'Davom ettirish'; };
+
+/* ---------- 3. Wafer ---------- */
+const WR = 150, WAREA = Math.PI * WR * WR;
+const cv = $('#wafer'), ctx = cv.getContext('2d');
+let defects = [];
+function reroll(){
+  defects = [];
+  const max = Math.ceil(0.005 * WAREA) + 5;
+  for (let i = 0; i < max; i++){ const r = WR * Math.sqrt(Math.random()), a = Math.random() * Math.PI * 2; defects.push([r*Math.cos(a), r*Math.sin(a)]); }
+}
+reroll();
+function drawWafer(){
+  const box = cv.parentElement.getBoundingClientRect();
+  const size = Math.max(200, Math.min(box.width, box.height || box.width));
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = size + 'px'; cv.style.height = size + 'px';
+  cv.width = size * dpr; cv.height = size * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const A = +$('#dieA').value, Dcm = +$('#defD').value, D = Dcm / 100, cost = +$('#wCost').value;
+  $('#dieAo').textContent = A + ' mm²'; $('#defDo').textContent = Dcm.toFixed(2) + ' / cm²'; $('#wCosto').textContent = '$' + fmt(cost, 0);
+  const s = Math.sqrt(A), pad = 14, k = (size/2 - pad) / WR, cx = size/2, cy = size/2;
+  ctx.clearRect(0, 0, size, size);
+  // wafer disc
+  ctx.beginPath(); ctx.arc(cx, cy, WR*k, 0, Math.PI*2); ctx.fillStyle = '#0B1636'; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = C.dim; ctx.stroke();
+  // notch
+  ctx.beginPath(); ctx.arc(cx, cy + WR*k, 6, Math.PI, 0); ctx.fillStyle = C.bg; ctx.fill();
+  const nDef = Math.round(D * WAREA), used = defects.slice(0, nDef);
+  const n = Math.ceil(WR / s) + 1;
+  let total = 0, good = 0;
+  for (let i = -n; i < n; i++) for (let j = -n; j < n; j++){
+    const x0 = i * s, y0 = j * s, x1 = x0 + s, y1 = y0 + s;
+    const inside = [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].every(([x,y]) => x*x + y*y <= WR*WR);
+    const anyIn = [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].some(([x,y]) => x*x + y*y <= WR*WR);
+    if (!anyIn) continue;
+    const px = cx + x0*k + 1, py = cy + y0*k + 1, ps = s*k - 2;
+    if (!inside){ ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, WR*k, 0, Math.PI*2); ctx.clip(); ctx.fillStyle = '#16224A'; ctx.fillRect(px, py, ps, ps); ctx.restore(); continue; }
+    total++;
+    const hit = used.some(([x,y]) => x >= x0 && x < x1 && y >= y0 && y < y1);
+    if (!hit) good++;
+    ctx.fillStyle = hit ? 'rgba(255,93,108,.55)' : 'rgba(65,211,255,.22)';
+    ctx.fillRect(px, py, ps, ps);
+    ctx.strokeStyle = hit ? C.red : 'rgba(65,211,255,.6)'; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py + .5, ps - 1, ps - 1);
+  }
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, WR*k, 0, Math.PI*2); ctx.clip();
+  used.forEach(([x,y]) => { ctx.beginPath(); ctx.arc(cx + x*k, cy + y*k, 2.6, 0, Math.PI*2); ctx.fillStyle = '#FFE3E6'; ctx.fill(); });
+  ctx.restore();
+  ctx.fillStyle = C.dim; ctx.font = '600 13px Inter, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('300 mm wafer', 8, 18);
+  // numbers
+  const diesF = Math.floor(WAREA / A), yF = 1 / Math.pow(1 + D * A / 2, 2);
+  $('#diesF').textContent = fmt(diesF, 0);
+  $('#yieldF').textContent = (yF*100).toFixed(1) + '%';
+  $('#costF').textContent = '$' + (cost / (diesF * yF)).toFixed(2);
+  $('#diesS').textContent = fmt(total, 0);
+  $('#goodS').innerHTML = `<span class="good">${good}</span> / <span class="bad">${total - good}</span>`;
+  $('#yieldS').textContent = total ? (good / total * 100).toFixed(1) + '%' : '—';
+}
+['#dieA','#defD','#wCost'].forEach(id => $(id).addEventListener('input', drawWafer));
+document.querySelectorAll('[data-die]').forEach(b => b.onclick = () => { $('#dieA').value = b.dataset.die; drawWafer(); });
+$('#reroll').onclick = () => { reroll(); drawWafer(); };
+onShow[2] = drawWafer;
+
+/* ---------- 4. CPU time ---------- */
+const machines = {A:{ic:10, cpi:2.0, ghz:4.0, c:C.cyan}, B:{ic:10, cpi:1.2, ghz:2.0, c:C.gold}};
+const cpuSide = $('#cpuSide');
+for (const m of ['A','B']){
+  const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `<h3 style="color:${machines[m].c}">Kompyuter ${m}</h3>
+  <div class="ctl"><label for="ic${m}">Instruction Count <output id="ic${m}o"></output></label><input type="range" id="ic${m}" min="0.5" max="20" step="0.5"></div>
+  <div class="ctl"><label for="cpi${m}">CPI <output id="cpi${m}o"></output></label><input type="range" id="cpi${m}" min="0.5" max="4" step="0.1"></div>
+  <div class="ctl"><label for="ghz${m}">Clock rate <output id="ghz${m}o"></output></label><input type="range" id="ghz${m}" min="0.5" max="5" step="0.1"></div>`;
+  cpuSide.appendChild(d);
+  ['ic','cpi','ghz'].forEach(p => $('#'+p+m).addEventListener('input', e => { machines[m][p] = +e.target.value; renderCPU(); }));
+}
+const presets = {
+  ex1:{A:{ic:10,cpi:2.0,ghz:2.0}, B:{ic:10,cpi:2.4,ghz:4.0}},
+  ex2:{A:{ic:10,cpi:2.0,ghz:4.0}, B:{ic:10,cpi:1.2,ghz:2.0}},
+  mips:{A:{ic:10,cpi:1.0,ghz:4.0}, B:{ic:4,cpi:2.0,ghz:4.0}},
+};
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { const p = presets[b.dataset.preset]; for (const m in p) Object.assign(machines[m], p[m]); renderCPU(); });
+const cpuChart = $('#cpuChart');
+function renderCPU(){
+  const R = {};
+  for (const m of ['A','B']){
+    const o = machines[m];
+    $('#ic'+m).value = o.ic; $('#cpi'+m).value = o.cpi; $('#ghz'+m).value = o.ghz;
+    $('#ic'+m+'o').textContent = o.ic.toFixed(1) + ' mlrd';
+    $('#cpi'+m+'o').textContent = o.cpi.toFixed(1);
+    $('#ghz'+m+'o').textContent = o.ghz.toFixed(1) + ' GHz';
+    R[m] = {t: o.ic * o.cpi / o.ghz, tc: 1000 / o.ghz, mips: o.ghz * 1000 / o.cpi, cyc: o.ic * o.cpi};
+  }
+  cpuChart.innerHTML = '';
+  const maxT = Math.max(R.A.t, R.B.t), x0 = 150, W = 600;
+  el('text', {x:30, y:44, fill:C.dim, 'font-size':18, 'font-family':'Inter, sans-serif'}, cpuChart, 'CPU Time (soniya) — qisqa chiziq = tezroq');
+  ['A','B'].forEach((m, i) => {
+    const o = machines[m], r = R[m], y = 90 + i * 190, w = Math.max(4, r.t / maxT * W);
+    el('text', {x:30, y:y+52, fill:o.c, 'font-size':40, 'font-weight':800, 'font-family':'Inter, sans-serif'}, cpuChart, m);
+    el('rect', {x:x0, y, width:W, height:74, rx:10, fill:C.panel}, cpuChart);
+    el('rect', {x:x0, y, width:w, height:74, rx:10, fill:o.c, opacity:.85}, cpuChart);
+    el('text', {x:x0 + w + 12 > x0 + W - 120 ? x0 + w - 12 : x0 + w + 12, y:y+48, fill: x0 + w + 12 > x0 + W - 120 ? C.bg : C.fg, 'text-anchor': x0 + w + 12 > x0 + W - 120 ? 'end' : 'start', 'font-size':30, 'font-weight':800, 'font-family':'Inter, sans-serif'}, cpuChart, r.t.toFixed(2) + ' s');
+    el('text', {x:x0, y:y+108, fill:C.fg, 'font-size':19, 'font-family':'JetBrains Mono, monospace'}, cpuChart,
+      `${o.ic.toFixed(1)}×10⁹ × ${o.cpi.toFixed(1)} × ${r.tc.toFixed(0)} ps = ${r.t.toFixed(2)} s`);
+    el('text', {x:x0, y:y+136, fill:C.dim, 'font-size':17, 'font-family':'JetBrains Mono, monospace'}, cpuChart,
+      `sikllar: ${r.cyc.toFixed(1)}×10⁹   ·   MIPS: ${fmt(r.mips, 0)}`);
+  });
+  const fast = R.A.t <= R.B.t ? 'A' : 'B', slow = fast === 'A' ? 'B' : 'A', n = R[slow].t / R[fast].t;
+  const msg = Math.abs(n - 1) < 0.005 ? 'A va B bir xil tez' : `${fast}, ${slow} dan ${n.toFixed(2)} marta tez`;
+  el('rect', {x:30, y:462, width:840, height:48, rx:10, fill:C.panel2, stroke:C.gold, 'stroke-width':1.5}, cpuChart);
+  el('text', {x:450, y:494, fill:C.gold, 'font-size':24, 'font-weight':700, 'text-anchor':'middle', 'font-family':'Inter, sans-serif'}, cpuChart, msg);
+}
+renderCPU();
+
+/* ---------- 5. Power wall ---------- */
+const chips = [
+  ['80286','1982',12.5,3.3],['80386','1985',16,4.1],['80486','1989',25,4.9],['Pentium','1993',66,10.1],
+  ['Pent. Pro','1997',200,29.1],['P4','2001',2000,75.3],['P4','2004',3600,103],['Core 2','2007',2667,95],
+  ['Core i5','2010',3300,87],['Core i5','2013',3500,84],['Core i5','2016',3500,91],['Core i5','2018',3600,95],
+];
+const pw = $('#power');
+const P = {x0:90, x1:900, y0:40, y1:430};
+const px = i => P.x0 + 30 + i * (P.x1 - P.x0 - 60) / (chips.length - 1);
+const pyClock = v => P.y1 - (Math.log10(v) / 4) * (P.y1 - P.y0);
+const pyPow = v => P.y1 - (v / 120) * (P.y1 - P.y0);
+let shownN = chips.length, pTimer = null;
+function drawPower(){
+  pw.innerHTML = '';
+  // wall band
+  const wx = (px(6) + px(7)) / 2;
+  el('rect', {x:wx, y:P.y0, width:P.x1 - wx, height:P.y1 - P.y0, fill:C.red, opacity: shownN > 6 ? .08 : 0}, pw);
+  if (shownN > 6) el('text', {x:(wx + P.x1)/2, y:pyClock(40), fill:C.red, 'font-size':40, 'font-family':'Caveat, cursive', 'font-weight':700, 'text-anchor':'middle'}, pw, 'POWER WALL');
+  // grid + axes
+  [1,10,100,1000,10000].forEach(v => {
+    const y = pyClock(v);
+    el('line', {x1:P.x0, x2:P.x1, y1:y, y2:y, stroke:C.line, 'stroke-width':1}, pw);
+    el('text', {x:P.x0 - 10, y:y + 5, fill:C.cyan, 'font-size':15, 'text-anchor':'end', 'font-family':'JetBrains Mono, monospace'}, pw, v >= 1000 ? fmt(v,0) : v);
+  });
+  [0,20,40,60,80,100,120].forEach(v => el('text', {x:P.x1 + 10, y:pyPow(v) + 5, fill:C.gold, 'font-size':15, 'font-family':'JetBrains Mono, monospace'}, pw, v));
+  el('text', {x:24, y:(P.y0+P.y1)/2, fill:C.cyan, 'font-size':16, 'text-anchor':'middle', transform:`rotate(-90 24 ${(P.y0+P.y1)/2})`, 'font-family':'Inter, sans-serif'}, pw, 'Chastota, MHz (log)');
+  el('text', {x:978, y:(P.y0+P.y1)/2, fill:C.gold, 'font-size':16, 'text-anchor':'middle', transform:`rotate(90 978 ${(P.y0+P.y1)/2})`, 'font-family':'Inter, sans-serif'}, pw, 'Quvvat, W');
+  chips.forEach((c, i) => {
+    const t = el('text', {x:px(i), y:P.y1 + 26, fill: i < shownN ? C.fg : C.line, 'font-size':14, 'text-anchor':'middle', 'font-family':'Inter, sans-serif'}, pw);
+    el('tspan', {x:px(i), dy:0}, t, c[0]); el('tspan', {x:px(i), dy:18, fill:C.dim}, t, c[1]);
+  });
+  const vis = chips.slice(0, shownN);
+  const line = (fy, idx) => vis.map((c, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${fy(c[idx]).toFixed(1)}`).join(' ');
+  if (vis.length > 1){
+    el('path', {d:line(pyClock, 2), fill:'none', stroke:C.cyan, 'stroke-width':3}, pw);
+    el('path', {d:line(pyPow, 3), fill:'none', stroke:C.gold, 'stroke-width':3}, pw);
+  }
+  vis.forEach((c, i) => {
+    const x = px(i), yc = pyClock(c[2]), yp = pyPow(c[3]);
+    el('rect', {x:x-6, y:yc-6, width:12, height:12, fill:C.cyan}, pw);
+    el('text', {x, y:yc - 13, fill:C.cyan, 'font-size':14, 'font-weight':700, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace'}, pw, c[2]);
+    el('path', {d:`M${x} ${yp-8} L${x+8} ${yp} L${x} ${yp+8} L${x-8} ${yp} Z`, fill:C.gold}, pw);
+    el('text', {x, y:yp + 26, fill:C.gold, 'font-size':14, 'font-weight':700, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace'}, pw, c[3]);
+  });
+  // legend
+  el('rect', {x:P.x0 + 10, y:P.y0 + 6, width:12, height:12, fill:C.cyan}, pw);
+  el('text', {x:P.x0 + 30, y:P.y0 + 17, fill:C.fg, 'font-size':15, 'font-family':'Inter, sans-serif'}, pw, 'Clock rate');
+  el('path', {d:`M${P.x0+16} ${P.y0+28} l7 7 l-7 7 l-7 -7 Z`, fill:C.gold}, pw);
+  el('text', {x:P.x0 + 30, y:P.y0 + 41, fill:C.fg, 'font-size':15, 'font-family':'Inter, sans-serif'}, pw, 'Power');
+}
+$('#pPlay').onclick = () => {
+  clearInterval(pTimer); shownN = 1; drawPower();
+  pTimer = setInterval(() => { shownN++; drawPower(); if (shownN >= chips.length) clearInterval(pTimer); }, 900);
+};
+$('#pAll').onclick = () => { clearInterval(pTimer); shownN = chips.length; drawPower(); };
+drawPower();
+function renderPow(){
+  const c = +$('#pc').value / 100, v = +$('#pv').value / 100, f = +$('#pf').value / 100, r = c * v * v * f;
+  $('#pco').textContent = Math.round(c*100) + '%'; $('#pvo').textContent = Math.round(v*100) + '%'; $('#pfo').textContent = Math.round(f*100) + '%';
+  $('#pRes').innerHTML = `<span class="${r <= 1 ? 'good' : 'bad'}">${(r*100).toFixed(1)}%</span>`;
+  $('#pForm').innerHTML = `${c.toFixed(2)} × <span class="k">${v.toFixed(2)}²</span> × ${f.toFixed(2)} = ${r.toFixed(3)}`;
+}
+['#pc','#pv','#pf'].forEach(id => $(id).addEventListener('input', renderPow));
+renderPow();
+
+/* ---------- 6. Amdahl ---------- */
+const am = $('#amdahl');
+const NV = [1,1.5,2,3,4,5,6,8,10,12,16,20,25,32,40,50,64,80,100];
+const nFrom = v => NV[v];
+function renderAmdahl(){
+  const p = +$('#ap').value, n = nFrom(+$('#an').value), target = +$('#at').value;
+  const tNew = p / n + (100 - p), sp = 100 / tNew, max = p >= 100 ? Infinity : 100 / (100 - p);
+  $('#apo').textContent = p + ' s (' + p + '%)';
+  $('#ano').textContent = n.toFixed(n < 10 ? 1 : 0) + '×';
+  $('#ato').textContent = target.toFixed(1) + '×';
+  $('#barOld').innerHTML = `<div style="width:${p}%;background:${C.red};color:${C.bg}">${p ? p + ' s' : ''}</div><div style="width:${100-p}%;background:#3A4670">${100-p ? (100-p) + ' s' : ''}</div>`;
+  $('#barNew').innerHTML = `<div style="width:${p/n}%;background:${C.red};color:${C.bg}">${p/n >= 8 ? (p/n).toFixed(1) + ' s' : ''}</div><div style="width:${100-p}%;background:#3A4670">${100-p ? (100-p) + ' s' : ''}</div>`;
+  $('#aRes').textContent = sp.toFixed(2) + '×';
+  $('#aT').textContent = tNew.toFixed(1) + ' s';
+  $('#aMax').textContent = isFinite(max) ? max.toFixed(2) + '×' : 'cheksiz';
+  const rest = 100 / target - (100 - p);
+  $('#aNeed').innerHTML = rest > 0
+    ? `${target}× uchun bu qismni <span class="g">${(p / rest).toFixed(1)} marta</span> tezlashtirish kerak`
+    : `<span class="bad">${target}× mumkin emas:</span> qolgan ${100 - p} s ning o'zi ${(100 / target).toFixed(1)} s dan ko'p yoki teng`;
+  // chart
+  am.innerHTML = '';
+  const X0 = 90, X1 = 860, Y0 = 40, Y1 = 440, yMax = Math.min(Math.max(isFinite(max) ? max * 1.15 : 110, 2), 110);
+  const sx = nn => X0 + Math.log10(nn) / 2 * (X1 - X0), sy = v => Y1 - (v - 1) / (yMax - 1) * (Y1 - Y0);
+  const ticksY = []; const stepY = yMax > 40 ? 20 : yMax > 12 ? 2 : yMax > 5 ? 1 : 0.5;
+  for (let v = 1; v <= yMax + 1e-9; v += stepY) ticksY.push(v);
+  ticksY.forEach(v => { el('line', {x1:X0, x2:X1, y1:sy(v), y2:sy(v), stroke:C.line}, am); el('text', {x:X0 - 10, y:sy(v) + 5, fill:C.dim, 'font-size':15, 'text-anchor':'end', 'font-family':'JetBrains Mono, monospace'}, am, v + '×'); });
+  [1,2,5,10,20,50,100].forEach(v => el('text', {x:sx(v), y:Y1 + 26, fill:C.dim, 'font-size':15, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace'}, am, v + '×'));
+  el('text', {x:(X0+X1)/2, y:Y1 + 56, fill:C.dim, 'font-size':16, 'text-anchor':'middle', 'font-family':'Inter, sans-serif'}, am, 'Tezlashtirilgan qism necha marta tez (log)');
+  el('text', {x:26, y:(Y0+Y1)/2, fill:C.dim, 'font-size':16, 'text-anchor':'middle', transform:`rotate(-90 26 ${(Y0+Y1)/2})`, 'font-family':'Inter, sans-serif'}, am, 'Umumiy tezlanish');
+  if (isFinite(max) && max <= yMax){
+    el('line', {x1:X0, x2:X1, y1:sy(max), y2:sy(max), stroke:C.gold, 'stroke-width':2, 'stroke-dasharray':'8 7'}, am);
+    el('text', {x:X1 - 6, y:sy(max) - 10, fill:C.gold, 'font-size':28, 'text-anchor':'end', 'font-family':'Caveat, cursive', 'font-weight':700}, am, `chegara: ${max.toFixed(2)}× dan oshmaydi`);
+  }
+  let d = '';
+  for (let k = 0; k <= 200; k++){ const nn = Math.pow(10, k/100), s = 100 / (p/nn + 100 - p); d += `${k ? 'L' : 'M'}${sx(nn).toFixed(1)} ${sy(Math.min(s, yMax)).toFixed(1)} `; }
+  el('path', {d, fill:'none', stroke:C.cyan, 'stroke-width':3.5}, am);
+  el('circle', {cx:sx(n), cy:sy(Math.min(sp, yMax)), r:9, fill:C.red, stroke:C.fg, 'stroke-width':2}, am);
+  el('text', {x:sx(n) + (sx(n) > X1 - 150 ? -14 : 14), y:sy(Math.min(sp, yMax)) + 30, fill:C.fg, 'font-size':18, 'font-weight':700, 'text-anchor': sx(n) > X1 - 150 ? 'end' : 'start', 'font-family':'Inter, sans-serif'}, am, sp.toFixed(2) + '×');
+}
+['#ap','#an','#at'].forEach(id => $(id).addEventListener('input', renderAmdahl));
+renderAmdahl();
+
+/* ---------- start ---------- */
+window.addEventListener('resize', () => { if (cur === 2) drawWafer(); });
+const m = /^#s([1-6])$/.exec(location.hash);
+show(m ? +m[1] - 1 : 0);
+document.fonts && document.fonts.ready.then(() => { if (cur === 2) drawWafer(); });
+})();
+</script>
+
+<a href="/toollar/" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;font:700 13px/1 system-ui,sans-serif;background:#261608;color:#fbf6ec;padding:9px 12px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.9">← talaba.me</a></body></html>

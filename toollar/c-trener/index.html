@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Trener: kesh simulyatori sari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: chap tomonda darslar ro'yxati, o'ngda bitta dars ustuni; telefonda ro'yxat tepada gorizontal chiziq */
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #17202e;
+  --muted: #5b6577;
+  --line: #d9dee7;
+  --accent: #2257c9;
+  --accent-soft: #e5ecfb;
+  --code-bg: #141b27;
+  --code-ink: #e3e8f1;
+  --good: #1b7a4b;
+  --good-soft: #e1f3e9;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --tag: #8a4fd6;
+  --index: #d07a14;
+  --offset: #1f8f8a;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #171e29; --ink: #e6ebf3; --muted: #9aa5b7; --line: #2a3442;
+    --accent: #7ea3ff; --accent-soft: #1f2b45; --code-bg: #0a0e14; --code-ink: #e3e8f1;
+    --good: #5fd39a; --good-soft: #15301f; --bad: #ff8a80; --bad-soft: #3a1b19;
+    --tag: #b48cf0; --index: #f0a24a; --offset: #4cc9c2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #171e29; --ink: #e6ebf3; --muted: #9aa5b7; --line: #2a3442;
+  --accent: #7ea3ff; --accent-soft: #1f2b45; --code-bg: #0a0e14; --code-ink: #e3e8f1;
+  --good: #5fd39a; --good-soft: #15301f; --bad: #ff8a80; --bad-soft: #3a1b19;
+  --tag: #b48cf0; --index: #f0a24a; --offset: #4cc9c2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; gap: 16px; padding: 10px 20px; max-width: 1180px; margin: 0 auto; }
+.brand { font-family: var(--font-mono); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.progress { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.progress small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+
+.wrap { display: grid; grid-template-columns: 260px 1fr; gap: 28px; max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+nav.lessons { position: sticky; top: 70px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+nav.lessons button { all: unset; cursor: pointer; display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; font-size: 15px; line-height: 1.3; color: var(--ink); }
+nav.lessons button:hover { background: var(--accent-soft); }
+nav.lessons button[aria-current="true"] { background: var(--accent); color: #fff; }
+nav.lessons button:focus-visible { outline: 3px solid var(--accent); }
+.num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); }
+button[aria-current="true"] .num { border-color: rgba(255,255,255,.6); }
+.done .num { background: var(--good); border-color: var(--good); color: #fff; }
+
+main { min-width: 0; }
+.lesson-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.goal { color: var(--muted); margin: 0; max-width: 65ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.theory p, .theory li { max-width: 68ch; }
+.theory h3 { font-size: 18px; margin: 18px 0 6px; }
+.theory h3:first-child { margin-top: 0; }
+.theory ul, .theory ol { padding-left: 22px; }
+.tbl { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 15px; min-width: 420px; }
+th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; }
+td code { white-space: nowrap; }
+.note { border-left: 4px solid var(--index); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; max-width: 68ch; }
+
+.code { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; margin: 12px 0; }
+.code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; }
+.code .copy { position: absolute; top: 8px; right: 8px; font: 600 12px var(--font-mono); background: #2a3446; color: #cfd7e6; border: 0; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.code .copy:hover { background: #3a4760; }
+.k { color: #8fb4ff; font-weight: 600; } .s { color: #9ee59a; } .c { color: #7d8799; font-style: italic; } .n { color: #ffc27a; } .p { color: #f59ad7; }
+
+h2.section { font-size: 14px; font-family: var(--font-mono); letter-spacing: .06em; color: var(--muted); margin: 26px 0 10px; font-weight: 700; }
+.task { border-left: 4px solid var(--line); }
+.task.ok { border-left-color: var(--good); }
+.task-q { font-weight: 700; margin: 0 0 10px; }
+.task-type { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+.opts { display: grid; gap: 8px; }
+.opt { all: unset; cursor: pointer; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 16px; }
+.opt:hover { border-color: var(--accent); }
+.opt:focus-visible { outline: 3px solid var(--accent); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt code { background: transparent; padding: 0; }
+.fill pre { white-space: pre; }
+.fill input { font: 600 14px var(--font-mono); background: #22304a; color: #fff; border: 1.5px solid #4c6496; border-radius: 5px; padding: 1px 4px; width: 7ch; }
+.fill input.right { border-color: #5fd39a; background: #143524; }
+.fill input.wrong { border-color: #ff8a80; background: #3d1a18; }
+textarea.out { width: 100%; min-height: 70px; font: 14px var(--font-mono); background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.btn { font: 700 15px var(--font-body); border: 0; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 8px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.fb { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 15px; display: none; }
+.fb.show { display: block; }
+.fb.good { background: var(--good-soft); color: var(--ink); border: 1px solid var(--good); }
+.fb.bad { background: var(--bad-soft); color: var(--ink); border: 1px solid var(--bad); }
+.pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
+
+/* Bit laboratoriyasi */
+.lab-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.lab-grid label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+.lab-grid input, .lab-grid select { font: 600 15px var(--font-mono); padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); width: 100%; }
+.bits { display: grid; grid-template-columns: repeat(32, minmax(0,1fr)); gap: 2px; margin: 16px 0 6px; }
+.bit { font: 600 12px var(--font-mono); text-align: center; padding: 6px 0; border-radius: 3px; color: #fff; }
+.bit.t { background: var(--tag); } .bit.i { background: var(--index); } .bit.o { background: var(--offset); }
+.bitpos { display: flex; justify-content: space-between; font: 11px var(--font-mono); color: var(--muted); }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.legend div { border-radius: 8px; padding: 10px 12px; border: 1.5px solid; font-size: 14px; }
+.legend b { display: block; font-family: var(--font-mono); font-size: 17px; }
+.lg-t { border-color: var(--tag) !important; } .lg-i { border-color: var(--index) !important; } .lg-o { border-color: var(--offset) !important; }
+.lab-err { color: var(--bad); font-size: 14px; min-height: 1.4em; }
+
+/* Mini simulyator */
+.sim-top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sim-cfg { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.sim-cfg label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+.sim-cfg select { font: 600 15px var(--font-mono); padding: 6px; border-radius: 7px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.trace { font: 13px var(--font-mono); max-height: 230px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+.trace div { padding: 3px 10px; display: flex; gap: 10px; }
+.trace div.cur { background: var(--accent-soft); font-weight: 700; }
+.trace .res { margin-left: auto; font-weight: 700; }
+.res.h { color: var(--good); } .res.m { color: var(--bad); }
+.sets { display: grid; gap: 6px; margin-top: 14px; }
+.set { display: grid; grid-template-columns: 70px repeat(var(--ways), minmax(0,1fr)); gap: 6px; align-items: stretch; }
+.set .lbl { font: 600 13px var(--font-mono); color: var(--muted); display: flex; align-items: center; }
+.way { border: 1.5px dashed var(--line); border-radius: 7px; padding: 6px 8px; font: 13px var(--font-mono); min-height: 46px; }
+.way.v { border-style: solid; }
+.way.hit { border-color: var(--good); background: var(--good-soft); }
+.way.miss { border-color: var(--bad); background: var(--bad-soft); }
+.way small { display: block; color: var(--muted); font-size: 11px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.stat small { color: var(--muted); font-size: 13px; display: block; }
+.stat b { font: 700 20px var(--font-mono); font-variant-numeric: tabular-nums; }
+.explain { margin-top: 12px; font-size: 15px; background: var(--bg); border-radius: 8px; padding: 10px 14px; min-height: 3em; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; padding-top: 0; }
+  nav.lessons { position: sticky; top: 49px; z-index: 4; flex-direction: row; overflow-x: auto; background: var(--bg); padding: 10px 0; margin: 0 -20px; padding-left: 20px; padding-right: 20px; gap: 6px; }
+  nav.lessons button { grid-template-columns: 26px; padding: 4px; }
+  nav.lessons button .t { display: none; }
+  h1 { font-size: 25px; }
+  .card { padding: 16px; }
+  .lab-grid { grid-template-columns: 1fr 1fr; }
+  .sim-top { grid-template-columns: 1fr; }
+  .bit { font-size: 9px; padding: 4px 0; }
+  .bits { gap: 1px; }
+  .legend { grid-template-columns: 1fr; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="canonical" href="https://talaba.me/toollar/c-trener/"><meta name="description" content="C tilini bosqichma-bosqich: o'zgaruvchilardan kesh simulyatorigacha, kod misollari bilan."><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"></head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">C<span>_</span>trener <small>· kesh simulyatori sari</small></div>
+    <div class="progress"><div class="bar"><i id="pbar"></i></div><small id="ptext">0 / 0 mashq</small></div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="lessons" id="nav" aria-label="Darslar"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ============ DARSLAR ============ */
+const LESSONS = [
+{
+  title: `Birinchi dastur`,
+  goal: `C dasturi qanday tuzilgani, ekranga chiqarish va kompilyatsiya.`,
+  body: `
+<h3>Asosiy g'oya</h3>
+<p>C dasturi funksiyalardan iborat. Kompyuter har doim <code>main</code> funksiyasidan boshlaydi. Har bir buyruq <code>;</code> bilan tugaydi, <code>{ }</code> esa buyruqlar blokini o'raydi.</p>
+<ul>
+<li><code>#include &lt;stdio.h&gt;</code> — <code>printf</code>, <code>scanf</code>, <code>fopen</code> kabi kirish-chiqish funksiyalarini ulaydi. Kesh simulyatorida sizga faqat shu va <code>stdlib.h</code> kerak bo'ladi.</li>
+<li><code>printf("...")</code> — ekranga matn chiqaradi. <code>\\n</code> yangi qatorga o'tkazadi.</li>
+<li><code>return 0;</code> — dastur muvaffaqiyatli tugadi degani.</li>
+<li><code>//</code> dan keyingi yozuv izoh. Kompyuter uni o'qimaydi, lekin vazifada izoh yozish majburiy.</li>
+</ul>
+<h3>Ishga tushirish</h3>
+<p>Kodni <code>salom.c</code> faylga saqlab, Cygwin terminalida kompilyatsiya qilasiz va ishga tushirasiz:</p>
+<div class="code"><pre>gcc salom.c -o salom
+./salom</pre></div>
+<p>Kompyuterda hali muhit bo'lmasa, kodni brauzerda sinab ko'ring: <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com/online_c_compiler</a>. Har bir darsdagi kodni nusxalab, o'sha yerda ishga tushiring.</p>`,
+  code: `#include <stdio.h>
+
+int main(void) {
+    printf("Salom, kesh!\\n");   // \\n — yangi qator
+    printf("Access : 953260\\n");
+    return 0;                    // dastur muvaffaqiyatli tugadi
+}`,
+  tasks: [
+    {type:'mcq', q:`Dastur bajarilishi qaysi funksiyadan boshlanadi?`, options:[`printf`,`main`,`#include`,`return`], answer:1, explain:`Har bir C dasturi <code>main</code> dan boshlanadi. Faylda u qayerda yozilgani muhim emas.`},
+    {type:'fill', q:`Bo'sh joylarni to'ldiring: kutubxonani ulang va qator oxirida yangi qatorga o'ting.`, template:`#include <[[0]]>
+
+int main(void) {
+    printf("Miss : 4437[[1]]");
+    return 0;
+}`, answers:[[`stdio.h`],[`\\n`]], explain:`<code>stdio.h</code> — standard input/output. <code>\\n</code> — newline.`},
+    {type:'predict', q:`Bu kod ekranga nima chiqaradi? (har bir qatorni alohida yozing)`, code:`printf("A");
+printf("B\\n");
+printf("C\\n");`, answer:`AB
+C`, explain:`Birinchi <code>printf</code> da <code>\\n</code> yo'q, shuning uchun B shu qatorda davom etadi.`}
+  ]
+},
+{
+  title: `O'zgaruvchilar va turlar`,
+  goal: `Sonlarni saqlash va printf formatlari. Kesh uchun qaysi tur kerakligi.`,
+  body: `
+<p>O'zgaruvchi — nomlangan quti. Unga qanday son solinishini <b>tur</b> belgilaydi.</p>
+<div class="tbl"><table>
+<tr><th>Tur</th><th>Nimani saqlaydi</th><th>Kesh simulyatorida</th><th>printf</th></tr>
+<tr><td><code>int</code></td><td>Butun son, manfiy ham bo'ladi (taxminan ±2.1 mlrd)</td><td>Hajm, blok, way, label</td><td><code>%d</code></td></tr>
+<tr><td><code>unsigned int</code></td><td>Faqat musbat, 0 … 4 294 967 295 (32 bit)</td><td><b>Manzil</b>, tag, index</td><td><code>%u</code>, 16-likda <code>%x</code></td></tr>
+<tr><td><code>unsigned long</code></td><td>Kattaroq musbat son</td><td>Access va miss hisoblagichlari</td><td><code>%lu</code></td></tr>
+<tr><td><code>double</code></td><td>Kasr son</td><td>Miss ratio</td><td><code>%f</code>, 6 xona: <code>%.6f</code></td></tr>
+<tr><td><code>char[100]</code></td><td>Matn (harflar massivi)</td><td>Fayl nomi</td><td><code>%s</code></td></tr>
+</table></div>
+<div class="note">Manzil <code>c7e33048</code> ning eng yuqori biti 1. Oddiy <code>int</code> da bu son manfiy bo'lib qoladi va keyin tag noto'g'ri hisoblanadi. Shuning uchun manzil har doim <code>unsigned int</code>.</div>
+<p>C'da 16-lik son <code>0x</code> bilan yoziladi: <code>0xc7e33048</code>.</p>`,
+  code: `int size_kb = 128;
+unsigned int addr = 0xc7e33048;     // 16-lik son
+unsigned long access = 953260;
+double ratio = 0.0067;
+
+printf("Size : %d KB\\n", size_kb);
+printf("Addr : %x\\n", addr);         // c7e33048
+printf("Access : %lu\\n", access);
+printf("Miss ratio : %.6f\\n", ratio); // 0.006700`,
+  tasks: [
+    {type:'mcq', q:`Trace fayldagi manzilni (masalan c7e33048) qaysi turda saqlash kerak?`, options:[`int`,`double`,`unsigned int`,`char`], answer:2, explain:`32 bitli, faqat musbat qiymat. <code>int</code> da yuqori bit ishora sifatida o'qiladi.`},
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`printf("%.6f\\n", 0.25);`, answer:`0.250000`, explain:`<code>%.6f</code> — nuqtadan keyin roppa-rosa 6 ta raqam. Vazifadagi Miss ratio formati aynan shunday.`},
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`printf("%x\\n", 255);`, answer:`ff`, explain:`255 = 15·16 + 15, ya'ni 16-likda <code>ff</code>.`},
+    {type:'fill', q:`miss o'zgaruvchisi unsigned long. To'g'ri formatni yozing.`, template:`unsigned long miss = 5332;
+printf("Miss : [[0]]\\n", miss);`, answers:[[`%lu`]], explain:`<code>unsigned long</code> uchun <code>%lu</code> (l = long, u = unsigned).`}
+  ]
+},
+{
+  title: `Arifmetika va butun bo'lish`,
+  goal: `Hisoblash amallari va miss ratio'dagi eng ko'p uchraydigan xato.`,
+  body: `
+<p>Amallar: <code>+ - * /</code> va <code>%</code> (qoldiq). Muhim tuzoq: <b>ikkita butun sonni bo'lsangiz, kasr qismi tashlab yuboriladi</b>.</p>
+<div class="tbl"><table>
+<tr><th>Ifoda</th><th>Natija</th><th>Sabab</th></tr>
+<tr><td><code>7 / 2</code></td><td>3</td><td>butun / butun = butun</td></tr>
+<tr><td><code>7 % 2</code></td><td>1</td><td>qoldiq</td></tr>
+<tr><td><code>(double)7 / 2</code></td><td>3.5</td><td>biri double bo'lsa, natija double</td></tr>
+<tr><td><code>5332 / 290503</code></td><td>0</td><td>miss ratio xatosi</td></tr>
+</table></div>
+<p><code>(double)</code> — <b>tur o'zgartirish (cast)</b>. U butun sonni vaqtincha kasr songa aylantiradi.</p>
+<h3>Kesh hisob-kitobi</h3>
+<p>Kesh hajmi KB'da kiritiladi, baytga o'tkazish uchun <b>1024</b> ga ko'paytiriladi (1000 ga emas):</p>`,
+  code: `int size_kb = 128, block = 32, assoc = 1;
+int num_blocks = size_kb * 1024 / block;   // 4096
+int num_sets   = num_blocks / assoc;       // 4096
+
+unsigned long miss = 5332, access = 290503;
+double ratio = (double)miss / access;      // 0.018354...
+printf("Miss ratio : %.6f\\n", ratio);`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`printf("%d\\n", 7 / 2);`, answer:`3`, explain:`Ikkalasi ham <code>int</code>, kasr qismi tashlanadi.`},
+    {type:'predict', q:`128 KB kesh, blok 32 B. Bloklar soni nechta?`, code:`printf("%d\\n", 128 * 1024 / 32);`, answer:`4096`, explain:`131072 / 32 = 4096.`},
+    {type:'mcq', q:`miss = 5332 va access = 290503, ikkalasi unsigned long. <code>miss / access</code> nima beradi?`, options:[`0.018354`,`0`,`Xato`,`1`], answer:1, explain:`Butun bo'lish: 5332 / 290503 = 0 (qoldiq tashlanadi). Shuning uchun <code>(double)</code> kerak.`},
+    {type:'fill', q:`Miss ratio'ni to'g'ri hisoblang.`, template:`double ratio = ([[0]])miss / access;`, answers:[[`double`]], explain:`<code>(double)miss</code> — bo'lishdan oldin kasr songa aylantiradi.`}
+  ]
+},
+{
+  title: `Foydalanuvchidan kiritish: scanf`,
+  goal: `Fayl nomi va kesh hajmini klaviaturadan o'qish, vazifadagi formatda.`,
+  body: `
+<p><code>scanf</code> — <code>printf</code> ning teskarisi: formatga qarab klaviaturadan o'qiydi. Format belgilari ayni o'sha: <code>%d</code>, <code>%s</code>, <code>%x</code>.</p>
+<p>O'zgaruvchi oldidagi <code>&amp;</code> — uning <b>xotiradagi manzili</b>. <code>scanf</code> qiymatni o'zgaruvchiga yozishi uchun aynan shu manzil kerak. Bu belgini unutish — yangi boshlovchilarning eng ko'p xatosi: dastur hech narsa demasdan noto'g'ri ishlaydi yoki qulaydi.</p>
+<p>Istisno: matn massiviga (<code>char fname[100]</code>) <code>&amp;</code> qo'yilmaydi. Massiv nomining o'zi allaqachon manzil.</p>
+<p>Vazifadagi format: avval <code>printf</code> bilan so'rov matni, keyin <code>scanf</code>. So'rov matnini slayddagidek harfma-harf yozing:</p>`,
+  code: `char fname[100];
+int size_kb;
+
+printf("File : ");
+scanf("%s", fname);              // massiv — & kerak emas
+
+printf("Unified cache size (KB) : ");
+scanf("%d", &size_kb);           // & — manzil
+
+printf("\\nSiz kiritdingiz: %s, %d KB\\n", fname, size_kb);`,
+  tasks: [
+    {type:'fill', q:`Blok hajmini o'qing.`, template:`int block;
+printf("Instruction cache block size (B) : ");
+scanf("%d", [[0]]block);`, answers:[[`&`]], explain:`<code>&amp;block</code> — block o'zgaruvchisining manzili.`},
+    {type:'mcq', q:`Nega <code>scanf("%d", &x)</code> da & kerak?`, options:[`Chiroyli ko'rinishi uchun`,`scanf qiymatni x ga yozishi uchun uning manzilini bilishi kerak`,`x ni o'chirish uchun`,`Faqat matn uchun kerak`], answer:1, explain:`<code>&amp;x</code> = "x qayerda turibdi". scanf qiymatni o'sha joyga yozadi.`},
+    {type:'mcq', q:`<code>char fname[100];</code> uchun qaysi biri to'g'ri?`, options:[`scanf("%s", fname);`,`scanf("%s", &fname);`,`scanf("%d", fname);`,`scanf(fname);`], answer:0, explain:`Matn uchun <code>%s</code>. Massiv nomi o'zi manzil, shuning uchun <code>&amp;</code> qo'yilmaydi.`}
+  ]
+},
+{
+  title: `Shartlar: if / else`,
+  goal: `Hit yoki miss ekanini aniqlaydigan mantiq.`,
+  body: `
+<p><code>if</code> — shart rost bo'lsa blokni bajaradi, aks holda <code>else</code> blokini.</p>
+<div class="tbl"><table>
+<tr><th>Operator</th><th>Ma'nosi</th><th>Misol</th></tr>
+<tr><td><code>==</code></td><td>teng</td><td><code>label == 2</code></td></tr>
+<tr><td><code>!=</code></td><td>teng emas</td><td><code>fp != NULL</code></td></tr>
+<tr><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>taqqoslash</td><td><code>size_kb &gt;= 32</code></td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>VA — ikkalasi rost</td><td><code>valid == 1 &amp;&amp; tag == t</code></td></tr>
+<tr><td><code>||</code></td><td>YOKI — kamida bittasi rost</td><td><code>label == 0 || label == 1</code></td></tr>
+<tr><td><code>!</code></td><td>EMAS</td><td><code>!valid</code> = valid 0 bo'lsa</td></tr>
+</table></div>
+<div class="note"><code>=</code> qiymat beradi, <code>==</code> taqqoslaydi. <code>if (label = 2)</code> xato: u label ga 2 ni yozadi va shart doim rost bo'ladi.</div>`,
+  code: `int label = 2;
+if (label == 2) {
+    printf("Instruction cache\\n");
+} else {
+    printf("Data cache\\n");      // label 0 yoki 1
+}
+
+int valid = 1; unsigned int stored = 0x63f1, tag = 0x63f1;
+if (valid == 1 && stored == tag)
+    printf("HIT\\n");
+else
+    printf("MISS\\n");`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`int x = 64;
+if (x >= 4 && x <= 64) printf("OK\\n");
+else printf("XATO\\n");`, answer:`OK`, explain:`64 ≥ 4 rost va 64 ≤ 64 rost, demak ikkalasi ham rost.`},
+    {type:'fill', q:`Hit sharti: qator yaroqli VA tag mos.`, template:`if (set[w].valid [[0]] set[w].tag == tag) {
+    // hit
+}`, answers:[[`&&`]], explain:`Ikkala shart ham kerak. Bo'sh qatorda (valid = 0) tasodifan 0 tag mos kelib qolishi mumkin.`},
+    {type:'mcq', q:`<code>if (label = 0)</code> nima qiladi?`, options:[`label 0 ga tengligini tekshiradi`,`label ga 0 ni yozadi, shart esa doim yolg'on`,`Kompilyatsiya xatosi`,`label ni o'chiradi`], answer:1, explain:`<code>=</code> — qiymat berish. Natija 0, shart esa 0 bo'lsa yolg'on hisoblanadi. Taqqoslash uchun <code>==</code> yozing.`}
+  ]
+},
+{
+  title: `Sikllar: for va while`,
+  goal: `Set ichidagi barcha way'larni aylanib chiqish.`,
+  body: `
+<p><code>for</code> — ma'lum son marta takrorlash. Uch qismdan iborat: boshlang'ich qiymat; shart; har qadamdan keyingi o'zgarish.</p>
+<p><code>for (int w = 0; w &lt; assoc; w++)</code> — w = 0, 1, …, assoc−1. <code>w++</code> degani w ni 1 ga oshirish.</p>
+<p><code>while (shart)</code> — shart rost ekan takrorlaydi. Faylni oxirigacha o'qishda ishlatiladi.</p>
+<ul>
+<li><code>break</code> — sikldan darhol chiqadi (masalan, bo'sh qator topildi).</li>
+<li><code>return</code> — butun funksiyadan chiqadi (masalan, hit topildi).</li>
+</ul>`,
+  code: `int assoc = 4;
+for (int w = 0; w < assoc; w++) {
+    printf("way %d\\n", w);      // way 0, way 1, way 2, way 3
+}
+
+int valid[4] = {1, 1, 0, 1};
+for (int w = 0; w < 4; w++) {
+    if (valid[w] == 0) {
+        printf("Bo'sh way: %d\\n", w);
+        break;                   // birinchisini topdik, yetarli
+    }
+}`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi? (bitta qator)`, code:`for (int i = 0; i < 3; i++)
+    printf("%d ", i);`, answer:`0 1 2`, explain:`i = 0, 1, 2. i = 3 bo'lganda shart (3 &lt; 3) yolg'on, sikl to'xtaydi.`},
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`int s = 0;
+for (int i = 1; i <= 4; i++) s += i;
+printf("%d\\n", s);`, answer:`10`, explain:`1+2+3+4 = 10. <code>s += i</code> degani s = s + i.`},
+    {type:'fill', q:`Set'dagi barcha way'larni aylanib chiqing (0 dan assoc−1 gacha).`, template:`for (int w = 0; w [[0]] assoc; w[[1]])`, answers:[[`<`],[`++`]], explain:`<code>w &lt; assoc</code> — oxirgi way assoc−1. <code>&lt;=</code> yozsangiz, massivdan tashqariga chiqasiz.`},
+    {type:'mcq', q:`<code>break</code> nima qiladi?`, options:[`Dasturni to'xtatadi`,`Sikldan darhol chiqadi`,`Keyingi qadamga o'tadi`,`Funksiyadan qiymat qaytaradi`], answer:1, explain:`Faqat eng ichki sikldan chiqadi, keyingi kod davom etadi.`}
+  ]
+},
+{
+  title: `Funksiyalar`,
+  goal: `Kodni bo'laklarga ajratish: log2i, init, access_cache.`,
+  body: `
+<p>Funksiya — nomlangan kod bo'lagi. U kirish (parametrlar) oladi va natija qaytarishi mumkin.</p>
+<p>Shakli: <code>qaytaruvchi_tur nom(parametrlar) { ... return natija; }</code>. Hech narsa qaytarmasa, tur <code>void</code> bo'ladi.</p>
+<p>Simulyatorda uchta asosiy funksiya bo'ladi: <code>log2i</code> (bitlar sonini topish), <code>init_cache</code> (keshni tayyorlash) va <code>access_cache</code> (bitta murojaat). <code>main</code> faqat ma'lumot so'raydi, faylni o'qiydi va natijani chiqaradi.</p>
+<p>Funksiya <code>main</code> dan <b>yuqorida</b> yozilishi kerak, aks holda kompilyator uni hali tanimaydi.</p>`,
+  code: `#include <stdio.h>
+
+// x ning 2 asosli logarifmi (x 2 ning darajasi deb hisoblaymiz)
+int log2i(unsigned int x) {
+    int n = 0;
+    while (x > 1) {
+        x = x / 2;
+        n++;
+    }
+    return n;
+}
+
+int main(void) {
+    printf("%d\\n", log2i(32));    // 5  -> 32 B blok uchun offset bitlari
+    printf("%d\\n", log2i(4096));  // 12 -> 4096 set uchun index bitlari
+    return 0;
+}`,
+  tasks: [
+    {type:'predict', q:`log2i(64) nima qaytaradi?`, code:`printf("%d\\n", log2i(64));`, answer:`6`, explain:`64 → 32 → 16 → 8 → 4 → 2 → 1: oltita bo'lish. 2⁶ = 64.`},
+    {type:'fill', q:`Funksiya butun son qaytaradi. Turini yozing.`, template:`[[0]] log2i(unsigned int x) {`, answers:[[`int`]], explain:`<code>return n;</code> butun son qaytaradi, demak tur <code>int</code>.`},
+    {type:'mcq', q:`<code>void access_cache(Cache *c, unsigned int addr)</code> nima qaytaradi?`, options:[`int`,`Hech narsa`,`Manzil`,`0`], answer:1, explain:`<code>void</code> — hech narsa qaytarmaydi. Natijalar (access, miss) kesh tuzilmasining ichiga yoziladi.`}
+  ]
+},
+{
+  title: `Massivlar`,
+  goal: `Bir xil turdagi ko'p qiymatni bitta nom ostida saqlash.`,
+  body: `
+<p><code>int a[5];</code> — 5 ta int uchun joy. Elementlar <b>0 dan</b> sanaladi: <code>a[0]</code> … <code>a[4]</code>. <code>a[5]</code> massivdan tashqarida. C buni tekshirmaydi: dastur sirli ravishda buziladi.</p>
+<p>Keshda qatorlar massivi bo'ladi. <code>S</code> ta set va har birida <code>A</code> ta way bo'lsa, ular bitta massivda ketma-ket joylashadi:</p>
+<div class="note">set <code>s</code> ning way <code>w</code> si → <code>lines[s * A + w]</code>. Masalan A = 4 bo'lsa: set 0 → 0..3, set 1 → 4..7, set 2 → 8..11.</div>
+<p>Kesh hajmi dastur ishlayotganda kiritiladi. Shuning uchun massiv o'lchami oldindan ma'lum emas va u dinamik yaratiladi (10-dars).</p>`,
+  code: `int a[4] = {3, 1, 4, 1};
+printf("%d\\n", a[0]);        // 3
+printf("%d\\n", a[3]);        // 1
+
+int sum = 0;
+for (int i = 0; i < 4; i++)
+    sum += a[i];
+printf("%d\\n", sum);         // 9
+
+// 2 set x 2 way = 4 qator; set 1, way 0 -> indeks 1*2+0 = 2
+int tags[4] = {10, 20, 30, 40};
+printf("%d\\n", tags[1 * 2 + 0]);   // 30`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`int a[4] = {3, 1, 4, 1};
+printf("%d\\n", a[2]);`, answer:`4`, explain:`Indekslar 0 dan: a[0]=3, a[1]=1, a[2]=4.`},
+    {type:'mcq', q:`<code>int b[8];</code> ning oxirgi elementi qaysi?`, options:[`b[8]`,`b[7]`,`b[9]`,`b[0]`], answer:1, explain:`8 ta element: 0 dan 7 gacha.`},
+    {type:'fill', q:`Associativity = 4. Set 3 ning way 2 si massivda qaysi indeksda?`, template:`lines[3 * 4 + 2]   // = [[0]]`, answers:[[`14`]], explain:`3·4 + 2 = 14.`}
+  ]
+},
+{
+  title: `struct — o'z turingizni yaratish`,
+  goal: `Kesh qatori va keshning o'zini bitta tuzilma qilib saqlash.`,
+  body: `
+<p><code>struct</code> bir nechta o'zgaruvchini bitta "yozuv"ga birlashtiradi. <code>typedef</code> esa unga qisqa nom beradi.</p>
+<p>Kesh qatoriga uchta narsa kerak: yaroqlimi (<code>valid</code>), qaysi blok (<code>tag</code>) va oxirgi marta qachon ishlatilgan (<code>last_used</code>, LRU uchun).</p>
+<p>Maydonga nuqta orqali murojaat qilinadi: <code>line.tag</code>. Struct'lar massivida: <code>lines[i].tag</code>.</p>`,
+  code: `typedef struct {
+    int valid;                // 0 = bo'sh qator
+    unsigned int tag;
+    unsigned long last_used;  // LRU uchun vaqt belgisi
+} Line;
+
+Line l;
+l.valid = 1;
+l.tag = 0x63f1;
+l.last_used = 7;
+printf("tag = %x\\n", l.tag);   // tag = 63f1
+
+Line lines[4];
+lines[2].valid = 0;
+lines[2].tag = 0;`,
+  tasks: [
+    {type:'fill', q:`lines massivining 2-elementi tag maydoniga qiymat bering.`, template:`lines[2][[0]]tag = 0x63f1;`, answers:[[`.`]], explain:`Struct o'zgaruvchisida maydonga nuqta <code>.</code> orqali murojaat qilinadi.`},
+    {type:'mcq', q:`Nega Line ichida <code>last_used</code> kerak?`, options:[`Tag ni saqlash uchun`,`LRU'da qaysi qator eng uzoq ishlatilmaganini bilish uchun`,`Manzilni saqlash uchun`,`Miss sonini sanash uchun`], answer:1, explain:`Miss bo'lib set to'la bo'lsa, <code>last_used</code> eng kichik qator chiqariladi.`},
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`Line a;
+a.valid = 1;
+a.tag = 255;
+printf("%d %x\\n", a.valid, a.tag);`, answer:`1 ff`, explain:`valid → 1, tag 16-likda → ff.`}
+  ]
+},
+{
+  title: `Pointer va dinamik xotira`,
+  goal: `Keshni kiritilgan o'lchamda calloc bilan yaratish; -> operatori.`,
+  body: `
+<p><b>Pointer</b> — boshqa o'zgaruvchining manzilini saqlovchi o'zgaruvchi.</p>
+<div class="tbl"><table>
+<tr><th>Yozuv</th><th>Ma'nosi</th></tr>
+<tr><td><code>int *p = &amp;x;</code></td><td>p — x ning manzili</td></tr>
+<tr><td><code>*p = 20;</code></td><td>p ko'rsatgan joyga (ya'ni x ga) 20 yozish</td></tr>
+<tr><td><code>c-&gt;miss</code></td><td><code>(*c).miss</code> ning qisqasi: struct'ga pointer orqali maydon</td></tr>
+</table></div>
+<h3>Dinamik xotira</h3>
+<p><code>calloc(n, sizeof(Line))</code> — n ta Line uchun joy ajratadi va <b>hammasini 0 qiladi</b>. Bu kesh uchun juda qulay: barcha qatorlar birdaniga <code>valid = 0</code> bo'ladi. <code>malloc</code> esa nolga tozalamaydi va ichida "axlat" qoladi. Ikkalasi <code>stdlib.h</code> da. Ish tugagach, <code>free</code> bilan qaytarasiz.</p>
+<p>Funksiyaga keshni pointer bilan berasiz (<code>Cache *c</code>). Shunda funksiya nusxani emas, asl keshni o'zgartiradi.</p>`,
+  code: `#include <stdlib.h>
+
+typedef struct {
+    Line *lines;
+    int num_sets, assoc, offset_bits, index_bits;
+    unsigned long access, miss, time;
+} Cache;
+
+void init_cache(Cache *c, int size_kb, int block, int assoc) {
+    c->assoc       = assoc;
+    c->num_sets    = (size_kb * 1024 / block) / assoc;
+    c->offset_bits = log2i(block);
+    c->index_bits  = log2i(c->num_sets);
+    c->lines = calloc(c->num_sets * assoc, sizeof(Line)); // hammasi 0
+    c->access = c->miss = c->time = 0;
+}
+
+// main ichida:
+Cache icache;
+init_cache(&icache, 128, 8, 4);
+// ... ishlatish ...
+free(icache.lines);`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`int x = 10;
+int *p = &x;
+*p = 20;
+printf("%d\\n", x);`, answer:`20`, explain:`p x ni ko'rsatadi, <code>*p = 20</code> aslida x ga yozadi.`},
+    {type:'fill', q:`c — Cache* pointer. Miss sonini oshiring.`, template:`c[[0]]miss++;`, answers:[[`->`]], explain:`Pointer orqali struct maydoniga <code>-&gt;</code> bilan murojaat qilinadi.`},
+    {type:'mcq', q:`Kesh qatorlarini yaratishda nega <code>calloc</code> qulayroq?`, options:[`Tezroq ishlaydi`,`Barcha baytlarni 0 qiladi, ya'ni valid = 0 bo'ladi`,`free kerak emas`,`Ko'proq joy beradi`], answer:1, explain:`<code>malloc</code> dan keyin valid tasodifiy bo'lishi mumkin va birinchi murojaatlar soxta hit bo'lib chiqadi.`}
+  ]
+},
+{
+  title: `Fayldan o'qish`,
+  goal: `Trace faylni qatorma-qator o'qib, label va manzilni olish.`,
+  body: `
+<p>Uch qadam: <code>fopen</code> bilan ochish → <code>fscanf</code> bilan o'qish → <code>fclose</code> bilan yopish.</p>
+<p><code>fscanf</code> xuddi <code>scanf</code> kabi, faqat fayldan o'qiydi. U <b>muvaffaqiyatli o'qilgan qiymatlar sonini</b> qaytaradi. Trace qatori <code>1 c7e33048</code> da ikkita qiymat bor, shuning uchun 2 qaytsa, qator to'liq o'qilgan. Fayl tugasa, 2 qaytmaydi va sikl to'xtaydi.</p>
+<p><code>%x</code> 16-lik sonni to'g'ridan-to'g'ri <code>unsigned int</code> ga o'qiydi. Qo'lda konvertatsiya shart emas.</p>
+<div class="note"><code>while (!feof(fp))</code> ishlatmang: u oxirgi qatorni ikki marta sanab qo'yadi va access soni 1 taga oshib ketadi.</div>`,
+  code: `FILE *fp = fopen(fname, "r");    // "r" = read (o'qish)
+if (fp == NULL) {
+    printf("Fayl topilmadi: %s\\n", fname);
+    return 1;
+}
+
+int label;
+unsigned int addr;
+while (fscanf(fp, "%d %x", &label, &addr) == 2) {
+    if (label == 2) access_cache(&icache, addr);  // instruksiya
+    else            access_cache(&dcache, addr);  // 0 o'qish, 1 yozish
+}
+fclose(fp);`,
+  tasks: [
+    {type:'fill', q:`Faylni o'qish uchun oching.`, template:`FILE *fp = fopen(fname, "[[0]]");`, answers:[[`r`]], explain:`"r" — read. "w" bo'lsa fayl o'chirilib, bo'shdan yoziladi!`},
+    {type:'fill', q:`Label butun son, manzil 16-lik son.`, template:`fscanf(fp, "%d [[0]]", &label, &addr)`, answers:[[`%x`]], explain:`<code>%x</code> — hexadecimal.`},
+    {type:'mcq', q:`<code>fscanf(fp, "%d %x", &label, &addr)</code> 2 qaytardi. Bu nimani bildiradi?`, options:[`Xato yuz berdi`,`Ikkala qiymat ham muvaffaqiyatli o'qildi`,`Faylda 2 qator qoldi`,`label = 2`], answer:1, explain:`Qaytgan qiymat = o'qilgan elementlar soni.`}
+  ]
+},
+{
+  title: `16-lik sanoq va bit amallari`,
+  goal: `Manzildan tag, index, offset ni shift va mask bilan ajratish.`,
+  widget: 'bitlab',
+  body: `
+<p>Bitta 16-lik raqam = roppa-rosa 4 bit. Shuning uchun 32 bitli manzil 8 ta 16-lik raqamga sig'adi.</p>
+<div class="tbl"><table>
+<tr><th>16-lik</th><td>0</td><td>1</td><td>2</td><td>4</td><td>8</td><td>a</td><td>c</td><td>e</td><td>f</td></tr>
+<tr><th>2-lik</th><td>0000</td><td>0001</td><td>0010</td><td>0100</td><td>1000</td><td>1010</td><td>1100</td><td>1110</td><td>1111</td></tr>
+<tr><th>10-lik</th><td>0</td><td>1</td><td>2</td><td>4</td><td>8</td><td>10</td><td>12</td><td>14</td><td>15</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Amal</th><th>Nima qiladi</th><th>Misol</th></tr>
+<tr><td><code>x &gt;&gt; n</code></td><td>Bitlarni o'ngga n ta suradi, ya'ni 2ⁿ ga bo'ladi. Quyi n bit yo'qoladi</td><td><code>0x48 &gt;&gt; 4</code> = <code>0x4</code></td></tr>
+<tr><td><code>x &amp; m</code></td><td>Faqat m da 1 bo'lgan bitlarni qoldiradi (niqob)</td><td><code>0x48 &amp; 0xF</code> = <code>0x8</code></td></tr>
+<tr><td><code>1 &lt;&lt; n</code></td><td>2ⁿ</td><td><code>1 &lt;&lt; 5</code> = 32</td></tr>
+<tr><td><code>(x &amp; (x - 1)) == 0</code></td><td>x 2 ning darajasimi?</td><td>64 → rost, 48 → yolg'on</td></tr>
+</table></div>
+<p>Setlar soni 2 ning darajasi bo'lgani uchun <code>num_sets - 1</code> quyi bitlari hammasi 1 bo'lgan niqob bo'ladi (4096 − 1 = <code>0xfff</code>).</p>`,
+  code: `unsigned int addr = 0xc7e33048;
+int offset_bits = 5, index_bits = 12;   // 32 B blok, 4096 set
+unsigned int num_sets = 4096;
+
+unsigned int offset = addr & (32 - 1);                       // 0x8
+unsigned int index  = (addr >> offset_bits) & (num_sets - 1); // 0x982
+unsigned int tag    = addr >> (offset_bits + index_bits);    // 0x63f1
+
+printf("tag=%x index=%x offset=%x\\n", tag, index, offset);`,
+  tasks: [
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`printf("%x\\n", 0xc7e33048 & 0xF);`, answer:`8`, explain:`0xF eng quyi 4 bitni, ya'ni oxirgi 16-lik raqamni qoldiradi: 8.`},
+    {type:'predict', q:`Natija nima bo'ladi?`, code:`printf("%x\\n", 0xc7e33048 >> 28);`, answer:`c`, explain:`28 bit = 7 ta 16-lik raqam suriladi, faqat birinchi raqam <code>c</code> qoladi.`},
+    {type:'fill', q:`Index ni ajrating: avval offset'ni suring, keyin niqoblang.`, template:`index = (addr [[0]] offset_bits) [[1]] (num_sets - 1);`, answers:[[`>>`],[`&`]], explain:`<code>&gt;&gt;</code> offset bitlarini tashlaydi, <code>&amp;</code> faqat index bitlarini qoldiradi.`},
+    {type:'mcq', q:`Blok 64 B. Offset bitlari nechta?`, options:[`4`,`5`,`6`,`8`], answer:2, explain:`2⁶ = 64.`}
+  ]
+},
+{
+  title: `Yakuniy: kesh simulyatori`,
+  goal: `Barcha bo'laklarni access_cache funksiyasiga yig'ish va ishini qadamma-qadam ko'rish.`,
+  widget: 'sim',
+  body: `
+<p>Endi barcha bilimlar bitta funksiyada uchrashadi. Quyidagi simulyatorda kichik keshni qadamma-qadam yurgizing: har bir murojaat uchun index va tag qanday chiqqani, hit yoki miss bo'lgani va LRU qaysi qatorni chiqargani ko'rinadi.</p>
+<h3>Dasturning umumiy tuzilishi</h3>
+<ol>
+<li><code>#include</code>, <code>Line</code> va <code>Cache</code> tuzilmalari.</li>
+<li><code>log2i</code>, <code>init_cache</code>, <code>access_cache</code>, <code>print_result</code> funksiyalari.</li>
+<li><code>main</code>: fayl nomi va parametrlarni so'rash → keshlarni yaratish → faylni o'qish sikli → natijani slayd formatida chiqarish → <code>free</code>.</li>
+</ol>
+<p>Har bir qadamni DineroIV bilan tekshiring. Birinchi sinov: trace_1, 256 KB, 16 B, 4-way, LRU. Kutilgan natija: I-cache 662757 access / 4437 miss, D-cache 290503 access / 5332 miss.</p>`,
+  code: `void access_cache(Cache *c, unsigned int addr) {
+    unsigned int index = (addr >> c->offset_bits) & (c->num_sets - 1);
+    unsigned int tag   =  addr >> (c->offset_bits + c->index_bits);
+    Line *set = &c->lines[index * c->assoc];   // shu set'ning 0-way'i
+    c->access++;
+    c->time++;
+
+    for (int w = 0; w < c->assoc; w++)         // 1) hit qidirish
+        if (set[w].valid && set[w].tag == tag) {
+            set[w].last_used = c->time;        // LRU: hitda yangilanadi
+            return;
+        }
+
+    c->miss++;                                 // 2) miss
+    int victim = 0;
+    for (int w = 0; w < c->assoc; w++) {
+        if (!set[w].valid) { victim = w; break; }          // bo'sh joy
+        if (set[w].last_used < set[victim].last_used) victim = w;
+    }
+    set[victim].valid = 1;
+    set[victim].tag = tag;
+    set[victim].last_used = c->time;
+}`,
+  tasks: [
+    {type:'fill', q:`Hit topilganda nima qilinadi? Funksiyadan chiqing.`, template:`if (set[w].valid && set[w].tag == tag) {
+    set[w].last_used = c->time;
+    [[0]];
+}`, answers:[[`return`]], explain:`Hit — ish tugadi, miss++ ga yetib bormaslik kerak.`},
+    {type:'mcq', q:`FIFO'ga o'tish uchun kodda nimani o'zgartirish kerak?`, options:[`Hitdagi <code>last_used = c->time</code> qatorini olib tashlash`,`victim = 0 qilish`,`miss++ ni olib tashlash`,`time++ ni olib tashlash`], answer:0, explain:`FIFO'da vaqt faqat joylashda yoziladi va hitda yangilanmaydi.`},
+    {type:'mcq', q:`Direct mapped (assoc = 1) keshda victim doim qaysi?`, options:[`Tasodifiy`,`0-way`,`Eng yangi`,`Oxirgi set`], answer:1, explain:`Set'da bitta way bor, demak victim = 0. Bitta kod barcha darajalarga yaraydi.`}
+  ]
+}
+];
+
+/* ============ HOLAT ============ */
+const KEY = 'c-trener-v1';
+let state = { done: {} };
+try { const s = localStorage.getItem(KEY); if (s) state = JSON.parse(s); if (!state.done) state.done = {}; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+const totalTasks = LESSONS.reduce((a, l) => a + l.tasks.length, 0);
+
+/* ============ YORDAMCHILAR ============ */
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW = /^(int|unsigned|long|double|char|void|return|if|else|for|while|break|continue|typedef|struct|sizeof|NULL|FILE)$/;
+function hl(src) {
+  const re = /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*")|(#\w+(?:\s*<[^>\n]+>)?)|\b([A-Za-z_]\w*)\b|\b(0x[0-9a-fA-F]+|\d+)\b/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    if (m[1]) out += '<span class="c">' + esc(m[1]) + '</span>';
+    else if (m[2]) out += '<span class="s">' + esc(m[2]) + '</span>';
+    else if (m[3]) out += '<span class="p">' + esc(m[3]) + '</span>';
+    else if (m[4]) out += KW.test(m[4]) ? '<span class="k">' + m[4] + '</span>' : esc(m[4]);
+    else out += '<span class="n">' + m[5] + '</span>';
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+function codeBlock(src) {
+  const id = 'cb' + Math.random().toString(36).slice(2, 8);
+  return `<div class="code"><button class="copy" data-src="${id}">Nusxa</button><pre id="${id}">${hl(src)}</pre></div>`;
+}
+const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim();
+const normFill = s => s.replace(/\s+/g, '');
+
+/* ============ CHIZISH ============ */
+let cur = 0;
+function renderNav() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = LESSONS.map((l, i) => {
+    const done = l.tasks.every((_, j) => state.done[i + '-' + j]);
+    return `<button data-i="${i}" class="${done ? 'done' : ''}" aria-current="${i === cur}"><span class="num">${done ? '✓' : i + 1}</span><span class="t">${l.title}</span></button>`;
+  }).join('');
+  const n = Object.keys(state.done).length;
+  document.getElementById('pbar').style.width = (n / totalTasks * 100) + '%';
+  document.getElementById('ptext').textContent = `${n} / ${totalTasks} mashq`;
+  const act = nav.querySelector('[aria-current="true"]');
+  if (act && act.scrollIntoView && window.innerWidth <= 860) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function renderTask(t, i, j) {
+  const id = i + '-' + j, ok = state.done[id];
+  const types = { mcq: 'TEST', predict: 'NATIJANI TOPING', fill: "BO'SH JOYNI TO'LDIRING" };
+  let inner = '';
+  if (t.type === 'mcq') {
+    inner = `<div class="opts">${t.options.map((o, k) => `<button class="opt" data-k="${k}">${o.match(/[<(]/) && !o.includes('<code>') ? '<code>' + esc(o) + '</code>' : o}</button>`).join('')}</div>`;
+  } else if (t.type === 'predict') {
+    inner = codeBlock(t.code) + `<label for="out-${id}" style="font-size:14px;color:var(--muted)">Ekranda nima chiqadi:</label><textarea class="out" id="out-${id}" spellcheck="false"></textarea><div class="row"><button class="btn chk">Tekshirish</button><button class="btn ghost show">Javobni ko'rsatish</button></div>`;
+  } else if (t.type === 'fill') {
+    const parts = esc(t.template).split(/\[\[(\d+)\]\]/);
+    let html = '';
+    parts.forEach((p, k) => {
+      if (k % 2 === 0) html += hl(p.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'));
+      else { const w = Math.max(3, Math.max(...t.answers[+p].map(a => a.length)) + 1); html += `<input aria-label="bo'sh joy ${+p + 1}" data-b="${p}" style="width:${w + 1}ch" autocomplete="off" autocapitalize="off" spellcheck="false">`; }
+    });
+    inner = `<div class="code fill"><pre>${html}</pre></div><div class="row"><button class="btn chk">Tekshirish</button><button class="btn ghost show">Javobni ko'rsatish</button></div>`;
+  }
+  return `<div class="card task ${ok ? 'ok' : ''}" data-id="${id}" data-i="${i}" data-j="${j}">
+    <div class="task-type">${types[t.type]} · ${j + 1}</div>
+    <p class="task-q">${t.q}</p>${inner}<div class="fb"></div></div>`;
+}
+
+function renderLesson() {
+  const l = LESSONS[cur];
+  const m = document.getElementById('main');
+  m.innerHTML = `
+    <div class="lesson-head"><div class="eyebrow">DARS ${cur + 1} / ${LESSONS.length}</div><h1>${l.title}</h1><p class="goal">${l.goal}</p></div>
+    <div class="card theory">${l.body}</div>
+    <h2 class="section">KOD NAMUNASI</h2>
+    ${codeBlock(l.code)}
+    ${l.widget === 'bitlab' ? bitlabHTML() : ''}
+    ${l.widget === 'sim' ? simHTML() : ''}
+    <h2 class="section">MASHQLAR</h2>
+    ${l.tasks.map((t, j) => renderTask(t, cur, j)).join('')}
+    <div class="pager">
+      <button class="btn ghost" id="prev" ${cur === 0 ? 'disabled' : ''}>← Oldingi dars</button>
+      <button class="btn" id="next" ${cur === LESSONS.length - 1 ? 'disabled' : ''}>Keyingi dars →</button>
+    </div>`;
+  if (l.widget === 'bitlab') bitlabInit();
+  if (l.widget === 'sim') simInit();
+  renderNav();
+}
+
+function go(i) {
+  cur = Math.max(0, Math.min(LESSONS.length - 1, i));
+  if (location.hash !== '#dars-' + (cur + 1)) history.replaceState(null, '', '#dars-' + (cur + 1));
+  renderLesson();
+  window.scrollTo(0, 0);
+}
+
+function markDone(card, good, msg) {
+  const fb = card.querySelector('.fb');
+  fb.className = 'fb show ' + (good ? 'good' : 'bad');
+  fb.innerHTML = msg;
+  if (good) {
+    state.done[card.dataset.id] = 1; save();
+    card.classList.add('ok'); renderNav();
+  }
+}
+
+document.addEventListener('click', e => {
+  const nb = e.target.closest('nav.lessons button');
+  if (nb) return go(+nb.dataset.i);
+  if (e.target.id === 'prev') return go(cur - 1);
+  if (e.target.id === 'next') return go(cur + 1);
+  const cp = e.target.closest('.copy');
+  if (cp) {
+    const txt = document.getElementById(cp.dataset.src).innerText;
+    try { navigator.clipboard.writeText(txt).then(() => { cp.textContent = 'Nusxalandi'; setTimeout(() => cp.textContent = 'Nusxa', 1400); }, () => { cp.textContent = 'Qo‘lda belgilang'; }); } catch (err) { cp.textContent = 'Qo‘lda belgilang'; }
+    return;
+  }
+  const card = e.target.closest('.task');
+  if (!card) return;
+  const t = LESSONS[+card.dataset.i].tasks[+card.dataset.j];
+  const opt = e.target.closest('.opt');
+  if (opt && t.type === 'mcq') {
+    const k = +opt.dataset.k;
+    card.querySelectorAll('.opt').forEach(o => o.classList.remove('right', 'wrong'));
+    if (k === t.answer) { opt.classList.add('right'); markDone(card, true, '<b>To‘g‘ri.</b> ' + t.explain); }
+    else { opt.classList.add('wrong'); markDone(card, false, '<b>Yana o‘ylab ko‘ring.</b> Boshqa variantni tanlang.'); }
+    return;
+  }
+  if (e.target.classList.contains('chk')) {
+    if (t.type === 'predict') {
+      const v = card.querySelector('textarea').value;
+      if (norm(v) === norm(t.answer)) markDone(card, true, '<b>To‘g‘ri.</b> ' + t.explain);
+      else markDone(card, false, '<b>Mos kelmadi.</b> Bo‘shliqlar va qatorlar sonini ham tekshiring. Kodni qatorma-qator "qo‘lda" bajarib ko‘ring.');
+    } else {
+      let all = true;
+      card.querySelectorAll('input[data-b]').forEach(inp => {
+        const good = t.answers[+inp.dataset.b].some(a => normFill(a) === normFill(inp.value));
+        inp.classList.toggle('right', good); inp.classList.toggle('wrong', !good);
+        if (!good) all = false;
+      });
+      markDone(card, all, all ? '<b>To‘g‘ri.</b> ' + t.explain : '<b>Qizil maydonlarni</b> qayta ko‘rib chiqing.');
+    }
+  }
+  if (e.target.classList.contains('show')) {
+    const fb = card.querySelector('.fb');
+    fb.className = 'fb show bad';
+    if (t.type === 'predict') fb.innerHTML = '<b>Javob:</b><pre style="margin:6px 0;font-family:var(--font-mono)">' + esc(t.answer) + '</pre>' + t.explain;
+    else fb.innerHTML = '<b>Javob:</b> ' + t.answers.map(a => '<code>' + esc(a[0]) + '</code>').join(', ') + '<br>' + t.explain;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.fill input')) { e.preventDefault(); e.target.closest('.task').querySelector('.chk').click(); }
+});
+
+/* ============ BIT LABORATORIYASI ============ */
+function bitlabHTML() {
+  return `<h2 class="section">BIT LABORATORIYASI</h2>
+  <div class="card">
+    <p style="margin-top:0">Manzil va kesh parametrlarini o'zgartiring. 32 bit qaysi qismlarga bo'linishini ko'rasiz. Natijani qo'llanmaning 3-bo'limidagi misollar bilan solishtiring.</p>
+    <div class="lab-grid">
+      <label for="lb-addr">Manzil (16-lik)<input id="lb-addr" value="c7e33048" maxlength="8" autocomplete="off" spellcheck="false"></label>
+      <label for="lb-size">Kesh hajmi (KB)<select id="lb-size">${[32,64,128,256,512].map(v => `<option${v===128?' selected':''}>${v}</option>`).join('')}</select></label>
+      <label for="lb-block">Blok (B)<select id="lb-block">${[4,8,16,32,64].map(v => `<option${v===32?' selected':''}>${v}</option>`).join('')}</select></label>
+      <label for="lb-assoc">Associativity<select id="lb-assoc">${[1,2,4,8,16].map(v => `<option>${v}</option>`).join('')}</select></label>
+    </div>
+    <div class="lab-err" id="lb-err"></div>
+    <div class="bits" id="lb-bits"></div>
+    <div class="bitpos"><span>31</span><span>0</span></div>
+    <div class="legend" id="lb-leg"></div>
+    <div class="explain" id="lb-exp"></div>
+  </div>`;
+}
+function bitlabInit() {
+  const upd = () => {
+    const raw = document.getElementById('lb-addr').value.trim().replace(/^0x/i, '');
+    const err = document.getElementById('lb-err');
+    if (!/^[0-9a-fA-F]{1,8}$/.test(raw)) { err.textContent = 'Manzil 1–8 ta 16-lik raqam bo‘lishi kerak (0–9, a–f).'; return; }
+    err.textContent = '';
+    const addr = parseInt(raw, 16) >>> 0;
+    const kb = +document.getElementById('lb-size').value, blk = +document.getElementById('lb-block').value, as = +document.getElementById('lb-assoc').value;
+    const blocks = kb * 1024 / blk, sets = blocks / as;
+    const ob = Math.log2(blk), ib = Math.log2(sets), tb = 32 - ib - ob;
+    const off = addr & (blk - 1), idx = ib ? (addr >>> ob) & (sets - 1) : 0, tag = (ob + ib) >= 32 ? 0 : addr >>> (ob + ib);
+    const bin = addr.toString(2).padStart(32, '0');
+    document.getElementById('lb-bits').innerHTML = [...bin].map((b, k) => {
+      const pos = 31 - k, cls = pos < ob ? 'o' : pos < ob + ib ? 'i' : 't';
+      return `<div class="bit ${cls}" title="bit ${pos}">${b}</div>`;
+    }).join('');
+    const hx = v => '0x' + (v >>> 0).toString(16);
+    document.getElementById('lb-leg').innerHTML =
+      `<div class="lg-t">Tag · ${tb} bit<b>${hx(tag)}</b></div><div class="lg-i">Index · ${ib} bit<b>${hx(idx)} (${idx})</b></div><div class="lg-o">Offset · ${ob} bit<b>${hx(off)} (${off})</b></div>`;
+    document.getElementById('lb-exp').innerHTML =
+      `Bloklar = ${kb}·1024 / ${blk} = <b>${blocks}</b>; setlar = ${blocks} / ${as} = <b>${sets}</b>. ` +
+      `<code>index = (addr &gt;&gt; ${ob}) &amp; ${hx(sets - 1)}</code>, <code>tag = addr &gt;&gt; ${ob + ib}</code>.`;
+  };
+  ['lb-addr','lb-size','lb-block','lb-assoc'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+  upd();
+}
+
+/* ============ MINI SIMULYATOR ============ */
+const SIM_TRACE = `2 00000100
+2 00000104
+0 00000200
+2 00000108
+0 00000300
+0 00000200
+1 00000110
+2 00000100
+0 00000400
+1 00000114
+0 00000300
+2 0000010c`;
+let sim = null;
+function simHTML() {
+  return `<h2 class="section">QADAMMA-QADAM SIMULYATOR</h2>
+  <div class="card">
+    <p style="margin-top:0">Blok 16 B. Trace'ni o'zgartirish mumkin (har qatorda <code>label manzil</code>). Har bir qadamda yuqoridagi <code>access_cache</code> nima qilishini kuzating.</p>
+    <div class="sim-top">
+      <div>
+        <div class="sim-cfg">
+          <label for="sm-sets">Setlar<select id="sm-sets"><option>2</option><option selected>4</option><option>8</option></select></label>
+          <label for="sm-assoc">Way<select id="sm-assoc"><option>1</option><option selected>2</option><option>4</option></select></label>
+          <label for="sm-pol">Siyosat<select id="sm-pol"><option value="lru">LRU</option><option value="fifo">FIFO</option></select></label>
+        </div>
+        <label for="sm-trace" style="font-size:13px;color:var(--muted);display:block;margin-top:10px">Trace</label>
+        <textarea class="out" id="sm-trace" spellcheck="false" style="min-height:120px">${SIM_TRACE}</textarea>
+        <div class="row">
+          <button class="btn" id="sm-step">Keyingi qadam</button>
+          <button class="btn ghost" id="sm-all">Oxirigacha</button>
+          <button class="btn ghost" id="sm-reset">Qaytadan</button>
+        </div>
+      </div>
+      <div><div class="trace" id="sm-list"></div></div>
+    </div>
+    <div class="explain" id="sm-exp">"Keyingi qadam" ni bosing.</div>
+    <div class="sets" id="sm-sets-view"></div>
+    <div class="stats">
+      <div class="stat"><small>Access</small><b id="sm-a">0</b></div>
+      <div class="stat"><small>Miss</small><b id="sm-m">0</b></div>
+      <div class="stat"><small>Miss ratio</small><b id="sm-r">0.000000</b></div>
+    </div>
+  </div>`;
+}
+function simReset() {
+  const S = +document.getElementById('sm-sets').value, A = +document.getElementById('sm-assoc').value;
+  const rows = document.getElementById('sm-trace').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const [lb, ad] = l.split(/\s+/); const a = parseInt(ad, 16);
+    return { label: +lb, addr: isNaN(a) ? null : a >>> 0, raw: l, res: '' };
+  });
+  sim = { S, A, ob: 4, ib: Math.log2(S), pol: document.getElementById('sm-pol').value,
+    lines: Array.from({ length: S * A }, () => ({ valid: 0, tag: 0, last: 0 })),
+    rows, pos: 0, time: 0, access: 0, miss: 0, hl: null };
+  simDraw('"Keyingi qadam" ni bosing.');
+}
+function simStep() {
+  if (!sim || sim.pos >= sim.rows.length) return;
+  const r = sim.rows[sim.pos];
+  if (r.addr === null) { r.res = '?'; sim.pos++; simDraw('Bu qator o‘qilmadi: manzil 16-lik son emas.'); return; }
+  const idx = (r.addr >>> sim.ob) & (sim.S - 1), tag = r.addr >>> (sim.ob + sim.ib), base = idx * sim.A;
+  sim.access++; sim.time++;
+  const hx = v => '0x' + v.toString(16);
+  let msg = `<b>${r.raw}</b> → index = ${idx}, tag = ${hx(tag)}. `;
+  for (let w = 0; w < sim.A; w++) {
+    const L = sim.lines[base + w];
+    if (L.valid && L.tag === tag) {
+      if (sim.pol === 'lru') L.last = sim.time;
+      r.res = 'HIT'; sim.hl = { i: base + w, k: 'hit' }; sim.pos++;
+      simDraw(msg + `Set ${idx}, way ${w} da shu tag bor → <b style="color:var(--good)">HIT</b>.` + (sim.pol === 'lru' ? ` last_used = ${sim.time}.` : ' FIFO: vaqt yangilanmaydi.'));
+      return;
+    }
+  }
+  sim.miss++;
+  let v = 0, why = '';
+  for (let w = 0; w < sim.A; w++) {
+    const L = sim.lines[base + w];
+    if (!L.valid) { v = w; why = `bo‘sh way ${w} ga joylandi`; break; }
+    if (L.last < sim.lines[base + v].last) v = w;
+  }
+  if (!why) why = sim.A === 1 ? `yagona way'dagi ${hx(sim.lines[base].tag)} chiqarildi` : `${sim.pol === 'lru' ? 'LRU' : 'FIFO'} qurboni way ${v} (tag ${hx(sim.lines[base + v].tag)}, vaqt ${sim.lines[base + v].last}) chiqarildi`;
+  Object.assign(sim.lines[base + v], { valid: 1, tag, last: sim.time });
+  r.res = 'MISS'; sim.hl = { i: base + v, k: 'miss' }; sim.pos++;
+  simDraw(msg + `Mos tag yo‘q → <b style="color:var(--bad)">MISS</b>, ${why}.`);
+}
+function simDraw(msg) {
+  document.getElementById('sm-exp').innerHTML = msg;
+  document.getElementById('sm-list').innerHTML = sim.rows.map((r, k) =>
+    `<div class="${k === sim.pos - 1 ? 'cur' : ''}"><span>${k + 1}.</span><span>${esc(r.raw)}</span><span class="res ${r.res === 'HIT' ? 'h' : r.res === 'MISS' ? 'm' : ''}">${r.res}</span></div>`).join('');
+  const v = document.getElementById('sm-sets-view');
+  v.style.setProperty('--ways', sim.A);
+  let h = '';
+  for (let s = 0; s < sim.S; s++) {
+    h += `<div class="set"><div class="lbl">set ${s}</div>`;
+    for (let w = 0; w < sim.A; w++) {
+      const i = s * sim.A + w, L = sim.lines[i];
+      const cls = 'way' + (L.valid ? ' v' : '') + (sim.hl && sim.hl.i === i ? ' ' + sim.hl.k : '');
+      h += `<div class="${cls}">${L.valid ? 'tag 0x' + L.tag.toString(16) + `<small>way ${w} · vaqt ${L.last}</small>` : `<small>way ${w} · bo'sh</small>`}</div>`;
+    }
+    h += '</div>';
+  }
+  v.innerHTML = h;
+  document.getElementById('sm-a').textContent = sim.access;
+  document.getElementById('sm-m').textContent = sim.miss;
+  document.getElementById('sm-r').textContent = sim.access ? (sim.miss / sim.access).toFixed(6) : '0.000000';
+}
+function simInit() {
+  simReset();
+  document.getElementById('sm-step').onclick = simStep;
+  document.getElementById('sm-all').onclick = () => { while (sim.pos < sim.rows.length) simStep(); };
+  document.getElementById('sm-reset').onclick = simReset;
+  ['sm-sets','sm-assoc','sm-pol','sm-trace'].forEach(id => document.getElementById(id).addEventListener('change', simReset));
+}
+
+/* ============ BOSHLASH ============ */
+function fromHash() {
+  const m = /^#dars-(\d+)$/.exec(location.hash);
+  return m ? +m[1] - 1 : (typeof state.last === 'number' ? state.last : 0);
+}
+window.addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) { cur = i; renderLesson(); } });
+const _go = go;
+go = function (i) { _go(i); state.last = cur; save(); };
+cur = Math.max(0, Math.min(LESSONS.length - 1, fromHash()));
+renderLesson();
+</script>
+<a href="/toollar/" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;font:700 13px/1 system-ui,sans-serif;background:#261608;color:#fbf6ec;padding:9px 12px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.9">← talaba.me</a></body>
+</html>
