@@ -9,7 +9,7 @@ Tartib:
   5. sitemap.xml
 Qo'lda: python3 _tools/build.py .
 """
-import os, sys, subprocess, json, datetime, glob
+import os, re, sys, subprocess, json, datetime, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -37,6 +37,8 @@ def main():
         rel = os.path.relpath(f, SITE).replace(os.sep, '/')
         if rel.startswith(('_', 'admin/', '.')) or '/_' in rel or rel == '404.html':
             continue
+        if re.fullmatch(r'google[0-9a-f]+\.html', rel):  # Search Console tasdiqlash fayli: o'chirmang, lekin sitemap'ga kirmaydi
+            continue
         pages.append(rel)
         if rep:
             t = open(f, encoding='utf-8').read(); t2 = t
@@ -45,11 +47,20 @@ def main():
             if t2 != t:
                 open(f, 'w', encoding='utf-8').write(t2)
 
-    today = datetime.date.today().isoformat()
+    # Maqolalar uchun <lastmod> = yangilangan sana (Google faqat aniq sanalarga ishonadi)
+    lastmod = {}
+    try:
+        for a in json.load(open(os.path.join(SITE, 'maqolalar', 'maqolalar.json'), encoding='utf-8')):
+            lastmod[f"maqolalar/{a['slug']}/index.html"] = a.get('yangilangan') or a.get('sana')
+        if lastmod:
+            lastmod['maqolalar/index.html'] = max(v for v in lastmod.values() if v)
+    except (OSError, ValueError, KeyError):
+        pass
     urls = []
     for rel in sorted(pages):
         loc = 'https://talaba.me/' + (rel[:-10] if rel.endswith('index.html') else rel)
-        urls.append(f'<url><loc>{loc}</loc></url>')
+        lm = f'<lastmod>{lastmod[rel]}</lastmod>' if lastmod.get(rel) else ''
+        urls.append(f'<url><loc>{loc}</loc>{lm}</url>')
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
     print(f'\nTayyor. sitemap.xml: {len(urls)} ta sahifa.')

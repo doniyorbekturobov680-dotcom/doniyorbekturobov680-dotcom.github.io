@@ -129,7 +129,9 @@ page=f'''<!DOCTYPE html>
 <meta name="claude:search" content="MY HISTORY sahifasi: O'zbekistonning Birinchi va Ikkinchi Renessans allomalari (Xorazmiy, Ibn Sino, Amir Temur, Ulug'bek, Navoiy, Bobur va boshqalar) Google Flow'da chizilgan videolar bilan. Har bob scroll bilan yaqinlashadi, fakt va yoshlarga murojaat chiqadi. Oxirida Uchinchi Renessans: bugungi talabalar.">
 <link rel="canonical" href="https://talaba.me/tarix.html">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="MY HISTORY · Uch Renessans"><meta property="og:description" content="Ular boshlagan. Biz davom ettiramiz."><meta property="og:image" content="https://talaba.me/img/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="talaba.me"><meta property="og:locale" content="uz_UZ"><meta property="og:url" content="https://talaba.me/tarix.html">
+<meta property="og:title" content="MY HISTORY · Uch Renessans"><meta property="og:description" content="Ular boshlagan. Biz davom ettiramiz."><meta property="og:image" content="https://talaba.me/img/og-tarix.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14110c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Nanum+Pen+Script&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">

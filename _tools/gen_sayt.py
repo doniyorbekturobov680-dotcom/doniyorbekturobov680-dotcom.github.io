@@ -332,9 +332,23 @@ def index_page(old, prj, pages):
               + '<li><a href="maqolalar/index.html">Maqolalar</a></li>'
               + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
               + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": A.get('ism', 'Doniyorbek Turobov'), "url": SITE_URL + '/',
-          "jobTitle": "Koreys tili o'qituvchisi, dasturchi", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sejong University"},
-          "sameAs": [c['url'] for c in A.get('kanallar', []) if c.get('url')]}
+    # Google uchun tuzilgan ma'lumot: sayt + shaxs (ism qidirilganda bilim paneli va to'g'ri sarlavha chiqishiga yordam beradi)
+    same = [c['url'] for c in A.get('kanallar', []) if c.get('url')]
+    if A.get('telegram') and A['telegram'] not in same:
+        same.append(A['telegram'])
+    same += ['https://github.com/doniyorbekturobov680-dotcom']
+    person = {"@type": "Person", "@id": SITE_URL + '/#men', "name": A.get('ism', 'Doniyorbek Turobov'),
+              "url": SITE_URL + '/', "image": SITE_URL + '/img/og.jpg', "description": seo.get("tavsif", ""),
+              "jobTitle": "Koreys tili o'qituvchisi, dasturchi",
+              "affiliation": [{"@type": "CollegeOrUniversity", "name": "Sejong University", "url": "https://www.sejong.ac.kr"},
+                              {"@type": "EducationalOrganization", "name": "OPUS Korean School", "url": "https://opuskoreanschool.xyz"}],
+              "knowsLanguage": ["uz", "ko"],
+              "knowsAbout": ["TOPIK", "Koreys tili", "Koreyada o'qish", "Computer Engineering", "Android ilovalar", "Sun'iy intellekt"],
+              "sameAs": same}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE_URL + '/#sayt', "url": SITE_URL + '/', "name": "talaba.me",
+         "alternateName": "Doniyorbek Turobov", "inLanguage": "uz", "publisher": {"@id": SITE_URL + '/#men'}},
+        person]}
 
     return f'''<!DOCTYPE html>
 <html lang="uz">
@@ -346,10 +360,15 @@ def index_page(old, prj, pages):
 <link rel="canonical" href="https://talaba.me/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="talaba.me">
+<meta property="og:locale" content="uz_UZ">
 <meta property="og:url" content="https://talaba.me/">
 <meta property="og:title" content="Doniyorbek Turobov · talaba.me">
 <meta property="og:description" content="{E(seo.get("ulashish_tavsifi", ""))}">
 <meta property="og:image" content="https://talaba.me/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Doniyorbek Turobov · talaba.me">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf6">
 <link rel="alternate" type="application/rss+xml" title="talaba.me maqolalar" href="https://talaba.me/maqolalar/rss.xml">
