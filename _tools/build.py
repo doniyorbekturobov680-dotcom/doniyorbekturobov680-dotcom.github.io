@@ -5,6 +5,7 @@ Tartib:
   1. gen_sayt.py      -> index.html, loyihalar/*.html, darslar/, _sahifalar -> /<nom>/
   2. gen_tarix.py     -> yangi Flow fayllarini siqadi, tarix.html, bosh sahifadagi MY HISTORY bloki
   3. gen_maqolalar.py -> maqolalar/, rss.xml, bosh sahifadagi MAQOLALAR bloki
+  3b. gen_klub.py     -> klub/ (Start-up club: ochiq sahifa, a'zolar qismi, boshqaruv)
   4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi
   5. sitemap.xml
 Qo'lda: python3 _tools/build.py .
@@ -25,6 +26,7 @@ def main():
     run('gen_sayt.py')
     run('gen_tarix.py')
     run('gen_maqolalar.py')
+    run('gen_klub.py')
 
     from umumiy import DEFAULT_TG, DEFAULT_TG_NAME, DEFAULT_CHANNEL
     a = json.load(open(os.path.join(SITE, '_data', 'aloqa.json'), encoding='utf-8'))
@@ -58,6 +60,8 @@ def main():
         pass
     urls = []
     for rel in sorted(pages):
+        if 'name="robots" content="noindex' in open(os.path.join(SITE, rel), encoding='utf-8').read(4000):
+            continue
         loc = 'https://talaba.me/' + (rel[:-10] if rel.endswith('index.html') else rel)
         lm = f'<lastmod>{lastmod[rel]}</lastmod>' if lastmod.get(rel) else ''
         urls.append(f'<url><loc>{loc}</loc>{lm}</url>')

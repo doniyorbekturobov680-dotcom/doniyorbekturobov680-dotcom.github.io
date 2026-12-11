@@ -1,0 +1,31 @@
+{
+  "yoqilgan": true,
+  "belgi": "Start-up club",
+  "sarlavha": "G'oyasi bor, qurishga tayyor yoshlar uchun klub.",
+  "matn": "Koreyada, O'zbekistonda va boshqa joylarda o'qiyotgan yoki ishlayotgan yoshlarni bir joyga yig'yapman: g'oyani sinab ko'rish, birinchi mahsulotni chiqarish va bir-biriga yordam berish uchun.",
+  "kimlar_uchun": [
+    "Startap g'oyasi bor, lekin qayerdan boshlashni bilmaydigan talabalar",
+    "Dasturchi, dizayner, marketolog: jamoa izlayotganlar",
+    "Allaqachon kichik loyihasi bor va uni o'stirmoqchi bo'lganlar"
+  ],
+  "nima_beradi": [
+    {
+      "sarlavha": "Yopiq jamoa",
+      "matn": "Faqat qabul qilinganlar kiradigan guruh va saytdagi yopiq bo'lim."
+    },
+    {
+      "sarlavha": "Haftalik uchrashuv",
+      "matn": "Har kim nima qurganini ko'rsatadi, qayerda tiqilib qolganini aytadi."
+    },
+    {
+      "sarlavha": "Jamoa topish",
+      "matn": "G'oya egasi dasturchi bilan, dasturchi dizayner bilan uchrashadi."
+    },
+    {
+      "sarlavha": "Materiallar",
+      "matn": "Men ishlatadigan andozalar, ro'yxatlar va AI vositalari."
+    }
+  ],
+  "qabul_matni": "Arizalarni o'zim o'qiyman. Qabul qilinsangiz, Telegram yoki email orqali shaxsiy kirish kodingizni yuboraman.",
+  "forma_manzili": ""
+}

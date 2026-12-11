@@ -147,7 +147,7 @@ def page_head(title, desc, canonical, p, og_image=None, theme='#fbfaf6', extra='
 
 
 def header(p, links=None):
-    links = links or [('index.html', 'Bosh sahifa'), ('maqolalar/index.html', 'Maqolalar'), ('index.html#loyihalar', 'Loyihalar'), ('tarix.html', 'Tarix')]
+    links = links or [('index.html', 'Bosh sahifa'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('index.html#loyihalar', 'Loyihalar'), ('tarix.html', 'Tarix')]
     a = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in links)
     return f'''<header class="top solid" id="top"><div class="wrap">
 <a class="brand" href="{p}index.html">{LOGO}Doniyorbek Turobov</a>

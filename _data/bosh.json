@@ -54,12 +54,12 @@
         "qolyozma": "한국 유학",
         "sarlavha": "Koreyaga o'qishga ketmoqchimisiz?",
         "bandlar": [
-          "Darajangiz va byudjetingizga mos universitet tanlaymiz",
-          "Hujjatlar ro'yxati va muddatlar bitta rejada",
-          "Viza va birinchi kunlar bo'yicha aniq yo'l-yo'riq"
+          "Darajangiz va byudjetingizga qaysi universitet mos: maslahat beraman",
+          "Hujjatlar va muddatlarda nimaga e'tibor berish kerak",
+          "Viza va birinchi kunlar: o'zim bosib o'tgan yo'l"
         ],
         "tugma": {
-          "matn": "Vaziyatimni yozish",
+          "matn": "Maslahat so'rash",
           "havola": "https://t.me/Longterm_pr_CEO"
         }
       },

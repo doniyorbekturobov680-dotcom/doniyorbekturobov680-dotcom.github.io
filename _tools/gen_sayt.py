@@ -220,7 +220,7 @@ def simple_pages():
         if str(meta.get('qoralama', '')).lower() in ('ha', 'true', 'yes', '1'):
             continue
         slug = G.slugify(meta.get('manzil') or meta.get('slug') or fn[:-3])
-        if slug in ('maqolalar', 'loyihalar', 'darslar', 'img', 'assets', 'admin', 'tarix'):
+        if slug in ('maqolalar', 'loyihalar', 'darslar', 'img', 'assets', 'admin', 'tarix', 'klub'):
             print(f'  ! sahifa nomi band: {slug}'); continue
         p = '../'
         ctx = G.Ctx(slug, p)
@@ -269,7 +269,7 @@ def index_page(old, prj, pages):
     has_lessons = bool(lessons_section(D))
     has_books = K.get('korsatilsin', True) and K.get('kitoblar')
 
-    nav = [('tarix.html', 'Tarix'), ('maqolalar/index.html', 'Maqolalar'), ('#kim-uchun', 'Kim uchun'), ('#loyihalar', 'Loyihalar')]
+    nav = [('tarix.html', 'Tarix'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('#loyihalar', 'Loyihalar')]
     if has_books: nav.append(('#kitoblar', 'Kitoblar'))
     nav += [('#xizmatlar', 'Xizmatlar'), ('#men-haqimda', 'Men haqimda')]
     sheet = nav[:5] + ([('darslar/', 'Darslar')] if has_lessons else []) + nav[5:6] + [('#savollar', 'Savollar')] + nav[6:]
@@ -329,7 +329,7 @@ def index_page(old, prj, pages):
     email = A.get('email', '')
     sahifa = ('<li><a href="#kim-uchun">Kim uchun</a></li><li><a href="#loyihalar">Loyihalar</a></li>'
               + ('<li><a href="#kitoblar">Kitoblar</a></li>' if has_books else '')
-              + '<li><a href="maqolalar/index.html">Maqolalar</a></li>'
+              + '<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="klub/">Start-up club</a></li>'
               + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
               + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
     # Google uchun tuzilgan ma'lumot: sayt + shaxs (ism qidirilganda bilim paneli va to'g'ri sarlavha chiqishiga yordam beradi)

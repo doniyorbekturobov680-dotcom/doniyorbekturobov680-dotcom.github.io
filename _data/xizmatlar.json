@@ -1,7 +1,7 @@
 {
   "belgi": "Xizmatlar",
   "sarlavha": "Ikki yo'nalish: o'rgataman va quraman.",
-  "matn": "Narxlar saytda yo'q, chunki har bir vazifa har xil. Ikki jumlada nima kerakligini yozing, reja va muddat bilan javob beraman.",
+  "matn": "Narxlar saytda yo'q. Savolingiz yoki loyihangizni ikki jumlada yozing, tajribamdan kelib chiqib javob beraman.",
   "guruhlar": [
     {
       "qolyozma": "가르쳐요",
@@ -9,7 +9,7 @@
       "xizmatlar": [
         {
           "nomi": "Koreya universitetlariga kirish",
-          "tavsif": "Universitet tanlash, hujjatlar, muddatlar va viza bo'yicha konsalting."
+          "tavsif": "Universitet tanlash, hujjatlar, muddatlar va viza bo'yicha savolingizga o'z tajribamdan maslahat."
         },
         {
           "nomi": "Koreys tili va TOPIK",
@@ -21,7 +21,7 @@
         }
       ],
       "tugma": {
-        "matn": "Konsalting haqida yozish",
+        "matn": "Maslahat so'rash",
         "havola": "https://t.me/Longterm_pr_CEO"
       }
     },

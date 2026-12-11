@@ -313,10 +313,10 @@ LOGO = '<svg aria-hidden="true" viewBox="-14 -12 128 128"><defs><linearGradient 
 def header(p):
     return f'''<header class="top solid" id="top"><div class="wrap">
 <a class="brand" href="{p}index.html">{LOGO}Doniyorbek Turobov</a>
-<nav class="nav" aria-label="Menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}index.html#loyihalar">Loyihalar</a><a href="{p}tarix.html">Tarix</a></nav>
+<nav class="nav" aria-label="Menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}klub/">Start-up club</a><a href="{p}index.html#loyihalar">Loyihalar</a><a href="{p}tarix.html">Tarix</a></nav>
 <a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button></div></header>
-<nav class="sheet" id="sheet" aria-label="Mobil menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}index.html#loyihalar">Loyihalar</a><a href="{p}tarix.html">Tarix</a><a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a></nav>'''
+<nav class="sheet" id="sheet" aria-label="Mobil menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}klub/">Start-up club</a><a href="{p}index.html#loyihalar">Loyihalar</a><a href="{p}tarix.html">Tarix</a><a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a></nav>'''
 
 FOOT = '''<footer class="p-foot"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© {y} Doniyorbek Turobov · talaba.me</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a class="link" href="{p}maqolalar/rss.xml">RSS</a><a class="link" href="https://t.me/koreantopik2preparition">Telegram kanal</a><a class="link" href="https://t.me/Longterm_pr_CEO">@Longterm_pr_CEO</a></span></div></footer>'''
 

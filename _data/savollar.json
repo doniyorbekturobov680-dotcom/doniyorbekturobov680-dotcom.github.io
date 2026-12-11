@@ -2,12 +2,12 @@
   "sarlavha": "Yozishdan oldin bilmoqchi bo'lganingiz.",
   "savollar": [
     {
-      "savol": "Konsalting qancha turadi?",
-      "javob": "Narxni saytda ko'rsatmayman, chunki u universitetlar soni va yordam hajmiga bog'liq. Telegram'da vaziyatingizni ikki jumlada yozing, aniq javob beraman."
+      "savol": "Maslahat olish uchun nima qilish kerak?",
+      "javob": "Telegram'da vaziyatingizni ikki jumlada yozing: qaysi daraja, qaysi yo'nalish, qachon ketmoqchisiz. Bosib o'tgan yo'limdan kelib chiqib, aniq javob beraman."
     },
     {
       "savol": "Universitetga qabul qilinishimni kafolatlaysizmi?",
-      "javob": "Yo'q. Qabul qarorini universitet chiqaradi va buni hech kim halol kafolatlay olmaydi. Men hujjatlaringiz to'liq, to'g'ri va o'z vaqtida topshirilishiga yordam beraman."
+      "javob": "Yo'q. Qabul qarorini universitet chiqaradi va buni hech kim halol kafolatlay olmaydi. Men faqat o'z tajribamdan maslahat beraman: nimaga e'tibor berish, qaysi xatolardan qochish kerak."
     },
     {
       "savol": "Koreys tilini bilmasam ham boshlasam bo'ladimi?",
