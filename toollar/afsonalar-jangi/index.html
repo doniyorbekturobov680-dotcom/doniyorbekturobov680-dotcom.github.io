@@ -533,7 +533,7 @@ class Fighter{
    case'blackhole':G.haz.push({type:'hole',t:0,x:W/2,y:330,o:me,life:3.2});SFX.power();break;
   }
  }
- takeHit(dmg,kb,att,at,o={}){
+ takeHit(dmg,kb,att,at,o={}){dmg*=cpuMul(att);
   if(this.ko||this.hidden||G.phase==='fatal')return;
   if(this.down>0&&this.onGround)return;if(this.getup>0&&o.kind!=='aura')return;if(this.inv>0&&o.kind!=='aura')return;
   if(this.fx.invis>0&&o.kind==='proj'&&Math.random()<.5)return;
@@ -602,11 +602,13 @@ function updateProjs(dt,fs){
 
 /* ============ AI ============ */
 const NO={x:0,down:false,up:false,p:false,k:false,s:false,x2:false,fresh:null};
+/* Kompyuter zarbasi kuchi qiyinlikka bog'liq: Oson .68, O'rta .80, Qiyin .92, Ustoz 1 */
+function cpuMul(f){return G.cpu&&f===f2?Math.min(1,.56+.4*(G.level||.6)):1}
 function aiInput(me,op,dt,level=.6){
  const s=me.ai||(me.ai={t:0,plan:'approach',hold:0}),dx=op.x-me.x,dist=Math.abs(dx),dir=Math.sign(dx)||1,inp={...NO};
  if(G.phase==='finish'&&me.victoryPending){s.ft=(s.ft||0)+dt;if(s.ft>1.1&&Math.random()<.1)inp.x2=true;return inp}
  s.t-=dt;
- if(s.t<=0){s.t=rnd(.12,.28)/(.6+level);const r=Math.random();
+ if(s.t<=0){s.t=rnd(.12,.28)*(level>=.9?1/(.6+level):2.2-1.4*level);const r=Math.random();
   if(me.car)s.plan=(dist<200&&r<.35)||r<.08?'power':r<.25&&me.meter>20?'boost':'drive';
   else{
    if(me.meter>=100&&me.C.sk.type!=='transform'&&r<.35*level)s.plan='power';
@@ -614,6 +616,7 @@ function aiInput(me,op,dt,level=.6){
    else if(G.projs.some(p=>p.o===op)&&dist>200&&Math.random()<.5*level)s.plan='jump';
    else if(!op.onGround&&dist<170&&Math.random()<.6*level)s.plan='upper';
    else if(dist>260)s.plan=r<.35*level&&me.spCd<=0?'special':r<.9?'approach':'jump';
+   else if(dist<reachOf(me.C).kick*.95&&Math.random()<Math.max(0,.6-.55*level))s.plan=r<.5?'idle':'back';
    else if(dist<reachOf(me.C).kick*.95){const R=reachOf(me.C),opts=[];
     if(dist<R.punch*.92)opts.push('punch','punch');if(dist<R.kick*.95)opts.push('kick');if(dist<R.sweep*.92)opts.push('sweep');
     if(op.act&&op.act.A&&!op.act.done&&Math.random()<.5*level)s.plan='back';
@@ -621,6 +624,7 @@ function aiInput(me,op,dt,level=.6){
    else if(dist<reachOf(me.C).kick*1.25&&Math.random()<.35*level)s.plan='idle';
    else s.plan=r<.75?'approach':r<.85?'special':'jump';
    if(me.C.sk.type==='transform'&&dist>500&&r<.06)s.plan='power';
+   if(/^(punch|kick|sweep|upper|special)$/.test(s.plan)&&level<1)s.t+=rnd(0,.8*(1-level)); // osonroq darajada zarbalar orasida nafas
   }}
  switch(s.plan){
   case'approach':inp.x=dir;break;case'back':inp.x=-dir;break;
