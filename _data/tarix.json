@@ -27,7 +27,7 @@
   "boblar": [
     {
       "raqam": "01",
-      "slug": "xorazmiy",
+      "slug": "al-Xorazmiy",
       "davr": 1,
       "ism": "Muhammad al-Xorazmiy",
       "yillar": "taxm. 783–850",
@@ -43,7 +43,7 @@
     },
     {
       "raqam": "02",
-      "slug": "fargoniy",
+      "slug": "al-Farg'oniy",
       "davr": 1,
       "ism": "Ahmad al-Farg'oniy",
       "yillar": "taxm. 797–861 yildan keyin",
@@ -59,9 +59,9 @@
     },
     {
       "raqam": "03",
-      "slug": "buxoriy",
+      "slug": "al-Buxoriy",
       "davr": 1,
-      "ism": "Imom al-Buxoriy",
+      "ism": "Imom ",
       "yillar": "810–870",
       "kasbi": "Muhaddis",
       "fakt": "\"Al-Jome' as-sahih\"ni o'n olti yil yozgan, har bir hadisni yozishdan oldin tahorat olib, ikki rakat namoz o'qigan.",
@@ -75,7 +75,7 @@
     },
     {
       "raqam": "04",
-      "slug": "forobiy",
+      "slug": "al-Forobiy",
       "davr": 1,
       "ism": "Abu Nasr al-Forobiy",
       "yillar": "taxm. 870–950",
