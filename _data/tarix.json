@@ -27,7 +27,7 @@
   "boblar": [
     {
       "raqam": "01",
-      "slug": "al-Xorazmiy",
+      "slug": "xorazmiy",
       "davr": 1,
       "ism": "Muhammad al-Xorazmiy",
       "yillar": "taxm. 783–850",
@@ -43,7 +43,7 @@
     },
     {
       "raqam": "02",
-      "slug": "al-Farg'oniy",
+      "slug": "fargoniy",
       "davr": 1,
       "ism": "Ahmad al-Farg'oniy",
       "yillar": "taxm. 797–861 yildan keyin",
@@ -59,7 +59,7 @@
     },
     {
       "raqam": "03",
-      "slug": "al-Buxoriy",
+      "slug": "buxoriy",
       "davr": 1,
       "ism": "Imom al-Buxoriy",
       "yillar": "810–870",
@@ -75,7 +75,7 @@
     },
     {
       "raqam": "04",
-      "slug": "al-Forobiy",
+      "slug": "forobiy",
       "davr": 1,
       "ism": "Abu Nasr al-Forobiy",
       "yillar": "taxm. 870–950",
@@ -91,7 +91,7 @@
     },
     {
       "raqam": "05",
-      "slug": "Beruniy",
+      "slug": "beruniy",
       "davr": 1,
       "ism": "Abu Rayhon Beruniy",
       "yillar": "973–1048",
@@ -107,7 +107,7 @@
     },
     {
       "raqam": "06",
-      "slug": "ibn-Sino",
+      "slug": "ibn-sino",
       "davr": 1,
       "ism": "Abu Ali ibn Sino",
       "yillar": "980–1037",
@@ -123,7 +123,7 @@
     },
     {
       "raqam": "07",
-      "slug": "Amir Temur",
+      "slug": "temur",
       "davr": 2,
       "ism": "Amir Temur",
       "yillar": "1336–1405",
@@ -139,7 +139,7 @@
     },
     {
       "raqam": "08",
-      "slug": "Mirzo Ulug'bek",
+      "slug": "ulugbek",
       "davr": 2,
       "ism": "Mirzo Ulug'bek",
       "yillar": "1394–1449",
@@ -155,7 +155,7 @@
     },
     {
       "raqam": "09",
-      "slug": "Navoiy",
+      "slug": "navoiy",
       "davr": 2,
       "ism": "Alisher Navoiy",
       "yillar": "1441–1501",
@@ -171,7 +171,7 @@
     },
     {
       "raqam": "10",
-      "slug": "Bobur",
+      "slug": "bobur",
       "davr": 2,
       "ism": "Zahiriddin Muhammad Bobur",
       "yillar": "1483–1530",
@@ -187,7 +187,7 @@
     },
     {
       "raqam": "11",
-      "slug": "Siz",
+      "slug": "siz",
       "davr": 3,
       "ism": "Siz",
       "yillar": "bugun",

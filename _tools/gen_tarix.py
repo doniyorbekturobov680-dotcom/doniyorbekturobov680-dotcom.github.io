@@ -41,8 +41,17 @@ def raw(field, default_name):
 def mob(b):
     """Telefon uchun kesilgan video bo'lsa, data-src-m atributi."""
     return f' data-src-m="img/tarix/{b}-m.mp4"' if os.path.exists(f"{OUT}/{b}-m.mp4") else ''
+def mavjud_slug(c):
+    """Adminda slug o'zgartirilsa ham bob yo'qolmasin: media fayllari raqam bo'yicha topiladi."""
+    if c.get('src_video') or os.path.exists(f"{OUT}/{c['n']}-{c['slug']}.mp4") or os.path.exists(f"{RAW}/{c['n']}-{c['slug']}.mp4"):
+        return c['slug']
+    band = {b.get('slug') for b in T.get('boblar', [])}
+    bor = [m.group(1) for f in sorted(os.listdir(OUT)) if (m := re.fullmatch(re.escape(c['n']) + r'-(.+)\.mp4', f)) and not m.group(1).endswith('-m')]
+    bor = [x for x in bor if x not in band]
+    return bor[0] if len(bor) == 1 else c['slug']
 def prep(c):
     global changed_json
+    c['slug'] = mavjud_slug(c)
     b = f"{c['n']}-{c['slug']}"; c['b'] = b
     v = raw(c.get('src_video'), f"{b}.mp4")
     if v:
