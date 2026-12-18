@@ -1,10 +1,10 @@
 ---
 sarlavha: "TOPIK II qanday tuzilgan: 3 bo'lim, 300 ball va 4 daraja"
-tavsif: "Imtihon kuni nima kutadi, ball qanday hisoblanadi va qaysi bo'limdan boshlash kerak. Bitta chizma bilan tushuntiraman."
-sana: 2026-12-10
-bolim: koreya-va-topik
-teglar: [TOPIK, Koreys tili]
-muqova: muqova.webp
+tavsif: "Imtihon kuni nima kutadi, ball qanday hisoblanadi va qaysi bo'limdan boshlash kerak. Bitta chizma bilan tushuntiraman!"
+sana: "2026-12-10"
+bolim: "koreya-va-topik"
+teglar: ["TOPIK", "Koreys tili"]
+muqova: "muqova.webp"
 muqova_alt: "OPUS Korean School'ning TOPIK II bo'yicha to'rtta kitobi"
 ---
 TOPIK II'ga tayyorlanayotgan talabalarning ko'pi birinchi savolni noto'g'ri beradi: "Qancha so'z yodlashim kerak?" Aslida avval imtihonning **tuzilishini** tushunish kerak. Qaysi bo'lim qancha ball beradi, qayerda vaqt yetmaydi, qaysi daraja uchun nechta ball kerak. Shuni bilsangiz, tayyorgarlik rejasi o'zi chiqib keladi.
