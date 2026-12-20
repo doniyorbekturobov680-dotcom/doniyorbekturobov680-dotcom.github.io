@@ -318,7 +318,7 @@ collections:
             widget: list
             summary: "{{fields.qiymat}} — {{fields.izoh}}"
             fields:
-              - { name: qiymat, label: Raqam, widget: string }
+              - { name: qiymat, label: Raqam, widget: string, hint: "{toollar} va {maqolalar} o'zi sanaladi" }
               - { name: izoh, label: Izoh, widget: string }
           - name: men_kimman
             label: "Men kimman bloki"

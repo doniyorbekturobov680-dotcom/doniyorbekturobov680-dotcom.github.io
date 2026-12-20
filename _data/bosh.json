@@ -6,10 +6,10 @@
   },
   "hero": {
     "kim": "Doniyorbek Turobov · Sejong universiteti · TOPIK 5",
-    "sarlavha": "Koreyada o'qiyman, kod yozaman va g'oyasi borlarni bir jamoaga yig'aman.",
-    "matn": "Tilni o'rgandim, o'rgatdim, Koreyaga o'qishga kirdim. Savolingiz bo'lsa, maslahat beraman. G'oyangiz bo'lsa, klubga qo'shiling.",
+    "sarlavha": "Talabalar uchun ochiq daftar.",
+    "matn": "Koreyada o'qish, TOPIK, kod va start-up: bepul kitoblar, toollar, maqolalar va jamoa.",
     "tugma1": {
-      "matn": "Maslahat so'rash",
+      "matn": "Bepul maslahat olish",
       "havola": "https://t.me/Longterm_pr_CEO"
     },
     "tugma2": {
@@ -46,20 +46,20 @@
   },
   "raqamlar": [
     {
-      "qiymat": "TOPIK 5",
-      "izoh": "koreys tili darajasi"
+      "qiymat": "143",
+      "izoh": "bepul material"
     },
     {
       "qiymat": "4 ta",
-      "izoh": "OPUS mualliflik kitobi"
+      "izoh": "OPUS kitobi, bepul"
     },
     {
-      "qiymat": "143",
-      "izoh": "bepul material kutubxonada"
+      "qiymat": "{toollar} ta",
+      "izoh": "brauzer tooli"
     },
     {
-      "qiymat": "Sejong",
-      "izoh": "universiteti, Computer Engineering"
+      "qiymat": "{maqolalar} ta",
+      "izoh": "maqola"
     }
   ],
   "men_kimman": {

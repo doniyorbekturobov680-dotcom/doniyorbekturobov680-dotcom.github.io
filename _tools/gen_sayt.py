@@ -305,76 +305,122 @@ def ochiq_section(B):
   </div>
 </section>'''
 
+def words(t):
+    """Shior so'zma-so'z ochiladi (Aristotle uslubi): har so'z alohida span."""
+    return ' '.join(f'<span style="--i:{i}">{E(w)}</span>' for i, w in enumerate(str(t or '').split()))
+
+
+def h_tile(d):
+    """Bosh sahifadagi pastel loyiha kartasi: tepada rasm, pastda sarlavha va matn."""
+    label = d.get('kartochka_belgisi') or ' · '.join(x for x in [d.get('turi', ''), str(d.get('yil', ''))] if x)
+    rs = [r for r in (d.get('kartochka_rasmlari') or []) if r.get('rasm')]
+    imgs = ''
+    for r in rs[:2]:
+        rel = optimize(norm(r['rasm']))
+        imgs += img(rel, r.get('alt', ''), '', 'phone' if is_tall(rel) else '')
+    return f'''
+      <a class="h-tile bg-{E(d.get("rang") or "sg")} rv" href="{E(href(project_url(d)))}">
+        <div class="h-pic">{imgs}</div>
+        <div class="h-txt"><span class="label">{E(label)}</span><h3>{E(d.get("nomi", ""))}</h3><p>{E(d.get("kartochka_matni", ""))}</p></div>
+      </a>'''
+
+
 def index_page(old, prj, pages):
-    B = load('_data/bosh.json'); K = load('_data/kitoblar.json'); X = load('_data/xizmatlar.json')
+    B = load('_data/bosh.json'); K = load('_data/kitoblar.json')
     S = load('_data/savollar.json'); M = load('_data/men.json'); D = load('_data/darslar.json')
+    T = load('_data/toollar.json') if os.path.exists(os.path.join(SITE, '_data/toollar.json')) else {}
+    KL = load('_data/klub.json') if os.path.exists(os.path.join(SITE, '_data/klub.json')) else {}
     seo, h = B.get('seo', {}), B.get('hero', {})
     has_lessons = bool(lessons_section(D))
-    ochiq = ochiq_section(B)
     hero_m = ' data-src-m="img/hero-m.mp4"' if os.path.exists(os.path.join(SITE, 'img/hero-m.mp4')) else ''
     has_books = K.get('korsatilsin', True) and K.get('kitoblar')
+    tl = T.get('toollar', [])
+    n_maq = len(glob.glob(os.path.join(SITE, '_maqolalar', '[!_]*.md')))
 
-    nav = [('tarix.html', 'Tarix'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('toollar/', 'Toollar'), ('#loyihalar', 'Loyihalar')]
-    if has_books: nav.append(('#kitoblar', 'Kitoblar'))
-    nav += [('#xizmatlar', 'Xizmatlar'), ('#men-haqimda', 'Men haqimda')]
-    sheet = nav[:6] + ([('darslar/', 'Darslar')] if has_lessons else []) + nav[6:7] + [('#savollar', 'Savollar')] + nav[7:]
+    nav = [('maqolalar/index.html', 'Maqolalar'), ('#loyihalar', 'Loyihalar'), ('toollar/', 'Toollar'), ('klub/', 'Start-up club'), ('tarix.html', 'Tarix')]
+    sheet = nav + ([('#kitoblar', 'OPUS kitoblari')] if has_books else []) + ([('darslar/', 'Video darslar')] if has_lessons else []) + [('#savollar', 'Savollar')]
     nav_html = ''.join(f'\n      <a href="{u}">{t}</a>' for u, t in nav)
     sheet_html = ''.join(f'<a href="{u}">{t}</a>' for u, t in sheet)
 
-    proof = ''.join(f'\n    <li><b>{E(r.get("qiymat", ""))}</b><span>{E(r.get("izoh", ""))}</span></li>' for r in B.get('raqamlar', []))
-    mk = B.get('men_kimman', {})
-    struck = ' '.join(f'<s>{E(x)}</s>' for x in mk.get('ochirilgan', []))
+    def qiymat(v):
+        return str(v).replace('{toollar}', str(len(tl))).replace('{maqolalar}', str(n_maq))
+    proof = ''.join(f'\n      <li><b>{E(qiymat(r.get("qiymat", "")))}</b><span>{E(r.get("izoh", ""))}</span></li>' for r in B.get('raqamlar', []))
+
+    feature_books = ''
+    if has_books:
+        covers = ''.join(f'<span class="c{i}">{img(b.get("muqova"), "")}</span>' for i, b in enumerate(K['kitoblar'][:4]))
+        qh = K.get('qoshimcha_havola') or {}
+        extra = f'<a class="h-link" href="{E(qh["havola"])}">{E(qh.get("matn", "").rstrip(" →"))} <span aria-hidden="true">→</span></a>' if qh.get('havola') else ''
+        feature_books = f'''
+<section class="h-sec" id="kitoblar">
+  <div class="wrap h-row">
+    <div class="h-rtxt rv"><span class="label">{E(K.get("belgi", ""))}</span>
+      <h2>{E(K.get("sarlavha", ""))}</h2>
+      <p>{E(K.get("matn", ""))}</p>
+      <div class="h-acts">{btn(K.get("tugma"), "btn h-dark")}{extra}</div></div>
+    <div class="h-books rv" aria-hidden="true">{covers}</div>
+  </div>
+</section>'''
+
+    feature_klub = ''
+    if KL and KL.get('yoqilgan', True):
+        pills = ''.join(f'<li class="p{i % 4}">{E(x.get("sarlavha", ""))}</li>' for i, x in enumerate(KL.get('nima_beradi', [])[:5]))
+        feature_klub = f'''
+<section class="h-sec h-sage h-torn" id="klub">
+  <div class="wrap h-row">
+    <div class="h-rtxt rv"><span class="label">{E(KL.get("belgi", "Start-up club"))}</span>
+      <h2>{E(KL.get("sarlavha", ""))}</h2>
+      <p>{E(KL.get("matn", ""))}</p>
+      <div class="h-acts"><a class="btn h-dark" href="klub/">Ariza qoldirish <span aria-hidden="true">→</span></a></div></div>
+    <div class="h-mock rv" aria-hidden="true">
+      <div class="h-card"><span class="label">Klub · ariza ochiq</span><b>Nima beradi</b><ul>{pills}</ul></div>
+      <span class="h-note hand">jamoa bilan tezroq</span>
+    </div>
+  </div>
+</section>'''
+
+    lb = B.get('loyihalar_bolimi', {})
+    tiles = ''.join(h_tile(d) for d in prj if d.get('bosh_sahifada', True))
+
+    tools_sec = ''
+    if tl:
+        tc = ''
+        for t in tl[:3]:
+            tc += (f'<a class="h-post rv" href="{E(t.get("havola") or "toollar/")}"><div class="h-ppic">{img(t.get("rasm"), "")}</div>'
+                   f'<span class="label">Ochiq tool</span><h3>{E(t.get("nomi", ""))}</h3></a>')
+        tools_sec = f'''
+<section class="h-sec h-cream h-torn" id="toollar">
+  <div class="wrap">
+    <div class="h-head rv"><span class="label">{E(T.get("belgi", "Ochiq toollar"))} · {len(tl)} ta</span>
+      <h2>{E(T.get("sarlavha", ""))}</h2>
+      <p>{E(T.get("matn", ""))}</p></div>
+    <div class="h-posts">{tc}</div>
+    <div class="h-more rv"><a class="btn h-dark" href="toollar/">Barcha {len(tl)} ta toolni ochish <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>'''
+
     ku = B.get('kim_uchun', {})
-    cards = ''.join(f'''
-      <article class="bg-{E(c.get("rang", "tq"))} rv">
+    cards = ''
+    for c in ku.get('kartalar', []):
+        lis = ''.join(f'<li>{E(x)}</li>' for x in c.get('bandlar', []))
+        tg = c.get('tugma') or {}
+        link = f'<a class="h-link" href="{E(href(tg.get("havola") or TG))}">{E(tg.get("matn", ""))} <span aria-hidden="true">→</span></a>' if tg.get('matn') else ''
+        cards += f'''
+      <article class="h-acard bg-{E(c.get("rang", "tq"))} rv">
         <span class="hand">{E(c.get("qolyozma", ""))}</span>
         <h3>{E(c.get("sarlavha", ""))}</h3>
-        {ul(c.get("bandlar", []))}
-        {btn(c.get("tugma"))}
-      </article>''' for c in ku.get('kartalar', []))
-    lb = B.get('loyihalar_bolimi', {})
-    tiles = ''.join(tile(d) for d in prj if d.get('bosh_sahifada', True))
+        <ul>{lis}</ul>
+        {link}
+      </article>'''
 
-    books = ''
-    if has_books:
-        bk = ''
-        for b in K['kitoblar']:
-            inner = f'{img(b.get("muqova"), b.get("alt", ""))}<h3>{E(b.get("nomi", ""))}</h3><p>{E(b.get("tavsif", ""))}</p>'
-            bk += f'\n      <a class="book rv" href="{E(b["havola"])}">{inner}</a>' if b.get('havola') else f'\n      <div class="book rv">{inner}</div>'
-        qh = K.get('qoshimcha_havola') or {}
-        books = f'''
-<section class="band" id="kitoblar">
-  <div class="wrap">
-    <div class="rv"><span class="label">{E(K.get("belgi", ""))}</span>
-      <h2 class="claim">{E(K.get("sarlavha", ""))}</h2>
-      <p class="lead">{E(K.get("matn", ""))}</p></div>
-    <div class="books">{bk}
-    </div>
-    <div class="where rv">{btn(K.get("tugma"))}{f'<a class="link" href="{E(qh["havola"])}">{E(qh.get("matn", ""))}</a>' if qh.get("havola") else ''}</div>
-  </div>
-</section>
-'''
-    groups = ''
-    for g in X.get('guruhlar', []):
-        li = ''.join(f'\n          <li><b>{E(s.get("nomi", ""))}</b><span>{E(s.get("tavsif", ""))}</span></li>' for s in g.get('xizmatlar', []))
-        groups += f'''
-      <article class="rv"><span class="hand">{E(g.get("qolyozma", ""))}</span><h3>{E(g.get("sarlavha", ""))}</h3>
-        <ul>{li}</ul>
-        {btn(g.get("tugma"))}</article>'''
     faq = ''.join(f'\n      <details><summary>{E(q.get("savol", ""))}</summary><p>{E(q.get("javob", ""))}</p></details>' for q in S.get('savollar', []))
-    def step(s):
-        note = '<span>' + E(s['izoh']) + '</span>' if s.get('izoh') else ''
-        return f'\n      <li><b>{E(s.get("sarlavha", ""))}</b>{note}</li>'
-    steps = ''.join(step(s) for s in M.get('bosqichlar', []))
     yk = M.get('yakun', {})
-    channels = ''.join(f'<a href="{E(c.get("url", ""))}">{E(c.get("nomi", ""))}</a>' for c in A.get('kanallar', []))
+    chan_li = ''.join(f'<li><a href="{E(c.get("url", ""))}">{E(c.get("nomi", ""))}</a></li>' for c in A.get('kanallar', []))
     foot_prj = ''.join(f'<li><a href="loyihalar/{d["slug"]}.html">{E(d["nomi"])}</a></li>' for d in prj if d.get('sahifa_bor', True))
     foot_pages = ''.join(f'<li><a href="{x["slug"]}/">{E(x["sarlavha"])}</a></li>' for x in pages if x['footerda'])
-    where = ''.join(f'<li><span>{E(x)}</span></li>' for x in A.get('joylashuv', []))
     email = A.get('email', '')
-    sahifa = ('<li><a href="#kim-uchun">Kim uchun</a></li><li><a href="#loyihalar">Loyihalar</a></li>'
-              + ('<li><a href="#kitoblar">Kitoblar</a></li>' if has_books else '')
-              + '<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="klub/">Start-up club</a></li><li><a href="toollar/">Toollar</a></li><li><a href="tarix.html">Tarix</a></li>'
+    sahifa = ('<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="toollar/">Toollar</a></li><li><a href="klub/">Start-up club</a></li><li><a href="tarix.html">Tarix</a></li>'
+              + ('<li><a href="#kitoblar">OPUS kitoblari</a></li>' if has_books else '')
               + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
               + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
     # Google uchun tuzilgan ma'lumot: sayt + shaxs (ism qidirilganda bilim paneli va to'g'ri sarlavha chiqishiga yordam beradi)
@@ -419,18 +465,19 @@ def index_page(old, prj, pages):
 <link rel="alternate" type="application/rss+xml" title="talaba.me maqolalar" href="https://talaba.me/maqolalar/rss.xml">
 {FONTS}
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/bosh.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#bosh">Asosiy mazmunga o'tish</a>
 <!-- DIQQAT: bu fayl avtomatik yasaladi (_tools/gen_sayt.py). Matnlarni /admin panelidan yoki _data/*.json'dan o'zgartiring. -->
 
-<header class="top solid" id="top">
+<header class="top h-top" id="top">
   <div class="wrap">
     <a class="brand" href="#bosh">{LOGO}Doniyorbek Turobov</a>
     <nav class="nav" aria-label="Asosiy menyu">{nav_html}
     </nav>
-    <a class="btn" href="{TG}">Telegram'da yozish</a>
+    <a class="btn h-out" href="{TG}">Telegram'da yozish</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button>
   </div>
 </header>
@@ -440,7 +487,7 @@ def index_page(old, prj, pages):
 </nav>
 
 <main id="bosh">
-<section class="hero" id="hero" aria-label="Kirish">
+<section class="hero h-hero" id="hero" aria-label="Kirish">
   <div class="stage">
     <picture>
       <source media="(max-width: 700px)" srcset="img/hero-mobile.webp" width="1080" height="1920">
@@ -448,108 +495,76 @@ def index_page(old, prj, pages):
     </picture>
     <video class="layer" id="heroVideo" muted playsinline preload="none" aria-hidden="true" data-src="img/hero.mp4"{hero_m}></video>
     <div class="veil" aria-hidden="true"></div>
-    <div class="hero-copy" id="heroCopy">
-      <p class="who">{E(h.get("kim", ""))}</p>
+    <div class="h-copy" id="heroCopy">
       <h1>{E(h.get("sarlavha", ""))}</h1>
-      <p class="lead">{E(h.get("matn", ""))}</p>
-      <div class="cta-row">
-        {btn(h.get("tugma1"))}
-        {btn(h.get("tugma2"), "btn ghost")}
-      </div>
+      <p>{E(h.get("matn", ""))}</p>
+      {btn(h.get("tugma1"), "btn h-dark")}
     </div>
-    {hero_panel(h.get("topasiz"))}
-    <div class="mission" id="mission" aria-hidden="true">
-      <p>{E(h.get("shior", ""))}</p>
+    <div class="h-mission" id="mission">
+      <p>{words(h.get("shior", ""))}</p>
       <span class="hand">{E(h.get("shior_izohi", ""))}</span>
     </div>
-    <span class="scroll-hint" id="hint" aria-hidden="true">PASTGA AYLANTIRING ↓</span>
   </div>
 </section>
 
-<section class="proof" aria-label="Qisqacha">
-  <div class="wrap"><ul>{proof}
-  </ul></div>
-</section>
-
-<section class="band" id="kim-uchun">
+<section class="h-intro" aria-label="Raqamlarda">
   <div class="wrap">
-    <div class="rv"><span class="label">Kim uchun</span>
-      <h2 class="claim">{E(ku.get("sarlavha", ""))}</h2></div>
-    <div class="aud">{cards}
-    </div>
+    <ul class="h-stats rv">{proof}
+    </ul>
   </div>
 </section>
-
-<section class="band grid-paper torn" id="loyihalar" style="--tc:var(--paper)">
-  <div class="wrap">
-    <div class="rv"><span class="label">{E(lb.get("belgi", ""))}</span>
-      <h2 class="claim">{E(lb.get("sarlavha", ""))}</h2>
-      <p class="lead">{E(lb.get("matn", ""))}</p></div>
-    <div class="bento">{tiles}
-    </div>
-  </div>
-</section>
-{books}
-{ochiq}
-
+{feature_books}
 {keep_block(old, "MY HISTORY")}
+{feature_klub}
 
-<section class="band grid-paper torn" id="xizmatlar" style="--tc:var(--paper)">
+<section class="h-sec h-torn" id="loyihalar">
   <div class="wrap">
-    <div class="rv"><span class="label">{E(X.get("belgi", ""))}</span>
-      <h2 class="claim">{E(X.get("sarlavha", ""))}</h2>
-      <p class="lead">{E(X.get("matn", ""))}</p></div>
-    <div class="svc-groups">{groups}
+    <div class="h-head rv"><span class="label">{E(lb.get("belgi", ""))}</span>
+      <h2>{E(lb.get("sarlavha", ""))}</h2>
+      <p>{E(lb.get("matn", ""))}</p></div>
+    <div class="h-bento">{tiles}
     </div>
   </div>
 </section>
-{reviews_section(load('_data/fikrlar.json'))}{lessons_section(D)}
+{tools_sec}
+<section class="h-sec h-torn" id="kim-uchun">
+  <div class="wrap">
+    <div class="h-head rv"><span class="label">Kim uchun</span>
+      <h2>{E(ku.get("sarlavha", ""))}</h2></div>
+    <div class="h-aud">{cards}
+    </div>
+  </div>
+</section>
+
+<section class="h-sec grid-paper h-torn" id="savollar">
+  <div class="wrap">
+    <div class="h-head rv"><span class="label">Savollar</span>
+      <h2>{E(S.get("sarlavha", ""))}</h2></div>
+    <div class="faq h-faq rv">{faq}
+    </div>
+  </div>
+</section>
 {keep_block(old, "MAQOLALAR")}
+</main>
 
-<section class="band" id="savollar">
-  <div class="wrap">
-    <div class="rv"><span class="label">Ko'p beriladigan savollar</span>
-      <h2 class="claim">{E(S.get("sarlavha", ""))}</h2></div>
-    <div class="faq rv">{faq}
+<footer class="h-foot" id="aloqa">
+  <div class="wrap h-fcols">
+    <div class="h-fbrand">
+      <a class="brand" href="#bosh">{LOGO}Doniyorbek Turobov</a>
+      <p>{E(yk.get("sarlavha", ""))} {E(yk.get("matn", ""))}</p>
+      <a class="btn h-dark" href="{TG}">{E(yk.get("tugma") or "Telegram'da yozish")}</a>
     </div>
+    <div><span class="h-fh">Sahifalar</span><ul>{sahifa}</ul></div>
+    <div><span class="h-fh">Loyihalar</span><ul>{foot_prj}</ul></div>
+    <div><span class="h-fh">Kanallar</span><ul>{chan_li}<li><a href="{TG}">Telegram: {DEFAULT_TG_NAME}</a></li>{f'<li><a href="mailto:{E(email)}">Email</a></li>' if email else ''}</ul></div>
   </div>
-</section>
-
-<section class="band dark" id="men-haqimda">
-  <div class="wrap about">
-    <div class="rv"><span class="label">Men haqimda</span>
-      {f'<p class="about-not">{struck} <span>{E(mk.get("sarlavha", ""))}</span></p>' if struck else ''}
-      <h2 class="claim">{E(M.get("sarlavha", ""))}</h2>
-      <p class="lead">{E(M.get("matn", ""))}</p>
-      {f'<p class="hand" style="margin-top:22px">{E(M["iqtibos"])}</p>' if M.get("iqtibos") else ''}</div>
-    <ol class="steps rv">{steps}
-    </ol>
-  </div>
-</section>
-
-<footer class="final" id="aloqa">
-  <img class="layer" src="img/footer.webp" width="1920" height="1080" alt="" loading="lazy">
-  <div class="veil" aria-hidden="true"></div>
-  <div class="wrap inner">
-    <h2>{E(yk.get("sarlavha", ""))}</h2>
-    <p class="lead">{E(yk.get("matn", ""))}</p>
-    <a class="btn" href="{TG}">{E(yk.get("tugma") or "Telegram'da yozish")}</a>
-    <div class="channels">{channels}</div>
-  </div>
-  <div class="foot">
-    <div class="wrap">
-      <div class="cols">
-        <div><span class="label">Sahifa</span><ul>{sahifa}</ul></div>
-        <div><span class="label">Loyihalar</span><ul>{foot_prj}</ul></div>
-        <div><span class="label">Aloqa</span><ul><li><a href="{TG}">Telegram: {DEFAULT_TG_NAME}</a></li>{f'<li><a href="mailto:{E(email)}">{E(email)}</a></li>' if email else ''}</ul></div>
-        <div><span class="label">Qayerda</span><ul>{where}</ul></div>
-      </div>
-      <div class="legal"><span>© {datetime.date.today().year} Doniyorbek Turobov</span><a href="#bosh">Yuqoriga ↑</a></div>
-      <div class="giant" aria-hidden="true">talaba.me</div>
-    </div>
+  <div class="h-land">
+    <img src="img/footer.webp" width="1920" height="1080" alt="" loading="lazy">
+    <span class="h-sign hand" aria-hidden="true">bugun kechagi o'zingdan o'tib ket</span>
+    <div class="h-giant" aria-hidden="true">talaba.me</div>
+    <div class="wrap h-legal"><span>© {datetime.date.today().year} Doniyorbek Turobov · talaba.me</span><a href="#bosh">Yuqoriga ↑</a></div>
   </div>
 </footer>
-</main>
 <a class="m-cta" id="mCta" href="{TG}" aria-hidden="true" tabindex="-1">Telegram'da yozish</a>
 
 <script src="assets/main.js"></script>
