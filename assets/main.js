@@ -26,7 +26,7 @@ if (mb) {
 /* Hero: Google Flow videosi scroll'ga bog'lanadi (yagona katta harakat) */
 const hero = $('#hero');
 if (hero && !reduce) {
-  const copy = $('#heroCopy'), mission = $('#mission'), video = $('#heroVideo');
+  const copy = $('#heroCopy'), mission = $('#mission'), video = $('#heroVideo'), fade = $('#heroFade');
   const words = [...mission.querySelectorAll('p span')], sign = mission.querySelector('.hand');
   let target = 0, shown = 0, ready = false, ticking = false;
   // Videoni to'liq yuklab, blob qilib beramiz: shunda istalgan kadrga tez sakraydi
@@ -39,7 +39,7 @@ if (hero && !reduce) {
   if ('requestIdleCallback' in window) requestIdleCallback(load, {timeout: 1200}); else setTimeout(load, 300);
   const seek = () => {
     if (!ready) return;
-    shown += (target - shown) * .25;
+    shown += (target - shown) * .3;
     if (Math.abs(target - shown) < .002) shown = target;
     const t = shown * (video.duration - .05);
     if (Math.abs(video.currentTime - t) > .01) video.currentTime = t;
@@ -50,7 +50,8 @@ if (hero && !reduce) {
     const total = hero.offsetHeight - innerHeight;
     const p = clamp(scrollY / total);
     target = p;
-    if (ready) { video.classList.toggle('on', p > .01 || innerWidth > 700); requestAnimationFrame(seek); }
+    if (ready) { video.classList.add('on'); requestAnimationFrame(seek); }
+    if (fade) fade.style.opacity = clamp((p - .86) / .14);
     // Sarlavha boshidan ko'rinadi, aylantirganda ketadi; keyin shior so'zma-so'z ochiladi
     const out = clamp((p - .12) / .2);
     copy.style.opacity = 1 - out;

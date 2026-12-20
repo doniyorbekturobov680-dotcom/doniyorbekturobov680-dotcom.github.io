@@ -490,11 +490,12 @@ def index_page(old, prj, pages):
 <section class="hero h-hero" id="hero" aria-label="Kirish">
   <div class="stage">
     <picture>
-      <source media="(max-width: 700px)" srcset="img/hero-mobile.webp" width="1080" height="1920">
-      <img class="layer still" id="still" src="img/hero-poster.webp" srcset="img/hero-poster.webp 1280w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Ulug'bek madrasasi peshtoqi ostida ustoz va shogird, ark ortida ertalabki Samarqand" fetchpriority="high">
+      <source media="(max-aspect-ratio: 3/4)" srcset="img/hero-m-poster.webp" width="540" height="720">
+      <img class="layer still" id="still" src="img/hero-poster.webp" width="1280" height="720" alt="Ulug'bek madrasasi peshtoqi ostida ustoz va shogird, ark ortida ertalabki Samarqand" fetchpriority="high">
     </picture>
     <video class="layer" id="heroVideo" muted playsinline preload="none" aria-hidden="true" data-src="img/hero.mp4"{hero_m}></video>
     <div class="veil" aria-hidden="true"></div>
+    <div class="h-fade" id="heroFade" aria-hidden="true"></div>
     <div class="h-copy" id="heroCopy">
       <h1>{E(h.get("sarlavha", ""))}</h1>
       <p>{E(h.get("matn", ""))}</p>
