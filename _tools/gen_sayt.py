@@ -466,20 +466,9 @@ def index_page(old, prj, pages):
   </div>
 </section>
 
-{keep_block(old, "MY HISTORY")}
-
 <section class="proof" aria-label="Qisqacha">
   <div class="wrap"><ul>{proof}
   </ul></div>
-</section>
-
-<section class="band nots grid-paper">
-  <div class="wrap rv">
-    <span class="label">{E(mk.get("belgi", ""))}</span>
-    <h2>{struck}<br>{E(mk.get("sarlavha", ""))}</h2>
-    <p class="lead">{E(mk.get("matn", ""))}</p>
-    <p class="nots-more"><a class="link" href="#men-haqimda">Yo'lim haqida batafsil ↓</a></p>
-  </div>
 </section>
 
 <section class="band" id="kim-uchun">
@@ -500,8 +489,11 @@ def index_page(old, prj, pages):
     </div>
   </div>
 </section>
-{ochiq}
 {books}
+{ochiq}
+
+{keep_block(old, "MY HISTORY")}
+
 <section class="band grid-paper torn" id="xizmatlar" style="--tc:var(--paper)">
   <div class="wrap">
     <div class="rv"><span class="label">{E(X.get("belgi", ""))}</span>
@@ -526,6 +518,7 @@ def index_page(old, prj, pages):
 <section class="band dark" id="men-haqimda">
   <div class="wrap about">
     <div class="rv"><span class="label">Men haqimda</span>
+      {f'<p class="about-not">{struck} <span>{E(mk.get("sarlavha", ""))}</span></p>' if struck else ''}
       <h2 class="claim">{E(M.get("sarlavha", ""))}</h2>
       <p class="lead">{E(M.get("matn", ""))}</p>
       {f'<p class="hand" style="margin-top:22px">{E(M["iqtibos"])}</p>' if M.get("iqtibos") else ''}</div>
@@ -557,6 +550,7 @@ def index_page(old, prj, pages):
   </div>
 </footer>
 </main>
+<a class="m-cta" id="mCta" href="{TG}" aria-hidden="true" tabindex="-1">Telegram'da yozish</a>
 
 <script src="assets/main.js"></script>
 </body>

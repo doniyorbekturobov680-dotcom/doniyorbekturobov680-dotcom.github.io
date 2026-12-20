@@ -25,7 +25,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:450;letter-spacing:-.02em;line-hei
 p{margin:0}
 :focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
-.band{padding-block:clamp(72px,10vw,128px)}
+.band{padding-block:clamp(56px,7.5vw,104px)}
 .label{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .claim{font-size:clamp(2rem,4.2vw,3.25rem);max-width:20ch}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:56ch;margin-top:16px}
@@ -604,3 +604,14 @@ button.link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-
 /* "Farqi nimada" blokidan "Men haqimda"ga havola */
 .nots-more{margin-top:18px}
 .k-zaxira{margin-top:12px}
+
+/* 2026-12-20: bosh sahifa yangilanishi */
+.about-not{margin:6px 0 14px;font-size:15px;color:#cfc6b2}
+.about-not s{opacity:.7;margin-right:6px}
+.about-not span{color:#f3e7c9;font-weight:700}
+.m-cta{display:none}
+@media(max-width:700px){
+  .m-cta{display:flex;align-items:center;justify-content:center;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;min-height:52px;border-radius:999px;background:var(--coffee);color:#fbf6ea;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 30px rgba(44,28,14,.35);transform:translateY(140%);opacity:0;transition:transform .35s var(--ease),opacity .35s}
+  .m-cta.on{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.m-cta{transition:none}}

@@ -17,6 +17,52 @@ SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HE
 sys.path.insert(0, HERE)
 
 
+def _qisqa(t, n=158):
+    """Meta tavsifni Google ko'rsatadigan uzunlikka (<=160) so'z chegarasida qisqartiradi."""
+    if len(t) <= n:
+        return t
+    cut = t[:n].rsplit(' ', 1)[0].rstrip(' ,;:.-—')
+    return cut + '…'
+
+
+def _seo(t, rel):
+    """Indekslanadigan sahifa uchun: lang, qisqa description, JSON-LD (WebPage + BreadcrumbList)."""
+    t = re.sub(r'<html(?![^>]*\blang=)([^>]*)>', r'<html lang="uz"\1>', t, count=1)
+    def fix(m):
+        import html as H
+        raw = H.unescape(m.group(2))
+        if len(raw) <= 160:
+            return m.group(0)
+        return m.group(1) + H.escape(_qisqa(raw), quote=True) + m.group(3)
+    t = re.sub(r'(<meta (?:name="description"|property="og:description") content=")([^"]*)(")', fix, t)
+    if 'application/ld+json' in t or '</head>' not in t:
+        return t
+    import html as H
+    tm = re.search(r'<title>(.*?)</title>', t, re.S)
+    dm = re.search(r'<meta name="description" content="([^"]*)"', t)
+    url = 'https://talaba.me/' + (rel[:-10] if rel.endswith('index.html') else rel)
+    name = H.unescape(tm.group(1).strip()) if tm else 'talaba.me'
+    crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Bosh sahifa', 'item': 'https://talaba.me/'}]
+    parts = [x for x in (rel[:-10] if rel.endswith('index.html') else rel).strip('/').split('/') if x]
+    nomlar = {'maqolalar': 'Maqolalar', 'toollar': 'Toollar', 'klub': 'Start-up club', 'darslar': 'Darslar',
+              'loyihalar': 'Loyihalar', 'bolim': 'Bo\'limlar', 'tarix.html': 'Tarix'}
+    acc = 'https://talaba.me/'
+    for i, x in enumerate(parts):
+        acc += x + ('' if x.endswith('.html') else '/')
+        last = i == len(parts) - 1
+        if x == 'bolim' and not last:
+            continue
+        crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1,
+                       'name': name.split(' · ')[0].split(' — ')[0] if last else nomlar.get(x, x), 'item': acc})
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url + '#sahifa', 'url': url, 'name': name, 'inLanguage': 'uz',
+         'description': H.unescape(dm.group(1)) if dm else '', 'isPartOf': {'@id': 'https://talaba.me/#sayt'},
+         'author': {'@id': 'https://talaba.me/#men'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': crumbs}]}
+    tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    return t.replace('</head>', tag + '\n</head>', 1)
+
+
 def run(script):
     print(f'\n== {script}')
     subprocess.run([sys.executable, os.path.join(HERE, script), SITE], check=True, cwd=HERE)
@@ -52,6 +98,8 @@ def main():
         for o, n in rep:
             t2 = t2.replace(o, n)
         t2 = re.sub(r'<!--gc-->.*?<!--/gc-->', '', t2, flags=re.S)
+        if 'name="robots" content="noindex' not in t2[:4000]:
+            t2 = _seo(t2, rel)
         if gc_tag and 'name="robots" content="noindex' not in t2[:4000] and '</head>' in t2:
             t2 = t2.replace('</head>', gc_tag + '\n</head>', 1)
         if t2 != t:

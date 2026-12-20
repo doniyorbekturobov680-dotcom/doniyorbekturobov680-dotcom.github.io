@@ -357,7 +357,7 @@ def card(a, p, big=False):
 def article_page(a, prev, nxt):
     p = '../../'; url = f'{SITE_URL}/maqolalar/{a["slug"]}/'
     og = f'{SITE_URL}/{a["og"]}' if a['og'] else f'{SITE_URL}/img/og.jpg'
-    title_full = f'{a["sarlavha"]} · talaba.me'
+    title_full = a['sarlavha'] if len(a['sarlavha']) > 48 else f'{a["sarlavha"]} · talaba.me'
     toc = ''
     if len(a['toc']) >= 3:
         toc = '<aside class="toc" aria-label="Mundarija"><span class="label">Mundarija</span><ol>' + ''.join(
