@@ -337,7 +337,7 @@ def index_page(old, prj, pages):
     tl = T.get('toollar', [])
     n_maq = len(glob.glob(os.path.join(SITE, '_maqolalar', '[!_]*.md')))
 
-    nav = [('maqolalar/index.html', 'Maqolalar'), ('#loyihalar', 'Loyihalar'), ('toollar/', 'Toollar'), ('klub/', 'Start-up club'), ('tarix.html', 'Tarix')]
+    nav = [('maqolalar/index.html', 'Maqolalar'), ('#loyihalar', 'Loyihalar'), ('toollar/', 'Toollar'), ('klub/', 'Start-up club')]
     sheet = nav + ([('#kitoblar', 'OPUS kitoblari')] if has_books else []) + ([('darslar/', 'Video darslar')] if has_lessons else []) + [('#savollar', 'Savollar')]
     nav_html = ''.join(f'\n      <a href="{u}">{t}</a>' for u, t in nav)
     sheet_html = ''.join(f'<a href="{u}">{t}</a>' for u, t in sheet)
@@ -419,7 +419,7 @@ def index_page(old, prj, pages):
     foot_prj = ''.join(f'<li><a href="loyihalar/{d["slug"]}.html">{E(d["nomi"])}</a></li>' for d in prj if d.get('sahifa_bor', True))
     foot_pages = ''.join(f'<li><a href="{x["slug"]}/">{E(x["sarlavha"])}</a></li>' for x in pages if x['footerda'])
     email = A.get('email', '')
-    sahifa = ('<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="toollar/">Toollar</a></li><li><a href="klub/">Start-up club</a></li><li><a href="tarix.html">Tarix</a></li>'
+    sahifa = ('<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="toollar/">Toollar</a></li><li><a href="klub/">Start-up club</a></li>'
               + ('<li><a href="#kitoblar">OPUS kitoblari</a></li>' if has_books else '')
               + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
               + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
@@ -515,7 +515,6 @@ def index_page(old, prj, pages):
   </div>
 </section>
 {feature_books}
-{keep_block(old, "MY HISTORY")}
 {feature_klub}
 
 <section class="h-sec h-torn" id="loyihalar">

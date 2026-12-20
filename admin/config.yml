@@ -59,7 +59,7 @@ collections:
       - { name: teglar, label: "Mavzular (teglar)", widget: list, field: { name: teg, label: Teg, widget: string }, hint: "Masalan: TOPIK, Koreyada o'qish, Kod" }
       - { name: muqova, label: "Muqova rasmi", widget: image, required: false, hint: "1600×900 atrofida. Undan Telegram preview rasmi o'zi kesiladi" }
       - { name: muqova_alt, label: "Muqovada nima bor (ko'rmaydiganlar va Google uchun)", widget: string, required: false }
-      - { name: manzil, label: "Manzil (ixtiyoriy)", widget: string, required: false, hint: "Bo'sh qoldirsangiz sarlavhadan yasaladi. Masalan: koreyada-yotoqxona → talaba.me/maqolalar/koreyada-yotoqxona/. Chiqqandan keyin o'zgartirmang" }
+      - { name: manzil, label: "URL nomi (odatda bo'sh qoldiring)", widget: string, required: false, hint: "Bu sarlavha emas! Bo'sh qoldirsangiz sarlavhadan yasaladi. Masalan: koreyada-yotoqxona → talaba.me/maqolalar/koreyada-yotoqxona/. Chiqqandan keyin o'zgartirmang" }
       - { name: qoralama, label: "Qoralama (saytga chiqmasin)", widget: boolean, default: false, required: false }
       - { name: body, label: Matn, widget: markdown, hint: "Rasm qo'shish: rasm tugmasi. YouTube va ajratilgan blok: '+' tugmasi. Chizma: ```mermaid bloki" }
 

@@ -6,7 +6,6 @@ bolim: "sun-iy-intellekt"
 teglar: ["AI", "Karyera", "Talabalar"]
 muqova: "muqova.webp"
 muqova_alt: "Madrasa peshtoqi shaklidagi oq ark ichida neyron tarmoq sxemasi"
-manzil: "Zed-Avlod xavotiri"
 ---
 Men Janubiy Koreya davlatida Computer Engineering'da o'qiyman va har semestr bir xil savolni qayta-qayta eshitaman: "AI hammasini o'zi yozsa, biz nima qilamiz?"Darhaqiqat hozir ham huddi bir asr muqaddam sodir bo'lgan sanoat inqilobi va hozirgacha bizga ma'lum bo'lgan insoniyat tarixidagi tub burulishlardan farli ravishda biz yashayotgan davr insondan ko'p narsa talab qilayotgandek tuyuladi.Bu savolga his bilan emas, raqam bilan javob bergim keldi. Shuning uchun Stanford universitetining har yilgi **AI Index 2026** hisobotini o'qib chiqdim va undan o'zim uchun xulosa chiqardim.
 
