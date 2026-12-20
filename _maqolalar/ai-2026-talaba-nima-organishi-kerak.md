@@ -1,13 +1,14 @@
 ---
-sarlavha: "AI 2026: mashina kod yozsa, talaba nimani o'rganishi kerak?"
-tavsif: "Stanford AI Index 2026 raqamlari, yosh dasturchilar bozoridagi o'zgarish va men o'zim uchun tanlagan to'rtta ko'nikma."
+sarlavha: "AI 2026: Super Intellekt kod yozar ekan, talaba nimani o'rganishi kerak?"
+tavsif: "Stanford AI Index 2026 raqamlari, yosh dasturchilar bozoridagi ulkan o'zgarish va men o'zim uchun tanlagan to'rtta ko'nikma."
 sana: "2026-12-10"
 bolim: "sun-iy-intellekt"
 teglar: ["AI", "Karyera", "Talabalar"]
 muqova: "muqova.webp"
 muqova_alt: "Madrasa peshtoqi shaklidagi oq ark ichida neyron tarmoq sxemasi"
+manzil: "Zed-Avlod xavotiri"
 ---
-Computer Engineering'da o'qiyman va har semestr bir xil savolni qayta-qayta eshitaman: "AI hammasini o'zi yozsa, biz nima qilamiz?" Bu savolga his bilan emas, raqam bilan javob bergim keldi. Shuning uchun Stanford universitetining har yilgi **AI Index 2026** hisobotini o'qib chiqdim va undan o'zim uchun xulosa chiqardim.
+Men Janubiy Koreya davlatida Computer Engineering'da o'qiyman va har semestr bir xil savolni qayta-qayta eshitaman: "AI hammasini o'zi yozsa, biz nima qilamiz?"Darhaqiqat hozir ham huddi bir asr muqaddam sodir bo'lgan sanoat inqilobi va hozirgacha bizga ma'lum bo'lgan insoniyat tarixidagi tub burulishlardan farli ravishda biz yashayotgan davr insondan ko'p narsa talab qilayotgandek tuyuladi.Bu savolga his bilan emas, raqam bilan javob bergim keldi. Shuning uchun Stanford universitetining har yilgi **AI Index 2026** hisobotini o'qib chiqdim va undan o'zim uchun xulosa chiqardim.
 
 ## Raqamlar nima deydi
 
