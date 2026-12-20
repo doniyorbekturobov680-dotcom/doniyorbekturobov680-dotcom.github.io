@@ -200,3 +200,44 @@
 .h-fade{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,rgba(253,253,252,0),var(--h-bg));opacity:0;pointer-events:none;z-index:1}
 .h-copy,.h-mission{z-index:2}
 #heroVideo{transition:none}
+
+/* ---------- Flow kollajlari va motion (Aristotle uslubi) ---------- */
+.h-books.has-art{aspect-ratio:auto;max-width:560px}
+.h-books.has-art::before{display:none}
+.h-art{display:block;position:relative}
+.h-books.has-art .h-art{position:relative;width:100%;left:auto;top:auto}
+.h-art img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.h-books.has-art .h-cov{position:absolute;width:24%;z-index:2}
+.h-books.has-art .h-cov.c0{right:-2%;bottom:6%;transform:rotate(8deg)}
+.h-books.has-art .h-cov.c1{right:14%;bottom:-2%;transform:rotate(-5deg)}
+.h-books.has-art .h-cov img{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.h-collage{position:relative;justify-self:center;width:min(100%,620px)}
+.h-collage .h-note{right:4%;top:-4%}
+.h-obj{display:block;width:118px;margin:-6px 0 12px -6px}
+.h-obj img{width:100%;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover) and (pointer:fine){
+  /* rasm ustiga borganda biroz "bosiladi" */
+  .h-art:hover img,.h-books.has-art .h-cov:hover img{transform:scale(.97)}
+  .h-post:hover .h-ppic img,.home #maqolalar .a-card:hover .a-pic img{transform:scale(.97)}
+  .h-ppic,.home #maqolalar .a-pic{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .h-post:hover .h-ppic,.home #maqolalar .a-card:hover .a-pic{transform:scale(.985)}
+  /* kartalarda rasm biroz kattalashadi */
+  .h-tile:hover .h-pic img{transform:translateY(-6px) scale(1.04)}
+  .h-acard{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .h-acard:hover{transform:translateY(-4px)}
+  .h-acard:hover .h-obj img{transform:rotate(-6deg) scale(1.08)}
+  .btn.h-dark{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+  .btn.h-dark:active{transform:scale(.96)}
+}
+/* ketma-ket paydo bo'lish */
+.h-bento .rv:nth-child(2),.h-posts .rv:nth-child(2),.h-aud .rv:nth-child(2),.home .a-list .rv:nth-child(2){transition-delay:.09s}
+.h-bento .rv:nth-child(3),.h-posts .rv:nth-child(3),.h-aud .rv:nth-child(3),.home .a-list .rv:nth-child(3){transition-delay:.18s}
+.h-bento .rv:nth-child(4){transition-delay:.09s}.h-bento .rv:nth-child(5){transition-delay:.18s}
+.h-note{animation:h-wob 4.5s ease-in-out infinite}
+@keyframes h-wob{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+@media(max-width:600px){.h-obj{width:96px}.h-books.has-art{max-width:400px}}
+@media(prefers-reduced-motion:reduce){.h-note{animation:none}}
+.h-books.has-art .h-art img{box-shadow:none;border-radius:0}
+.h-books.has-art .h-cov{left:auto;top:auto;width:21%}
+.h-books.has-art .h-cov.c0{right:-3%;bottom:10%}
+.h-books.has-art .h-cov.c1{right:13%;bottom:2%}

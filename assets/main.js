@@ -81,6 +81,26 @@ if (mCta) {
   addEventListener('scroll', upd, {passive: true}); upd();
 }
 
+
+/* Kollajlar scroll'da sekin suzadi (parallax) va raqamlar sanaladi */
+if (!reduce) {
+  const par = [...document.querySelectorAll('[data-par]')].map(el => { const i = el.querySelector('img'); if (i && el.classList.contains('h-art')) i.dataset.par = el.dataset.par; return el.classList.contains('h-art') && i ? i : el; });
+  if (par.length) {
+    let tk = false;
+    const run = () => { tk = false; const vh = innerHeight;
+      par.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        const d = (r.top + r.height / 2 - vh / 2); el.style.translate = `0 ${(d * parseFloat(el.dataset.par)).toFixed(1)}px`; }); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, {passive: true}); run();
+  }
+  const nums = [...document.querySelectorAll('.h-stats b')];
+  const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; so.unobserve(e.target);
+    const el = e.target, m = el.textContent.match(/^(\D*)(\d[\d\s]*\d|\d)(.*)$/); if (!m) return;
+    const end = parseInt(m[2].replace(/\s/g, ''), 10), t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 1100); el.textContent = m[1] + Math.round(end * ease(k)) + m[3]; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); }), {threshold: .6});
+  nums.forEach(n => so.observe(n));
+}
+
 /* Bo'limlar bir marta, sekin paydo bo'ladi */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));

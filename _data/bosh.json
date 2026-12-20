@@ -86,7 +86,8 @@
         "tugma": {
           "matn": "Maslahat so'rash",
           "havola": "https://t.me/Longterm_pr_CEO"
-        }
+        },
+        "rasm": "/img/kollaj/koreya.webp"
       },
       {
         "rang": "ap",
@@ -100,7 +101,8 @@
         "tugma": {
           "matn": "Kitoblarni ko'rish",
           "havola": "#kitoblar"
-        }
+        },
+        "rasm": "/img/kollaj/topik.webp"
       },
       {
         "rang": "lz",
@@ -114,7 +116,8 @@
         "tugma": {
           "matn": "Ishlarimni ko'rish",
           "havola": "#loyihalar"
-        }
+        },
+        "rasm": "/img/kollaj/ilova.webp"
       }
     ]
   },

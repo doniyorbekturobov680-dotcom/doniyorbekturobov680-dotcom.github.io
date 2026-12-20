@@ -349,6 +349,9 @@ def index_page(old, prj, pages):
     feature_books = ''
     if has_books:
         covers = ''.join(f'<span class="c{i}">{img(b.get("muqova"), "")}</span>' for i, b in enumerate(K['kitoblar'][:4]))
+        if K.get('kollaj'):
+            covers = (f'<span class="h-art" data-par="-0.06">{img(K["kollaj"], "")}</span>'
+                      + ''.join(f'<span class="h-cov c{i}" data-par="0.05">{img(b.get("muqova"), "")}</span>' for i, b in enumerate(K['kitoblar'][:2])))
         qh = K.get('qoshimcha_havola') or {}
         extra = f'<a class="h-link" href="{E(qh["havola"])}">{E(qh.get("matn", "").rstrip(" →"))} <span aria-hidden="true">→</span></a>' if qh.get('havola') else ''
         feature_books = f'''
@@ -358,13 +361,17 @@ def index_page(old, prj, pages):
       <h2>{E(K.get("sarlavha", ""))}</h2>
       <p>{E(K.get("matn", ""))}</p>
       <div class="h-acts">{btn(K.get("tugma"), "btn h-dark")}{extra}</div></div>
-    <div class="h-books rv" aria-hidden="true">{covers}</div>
+    <div class="h-books rv{" has-art" if K.get("kollaj") else ""}" aria-hidden="true">{covers}</div>
   </div>
 </section>'''
 
     feature_klub = ''
     if KL and KL.get('yoqilgan', True):
         pills = ''.join(f'<li class="p{i % 4}">{E(x.get("sarlavha", ""))}</li>' for i, x in enumerate(KL.get('nima_beradi', [])[:5]))
+        if KL.get('kollaj'):
+            art_klub = f'<div class="h-collage rv" aria-hidden="true"><span class="h-art" data-par="-0.05">{img(KL["kollaj"], "")}</span><span class="h-note hand">jamoa bilan tezroq</span></div>'
+        else:
+            art_klub = f'<div class="h-mock rv" aria-hidden="true"><div class="h-card"><span class="label">Klub · ariza ochiq</span><b>Nima beradi</b><ul>{pills}</ul></div><span class="h-note hand">jamoa bilan tezroq</span></div>'
         feature_klub = f'''
 <section class="h-sec h-sage h-torn" id="klub">
   <div class="wrap h-row">
@@ -372,10 +379,7 @@ def index_page(old, prj, pages):
       <h2>{E(KL.get("sarlavha", ""))}</h2>
       <p>{E(KL.get("matn", ""))}</p>
       <div class="h-acts"><a class="btn h-dark" href="klub/">Ariza qoldirish <span aria-hidden="true">→</span></a></div></div>
-    <div class="h-mock rv" aria-hidden="true">
-      <div class="h-card"><span class="label">Klub · ariza ochiq</span><b>Nima beradi</b><ul>{pills}</ul></div>
-      <span class="h-note hand">jamoa bilan tezroq</span>
-    </div>
+    {art_klub}
   </div>
 </section>'''
 
@@ -407,6 +411,7 @@ def index_page(old, prj, pages):
         link = f'<a class="h-link" href="{E(href(tg.get("havola") or TG))}">{E(tg.get("matn", ""))} <span aria-hidden="true">→</span></a>' if tg.get('matn') else ''
         cards += f'''
       <article class="h-acard bg-{E(c.get("rang", "tq"))} rv">
+        {f'<span class="h-obj">{img(c["rasm"], "")}</span>' if c.get("rasm") else ""}
         <span class="hand">{E(c.get("qolyozma", ""))}</span>
         <h3>{E(c.get("sarlavha", ""))}</h3>
         <ul>{lis}</ul>
