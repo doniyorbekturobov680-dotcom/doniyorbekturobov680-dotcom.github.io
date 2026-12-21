@@ -325,6 +325,67 @@ def h_tile(d):
       </a>'''
 
 
+def md_inline(t):
+    """Javob matni: [matn](havola) va **qalin** — qolgani HTML-escape."""
+    t = E(t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    def a(m):
+        u = m.group(2)
+        ext = u.startswith('http')
+        return f'<a href="{u}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{m.group(1)}</a>'
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', a, t)
+
+
+def md_plain(t):
+    t = re.sub(r'\*\*(.+?)\*\*', r'\1', t)
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'\1', t)
+
+
+def faq_slug(t):
+    t = t.lower().replace("'", '').replace('ʻ', '').replace('’', '')
+    return 'savol-' + (re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:48].rstrip('-') or 'x')
+
+
+def faq_html(S):
+    qs = S.get('savollar', [])
+    if not qs:
+        return '', None
+    bol = [b for b in S.get('bolimlar', []) if any(q.get('bolim') == b.get('id') for q in qs)]
+    nomi = {b['id']: b['nomi'] for b in bol}
+    chips = ''
+    if len(bol) > 1:
+        chips = ('\n    <div class="h-fq-chips" role="group" aria-label="Savollar mavzusi">'
+                 f'<button type="button" class="on" data-b="" aria-pressed="true">Hammasi <i>{len(qs)}</i></button>'
+                 + ''.join(f'<button type="button" data-b="{E(b["id"])}" aria-pressed="false">{E(b["nomi"])} '
+                           f'<i>{sum(q.get("bolim") == b["id"] for q in qs)}</i></button>' for b in bol)
+                 + '</div>')
+    tools = ('\n    <div class="h-fq-bar rv">' + chips +
+             '\n    <label class="h-fq-q"><span class="sr">Savollardan qidirish</span>'
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+             '<input type="search" id="fqQidir" placeholder="Savolni qidiring..." autocomplete="off"></label></div>')
+    seen, items = set(), []
+    for i, q in enumerate(qs):
+        sid = faq_slug(q.get('savol', ''))
+        while sid in seen:
+            sid += '-2'
+        seen.add(sid)
+        b = q.get('bolim', '')
+        tag = f'<em>{E(nomi[b])}</em>' if b in nomi else ''
+        items.append(f'\n      <details id="{sid}" data-b="{E(b)}" style="--i:{i}"><summary><span class="h-fq-n">{i+1:02d}</span>'
+                     f'<span class="h-fq-t">{E(q.get("savol", ""))}</span></summary>'
+                     f'<div class="h-fq-a"><p>{md_inline(q.get("javob", ""))}</p>{tag}</div></details>')
+    tg = 'https://t.me/Longterm_pr_CEO'
+    html = (tools + '\n    <div class="faq h-faq rv" id="fqRoyxat">' + ''.join(items) +
+            '\n      <p class="h-fq-none" hidden>Bunday savol topilmadi. Pastdagi tugma orqali to\'g\'ridan-to\'g\'ri so\'rang.</p>\n    </div>'
+            '\n    <div class="h-fq-cta rv"><div><strong>Savolingiz ro\'yxatda yo\'qmi?</strong>'
+            '<span>Telegram\'da yozing, javob shu ro\'yxatga ham qo\'shilishi mumkin.</span></div>'
+            f'<a class="btn h-dark" href="{tg}" target="_blank" rel="noopener">Savol berish</a></div>')
+    ld = {"@type": "FAQPage", "@id": SITE_URL + '/#savollar', "inLanguage": "uz",
+          "mainEntity": [{"@type": "Question", "name": q.get('savol', ''),
+                          "acceptedAnswer": {"@type": "Answer", "text": md_plain(q.get('javob', ''))}} for q in qs]}
+    return html, ld
+
+
 def index_page(old, prj, pages):
     B = load('_data/bosh.json'); K = load('_data/kitoblar.json')
     S = load('_data/savollar.json'); M = load('_data/men.json'); D = load('_data/darslar.json')
@@ -418,7 +479,7 @@ def index_page(old, prj, pages):
         {link}
       </article>'''
 
-    faq = ''.join(f'\n      <details><summary>{E(q.get("savol", ""))}</summary><p>{E(q.get("javob", ""))}</p></details>' for q in S.get('savollar', []))
+    faq, faq_ld = faq_html(S)
     yk = M.get('yakun', {})
     chan_li = ''.join(f'<li><a href="{E(c.get("url", ""))}">{E(c.get("nomi", ""))}</a></li>' for c in A.get('kanallar', []))
     foot_prj = ''.join(f'<li><a href="loyihalar/{d["slug"]}.html">{E(d["nomi"])}</a></li>' for d in prj if d.get('sahifa_bor', True))
@@ -444,7 +505,7 @@ def index_page(old, prj, pages):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE_URL + '/#sayt', "url": SITE_URL + '/', "name": "talaba.me",
          "alternateName": "Doniyorbek Turobov", "inLanguage": "uz", "publisher": {"@id": SITE_URL + '/#men'}},
-        person]}
+        person] + ([faq_ld] if faq_ld else [])}
 
     return f'''<!DOCTYPE html>
 <html lang="uz">
@@ -544,9 +605,8 @@ def index_page(old, prj, pages):
 <section class="h-sec grid-paper h-torn" id="savollar">
   <div class="wrap">
     <div class="h-head rv"><span class="label">Savollar</span>
-      <h2>{E(S.get("sarlavha", ""))}</h2></div>
-    <div class="faq h-faq rv">{faq}
-    </div>
+      <h2>{E(S.get("sarlavha", ""))}</h2>{f'<p>{E(S["izoh"])}</p>' if S.get("izoh") else ""}</div>
+{faq}
   </div>
 </section>
 {keep_block(old, "MAQOLALAR")}

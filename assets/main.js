@@ -102,6 +102,59 @@ if (!reduce) {
 }
 
 /* Bo'limlar bir marta, sekin paydo bo'ladi */
+
+// Savollar: mavzu bo'yicha filtr, qidiruv, silliq ochilish, havola orqali ochish
+(() => {
+  const box = document.getElementById('fqRoyxat'); if (!box) return;
+  const items = [...box.querySelectorAll('details')], none = box.querySelector('.h-fq-none');
+  const chips = [...document.querySelectorAll('.h-fq-chips button')], q = document.getElementById('fqQidir');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const norm = t => t.toLowerCase().replace(/[ʻʼ’`']/g, '');
+  let bolim = '';
+  const apply = () => {
+    const s = norm(q ? q.value.trim() : ''); let k = 0;
+    items.forEach(d => {
+      const ok = (!bolim || d.dataset.b === bolim) && (!s || norm(d.textContent).includes(s));
+      const was = !d.classList.contains('yoq');
+      d.classList.toggle('yoq', !ok);
+      if (ok && !calm) { d.classList.remove('fq-in'); void d.offsetWidth; d.style.setProperty('--k', k++); d.classList.add('fq-in'); }
+      if (!ok && was && d.open) d.open = false;
+    });
+    if (none) none.hidden = items.some(d => !d.classList.contains('yoq'));
+  };
+  chips.forEach(c => c.addEventListener('click', () => {
+    bolim = c.dataset.b;
+    chips.forEach(x => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    apply();
+  }));
+  if (q) q.addEventListener('input', apply);
+  // Silliq ochilish/yopilish (balandlik animatsiyasi)
+  items.forEach(d => {
+    const sm = d.querySelector('summary'), a = d.querySelector('.h-fq-a'); if (!a) return;
+    sm.addEventListener('click', e => {
+      if (calm || !a.animate) return;
+      e.preventDefault();
+      if (d.open) {
+        const an = a.animate([{height: a.offsetHeight + 'px', opacity: 1}, {height: '0px', opacity: 0}], {duration: 260, easing: 'cubic-bezier(.4,0,.2,1)'});
+        an.onfinish = () => { d.open = false; };
+      } else {
+        d.open = true;
+        const h = a.offsetHeight;
+        a.animate([{height: '0px', opacity: 0}, {height: h + 'px', opacity: 1}], {duration: 380, easing: 'cubic-bezier(.22,1,.36,1)'});
+        if (location.hash !== '#' + d.id) history.replaceState(null, '', '#' + d.id);
+      }
+    });
+  });
+  // #savol-... havolasi bilan kelsa: o'sha savolni ochib ko'rsatish
+  const fromHash = () => {
+    const d = location.hash.startsWith('#savol-') && document.getElementById(location.hash.slice(1));
+    if (!d || !box.contains(d)) return;
+    d.open = true; d.classList.add('fq-hl');
+    setTimeout(() => d.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}), 60);
+    setTimeout(() => d.classList.remove('fq-hl'), 2600);
+  };
+  addEventListener('hashchange', fromHash); fromHash();
+})();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }

@@ -241,3 +241,50 @@
 .h-books.has-art .h-cov{left:auto;top:auto;width:21%}
 .h-books.has-art .h-cov.c0{right:-3%;bottom:10%}
 .h-books.has-art .h-cov.c1{right:13%;bottom:2%}
+
+/* ---- Savollar 2.0: mavzu, qidiruv, silliq ochilish, CTA ---- */
+.h-fq-bar{max-width:860px;margin:0 auto 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.h-fq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.h-fq-chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(44,28,14,.16);background:rgba(253,253,252,.7);color:var(--coffee);font:600 15px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .25s,border-color .25s,color .25s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.h-fq-chips button i{font-style:normal;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:rgba(44,28,14,.08)}
+.h-fq-chips button:hover{border-color:var(--coffee)}
+.h-fq-chips button:active{transform:scale(.95)}
+.h-fq-chips button.on{background:var(--coffee);border-color:var(--coffee);color:var(--cream)}
+.h-fq-chips button.on i{background:rgba(253,246,232,.2)}
+.h-fq-q{position:relative;flex:1 1 220px;max-width:300px}
+.h-fq-q svg{position:absolute;left:14px;top:50%;width:18px;height:18px;translate:0 -50%;fill:none;stroke:var(--h-soft);stroke-width:2;stroke-linecap:round}
+.h-fq-q input{box-sizing:border-box;width:100%;min-height:44px;padding:0 16px 0 42px;border-radius:999px;border:1.5px solid rgba(44,28,14,.16);background:rgba(253,253,252,.85);font:500 15px var(--sans);color:var(--coffee);transition:border-color .25s,box-shadow .25s}
+.h-fq-q input:focus{outline:none;border-color:var(--coffee);box-shadow:0 0 0 4px rgba(44,28,14,.08)}
+.h-faq details{transition:opacity .3s,transform .3s}
+.h-faq details.yoq{display:none}
+.h-faq details.fq-in{animation:fqIn .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--k,0)*40ms)}
+@keyframes fqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.h-faq summary{gap:18px;justify-content:flex-start}
+.h-faq summary::after{margin-left:auto}
+.h-fq-n{flex:none;font:600 13px/1 var(--sans);letter-spacing:.06em;color:var(--h-soft);min-width:24px;transition:color .25s}
+.h-fq-t{transition:translate .35s cubic-bezier(.34,1.56,.64,1)}
+.h-faq details[open] .h-fq-n{color:var(--coffee)}
+@media (hover:hover) and (pointer:fine){.h-faq summary:hover .h-fq-t{translate:6px 0}}
+.h-fq-a{overflow:hidden;padding-left:42px}
+.h-fq-a p{padding:0 0 14px!important;font-size:17px;line-height:1.65}
+.h-fq-a a{color:var(--coffee);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.h-fq-a a:hover{text-decoration-color:transparent;background:rgba(44,28,14,.06)}
+.h-fq-a em{display:inline-block;margin:0 0 22px;font:600 12px/1 var(--sans);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--h-soft);padding:7px 10px;border-radius:999px;background:rgba(44,28,14,.06)}
+.h-faq details[open] .h-fq-a p{animation:none}
+.h-faq details:target summary,.h-faq details.fq-hl summary{background:linear-gradient(90deg,rgba(214,186,120,.22),transparent 70%)}
+.h-fq-none{text-align:center;padding:28px 0;color:var(--h-soft)}
+.h-fq-cta{max-width:860px;margin:36px auto 0;padding:22px 24px;border-radius:22px;background:#e9ecdf;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.h-fq-cta div{display:grid;gap:4px}
+.h-fq-cta strong{font:500 clamp(1.2rem,2vw,1.45rem)/1.2 var(--serif);color:var(--coffee)}
+.h-fq-cta span{color:var(--h-soft);font-size:15.5px}
+@media (max-width:600px){
+  .h-fq-bar{flex-direction:column;align-items:stretch}
+  .h-fq-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
+  .h-fq-chips::-webkit-scrollbar{display:none}
+  .h-fq-chips button{flex:none}
+  .h-fq-q{max-width:none;flex:none;width:100%}
+  .h-fq-a{padding-left:0}
+  .h-fq-n{display:none}
+  .h-fq-cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.h-faq details.fq-in{animation:none}.h-fq-t{transition:none}}

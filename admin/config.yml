@@ -462,13 +462,22 @@ collections:
         file: _data/savollar.json
         fields:
           - { name: sarlavha, label: Sarlavha, widget: string }
+          - { name: izoh, label: "Sarlavha ostidagi matn", widget: string, required: false }
+          - name: bolimlar
+            label: "Mavzular (tugmalar)"
+            widget: list
+            summary: "{{fields.nomi}}"
+            fields:
+              - { name: id, label: "Kod (lotin, bo'shliqsiz)", widget: string }
+              - { name: nomi, label: "Tugmadagi nom", widget: string }
           - name: savollar
             label: Savollar
             widget: list
             summary: "{{fields.savol}}"
             fields:
+              - { name: bolim, label: "Mavzu kodi (koreya, topik yoki sayt)", widget: string, required: false }
               - { name: savol, label: Savol, widget: string }
-              - { name: javob, label: Javob, widget: text }
+              - { name: javob, label: Javob, widget: text, hint: "Havola: [matn](https://...). Qalin: **so'z**" }
       - name: men
         label: "Men haqimda va pastki qism"
         file: _data/men.json
