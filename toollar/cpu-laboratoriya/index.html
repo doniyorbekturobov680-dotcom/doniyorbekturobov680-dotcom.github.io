@@ -23,7 +23,7 @@ h4{margin:14px 0 6px;font-size:13px;color:var(--acc2)}
 .zoom button small{font:400 10px system-ui;color:var(--dim)}
 .zoom button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#0f2533}
 main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:12px}
-@media(max-width:900px){main{grid-template-columns:1fr}.stage{order:1}.side{order:2}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{order:1}.side{order:2}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
 textarea{width:100%;height:230px;background:#070b10;color:#cfe8ff;border:1px solid var(--line);border-radius:8px;padding:8px;font:12.5px/1.5 var(--mono);resize:vertical}
 select,button{font:inherit}
@@ -696,6 +696,6 @@ function render(){if(!S)return;renderSide();if(view===0)renderChipDyn();else if(
 
 buildChip();buildCore();setView(0);load();
 </script>
-<script src="/assets/tool-bar.js?v=6338ff47" defer></script>
+<script src="/assets/tool-bar.js?v=a867c263" defer></script>
 </body>
 </html>

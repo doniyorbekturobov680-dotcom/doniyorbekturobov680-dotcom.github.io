@@ -308,17 +308,9 @@ def make_og(slug, cover_rel):
 
 # ---------------------------------------------------------------- shablonlar
 from umumiy import FONTS  # shriftlar saytning o'zida: assets/shrift/
-LOGO = '<svg aria-hidden="true" viewBox="-14 -12 128 128"><defs><linearGradient id="bori-oltin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6440"/><stop offset=".4" stop-color="#f1e4cf"/><stop offset=".65" stop-color="#d8bf9c"/><stop offset="1" stop-color="#6f4b2c"/></linearGradient></defs><rect x="-14" y="-12" width="128" height="128" rx="22" fill="#021a44"/><rect x="-8" y="-6" width="116" height="116" rx="17" fill="none" stroke="url(#bori-oltin)" stroke-width="2"/><path fill="url(#bori-oltin)" fill-rule="evenodd" d="M50 31 L40 26 L27 3 L19 32 L6 42 L12 49 L3 58 L15 62 L11 71 L27 74 L37 84 L42 93 L50 98 L58 93 L63 84 L73 74 L89 71 L85 62 L97 58 L88 49 L94 42 L81 32 L73 3 L60 26 Z M27.5 12 L36 26 L24 30 Z M76 30 L64 26 L72.5 12 Z M26 43 L44 51 L31 52 Z M69 52 L56 51 L74 43 Z M17 56 L27 60 L20 64 Z M80 64 L73 60 L83 56 Z M30 70 L38 76 L36 80 Z M64 80 L62 76 L70 70 Z M50 35 L53.5 43 L50 51 L46.5 43 Z M44 86 L56 86 L50 94 Z M45.5 57 L47.5 57 L48.8 81 L47 81 Z M53 81 L51.2 81 L52.5 57 L54.5 57 Z"/></svg>'
-
-def header(p):
-    return f'''<header class="top solid" id="top"><div class="wrap">
-<a class="brand" href="{p}index.html">{LOGO}Doniyorbek Turobov</a>
-<nav class="nav" aria-label="Menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}klub/">Start-up club</a><a href="{p}toollar/">Toollar</a><a href="{p}index.html#loyihalar">Loyihalar</a></nav>
-<a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button></div></header>
-<nav class="sheet" id="sheet" aria-label="Mobil menyu"><a href="{p}index.html">Bosh sahifa</a><a href="{p}maqolalar/index.html">Maqolalar</a><a href="{p}klub/">Start-up club</a><a href="{p}toollar/">Toollar</a><a href="{p}index.html#loyihalar">Loyihalar</a><a class="btn" href="https://t.me/Longterm_pr_CEO">Telegram'da yozish</a></nav>'''
-
-FOOT = '''<footer class="p-foot"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© {y} Doniyorbek Turobov · talaba.me</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a class="link" href="{p}maqolalar/rss.xml">RSS</a><a class="link" href="https://t.me/koreantopik2preparition">Telegram kanal</a><a class="link" href="https://t.me/Longterm_pr_CEO">@Longterm_pr_CEO</a></span></div></footer>'''
+from umumiy import LOGO, header as _header, footer as _footer, p_hero
+header = lambda p: _header(p, joriy='maqola')
+footer = lambda p: _footer(p, joriy='maqola')
 
 ICON = {
  'telegram': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.4l8.6-7.8c.4-.3-.1-.5-.6-.2l-10.6 6.7"/></svg>',
@@ -406,7 +398,7 @@ def article_page(a, prev, nxt):
 <meta name="twitter:title" content="{E(a["sarlavha"])}">
 <meta name="twitter:description" content="{E(a["tavsif"])}">
 <meta name="twitter:image" content="{og}">
-<meta name="theme-color" content="#fbfaf6">
+<meta name="theme-color" content="#fdfdfc">
 {FONTS}
 <link rel="stylesheet" href="{p}assets/style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -439,7 +431,7 @@ def article_page(a, prev, nxt):
 </footer>
 </article>
 </main>
-{FOOT.format(y=datetime.date.today().year, p=p)}
+{footer(p)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="{p}assets/main.js"></script>
 <script src="{p}assets/maqola.js"></script>
@@ -480,20 +472,14 @@ def index_page(arts):
 <meta property="og:description" content="Koreya, TOPIK, kod va loyihalar haqida daftardan sahifalar.">
 <meta property="og:image" content="{SITE_URL}/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf6">
+<meta name="theme-color" content="#fdfdfc">
 {FONTS}
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body class="page-top maqola">
 {header(p)}
 <main>
-<section class="wrap p-hero a-index-head">
-<p class="crumbs"><a href="{p}index.html">← Bosh sahifa</a></p>
-<span class="label">Maqolalar</span>
-<h1>Daftarimdan sahifalar.</h1>
-<p class="lead">Koreyada o'qish, TOPIK, koreys tili, kod va loyihalar haqida. Har birini rasm va chizmalar bilan tushuntiraman, yoqqanini do'stingizga ulashing.</p>
-<span class="hand a-note">yangilari avval Telegram kanalda ✎</span>
-</section>
+{p_hero(p, "Maqolalar", "Daftarimdan sahifalar.", "Koreyada o'qish, TOPIK, koreys tili, kod va loyihalar haqida. Har birini rasm va chizmalar bilan tushuntiraman, yoqqanini do'stingizga ulashing.", 'maqolalar', "yangilari avval Telegram kanalda")}
 <section class="band grid-paper torn a-list-band" style="--tc:var(--paper)">
 <div class="wrap">
 <div class="chips" role="group" aria-label="Mavzu bo'yicha saralash">{chips}</div>
@@ -502,7 +488,7 @@ def index_page(arts):
 </section>
 {f'<section class="band"><div class="wrap"><span class="label">Bo&#39;limlar</span><h2 class="claim">Mavzu bo&#39;yicha o&#39;qing.</h2>{shelves}</div></section>' if shelves else ''}
 </main>
-{FOOT.format(y=datetime.date.today().year, p=p)}
+{footer(p)}
 <script src="{p}assets/main.js"></script>
 <script src="{p}assets/maqola.js"></script>
 </body>
@@ -528,7 +514,7 @@ def bolim_page(b, arts):
 <meta property="og:description" content="{E(b.get("tavsif",""))}">
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf6">
+<meta name="theme-color" content="#fdfdfc">
 {FONTS}
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
@@ -545,7 +531,7 @@ def bolim_page(b, arts):
 <div class="wrap"><div class="a-list" id="aList">{cards}</div></div>
 </section>
 </main>
-{FOOT.format(y=datetime.date.today().year, p=p)}
+{footer(p)}
 <script src="{p}assets/main.js"></script>
 <script src="{p}assets/maqola.js"></script>
 </body>

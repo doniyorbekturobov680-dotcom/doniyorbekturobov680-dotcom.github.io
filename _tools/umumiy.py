@@ -122,7 +122,7 @@ def youtube_id(v):
     return v if re.fullmatch(r'[\w-]{11}', v) else ''
 
 
-def page_head(title, desc, canonical, p, og_image=None, theme='#fbfaf6', extra=''):
+def page_head(title, desc, canonical, p, og_image=None, theme='#fdfdfc', extra=''):
     og_image = og_image or f'{SITE_URL}/img/og.jpg'
     return f'''<!DOCTYPE html>
 <html lang="uz">
@@ -145,20 +145,117 @@ def page_head(title, desc, canonical, p, og_image=None, theme='#fbfaf6', extra='
 </head>'''
 
 
-def header(p, links=None):
-    links = links or [('index.html', 'Bosh sahifa'), ('maqolalar/index.html', 'Maqolalar'), ('klub/', 'Start-up club'), ('toollar/', 'Toollar'), ('index.html#loyihalar', 'Loyihalar')]
-    a = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in links)
-    return f'''<header class="top solid" id="top"><div class="wrap">
-<a class="brand" href="{p}index.html">{LOGO}Doniyorbek Turobov</a>
-<nav class="nav" aria-label="Menyu">{a}</nav>
-<a class="btn" href="{DEFAULT_TG}">Telegram'da yozish</a>
+# ------------------------------------------------------------------ umumiy qobiq: menyu, pastki panel (telefon), footer
+def ik(d, extra=''):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"{extra}>{d}</svg>'
+
+
+IKON = {
+    'uy': ik('<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/>'),
+    'maqola': ik('<path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14 4.5V9.5h5M8.5 13h7M8.5 16.5h5"/>'),
+    'tool': ik('<path d="M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6zM4.5 13.5h6v6h-6z"/><path d="M16.5 4v7M13 7.5h7"/>'),
+    'klub': ik('<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.4 2.6-5.3 5.5-5.3s5.100 1.900 5.500 5.300"/><path d="M15.500 5.700a3 3 0 0 1 0 5.700M17.300 14.700c1.900.7 3 2.400 3.200 4.800"/>'),
+    'xat': ik('<path d="M20.500 4.200 3.300 10.900l5.500 2 2 6 3.200-3.600 4.300 3.200z"/><path d="m8.800 12.900 8-5.700"/>'),
+    'qidir': ik('<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/>'),
+}
+MENYU = [('maqolalar/', 'Maqolalar', 'maqola'), ('toollar/', 'Toollar', 'tool'), ('klub/', 'Start-up club', 'klub'), ('#loyihalar', 'Loyihalar', 'loyiha')]
+
+
+def _u(p, u, home):
+    """Bosh sahifada '#x', ichki sahifada '../index.html#x'."""
+    return u if (home and u.startswith('#')) else (f'{p}index.html{u}' if u.startswith('#') else p + u)
+
+
+def header(p, links=None, joriy='', home=False):
+    """joriy: 'maqola' | 'tool' | 'klub' | 'loyiha' | 'dars' - menyuda belgilanadi."""
+    def a(u, t, k):
+        cur = ' aria-current="page"' if k and k == joriy else ''
+        return f'<a href="{_u(p, u, home)}"{cur}>{t}</a>'
+    nav = ''.join(a(*x) for x in MENYU)
+    dars = bool([1 for l in load('_data/darslar.json').get('darslar') or [] if youtube_id(l.get('youtube'))])
+    sheet = nav + a('#kitoblar', 'OPUS kitoblari', '') + a('toollar/topik-kalkulyator/', 'TOPIK kalkulyatori', '') + \
+        (a('darslar/', 'Video darslar', 'dars') if dars else '') + a('#savollar', 'Savollar', '')
+    uy = '#bosh' if home else f'{p}index.html'
+    return f'''<header class="top {'h-top' if home else 'solid'}" id="top"><div class="wrap">
+<a class="brand" href="{uy}">{LOGO}<span>Doniyorbek Turobov</span></a>
+<nav class="nav" aria-label="Asosiy menyu">{nav}</nav>
+<button class="q-btn" type="button" data-qidir="{p}qidiruv.json" data-ildiz="{p}" aria-label="Saytdan qidirish" title="Qidirish ( / )">{IKON['qidir']}</button>
+<a class="btn{' h-out' if home else ''}" href="{DEFAULT_TG}">Telegram'da yozish</a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button></div></header>
-<nav class="sheet" id="sheet" aria-label="Mobil menyu">{a}<a class="btn" href="{DEFAULT_TG}">Telegram'da yozish</a></nav>'''
+<nav class="sheet" id="sheet" aria-label="Mobil menyu">{sheet}<a class="btn" href="{DEFAULT_TG}">Telegram'da yozish</a></nav>'''
 
 
-def footer(p, year=2026):
-    return (f'<footer class="p-foot"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">'
-            f'<span>© {year} Doniyorbek Turobov · talaba.me</span><a class="link" href="{DEFAULT_TG}">{DEFAULT_TG_NAME}</a></div></footer>')
+def dock(p, joriy='', home=False):
+    """Telefonda pastki menyu (ilovalardagidek). Pastga aylantirganda yashirinadi, tepaga qaytganda chiqadi."""
+    items = [('', 'Bosh', 'uy'), ('maqolalar/', 'Maqolalar', 'maqola'), ('toollar/', 'Toollar', 'tool'), ('klub/', 'Klub', 'klub')]
+    joriy = 'uy' if home else joriy
+    a = ''.join(f'<a href="{"#bosh" if home and k == "uy" else (p + u or "./")}"{" aria-current=" + chr(34) + "page" + chr(34) if k == joriy else ""}>{IKON[k]}<span>{t}</span></a>' for u, t, k in items)
+    return f'<nav class="dock" id="dock" aria-label="Tezkor menyu">{a}<a class="d-cta" href="{DEFAULT_TG}">{IKON["xat"]}<span>Yozish</span></a></nav>'
+
+
+def footer(p, joriy='', home=False, mini=False):
+    """Hamma sahifada bir xil pastki qism. mini=True: yopiq (boshqaruv) sahifalar uchun faqat bir qator."""
+    import datetime, glob
+    yil = datetime.date.today().year
+    if mini:
+        return (f'<footer class="p-foot"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">'
+                f'<span>© {yil} Doniyorbek Turobov · talaba.me</span><a class="link" href="{DEFAULT_TG}">{DEFAULT_TG_NAME}</a></div></footer>')
+    A, M = load('_data/aloqa.json'), load('_data/men.json')
+    yk = M.get('yakun', {})
+    prj = []
+    for f in glob.glob(path('_loyihalar', '*.json')):
+        d = json.load(open(f, encoding='utf-8'))
+        if d.get('sahifa_bor', True) and not d.get('qoralama') and d.get('nomi'):
+            prj.append((d.get('tartib', 99), d.get('slug') or os.path.basename(f)[:-5], d['nomi']))
+    li = lambda u, t: f'<li><a href="{E(u)}">{E(t)}</a></li>'
+    dars = bool([1 for l in load('_data/darslar.json').get('darslar') or [] if youtube_id(l.get('youtube'))])
+    sah = (li(p + 'maqolalar/', 'Maqolalar') + li(p + 'toollar/', 'Toollar') + li(p + 'toollar/topik-kalkulyator/', 'TOPIK kalkulyatori')
+           + li(p + 'klub/', 'Start-up club') + li(_u(p, '#kitoblar', home), 'OPUS kitoblari')
+           + (li(p + 'darslar/', 'Video darslar') if dars else '') + li(_u(p, '#savollar', home), 'Savollar')
+           + ''.join(li(f'{p}{u}/', t) for u, t in FOOTER_SAHIFALAR))
+    kan = ''.join(li(c.get('url', ''), c.get('nomi', '')) for c in A.get('kanallar', [])) + li(DEFAULT_TG, f'Telegram: {DEFAULT_TG_NAME}')
+    if A.get('email'):
+        kan += li('mailto:' + A['email'], 'Email')
+    lo = ''.join(li(f'{p}loyihalar/{s}.html', n) for _, s, n in sorted(prj))
+    return f'''<footer class="h-foot" id="aloqa">
+<div class="wrap h-fcols">
+<div class="h-fbrand"><a class="brand" href="{'#bosh' if home else p + 'index.html'}">{LOGO}<span>Doniyorbek Turobov</span></a>
+<p>{E(yk.get("sarlavha", ""))} {E(yk.get("matn", ""))}</p>
+<a class="btn h-dark" href="{DEFAULT_TG}">{E(yk.get("tugma") or "Telegram'da yozish")}</a></div>
+<div><span class="h-fh">Sahifalar</span><ul>{sah}</ul></div>
+<div><span class="h-fh">Loyihalar</span><ul>{lo}</ul></div>
+<div class="h-fkan"><span class="h-fh">Kanallar</span><ul>{kan}</ul></div>
+</div>
+<div class="h-land"><img src="{p}img/footer.webp" width="1920" height="1080" alt="" loading="lazy">
+<span class="h-sign hand" aria-hidden="true">bugun kechagi o'zingdan o'tib ket</span>
+<div class="h-giant" aria-hidden="true">talaba.me</div>
+<div class="wrap h-legal"><span>© {yil} Doniyorbek Turobov · talaba.me</span><a href="#top">Yuqoriga ↑</a></div></div>
+</footer>
+{dock(p, joriy, home)}'''
+
+
+FOOTER_SAHIFALAR = []  # gen_sayt.py to'ldiradi: _sahifalar/*.md ichida "footerda: ha" bo'lganlar
+
+
+def kollaj(nom, p='', izoh='', cls=''):
+    """Google Flow'da yasalgan kollaj (img/kollaj/<nom>.webp). Oq fon 'multiply' bilan sahifaga singib ketadi."""
+    rel = f'img/kollaj/{nom}.webp'
+    if not os.path.exists(path(rel)):
+        return ''
+    note = f'<span class="h-note hand">{E(izoh)}</span>' if izoh else ''
+    return f'<div class="p-art{" " + cls if cls else ""}" aria-hidden="true"><span class="h-art">{img(rel, "", p, lazy=False)}</span>{note}</div>'
+
+
+def p_hero(p, belgi, sarlavha, matn, rasm='', izoh='', orqaga=None, qoshimcha=''):
+    """Ichki sahifalar boshi: chapda matn, o'ngda kollaj."""
+    o = orqaga or (f'{p}index.html', 'Bosh sahifa')
+    art = kollaj(rasm, p, izoh) if rasm else ''
+    return f'''<section class="wrap p-hero{' has-art' if art else ''}">
+<div class="p-txt"><p class="crumbs"><a href="{o[0]}">← {E(o[1])}</a></p>
+<span class="label">{E(belgi)}</span>
+<h1>{E(sarlavha)}</h1>
+<p class="lead">{E(matn)}</p>{qoshimcha}</div>{art}
+</section>'''
 
 
 def lines(t):

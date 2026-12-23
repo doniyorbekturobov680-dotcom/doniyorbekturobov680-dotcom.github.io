@@ -34,8 +34,9 @@ if (hero && !reduce) {
   const tall = innerWidth / innerHeight <= .75, src = (tall && video.dataset.srcM) || video.dataset.src;
   const tejash = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
   const load = () => tejash ? 0 : fetch(src).then(r => r.ok ? r.blob() : Promise.reject())
-    .then(b => { video.src = URL.createObjectURL(b); }).catch(() => { video.src = src; });
+    .then(b => yukla(URL.createObjectURL(b))).catch(() => yukla(src));
   video.addEventListener('loadeddata', () => { ready = true; video.pause(); frame(); });
+  const yukla = u => { video.preload = 'auto'; video.src = u; video.load(); };  // iPhone: preload=none bo'lsa kadr chizilmaydi
   if ('requestIdleCallback' in window) requestIdleCallback(load, {timeout: 1200}); else setTimeout(load, 300);
   const seek = () => {
     if (!ready) return;
@@ -68,19 +69,86 @@ if (hero && !reduce) {
 }
 setTop();
 
-/* Telefonda pastki "Telegram'da yozish" tugmasi: hero'dan keyin chiqadi, oxirgi bo'limda yashirinadi */
-const mCta = $('#mCta'), finalSec = $('#aloqa');
-if (mCta) {
+/* Telefonda pastki menyu: pastga aylantirganda yashirinadi, tepaga qaytganda chiqadi. Bosh sahifada hero ustida turmaydi */
+const dock = $('#dock');
+if (dock) {
+  let last = scrollY, acc = 0;
   const upd = () => {
-    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - innerHeight * .4 : innerHeight;
-    const nearEnd = finalSec && finalSec.getBoundingClientRect().top < innerHeight;
-    const on = scrollY > heroEnd && !nearEnd;
-    mCta.classList.toggle('on', on);
-    mCta.setAttribute('aria-hidden', on ? 'false' : 'true'); mCta.tabIndex = on ? 0 : -1;
+    const y = scrollY, d = y - last; last = y;
+    if (hero && y < hero.offsetHeight - innerHeight) { dock.classList.add('yashir'); acc = 0; return; }
+    acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
+    if (acc > 36) dock.classList.add('yashir');
+    else if (acc < -14 || y < 40 || (hero && y < hero.offsetHeight)) dock.classList.remove('yashir');
   };
+  if (hero) dock.classList.add('yashir');
   addEventListener('scroll', upd, {passive: true}); upd();
+  dock.addEventListener('focusin', () => dock.classList.remove('yashir'));
 }
 
+/* Sayt ichida qidiruv: header'dagi belgi yoki "/" tugmasi. Ro'yxat (qidiruv.json) faqat ochilganda yuklanadi */
+const qBtns = [...document.querySelectorAll('[data-qidir]')];
+if (qBtns.length && window.HTMLDialogElement) {
+  let dlg, list, inp, data = null, on = 0;
+  const root = qBtns[0].dataset.ildiz || '';
+  const norm = t => (t || '').toLowerCase().replace(/[ʻʼ‘’`']/g, '');
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const mark = (t, ws) => { // qidirilgan so'z ajratib ko'rsatiladi (apostrofsiz yozilsa ham)
+    const w = ws.filter(x => x.length > 1).map(x => [...x].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("[ʻʼ‘’`']?"));
+    return w.length ? esc(t).replace(new RegExp(`(${w.join('|')})`, 'gi'), '<mark>$1</mark>') : esc(t);
+  };
+  const draw = () => {
+    const ws = norm(inp.value).split(/\s+/).filter(Boolean);
+    let r;
+    if (!data) { list.innerHTML = '<li class="qd-0">Yuklanyapti...</li>'; return; }
+    if (!ws.length) r = data.filter(x => x.top).concat(data.filter(x => x.k === 'Maqola').slice(0, 3));
+    else r = data.map(x => {
+      const t = norm(x.t), rest = norm(`${x.k} ${x.s || ''} ${x.d || ''}`);
+      let sc = 0;
+      for (const w of ws) { if (t.startsWith(w)) sc += 6; else if (t.includes(' ' + w)) sc += 5; else if (t.includes(w)) sc += 3; else if (rest.includes(w)) sc += 1; else return null; }
+      return [sc + (x.top ? 2 : 0) - (x.k === 'Savol' ? .5 : 0), x];
+    }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]);
+    on = 0;
+    list.innerHTML = r.length ? r.map((x, i) => `<li><a href="${root}${esc(x.u)}"${i ? '' : ' class="on"'}><b>${mark(x.t, ws)}</b><i>${esc(x.k)}</i>${x.d ? `<span>${mark(x.d, ws)}</span>` : ''}</a></li>`).join('')
+      : '<li class="qd-0">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring yoki <a href="https://t.me/Longterm_pr_CEO">Telegram\'da so\'rang</a>.</li>';
+    list.scrollTop = 0;
+  };
+  const move = k => {
+    const a = [...list.querySelectorAll('a')]; if (!a.length) return;
+    a[on]?.classList.remove('on'); on = (on + k + a.length) % a.length;
+    a[on].classList.add('on'); a[on].scrollIntoView({block: 'nearest'});
+  };
+  const open = () => {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'qd'; dlg.setAttribute('aria-label', 'Saytdan qidirish');
+      dlg.innerHTML = '<div class="qd-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" placeholder="TOPIK, AI, kitob, loyiha..." aria-label="Qidiruv so\'zi" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button">Yopish</button></div><ul class="qd-l"></ul>';
+      document.body.append(dlg); inp = dlg.querySelector('input'); list = dlg.querySelector('ul');
+      inp.addEventListener('input', draw);
+      dlg.querySelector('button').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('a')) dlg.close(); });
+      dlg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+        else if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); list.querySelectorAll('a')[on]?.click(); }
+      });
+      fetch(qBtns[0].dataset.qidir, {cache: 'no-cache'}).then(r => r.json()).then(d => { data = d; draw(); })
+        .catch(() => { list.innerHTML = '<li class="qd-0">Qidiruv yuklanmadi. Internetni tekshirib, qayta oching.</li>'; });
+    }
+    draw(); dlg.showModal(); inp.select();
+  };
+  qBtns.forEach(b => b.addEventListener('click', open));
+  addEventListener('keydown', e => {
+    if (dlg?.open) return;
+    const yozyapti = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !yozyapti) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
+  });
+}
+
+/* Toollar: qurilma bo'yicha saralash */
+const tlc = $('#tlChips');
+if (tlc) tlc.addEventListener('click', e => {
+  const c = e.target.closest('button'); if (!c) return;
+  tlc.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === c); b.setAttribute('aria-pressed', b === c); });
+  document.querySelectorAll('#tlGrid .tl-card').forEach(k => { k.hidden = !!c.dataset.q && k.dataset.q !== c.dataset.q; k.classList.add('in'); });
+});
 
 /* Kollajlar scroll'da sekin suzadi (parallax) va raqamlar sanaladi */
 if (!reduce) {
@@ -101,8 +169,6 @@ if (!reduce) {
   nums.forEach(n => so.observe(n));
 }
 
-/* Bo'limlar bir marta, sekin paydo bo'ladi */
-
 // Savollar: mavzu bo'yicha filtr, qidiruv, silliq ochilish, havola orqali ochish
 (() => {
   const box = document.getElementById('fqRoyxat'); if (!box) return;
@@ -111,7 +177,13 @@ if (!reduce) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const norm = t => t.toLowerCase().replace(/[ʻʼ’`']/g, '');
   let bolim = '';
+  // Telefonda avval 6 ta savol, qolgani tugma bilan ochiladi
+  const yana = document.createElement('button');
+  yana.type = 'button'; yana.className = 'h-fq-yana'; yana.textContent = `Yana ${items.length - 6} ta savol`;
+  const ochiq = () => { box.classList.remove('qisqa'); yana.hidden = true; };
+  if (items.length > 7) { box.classList.add('qisqa'); box.after(yana); yana.addEventListener('click', ochiq); }
   const apply = () => {
+    ochiq();
     const s = norm(q ? q.value.trim() : ''); let k = 0;
     items.forEach(d => {
       const ok = (!bolim || d.dataset.b === bolim) && (!s || norm(d.textContent).includes(s));
@@ -149,12 +221,13 @@ if (!reduce) {
   const fromHash = () => {
     const d = location.hash.startsWith('#savol-') && document.getElementById(location.hash.slice(1));
     if (!d || !box.contains(d)) return;
-    d.open = true; d.classList.add('fq-hl');
+    ochiq(); d.open = true; d.classList.add('fq-hl');
     setTimeout(() => d.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}), 60);
     setTimeout(() => d.classList.remove('fq-hl'), 2600);
   };
   addEventListener('hashchange', fromHash); fromHash();
 })();
+/* Bo'limlar bir marta, sekin paydo bo'ladi */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }

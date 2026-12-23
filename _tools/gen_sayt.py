@@ -9,6 +9,7 @@ Ishga tushirish: python3 _tools/gen_sayt.py .
 """
 import os, re, glob, json, datetime
 from umumiy import *
+import umumiy, topik
 
 A = load('_data/aloqa.json')
 TG = DEFAULT_TG  # build.py oxirida aloqa.json'dagi haqiqiy havolaga almashtiriladi
@@ -102,7 +103,7 @@ def project_page(d, nxt):
     head = page_head(f'{d["nomi"]} · Doniyorbek Turobov', d.get('sahifa_matni') or d.get('kartochka_matni', ''), url, p, og)
     return f'''{head}
 <body class="page-top">
-{header(p, [('index.html#loyihalar', 'Barcha loyihalar'), ('maqolalar/index.html', 'Maqolalar'), ('index.html#xizmatlar', 'Xizmatlar')])}
+{header(p, joriy='loyiha')}
 <main class="wrap">
 <section class="p-hero">
 <p class="crumbs"><a href="../index.html#loyihalar">← Barcha loyihalar</a></p>
@@ -187,15 +188,9 @@ def lessons_page(D):
     kanal = f'<a class="btn" href="{E(k["havola"])}">{E(k.get("matn") or "YouTube kanal")}</a>' if k.get('havola') else ''
     return f'''{page_head("Video darslar · Doniyorbek Turobov · talaba.me", D.get("matn", ""), SITE_URL + "/darslar/", p)}
 <body class="page-top">
-{header(p)}
+{header(p, joriy='dars')}
 <main>
-<section class="wrap p-hero">
-<p class="crumbs"><a href="{p}index.html">← Bosh sahifa</a></p>
-<span class="label">{E(D.get("belgi", "Video darslar"))}</span>
-<h1>{E(D.get("sarlavha", ""))}</h1>
-<p class="lead">{E(D.get("matn", ""))}</p>
-{kanal}
-</section>
+{p_hero(p, D.get("belgi", "Video darslar"), D.get("sarlavha", ""), D.get("matn", ""), 'darslar', "bir dars, bir g'oya", None, f'<p class="k-actions">{kanal}</p>' if kanal else '')}
 <section class="band grid-paper torn" style="--tc:var(--paper)"><div class="wrap darslar">{items}</div></section>
 </main>
 {footer(p)}
@@ -398,11 +393,6 @@ def index_page(old, prj, pages):
     tl = T.get('toollar', [])
     n_maq = len(glob.glob(os.path.join(SITE, '_maqolalar', '[!_]*.md')))
 
-    nav = [('maqolalar/index.html', 'Maqolalar'), ('#loyihalar', 'Loyihalar'), ('toollar/', 'Toollar'), ('klub/', 'Start-up club')]
-    sheet = nav + ([('#kitoblar', 'OPUS kitoblari')] if has_books else []) + ([('darslar/', 'Video darslar')] if has_lessons else []) + [('#savollar', 'Savollar')]
-    nav_html = ''.join(f'\n      <a href="{u}">{t}</a>' for u, t in nav)
-    sheet_html = ''.join(f'<a href="{u}">{t}</a>' for u, t in sheet)
-
     def qiymat(v):
         return str(v).replace('{toollar}', str(len(tl))).replace('{maqolalar}', str(n_maq))
     proof = ''.join(f'\n      <li><b>{E(qiymat(r.get("qiymat", "")))}</b><span>{E(r.get("izoh", ""))}</span></li>' for r in B.get('raqamlar', []))
@@ -450,11 +440,11 @@ def index_page(old, prj, pages):
     tools_sec = ''
     if tl:
         tc = ''
-        for t in tl[:3]:
+        for t in [x for x in tl if 'topik-kalkulyator' not in x.get('havola', '')][:3]:
             tc += (f'<a class="h-post rv" href="{E(t.get("havola") or "toollar/")}"><div class="h-ppic">{img(t.get("rasm"), "")}</div>'
-                   f'<span class="label">Ochiq tool</span><h3>{E(t.get("nomi", ""))}</h3></a>')
+                   f'<span class="label">{E(t.get("turi") or "Ochiq tool")}</span><h3>{E(t.get("nomi", ""))}</h3></a>')
         tools_sec = f'''
-<section class="h-sec h-cream h-torn" id="toollar">
+<section class="h-sec h-torn" id="toollar">
   <div class="wrap">
     <div class="h-head rv"><span class="label">{E(T.get("belgi", "Ochiq toollar"))} · {len(tl)} ta</span>
       <h2>{E(T.get("sarlavha", ""))}</h2>
@@ -469,7 +459,7 @@ def index_page(old, prj, pages):
     for c in ku.get('kartalar', []):
         lis = ''.join(f'<li>{E(x)}</li>' for x in c.get('bandlar', []))
         tg = c.get('tugma') or {}
-        link = f'<a class="h-link" href="{E(href(tg.get("havola") or TG))}">{E(tg.get("matn", ""))} <span aria-hidden="true">→</span></a>' if tg.get('matn') else ''
+        link = f'<a class="h-link h-whole" href="{E(href(tg.get("havola") or TG))}">{E(tg.get("matn", ""))} <span aria-hidden="true">→</span></a>' if tg.get('matn') else ''
         cards += f'''
       <article class="h-acard bg-{E(c.get("rang", "tq"))} rv">
         {f'<span class="h-obj">{img(c["rasm"], "")}</span>' if c.get("rasm") else ""}
@@ -480,15 +470,6 @@ def index_page(old, prj, pages):
       </article>'''
 
     faq, faq_ld = faq_html(S)
-    yk = M.get('yakun', {})
-    chan_li = ''.join(f'<li><a href="{E(c.get("url", ""))}">{E(c.get("nomi", ""))}</a></li>' for c in A.get('kanallar', []))
-    foot_prj = ''.join(f'<li><a href="loyihalar/{d["slug"]}.html">{E(d["nomi"])}</a></li>' for d in prj if d.get('sahifa_bor', True))
-    foot_pages = ''.join(f'<li><a href="{x["slug"]}/">{E(x["sarlavha"])}</a></li>' for x in pages if x['footerda'])
-    email = A.get('email', '')
-    sahifa = ('<li><a href="maqolalar/index.html">Maqolalar</a></li><li><a href="toollar/">Toollar</a></li><li><a href="klub/">Start-up club</a></li>'
-              + ('<li><a href="#kitoblar">OPUS kitoblari</a></li>' if has_books else '')
-              + ('<li><a href="darslar/">Video darslar</a></li>' if has_lessons else '')
-              + '<li><a href="#savollar">Savollar</a></li>' + foot_pages)
     # Google uchun tuzilgan ma'lumot: sayt + shaxs (ism qidirilganda bilim paneli va to'g'ri sarlavha chiqishiga yordam beradi)
     same = [c['url'] for c in A.get('kanallar', []) if c.get('url')]
     if A.get('telegram') and A['telegram'] not in same:
@@ -527,7 +508,7 @@ def index_page(old, prj, pages):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Doniyorbek Turobov · talaba.me">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf6">
+<meta name="theme-color" content="#fdfdfc">
 <link rel="alternate" type="application/rss+xml" title="talaba.me maqolalar" href="https://talaba.me/maqolalar/rss.xml">
 {FONTS}
 <link rel="stylesheet" href="assets/style.css">
@@ -538,19 +519,7 @@ def index_page(old, prj, pages):
 <a class="skip" href="#bosh">Asosiy mazmunga o'tish</a>
 <!-- DIQQAT: bu fayl avtomatik yasaladi (_tools/gen_sayt.py). Matnlarni /admin panelidan yoki _data/*.json'dan o'zgartiring. -->
 
-<header class="top h-top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#bosh">{LOGO}Doniyorbek Turobov</a>
-    <nav class="nav" aria-label="Asosiy menyu">{nav_html}
-    </nav>
-    <a class="btn h-out" href="{TG}">Telegram'da yozish</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menyu</button>
-  </div>
-</header>
-<nav class="sheet" id="sheet" aria-label="Mobil menyu">
-  {sheet_html}
-  <a class="btn" href="{TG}">Telegram'da yozish</a>
-</nav>
+{header('', home=True)}
 
 <main id="bosh">
 <section class="hero h-hero" id="hero" aria-label="Kirish">
@@ -580,9 +549,25 @@ def index_page(old, prj, pages):
     </ul>
   </div>
 </section>
+<section class="h-sec h-ku" id="kim-uchun">
+  <div class="wrap">
+    <div class="h-head rv"><span class="label">Qayerdan boshlash</span>
+      <h2>{E(ku.get("sarlavha", ""))}</h2></div>
+    <div class="h-aud">{cards}
+    </div>
+  </div>
+</section>
 {feature_books}
+<section class="h-sec h-cream h-torn" id="topik">
+  <div class="wrap">
+    <div class="h-head rv"><span class="label">TOPIK kalkulyatori</span>
+      <h2>Ballingiz qaysi darajaga yetadi?</h2>
+      <p>Uchta raqamni suring: darajangiz va keyingisigacha qancha qolgani shu yerda chiqadi.</p></div>
+    <div class="rv">{topik.vidjet('', (K.get("tugma") or {}).get("havola") or "https://t.me/opuskorean_bot")}</div>
+  </div>
+</section>
+{tools_sec}
 {feature_klub}
-
 <section class="h-sec h-torn" id="loyihalar">
   <div class="wrap">
     <div class="h-head rv"><span class="label">{E(lb.get("belgi", ""))}</span>
@@ -592,16 +577,7 @@ def index_page(old, prj, pages):
     </div>
   </div>
 </section>
-{tools_sec}
-<section class="h-sec h-torn" id="kim-uchun">
-  <div class="wrap">
-    <div class="h-head rv"><span class="label">Kim uchun</span>
-      <h2>{E(ku.get("sarlavha", ""))}</h2></div>
-    <div class="h-aud">{cards}
-    </div>
-  </div>
-</section>
-
+{keep_block(old, "MAQOLALAR")}
 <section class="h-sec grid-paper h-torn" id="savollar">
   <div class="wrap">
     <div class="h-head rv"><span class="label">Savollar</span>
@@ -609,30 +585,29 @@ def index_page(old, prj, pages):
 {faq}
   </div>
 </section>
-{keep_block(old, "MAQOLALAR")}
 </main>
 
-<footer class="h-foot" id="aloqa">
-  <div class="wrap h-fcols">
-    <div class="h-fbrand">
-      <a class="brand" href="#bosh">{LOGO}Doniyorbek Turobov</a>
-      <p>{E(yk.get("sarlavha", ""))} {E(yk.get("matn", ""))}</p>
-      <a class="btn h-dark" href="{TG}">{E(yk.get("tugma") or "Telegram'da yozish")}</a>
-    </div>
-    <div><span class="h-fh">Sahifalar</span><ul>{sahifa}</ul></div>
-    <div><span class="h-fh">Loyihalar</span><ul>{foot_prj}</ul></div>
-    <div><span class="h-fh">Kanallar</span><ul>{chan_li}<li><a href="{TG}">Telegram: {DEFAULT_TG_NAME}</a></li>{f'<li><a href="mailto:{E(email)}">Email</a></li>' if email else ''}</ul></div>
-  </div>
-  <div class="h-land">
-    <img src="img/footer.webp" width="1920" height="1080" alt="" loading="lazy">
-    <span class="h-sign hand" aria-hidden="true">bugun kechagi o'zingdan o'tib ket</span>
-    <div class="h-giant" aria-hidden="true">talaba.me</div>
-    <div class="wrap h-legal"><span>© {datetime.date.today().year} Doniyorbek Turobov · talaba.me</span><a href="#bosh">Yuqoriga ↑</a></div>
-  </div>
-</footer>
-<a class="m-cta" id="mCta" href="{TG}" aria-hidden="true" tabindex="-1">Telegram'da yozish</a>
+{footer('', home=True)}
 
 <script src="assets/main.js"></script>
+<script src="assets/topik.js"></script>
+</body>
+</html>
+'''
+
+
+def topilmadi():
+    """404.html: GitHub Pages topilmagan har manzilda shuni ko'rsatadi, shuning uchun havolalar '/' dan boshlanadi."""
+    p = '/'
+    tez = ''.join(f'<a href="{u}">{t}</a>' for u, t in [('/toollar/topik-kalkulyator/', 'TOPIK kalkulyatori'), ('/maqolalar/', 'Maqolalar'), ('/toollar/', 'Toollar'), ('/klub/', 'Start-up club')])
+    return f'''{page_head("Sahifa topilmadi · talaba.me", "Havola eskirgan yoki xato yozilgan bo'lishi mumkin.", SITE_URL + "/404.html", p, extra=chr(10) + '<meta name="robots" content="noindex">')}
+<body class="page-top">
+{header(p)}
+<main>
+{p_hero(p, "404", "Adashib qoldingiz shekilli.", "Bu sahifa topilmadi: havola eskirgan yoki xato yozilgan bo'lishi mumkin. Kerakli narsani qidirib ko'ring yoki quyidagilardan birini tanlang.", 'adashgan', '', None, f'<p class="k-actions"><a class="btn" href="/">Bosh sahifa</a><button class="btn ghost" type="button" data-qidir="/qidiruv.json" data-ildiz="/">Qidirish</button></p><p class="p-tez">{tez}</p>')}
+</main>
+{footer(p)}
+<script src="/assets/main.js"></script>
 </body>
 </html>
 '''
@@ -640,6 +615,9 @@ def index_page(old, prj, pages):
 
 def main():
     prj = projects()
+    pages = simple_pages()  # avval: footer'da ko'rinadigan sahifalar ro'yxati shu yerda to'ladi
+    umumiy.FOOTER_SAHIFALAR[:] = [(x['slug'], x['sarlavha']) for x in pages if x['footerda']]
+    save_text('404.html', topilmadi())
     with_page = [d for d in prj if d.get('sahifa_bor', True)]
     for i, d in enumerate(with_page):
         nxt = with_page[(i + 1) % len(with_page)] if len(with_page) > 1 else None
@@ -651,7 +629,6 @@ def main():
             os.remove(f); print(f'  - o\'chirildi: loyihalar/{os.path.basename(f)}')
     D = load('_data/darslar.json')
     save_text('darslar/index.html', lessons_page(D))
-    pages = simple_pages()
     old = open(path('index.html'), encoding='utf-8').read() if os.path.exists(path('index.html')) else ''
     save_text('index.html', index_page(old, prj, pages))
     print(f'Tayyor: bosh sahifa, {len(with_page)} ta loyiha sahifasi, {len(D.get("darslar") or [])} ta dars.')

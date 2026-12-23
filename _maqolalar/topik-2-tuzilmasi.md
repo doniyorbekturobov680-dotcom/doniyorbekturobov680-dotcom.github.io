@@ -62,6 +62,7 @@ Eng muhimi, har ikki haftada bir haqiqiy o'tgan imtihonni soat bilan yechib, bal
 
 ## Qo'shimcha manbalar
 
+- Ballingiz qaysi darajaga yetishini hisoblang: [TOPIK ball kalkulyatori](/toollar/topik-kalkulyator/)
 - Rasmiy sayt va imtihon sanalari: https://www.topik.go.kr
 - Har bir bo'lim uchun alohida qo'llanmalar: [OPUS kitoblari](https://opuskoreanschool.xyz)
 - Bepul materiallar va o'tgan imtihonlar: [Telegram kanal](https://t.me/koreantopik2preparition)

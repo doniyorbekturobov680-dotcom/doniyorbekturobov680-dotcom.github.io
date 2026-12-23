@@ -5,67 +5,84 @@
   "litsenziya": "© Doniyorbek Turobov. Toollardan shaxsiy va o'quv maqsadida bepul foydalaning. Qayta nashr qilish, sotish yoki o'zgartirib tarqatish faqat muallif ruxsati bilan. Ulashmoqchi bo'lsangiz, havolasini yuboring.",
   "toollar": [
     {
+      "nomi": "TOPIK ball kalkulyatori",
+      "turi": "Koreys tili",
+      "tavsif": "Ballaringizni kiriting: darajangiz va keyingisigacha qancha qolgani chiqadi. Qog'oz va IBT.",
+      "havola": "toollar/topik-kalkulyator/",
+      "rasm": "img/toollar/topik-kalkulyator.webp",
+      "qurilma": "telefon"
+    },
+    {
       "nomi": "C Trener: kesh simulyatori sari",
       "turi": "Dasturlash",
       "tavsif": "C tilini bosqichma-bosqich: o'zgaruvchilardan kesh simulyatorigacha, kod misollari bilan.",
       "havola": "toollar/c-trener/",
-      "rasm": "img/toollar/c-trener.webp"
+      "rasm": "img/toollar/c-trener.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "CPU Laboratoriya",
       "turi": "Kompyuter arxitekturasi",
       "tavsif": "Core i7 ichiga kirib ko'ring: protsessor qismlari qanday ishlashi interaktiv sxemada.",
       "havola": "toollar/cpu-laboratoriya/",
-      "rasm": "img/toollar/cpu-laboratoriya.webp"
+      "rasm": "img/toollar/cpu-laboratoriya.webp",
+      "qurilma": "kompyuter"
     },
     {
       "nomi": "Arxitektura Laboratoriyasi",
       "turi": "Kompyuter arxitekturasi",
       "tavsif": "Bitta qator kod protsessorgacha qanday tushishini qadam-baqadam kuzating.",
       "havola": "toollar/arxitektura-laboratoriyasi/",
-      "rasm": "img/toollar/arxitektura-laboratoriyasi.webp"
+      "rasm": "img/toollar/arxitektura-laboratoriyasi.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "Hosila laboratoriyasi",
       "turi": "Matematika",
       "tavsif": "Differensiallash qoidalari grafiklar va mashqlar bilan.",
       "havola": "toollar/hosila-laboratoriyasi/",
-      "rasm": "img/toollar/hosila-laboratoriyasi.webp"
+      "rasm": "img/toollar/hosila-laboratoriyasi.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "Chiziqli Algebra Trener",
       "turi": "Matematika",
       "tavsif": "Matritsa, vektor va tenglamalar sistemasi bo'yicha interaktiv mashqlar.",
       "havola": "toollar/chiziqli-algebra/",
-      "rasm": "img/toollar/chiziqli-algebra.webp"
+      "rasm": "img/toollar/chiziqli-algebra.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "Sketch Matrix",
       "turi": "Rasm",
       "tavsif": "Rangli suratni brauzerning o'zida qalam chizmasiga aylantiradi. Rasm hech qayerga yuborilmaydi.",
       "havola": "toollar/sketch-matrix/",
-      "rasm": "img/toollar/sketch-matrix.webp"
+      "rasm": "img/toollar/sketch-matrix.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "Sehrli Qalam: metal doska + PDF",
       "turi": "O'qish muhiti",
       "tavsif": "Metall doska uslubidagi chizish muhiti: PDF ochib, ustiga qalam bilan yozing, belgilang va saqlang.",
       "havola": "toollar/muhit/",
-      "rasm": "img/toollar/muhit.webp"
+      "rasm": "img/toollar/muhit.webp",
+      "qurilma": "kompyuter"
     },
     {
       "nomi": "O'rta asr chizmachiligi",
       "turi": "Matematika va san'at",
       "tavsif": "Chiziqli regressiya va epitsikllar yordamida o'rta asr uslubidagi mexanik chizmalar yasang.",
       "havola": "toollar/orta-asr-chizmachiligi/",
-      "rasm": "img/toollar/orta-asr-chizmachiligi.webp"
+      "rasm": "img/toollar/orta-asr-chizmachiligi.webp",
+      "qurilma": "telefon"
     },
     {
       "nomi": "Afsonalar Jangi",
       "turi": "O'yin",
       "tavsif": "Ikki kishilik yoki kompyuterga qarshi jang o'yini: qahramonlar, kombo va yakunlovchi zarbalar.",
       "havola": "toollar/afsonalar-jangi/",
-      "rasm": "img/toollar/afsonalar-jangi.webp"
+      "rasm": "img/toollar/afsonalar-jangi.webp",
+      "qurilma": "telefon"
     }
   ]
 }

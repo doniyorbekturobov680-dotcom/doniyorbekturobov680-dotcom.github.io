@@ -7,7 +7,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Afsonalar Jangi</title>
 <style>
 :root{--u:calc(min(100vw,177.78vh)/1280)}
@@ -68,7 +68,7 @@ button,input{font-family:inherit}
    <button class="btn" data-go="cpu">🤖 KOMPYUTERGA QARSHI</button>
    <button class="btn" data-go="tower">🏯 MINORA (10 JANG)</button>
    <button class="btn" data-go="train">🥋 MASHQ REJIMI</button>
-   <button class="btn" id="openNet" style="border-color:rgba(120,220,255,.7)">🌐 ONLAYN · 2 NOUTBUK (Wi-Fi)</button>
+   <button class="btn" id="openNet" style="border-color:rgba(120,220,255,.7)">🌐 ONLAYN · 2 QURILMA (Wi-Fi)</button>
    <div style="display:flex;gap:calc(var(--u)*10);justify-content:center;margin-top:calc(var(--u)*12)">
     <button class="chip" id="openSet">⚙ Sozlamalar</button><button class="chip" id="openKeys">⌨ Tugmalar</button><button class="chip" id="openMoves">📜 Harakatlar</button><button class="chip" id="appExit" style="display:none">✕ Chiqish</button></div>
    <div class="small" id="exitHint" style="display:none;margin-top:calc(var(--u)*8)">Yopish uchun <b>Alt + F4</b> ni bosing</div>
@@ -103,7 +103,7 @@ button,input{font-family:inherit}
  <div id="netPanel" class="ov" style="background:rgba(2,3,8,.88)">
   <div class="center panel" style="width:calc(var(--u)*620)">
    <h1 style="font-size:calc(var(--u)*40)">ONLAYN JANG</h1>
-   <div class="small" style="margin:calc(var(--u)*8) 0 calc(var(--u)*14);line-height:1.5">Ikkala noutbuk internetga (bir xil Wi-Fi) ulangan boʻlsin. Biringiz xona yaratadi, ikkinchingiz 4 xonali kodni kiritadi.<br>Har biringiz oʻz noutbukingizda <b>1-oʻyinchi tugmalari</b> bilan oʻynaysiz: <span id="netKeys"></span></div>
+   <div class="small" style="margin:calc(var(--u)*8) 0 calc(var(--u)*14);line-height:1.5">Ikkala qurilma internetga (bir xil Wi-Fi) ulangan boʻlsin. Biringiz xona yaratadi, ikkinchingiz 4 xonali kodni kiritadi.<br>Har biringiz oʻz qurilmangizda <b>1-oʻyinchi tugmalari</b> bilan oʻynaysiz: <span id="netKeys"></span></div>
    <button class="btn" id="netHost">🏠 XONA YARATISH</button>
    <div style="display:flex;gap:calc(var(--u)*10);align-items:center">
     <input id="netCode" inputmode="numeric" maxlength="4" placeholder="KOD" style="width:calc(var(--u)*160);font-weight:900;font-size:calc(var(--u)*28);line-height:1;font-family:inherit;text-align:center;letter-spacing:calc(var(--u)*6);padding:calc(var(--u)*10);border-radius:calc(var(--u)*10);border:2px solid rgba(120,220,255,.6);background:rgba(255,255,255,.06);color:#fff">
@@ -643,6 +643,7 @@ function aiInput(me,op,dt,level=.6){
 
 /* ============ INPUT & KEYS ============ */
 const keys={},pressed={};
+const TOUCH=matchMedia('(pointer:coarse)').matches;
 const ACTS=[['l','Chapga'],['r','Oʻngga'],['u','Sakrash'],['d','Choʻkish'],['p','Zarba'],['k','Tepki'],['s','Maxsus zarba'],['x','Sirli kuch / Yakunlash']];
 const DEF1={l:['KeyA'],r:['KeyD'],u:['KeyW'],d:['KeyS'],p:['KeyF'],k:['KeyG'],s:['KeyR'],x:['KeyT']};
 const DEF2={l:['ArrowLeft'],r:['ArrowRight'],u:['ArrowUp'],d:['ArrowDown'],p:['KeyK','Numpad1'],k:['KeyL','Numpad2'],s:['KeyI','Numpad4'],x:['KeyO','Numpad5']};
@@ -922,7 +923,7 @@ function hud(){if(G.train&&G.mode==='fight'&&f1&&f1.stats&&G.phase==='play')trai
  }
  ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.arc(640,48,34,0,7);ctx.fill();ctx.strokeStyle='#ffb347';ctx.lineWidth=3;ctx.stroke();
  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 30px Segoe UI,system-ui';ctx.fillText(G.train||G.timer>900?'∞':Math.ceil(G.timer),640,59);
- if(SET.help&&G.round===1&&(G.phase==='intro'||(G.phase==='play'&&G.phaseT<4))&&!G.fin){const a=G.phase==='intro'?1:clamp((4-G.phaseT)/1,0,1);ctx.save();ctx.globalAlpha=a;
+ if(SET.help&&!TOUCH&&G.round===1&&(G.phase==='intro'||(G.phase==='play'&&G.phaseT<4))&&!G.fin){const a=G.phase==='intro'?1:clamp((4-G.phaseT)/1,0,1);ctx.save();ctx.globalAlpha=a;
   const box=(x,K,t,col)=>{ctx.fillStyle='rgba(5,5,12,.78)';ctx.fillRect(x,560,400,118);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.strokeRect(x,560,400,118);ctx.textAlign='left';ctx.fillStyle=col;ctx.font='900 15px Segoe UI,system-ui';ctx.fillText(t,x+14,582);
    ctx.fillStyle='#fff';ctx.font='14px Segoe UI,system-ui';const L=keyLabel;
    ctx.fillText(`Yurish ${L(K.l[0])} ${L(K.r[0])}  ·  Sakrash ${L(K.u[0])}  ·  Choʻkish ${L(K.d[0])}`,x+14,604);
@@ -932,7 +933,7 @@ function hud(){if(G.train&&G.mode==='fight'&&f1&&f1.stats&&G.phase==='play')trai
   if(G.online)box(me?W-440:40,K1,'SIZ (1-oʻyinchi tugmalari)','#5fd9ff');
   else{box(40,K1,'1-OʻYINCHI'+(PADS[0].state.k!==undefined&&PADN?' · 🎮':''),'#5fd9ff');if(!G.cpu&&!G.train)box(W-440,K2,'2-OʻYINCHI'+(PADN>1?' · 🎮':''),'#ff5fb0')}
   ctx.restore()}
- ctx.font='13px Segoe UI,system-ui';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(STAGES[G.stage][1]+(G.tower?' · Minora '+(G.tower.idx+1)+'/10':'')+(G.train?' · MASHQ: H — zarba zonalari '+(SHOWBOX.on?'(yoqiq)':'(oʻchiq)')+' · sirli kuch doim toʻla':'')+(G.online?'  ·  🌐 ONLAYN  ·  Esc — chiqish':'  ·  Esc — pauza'),640,712);
+ ctx.font='13px Segoe UI,system-ui';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(STAGES[G.stage][1]+(G.tower?' · Minora '+(G.tower.idx+1)+'/10':'')+(G.train?' · MASHQ'+(TOUCH?'':': H — zarba zonalari '+(SHOWBOX.on?'(yoqiq)':'(oʻchiq)'))+' · sirli kuch doim toʻla':'')+(G.online?'  ·  🌐 ONLAYN'+(TOUCH?'':'  ·  Esc — chiqish'):TOUCH?'  ·  himoya: orqaga yuring':'  ·  Esc — pauza'),640,712);
  if(G.annT>0&&G.announce){const age=G.annT;const s=1+Math.max(0,age-1.4)*.6;ctx.save();ctx.translate(640,300);ctx.scale(s,s);ctx.globalAlpha=clamp(age*3,0,1);
   ctx.font='900 84px Segoe UI,system-ui';{const mw=ctx.measureText(G.announce).width;if(mw>880)ctx.font=`900 ${84*880/mw|0}px Segoe UI,system-ui`}ctx.lineWidth=10;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText(G.announce,0,0);
   const g=ctx.createLinearGradient(0,-70,0,10);g.addColorStop(0,'#fff6d6');g.addColorStop(.5,'#ffcf4d');g.addColorStop(1,'#ff4d2e');ctx.fillStyle=g;ctx.fillText(G.announce,0,0);
@@ -970,7 +971,7 @@ function renderSelect(dt){
  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='900 40px Segoe UI,system-ui';ctx.lineWidth=6;ctx.strokeStyle='rgba(0,0,0,.6)';
  ctx.strokeText('QAHRAMONNI TANLANG',640,62);ctx.fillText('QAHRAMONNI TANLANG',640,62);
  ctx.font='15px Segoe UI,system-ui';ctx.fillStyle='rgba(255,255,255,.8)';
- ctx.fillText(`1-oʻyinchi: ${keyLabel(K1.l[0])}/${keyLabel(K1.r[0])}/${keyLabel(K1.u[0])}/${keyLabel(K1.d[0])} + ${keyLabel(K1.p[0])} tanlash`+(S.need===2?`   ·   2-oʻyinchi: ${keyLabel(K2.l[0])}/${keyLabel(K2.r[0])}/${keyLabel(K2.u[0])}/${keyLabel(K2.d[0])} + ${keyLabel(K2.p[0])}`:'')+'   ·   sichqoncha ham ishlaydi   ·   Esc — orqaga',640,92);
+ ctx.fillText(TOUCH?'Qahramonni bosing, tanlash uchun yana bir marta bosing':`1-oʻyinchi: ${keyLabel(K1.l[0])}/${keyLabel(K1.r[0])}/${keyLabel(K1.u[0])}/${keyLabel(K1.d[0])} + ${keyLabel(K1.p[0])} tanlash`+(S.need===2?`   ·   2-oʻyinchi: ${keyLabel(K2.l[0])}/${keyLabel(K2.r[0])}/${keyLabel(K2.u[0])}/${keyLabel(K2.d[0])} + ${keyLabel(K2.p[0])}`:'')+'   ·   sichqoncha ham ishlaydi   ·   Esc — orqaga',640,92);
  for(let pi=0;pi<S.need;pi++){const ci=S.c[pi],C=CHARS[ci],f=previewFighter(ci,pi,pi===0?210:1070);drawFighter(f,{scale:.95,ground:452});
   const x=pi===0?210:1070;ctx.textAlign='center';ctx.font='900 34px Segoe UI,system-ui';ctx.fillStyle=C.col;ctx.strokeText(C.name,x,128);ctx.fillText(C.name,x,128);
   ctx.font='700 15px Segoe UI,system-ui';ctx.fillStyle='#fff';ctx.fillText(C.title,x,148);
@@ -1040,7 +1041,7 @@ function renderMenu(){drawBG(Math.floor(T/5)%10,.45);
  G.mdemo.forEach((f,i)=>{const want=CHARS[(ci+i*5)%CHARS.length];if(f.C!==want){G.mdemo[i]=f=new Fighter(want,i)}f.x=i?1080:200;f.dir=i?-1:1;f.onGround=true;f.pose=poseOf(f,T);f.fr=frames(f.pose);drawFighter(f,{scale:1.1,ground:660})});
  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(360,0,560,H);
  if(PADN){ctx.textAlign='center';ctx.font='700 15px Segoe UI,system-ui';ctx.fillStyle='#7dff9a';ctx.fillText('🎮 '+PADN+' ta geympad ulandi',640,700)}
- else{ctx.textAlign='center';ctx.font='13px Segoe UI,system-ui';ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('Menyu: ↑/↓ yoki W/S tanlash · Enter yoki F tasdiqlash · Geympad ham ishlaydi',640,700)}}
+ else{ctx.textAlign='center';ctx.font='13px Segoe UI,system-ui';ctx.fillStyle='rgba(255,255,255,.6)';if(!TOUCH)ctx.fillText('Menyu: ↑/↓ yoki W/S tanlash · Enter yoki F tasdiqlash · Geympad ham ishlaydi',640,700)}}
 function warmUp(){try{for(const id in RIM)for(let i=0;i<16;i++)rimOf(IMG[id+'_f'+i],id);ctx.save();ctx.globalAlpha=.01;for(const k in IMG){const im=IMG[k];if(im&&im.ok){ctx.drawImage(im,0,0,64,64);if(/^(q|b)_/.test(k)&&RFIT[k.slice(2)])ctx.drawImage(darkOf(im),0,0,32,32)}}ctx.restore()}catch(e){}}
 function renderLoading(){ctx.fillStyle='#05040a';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#ffcf4d';ctx.font='900 40px Segoe UI,system-ui';ctx.fillText('AFSONALAR JANGI',640,330);
  ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(440,370,400,10);ctx.fillStyle='#ff6a2b';ctx.fillRect(440,370,400*loaded/Math.max(1,toLoad),10);ctx.font='15px Segoe UI,system-ui';ctx.fillStyle='#fff';ctx.fillText('Yuklanmoqda… '+loaded+'/'+toLoad,640,410)}
@@ -1247,6 +1248,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if((T*
 let ERRN=0;function loop(now){try{frame(now)}catch(e){ERRN++;console.warn('frame',e);try{for(let i=0;i<12;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(_){}}requestAnimationFrame(loop)}
 fitCanvas();requestAnimationFrame(loop);
 </script>
-<script src="/assets/tool-bar.js?v=6338ff47" defer></script>
+<script src="/toollar/afsonalar-jangi/sensor.js" defer></script>
+<script src="/assets/tool-bar.js?v=a867c263" defer></script>
 </body>
 </html>

@@ -31,8 +31,7 @@ def head(title, desc, canon, p, noindex=False):
     return page_head(title, desc, canon, p, extra=extra)
 
 
-def links(p):
-    return [('index.html', 'Bosh sahifa'), ('klub/', 'Start-up club'), ('toollar/', 'Toollar'), ('maqolalar/index.html', 'Maqolalar'), ('index.html#loyihalar', 'Loyihalar')]
+TUGMALAR = '<p class="k-actions"><a class="btn" href="#ariza">Ariza topshirish</a><a class="link k-login" href="azo/">A\'zomisiz? Yopiq qismga kirish →</a></p>'
 
 
 def public_page():
@@ -41,15 +40,9 @@ def public_page():
     gives = ''.join(f'<div class="k-card"><h3>{E(x.get("sarlavha", ""))}</h3><p>{E(x.get("matn", ""))}</p></div>' for x in K.get('nima_beradi', []))
     return f'''{head("Start-up club · Doniyorbek Turobov · talaba.me", K.get("matn", ""), SITE_URL + "/klub/", P)}
 <body class="page-top klub">
-{header(P, links(P))}
+{header(P, joriy='klub')}
 <main>
-<section class="wrap p-hero">
-<p class="crumbs"><a href="{P}index.html">← Bosh sahifa</a></p>
-<span class="label">{E(K.get("belgi", "Start-up club"))}</span>
-<h1>{E(K.get("sarlavha", ""))}</h1>
-<p class="lead">{E(K.get("matn", ""))}</p>
-<p class="k-actions"><a class="btn" href="#ariza">Ariza topshirish</a><a class="link k-login" href="azo/">A'zomisiz? Yopiq qismga kirish →</a></p>
-</section>
+{p_hero(P, K.get("belgi", "Start-up club"), K.get("sarlavha", ""), K.get("matn", ""), 'klub', 'jamoa bilan tezroq', None, TUGMALAR)}
 <section class="band grid-paper torn" style="--tc:var(--paper)"><div class="wrap k-grid">
 <div><span class="label">Kimlar uchun</span><ul class="k-list">{who}</ul></div>
 <div class="k-cards">{gives}</div>
@@ -81,7 +74,7 @@ def public_page():
 </form>
 </section>
 </main>
-{footer(P)}
+{footer(P, joriy='klub')}
 <script src="{P}assets/main.js"></script>
 <script src="{P}assets/klub.js"></script>
 </body>
@@ -93,7 +86,7 @@ def member_page():
     p = '../../'
     return f'''{head("A'zolar uchun · Start-up club · talaba.me", "Start-up club a'zolari uchun yopiq bo'lim.", SITE_URL + "/klub/azo/", p, noindex=True)}
 <body class="page-top klub">
-{header(p, links(p))}
+{header(p, joriy='klub')}
 <main>
 <section class="wrap p-hero k-gate" id="kGate">
 <p class="crumbs"><a href="../">← Start-up club</a></p>
@@ -114,7 +107,7 @@ def member_page():
 <p class="k-note" id="kSana"></p>
 </section>
 </main>
-{footer(p)}
+{footer(p, mini=True)}
 <script src="{p}assets/main.js"></script>
 <script src="{p}assets/klub.js"></script>
 </body>
@@ -126,7 +119,7 @@ def admin_page():
     p = '../../'
     return f'''{head("Klub boshqaruvi · talaba.me", "Start-up club boshqaruvi.", SITE_URL + "/klub/boshqaruv/", p, noindex=True)}
 <body class="page-top klub kb">
-{header(p, links(p))}
+{header(p, joriy='klub')}
 <main class="wrap p-hero">
 <p class="crumbs"><a href="../">← Start-up club</a></p>
 <span class="label">Faqat siz uchun</span>
@@ -168,7 +161,7 @@ def admin_page():
 <p class="k-note">Har saqlashda yopiq bo'lim yangi kalit bilan qayta shifrlanadi. O'chirilgan a'zoning kodi shu zahoti ishlamay qoladi. Sayt 1-2 daqiqada yangilanadi.</p>
 </section>
 </main>
-{footer(p)}
+{footer(p, mini=True)}
 <script src="{p}assets/main.js"></script>
 <script src="{p}assets/klub.js"></script>
 </body>

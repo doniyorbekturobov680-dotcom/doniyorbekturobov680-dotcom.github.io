@@ -343,6 +343,7 @@ collections:
                   - { name: sarlavha, label: Sarlavha, widget: string }
                   - { name: bandlar, label: Bandlar, widget: list, field: { name: b, label: Band, widget: string } }
                   - { name: tugma, label: Tugma, widget: object, fields: [ { name: matn, label: Matn, widget: string }, { name: havola, label: Havola, widget: string } ] }
+                  - { name: rasm, label: "Rasm (kollaj)", widget: image, required: false }
           - name: ochiq_bolimi
             label: "Ochiq loyihalar bloki (toollar + Start-up club)"
             widget: object
@@ -367,6 +368,7 @@ collections:
           - { name: belgi, label: "Kichik yozuv", widget: string }
           - { name: sarlavha, label: Sarlavha, widget: string }
           - { name: matn, label: Matn, widget: text }
+          - { name: kollaj, label: "Rasm (kollaj, oq fonli)", widget: image, required: false }
           - name: kitoblar
             label: Kitoblar
             widget: list
@@ -410,6 +412,7 @@ collections:
           - { name: belgi, label: "Kichik yozuv", widget: string }
           - { name: sarlavha, label: Sarlavha, widget: string }
           - { name: matn, label: Matn, widget: text }
+          - { name: kollaj, label: "Rasm (kollaj, oq fonli)", widget: image, required: false }
           - { name: kimlar_uchun, label: "Kimlar uchun", widget: list, field: { name: b, label: Band, widget: string } }
           - name: nima_beradi
             label: "Klub nima beradi"
@@ -439,6 +442,7 @@ collections:
               - { name: tavsif, label: Tavsif, widget: text }
               - { name: havola, label: "Havola", widget: string, hint: "Masalan toollar/c-trener/ yoki https://..." }
               - { name: rasm, label: Rasm, widget: image, required: false }
+              - { name: qurilma, label: "Qayerda qulay", widget: select, default: telefon, options: [ { label: "Telefonda ham qulay", value: telefon }, { label: "Kompyuterda qulay", value: kompyuter } ] }
       - name: fikrlar
         label: "O'quvchilar fikri"
         file: _data/fikrlar.json

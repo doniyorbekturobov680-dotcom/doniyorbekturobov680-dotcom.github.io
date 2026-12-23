@@ -6,6 +6,7 @@ Tartib:
   2. gen_tarix.py     -> yangi Flow fayllarini siqadi, tarix.html, bosh sahifadagi MY HISTORY bloki
   3. gen_maqolalar.py -> maqolalar/, rss.xml, bosh sahifadagi MAQOLALAR bloki
   3b. gen_klub.py     -> klub/ (Start-up club: ochiq sahifa, a'zolar qismi, boshqaruv)
+  3c. gen_toollar.py -> toollar/, toollar/topik-kalkulyator/ ; gen_qidiruv.py -> qidiruv.json (sayt qidiruvi)
   4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi, GoatCounter statistikasini qo'shadi
   4b. CSS/JS havolalariga ?v=<fayl izi> qo'shadi (kesh muammosi bo'lmasin)
   5. sitemap.xml
@@ -87,6 +88,7 @@ def main():
     run('gen_maqolalar.py')
     run('gen_klub.py')
     run('gen_toollar.py')
+    run('gen_qidiruv.py')
 
     from umumiy import DEFAULT_TG, DEFAULT_TG_NAME, DEFAULT_CHANNEL
     a = json.load(open(os.path.join(SITE, '_data', 'aloqa.json'), encoding='utf-8'))
