@@ -169,7 +169,7 @@
   .h-books{max-width:460px}
   .h-bento .h-tile{grid-column:span 12}
   .h-aud{grid-template-columns:1fr}
-  .h-posts{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}
+  .h-posts{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding-bottom:10px;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}
   .h-post{scroll-snap-align:start}
   .h-fcols{grid-template-columns:1fr 1fr}
   .h-fbrand{grid-column:1/-1}
@@ -279,9 +279,8 @@
 .h-fq-cta span{color:var(--h-soft);font-size:15.5px}
 @media (max-width:600px){
   .h-fq-bar{flex-direction:column;align-items:stretch}
-  .h-fq-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
-  .h-fq-chips::-webkit-scrollbar{display:none}
-  .h-fq-chips button{flex:none}
+  .h-fq-chips{gap:8px 6px}
+  .h-fq-chips button{padding:0 12px;font-size:14px;gap:6px}
   .h-fq-q{max-width:none;flex:none;width:100%}
   .h-fq-a{padding-left:0}
   .h-fq-n{display:none}

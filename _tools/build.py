@@ -7,6 +7,7 @@ Tartib:
   3. gen_maqolalar.py -> maqolalar/, rss.xml, bosh sahifadagi MAQOLALAR bloki
   3b. gen_klub.py     -> klub/ (Start-up club: ochiq sahifa, a'zolar qismi, boshqaruv)
   4. Telegram/kanal havolalarini _data/aloqa.json'dagi qiymatga almashtiradi, GoatCounter statistikasini qo'shadi
+  4b. CSS/JS havolalariga ?v=<fayl izi> qo'shadi (kesh muammosi bo'lmasin)
   5. sitemap.xml
 Qo'lda: python3 _tools/build.py .
 """
@@ -63,6 +64,18 @@ def _seo(t, rel):
     return t.replace('</head>', tag + '\n</head>', 1)
 
 
+def _versiya(t, _kesh={}):
+    """assets/*.css|js havolalariga ?v=<fayl izi> qo'shadi: yangilanish telefonda ham darhol ko'rinadi (eski kesh qolmaydi)."""
+    import hashlib
+    def fix(m):
+        rel = m.group(2)
+        if rel not in _kesh:
+            f = os.path.join(SITE, 'assets', rel)
+            _kesh[rel] = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8] if os.path.isfile(f) else ''
+        return m.group(1) + (f'?v={_kesh[rel]}' if _kesh[rel] else '') + '"'
+    return re.sub(r'((?:href|src)="(?:\.\./)*/?assets/([\w./-]+\.(?:css|js)))(?:\?v=[0-9a-f]*)?"', fix, t)
+
+
 def run(script):
     print(f'\n== {script}')
     subprocess.run([sys.executable, os.path.join(HERE, script), SITE], check=True, cwd=HERE)
@@ -102,6 +115,7 @@ def main():
             t2 = _seo(t2, rel)
         if gc_tag and 'name="robots" content="noindex' not in t2[:4000] and '</head>' in t2:
             t2 = t2.replace('</head>', gc_tag + '\n</head>', 1)
+        t2 = _versiya(t2)
         if t2 != t:
             open(f, 'w', encoding='utf-8').write(t2)
 

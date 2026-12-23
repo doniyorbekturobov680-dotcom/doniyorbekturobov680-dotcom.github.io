@@ -1247,6 +1247,6 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if((T*
 let ERRN=0;function loop(now){try{frame(now)}catch(e){ERRN++;console.warn('frame',e);try{for(let i=0;i<12;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(_){}}requestAnimationFrame(loop)}
 fitCanvas();requestAnimationFrame(loop);
 </script>
-<script src="/assets/tool-bar.js" defer></script>
+<script src="/assets/tool-bar.js?v=6338ff47" defer></script>
 </body>
 </html>
