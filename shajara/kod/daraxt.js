@@ -268,9 +268,9 @@ function bosh() {
   if (!p.hidden) { const q = p.getBoundingClientRect(); if (telefon.matches) o.h = Math.max(140, q.top - r.top); else o.w = Math.max(200, q.left - r.left); }
   return o;
 }
-function hammasiga(tez) {
-  const b = bosh(), j = st.jl, chet = 34;
-  const k = Math.min(1.15, (b.w - chet * 2) / j.kenglik, (b.h - b.ust - chet * 2) / j.balandlik);
+function hammasiga(tez, chet = 34) {
+  const b = bosh(), j = st.jl;
+  const k = Math.min(1.15, (b.w - 68) / j.kenglik, (b.h - b.ust - chet * 2) / j.balandlik);
   bor(b.w / 2 - (j.x0 + j.kenglik / 2) * k, b.ust + chet + Math.max(0, (b.h - b.ust - chet * 2 - j.balandlik * k) / 2), k, tez);
 }
 /** Ekranga sigʻmaydigan keng daraxt: oʻz nasab yoʻlingiz ochiq qoladi, yon shoxlar yigʻiladi (+son bosilsa ochiladi). */
@@ -286,6 +286,7 @@ function boshiga(tez) {
   if (!st.yigiq.size && !st.ochiq && (b.w - 68) / j.kenglik < (telefon.matches ? 0.4 : 0.6)) { ixcham(); return boshiga(tez); }
   const k = Math.min((b.w - 68) / j.kenglik, (b.h - b.ust - 68) / j.balandlik);
   if (k > 0.68) return hammasiga(tez);
+  if (st.jl.xarita.size <= 12 && Math.min((b.w - 68) / j.kenglik, (b.h - b.ust - 36) / j.balandlik) > 0.58) return hammasiga(tez, 18); // past ekran: kichik oila oxirigacha koʻrinsin
   bor(b.w / 2 - j.ildiz.x * 0.76, b.ust + 30, 0.76, tez);
 }
 function odamga(id, { majbur = false, tepa = 50 } = {}) {
@@ -306,7 +307,7 @@ svg.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(raf);
   barmoq.set(e.pointerId, [e.clientX, e.clientY]);
   if (barmoq.size === 1) bosildi = { t: e.target, x: e.clientX, y: e.clientY, surildi: false }; else if (bosildi) bosildi.surildi = true;
-  svg.setPointerCapture(e.pointerId);
+  try { svg.setPointerCapture(e.pointerId); } catch { /* barmoq allaqachon koʻtarilgan */ }
 });
 svg.addEventListener('pointermove', (e) => {
   const a = barmoq.get(e.pointerId); if (!a) return;
