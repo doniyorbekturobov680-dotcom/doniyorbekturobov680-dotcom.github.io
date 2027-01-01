@@ -9,7 +9,10 @@ import { odamlarniOqi, keyingiSavol, izKalit } from './yozish.js';
 import { jinsAniqla } from './jins.js';
 import { hisob, nasli, tekshir } from './hisob.js';
 import { farq, qolla, bogliq, ziddiyat, doirada, shoxOdamlari } from './taklif.js';
-import { ILOVA, manzilAsosi, shuSahifa, ulashaOladi, ulash, ilovaniUla, yangiVersiya, oflayn } from './ilova.js';
+import { ILOVA, BOT, manzilAsosi, shuSahifa, ulashaOladi, ulash, ilovaniUla, yangiVersiya, oflayn } from './ilova.js';
+import { botHavola, startOqi, faylMumkin, ochTashqi, post, titra, yetadi, MALUMOT } from './bot.js';
+import { bulutniUla, bulutdanOl } from './bulut.js';
+import { klaviaturaniUla, klaviaturaOchiq, klaviaturaYop } from './klaviatura.js';
 
 const A = (x) => alifbo.yoz(x);
 const $ = (s) => document.querySelector(s);
@@ -68,7 +71,7 @@ function xabar(matn, tugma, f) {
   const x = xabarE, joy = $('#oyna').open ? $('#oyna') : document.body; // oyna ochiq boʻlsa, xabar uning ustida chiqadi
   if (x.parentNode !== joy) joy.append(x);
   x.replaceChildren(h('span', matn), tugma ? h('button', { type: 'button', onclick: () => { x.classList.remove('ochiq'); f(); } }, tugma) : '');
-  x.classList.add('ochiq');
+  x.classList.add('ochiq'); if (BOT) titra();
   clearTimeout(xabarVaqti); xabarVaqti = setTimeout(() => x.classList.remove('ochiq'), tugma ? 7000 : 3200);
 }
 const xatoKorsat = (e) => { console.error(e); xabar(e.message || 'Kutilmagan xato yuz berdi.'); };
@@ -81,7 +84,7 @@ function ozgar({ chiz = true } = {}) {
   st.ozg++; if (st.sh.server?.A) st.sh.server.ozgargan = true;
   saqlashVaqti = setTimeout(async () => {
     await O.saqla(st.sh);
-    $('#holat').textContent = O.vaqtincha ? 'Vaqtincha: nusxasini yuklab oling' : 'Shu qurilmada saqlandi';
+    $('#holat').textContent = BOT && !O.vaqtincha ? 'Telefonda va Telegram bulutingizda saqlandi' : O.vaqtincha ? 'Vaqtincha: nusxasini yuklab oling' : 'Shu qurilmada saqlandi';
   }, 250);
   if (st.sh.server?.A) { clearTimeout(serverVaqti); serverVaqti = setTimeout(havolaniYangila, 3500); }
   if (chiz) chizHammasi();
@@ -211,8 +214,8 @@ async function adminlarOyna(ochiqN = 0) {
   sh.yordamchilar ||= [];
   const shoxNomi = (y) => (y.shox && sh.odamlar[y.shox] ? `Faqat ${gaplar.ega(ismi(y.shox))} avlodi` : 'Butun shajara');
   const royxat = await Promise.all(sh.yordamchilar.map(async (y) => {
-    const m = await S.yordamchiHavolasi(sh.server, y.n, alifbo.krill), i = h('input', { type: 'text', readonly: true, value: m, 'aria-label': `${A(y.ism)} uchun havola`, onfocus: (e) => e.target.select() });
-    return h(`div.admin-q${y.n === ochiqN ? '.yangi' : ''}`, h('b', A(y.ism)), h('small', shoxNomi(y)), y.n === ochiqN ? i : null, h('div.qator.kichik', ulashaOladi ? h('button.soz', { type: 'button', onclick: () => ulash({ title: A(sh.nom), text: A(`${y.ism}, oilamiz shajarasini birga toʻldiraylik. Havola faqat siz uchun:`), url: m }) }, 'Havolasini yuborish') : null, h('button.soz', { type: 'button', onclick: () => nusxaMatn(m, 'Havola nusxalandi') }, 'Nusxalash'),
+    const sayt = await S.yordamchiHavolasi(sh.server, y.n, alifbo.krill), m = (BOT && botHavola(sayt)) || sayt, i = h('input', { type: 'text', readonly: true, value: m, 'aria-label': `${A(y.ism)} uchun havola`, onfocus: (e) => e.target.select() });
+    return h(`div.admin-q${y.n === ochiqN ? '.yangi' : ''}`, h('b', A(y.ism)), h('small', shoxNomi(y)), y.n === ochiqN ? i : null, h('div.qator.kichik', ulashaOladi ? h('button.soz', { type: 'button', onclick: () => ulash({ title: A(sh.nom), text: A(`${y.ism}, oilamiz shajarasini birga toʻldiraylik. Havola faqat siz uchun:`), url: m }) }, 'Havolasini yuborish') : null, h('button.soz', { type: 'button', onclick: () => nusxaMatn(m, 'Havola nusxalandi') }, 'Nusxalash'), m !== sayt ? h('button.soz', { type: 'button', onclick: () => nusxaMatn(sayt, 'Brauzerda ochiladigan havola nusxalandi') }, 'Telegramsiz odam uchun') : null,
       h('button.soz.xavf', { type: 'button', onclick: async (e) => { const b = e.currentTarget; if (b.dataset.aniq !== '1') { b.dataset.aniq = '1'; b.textContent = 'Aniq bekor qilinsinmi?'; return; } try { await S.yordamchiYop(sh.server, y.n); sh.yordamchilar = sh.yordamchilar.filter((x) => x !== y); st.takliflar = st.takliflar.filter((t) => t.n !== y.n); ozgar(); adminlarOyna(); } catch (x) { xatoKorsat(x); } } }, 'Bekor qilish')));
   }));
   const ism = h('input', { id: 'admin-ism', type: 'text', maxlength: M.CHEK.ism, placeholder: 'Masalan: Vali amaki', autocomplete: 'off' });
@@ -333,7 +336,7 @@ function tegildi(t) {
   const y = t.closest?.('[data-yig]');
   if (y) { const id = y.dataset.yig; st.yigiq.has(id) ? st.yigiq.delete(id) : st.yigiq.add(id); daraxtChiz(); return odamga(id); }
   const j = t.closest?.('[data-juft]'), o = t.closest?.('[data-id]');
-  if (j) tanla(j.dataset.juft); else if (o) tanla(o.dataset.id); else yopPanel();
+  if (j) tanla(j.dataset.juft); else if (o) tanla(o.dataset.id); else if (klaviaturaOchiq()) klaviaturaYop(); else yopPanel(); // yozayotganda tashqariga tegib ketilsa, panel yopilmaydi
 }
 qatlam.addEventListener('keydown', (e) => {
   const g = e.target.closest('[data-id],[data-yig]'); if (!g) return;
@@ -379,7 +382,7 @@ function yordamKarta() {
     const k = sh.yuborilgan.reduce((a, t) => a + t.takliflar.length, 0);
     if (k && !st.sh.korildi) return h('div.yordam', h('b', `${k} ta oʻzgarish bosh admin tasdigʻini kutmoqda`), x('Yopish', () => { st.sh.korildi = true; daraxtChiz(); }));
   }
-  if (!sh.server && n - (esla('zaxira')[shKalit()] || 0) >= 12) return h('div.yordam', h('b', `${n} kishi yozildi. Telefon yoʻqolsa ham shajara qolsin.`), x('Keyinroq', () => { yodla('zaxira', n); daraxtChiz(); }), h('div', h('button.tugma.asosiy', { type: 'button', onclick: ulashOyna }, 'Zaxira olish')));
+  if (!BOT && !sh.server && n - (esla('zaxira')[shKalit()] || 0) >= 12) return h('div.yordam', h('b', `${n} kishi yozildi. Telefon yoʻqolsa ham shajara qolsin.`), x('Keyinroq', () => { yodla('zaxira', n); daraxtChiz(); }), h('div', h('button.tugma.asosiy', { type: 'button', onclick: ulashOyna }, 'Zaxira olish')));
   if (st.otkaz > 2) return null;
   const kim = siz() || sh.men || sh.tartib[0], otkazilgan = new Set(esla('otkaz')[shKalit()] || []), s = keyingiSavol(sh, kim, otkazilgan, mumkin);
   if (!s) return null;
@@ -463,7 +466,7 @@ function panelChiz() {
 }
 /** Telefonda panelni sarlavhasidan ushlab pastga tortsa yopiladi, yuqoriga tortsa kattalashadi. */
 function sudra(e) {
-  if (!telefon.matches || e.target.closest('button')) return;
+  if (!telefon.matches || klaviaturaOchiq() || e.target.closest('button')) return;
   const p = $('#panel'), y0 = e.clientY; let d = 0;
   const yur = (x) => { d = x.clientY - y0; p.style.transition = 'none'; p.style.transform = `translateY(${Math.max(0, d)}px)`; };
   const qoy = () => { removeEventListener('pointermove', yur); p.style.transition = p.style.transform = ''; if (d > 80) { if (p.classList.contains('baland')) p.classList.remove('baland'); else yopPanel(); } else if (d < -40) p.classList.add('baland'); };
@@ -623,7 +626,7 @@ function oynaOch(sarlavha, ...ich) {
   if (!oyna.open) oyna.showModal();
 }
 const oynaYop = () => oyna.close();
-oyna.addEventListener('click', (e) => { if (e.target === oyna) oynaYop(); });
+oyna.addEventListener('click', (e) => { if (e.target !== oyna) return; if (klaviaturaOchiq()) klaviaturaYop(); else oynaYop(); });
 
 /** Pastdagi yulduzcha: avval kimga, keyin kim qoʻshilishini tanlaydi. */
 function qoshOyna(kim = st.tanlangan || siz() || st.sh.men || st.sh.tartib[0]) {
@@ -677,9 +680,10 @@ async function ulashOyna() {
   const tirik = sh.tartib.filter((x) => M.tirikmi(sh.odamlar[x])).length, rasm = sh.tartib.some((x) => sh.odamlar[x].rasm);
   const nusxa = (o) => (st.manba === 'namuna' ? sh : M.ulashishNusxasi(sh, { tiriklarniYashir: yashir, ...o }));
   const havolaJoyi = h('div.havola');
-  const manzil = (m, { gap, izoh, tur }) => {
+  const manzil = (sayt, { gap, izoh, tur }) => {
+    const m = (BOT && botHavola(sayt)) || sayt; // bot ichida havola ham botda ochiladi
     const i = h('input', { type: 'text', readonly: true, value: m, 'aria-label': tur, onfocus: (e) => e.target.select() });
-    return h('div.havola-q', h('b', tur), h('div', i, h('button.tugma', { type: 'button', onclick: () => nusxaMatn(m, gap) }, 'Nusxalash'), ulashaOladi ? h('button.tugma.asosiy', { type: 'button', onclick: () => ulash({ title: A(sh.nom), url: m }) }, 'Yuborish') : null), izoh ? h('p', izoh) : null);
+    return h('div.havola-q', h('b', tur), h('div', i, h('button.tugma', { type: 'button', onclick: () => nusxaMatn(m, gap) }, 'Nusxalash'), ulashaOladi ? h('button.tugma.asosiy', { type: 'button', onclick: () => ulash({ title: A(sh.nom), text: BOT ? A(sh.nom) : undefined, url: m }) }, 'Yuborish') : null), izoh ? h('p', izoh) : null, m !== sayt ? h('button.soz', { type: 'button', onclick: () => nusxaMatn(sayt, 'Brauzerda ochiladigan havola nusxalandi') }, 'Telegramsiz odam uchun havola') : null);
   };
   const havolaChiz = async () => {
     havolaJoyi.replaceChildren(h('p', 'Havola tayyorlanmoqda…'));
@@ -696,6 +700,7 @@ async function ulashOyna() {
     } catch (e) { havolaJoyi.replaceChildren(h('p', e.message)); }
   };
   const eksport = (tur) => async (e) => {
+    if (BOT && !faylMumkin()) return sh.server ? ochTashqi(S.korishHavolasi(sh.server, krill)) : xabar('Botni oʻzingiz ochib kirsangiz, fayl yozishmangizga keladi.');
     const b = e.currentTarget, eski = b.textContent; b.disabled = true; b.textContent = 'Tayyorlanmoqda…';
     try {
       const E = await import('./eksport.js'), n = nusxa();
@@ -703,7 +708,8 @@ async function ulashOyna() {
       const ild = st.ildiz || M.engTepa(sh, sh.men || sh.tartib[0]);
       const r = tur === 'png' ? await E.png(n, ild, opt) : await E.pdf(n, ild, opt);
       const q = await E.ber(r.blob, E.faylNomi(sh, tur), { ulash: telefon.matches });
-      if (q !== 'bekor') xabar(q === 'saqlandi' ? 'Hujjatlar ichidagi Shajara papkasiga saqlandi' : tur === 'png' ? `Rasm tayyor: ${r.en}×${r.boy}` : `PDF tayyor: ${r.varaq} varaq`);
+      if (q === 'botda') xabar(tur === 'png' ? 'Rasm bot yozishmasiga keldi' : 'PDF bot yozishmasiga keldi', 'Koʻrish', () => post('web_app_close'));
+      else if (q !== 'bekor') xabar(q === 'saqlandi' ? 'Hujjatlar ichidagi Shajara papkasiga saqlandi' : tur === 'png' ? `Rasm tayyor: ${r.en}×${r.boy}` : `PDF tayyor: ${r.varaq} varaq`);
     } catch (x) { xatoKorsat(x); }
     b.disabled = false; b.textContent = eski;
   };
@@ -712,13 +718,13 @@ async function ulashOyna() {
     havolaJoyi,
     h('label.belgi-q', h('input', { type: 'checkbox', checked: krill, onchange: (e) => { krill = e.target.checked; havolaChiz(); } }), h('span', h('b', 'Kirill yozuvida ochilsin'), ' Bobo va buvilarga yuborsangiz, belgilang.')),
     h('div.fayllar', h('b', 'Chop etish va saqlash'), h('div.qator', h('button.tugma', { type: 'button', onclick: eksport('png') }, 'PNG rasm'), h('button.tugma', { type: 'button', onclick: eksport('pdf') }, 'PDF varaq'), st.tahrir ? h('button.tugma', { type: 'button', onclick: faylSaqla }, 'Shajara fayli') : null),
-      h('p', st.tahrir ? 'Rasm va PDFga daraxt toʻliq tushadi. Shajara fayli zaxira uchun: uni boshqa telefonda ochib davom ettirasiz.' : 'Rasm va PDFga daraxt toʻliq tushadi.')));
+      h('p', BOT ? (faylMumkin() ? 'Tayyor fayl shu botdagi yozishmangizga keladi. U shifrlanmagan: rasmni kimga yuborishni oʻzingiz tanlaysiz.' : 'Shajara brauzerda ochiladi, rasm va PDFni oʻsha yerda yuklab olasiz.') : st.tahrir ? 'Rasm va PDFga daraxt toʻliq tushadi. Shajara fayli zaxira uchun: uni boshqa telefonda ochib davom ettirasiz.' : 'Rasm va PDFga daraxt toʻliq tushadi.')));
   havolaChiz();
 }
 async function faylSaqla() {
   const E = await import('./eksport.js'), n = M.nusxa(st.sh); for (const k of ['server', 'asos', 'yuborilgan', 'yordamchilar']) delete n[k];
   const q = await E.ber(new Blob([JSON.stringify(n)], { type: 'application/json' }), E.faylNomi(st.sh, 'json'), { ulash: telefon.matches });
-  if (q !== 'bekor') { yodla('zaxira', st.sh.tartib.length); daraxtChiz(); xabar('Zaxira nusxasi saqlandi'); }
+  if (q !== 'bekor') { yodla('zaxira', st.sh.tartib.length); daraxtChiz(); xabar(q === 'botda' ? 'Zaxira fayli bot yozishmasiga keldi' : 'Zaxira nusxasi saqlandi'); }
 }
 function faylTanla() {
   const f = h('input', { type: 'file', accept: ILOVA ? null : '.json,application/json', onchange: async () => { try { const sh = M.tozala(JSON.parse(await f.files[0].text())); if (await O.ol(sh.id)) sh.id = M.yangiId() + M.yangiId(); await O.saqla(sh); yoL(`#s=${sh.id}`); xabar('Shajara ochildi'); } catch (e) { xatoKorsat(new Error(e instanceof SyntaxError ? 'Bu shajara fayli emas.' : e.message)); } } });
@@ -747,9 +753,10 @@ function menyuOyna() {
   const bor = !!st.sh, tuz = bor && st.tahrir, saytga = (yol) => (ILOVA ? `https://talaba.me${yol}` : yol);
   oynaOch('Menyu', h('div.menyu', bor ? [b('Kim kimga kim?', () => kimOyna()), b('Sulola hisobi', hisobOyna), b('Odamni qidirish', () => odamlarOyna())] : null,
     st.rol === 'bosh' && bor ? [st.takliflar.length ? b(`Takliflar (${st.takliflar.length})`, takliflarOyna) : null, b('Kichik adminlar', () => adminlarOyna())] : null, st.rol === 'kichik' ? b('Oʻzgarishlarim', taklifYuborOyna) : null,
-    tuz ? [st.rol === 'bosh' ? b('Nomini oʻzgartirish', nomOyna) : null, b('Zaxira nusxasini saqlash', faylSaqla)] : null,
+    tuz ? [st.rol === 'bosh' ? b('Nomini oʻzgartirish', nomOyna) : null, !BOT || faylMumkin() ? b('Zaxira nusxasini saqlash', faylSaqla) : null] : null,
     h('button.menyu-q', { type: 'button', 'data-asl': '', onclick: () => { oynaYop(); alifbo.almash(); } }, alifbo.krill ? 'Lotin yozuviga oʻtish' : 'Кирилл ёзувига ўтиш'),
     b(document.documentElement.classList.contains('tun') ? 'Kunduzgi rang' : 'Tungi rang', () => window.rejimAlmash()),
+    BOT && yetadi('8.0') && /android|ios/.test(MALUMOT.platforma) ? b('Telefon ekraniga qoʻyish', () => post('web_app_add_to_home_screen')) : null,
     b('Mening shajaralarim', () => yoL('#')), b('Yangi shajara', yangiOyna), b('Havoladan ochish', havolaOyna), b('Fayldan ochish', faylTanla),
     h('a.menyu-q', { href: '../' }, 'Shajara haqida'), h('a.menyu-q', { href: saytga('/') }, 'talaba.me')));
 }
@@ -757,13 +764,20 @@ function menyuOyna() {
 /** Telegramdan kelgan havolani qoʻyib ochish. */
 function havolaOyna() {
   const i = h('input', { id: 'havola-i', type: 'text', placeholder: 'https://talaba.me/shajara/…', autocomplete: 'off', inputmode: 'url' });
-  oynaOch('Havoladan ochish', h('form', { onsubmit: (e) => { e.preventDefault(); const m = /#([dktny])=([\w.-]+)/.exec(i.value); if (!m) { i.focus(); return xabar('Bu shajara havolasi emas. Havolani toʻliq nusxalang.'); } oynaYop(); yoL(`#${m[1]}=${m[2]}`); } },
+  oynaOch('Havoladan ochish', h('form', { onsubmit: (e) => { e.preventDefault(); const s = startOqi(/[?&]startapp=([\w-]+)/.exec(i.value)?.[1]), m = /#([dktny])=([\w.-]+)/.exec(s ? s.hash : i.value); if (!m) { i.focus(); return xabar('Bu shajara havolasi emas. Havolani toʻliq nusxalang.'); } oynaYop(); yoL(`#${m[1]}=${m[2]}`); } },
     h('label.maydoncha', { for: 'havola-i' }, h('span', 'Sizga yuborilgan havolani shu yerga qoʻying'), i), h('div.qator', h('button.tugma.asosiy', 'Ochish'))));
   i.focus();
 }
 
 /* ---------- uy: mening shajaralarim ---------- */
+/** Bot havola bilan ochilgan boʻlsa, bulutdagi shajaralar roʻyxat ochilganda tushadi. */
+let bulutSoraldi = !BOT; try { bulutSoraldi ||= sessionStorage.getItem('shajara-bulut') === '1'; } catch { /* yopiq rejim */ }
+function bulutniSora() {
+  if (bulutSoraldi) return; bulutSoraldi = true;
+  bulutdanOl().then((q) => { if (q.length && !st.sh) uyChiz(); }).catch((e) => console.warn('bulut', e.message));
+}
 async function uyChiz() {
+  bulutniSora();
   const q = await O.hammasi();
   const karta = (sh, a) => h('a.karta', a, h('span.karta-rasm', siluet(sh, M.engTepa(sh, sh.men || sh.tartib[0]), rang())), h('b', A(sh.nom) || 'Nomsiz shajara'), h('small', `${sh.tartib.length} kishi${sh.server?.rol === 'kichik' ? ' · siz kichik adminsiz' : ''}`));
   const namunalar = await Promise.all(NAMUNALAR.map(async (n) => karta(await namunaOl(n.id), { href: `#n=${n.id}` })));
@@ -771,7 +785,7 @@ async function uyChiz() {
     h('div', { id: 'yangilash' }),
     q.length ? h('div.kartalar', q.map((sh) => h('div.karta-orov', karta(sh, { href: `#s=${sh.id}` }), h('button.soz.xavf', { type: 'button', onclick: async (e) => { const b = e.currentTarget; if (b.dataset.aniq !== '1') { b.dataset.aniq = '1'; b.textContent = 'Aniq oʻchirilsinmi?'; return; } await O.ochirDaraxt(sh.id); uyChiz(); xabar(`${A(sh.nom) || 'Shajara'} oʻchirildi`, 'Qaytarish', async () => { await O.saqla(sh); uyChiz(); }); } }, 'Oʻchirish'))))
       : h('p.bosh-uy', 'Hali shajara yoʻq. Ismingizni yozib boshlang: birinchi yetti otangizga bir necha daqiqa yetadi.'),
-    q.length ? h('p.eslatma', 'Shajaralar faqat shu qurilmada turadi. Yoʻqotmaslik uchun vaqti-vaqti bilan zaxira nusxasini saqlang.') : null,
+    q.length ? h('p.eslatma', BOT ? 'Shajaralar shu telefonda va oʻz Telegram bulutingizda turadi: botni boshqa telefoningizda ochsangiz ham chiqadi. Rasmlar bulutga koʻchmaydi.' : 'Shajaralar faqat shu qurilmada turadi. Yoʻqotmaslik uchun vaqti-vaqti bilan zaxira nusxasini saqlang.') : null,
     h('h2', 'Namunalar'), h('div.kartalar', namunalar)));
   const y = await yangiVersiya();
   if (y && $('#yangilash')) $('#yangilash').replaceChildren(h('div.yordam', h('b', `Ilovaning yangi versiyasi bor (${y.nom}). Shajaralaringiz joyida qoladi.`), h('div', h('a.tugma.asosiy', { href: y.apk, target: '_blank', rel: 'noopener' }, 'Yangilash'))));
@@ -841,4 +855,5 @@ ilovaniUla(() => { // avval ochiq narsani yopadi
   if (oyna.open) oynaYop(); else if (!$('#panel').hidden) { if (panelRejim) { panelRejim = null; panelChiz(); } else yopPanel(); } else if (st.korinish === 'yetti' && st.sh) korinishga('daraxt'); else if (st.sh) yoL('#'); else return false;
   return true;
 });
+bulutniUla(); klaviaturaniUla();
 oflayn('../sw.js');

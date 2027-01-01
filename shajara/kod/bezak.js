@@ -1,7 +1,9 @@
 /* Sahifa bezaklari: [data-naqsh] elementlariga oʻlchamiga mos naqsh chizadi va oʻlcham oʻzgarsa qayta chizadi. */
 import * as N from './naqsh.js';
 import { el, svgBuyruq } from './chizma.js';
-import { ILOVA, ilovaniUla, oflayn } from './ilova.js';
+import { ILOVA, BOT, ilovaniUla, oflayn } from './ilova.js';
+import { klaviaturaniUla } from './klaviatura.js';
+import { bulutniUla } from './bulut.js';
 
 const TUS = { // mehrob kartochkalari har xil koshinda
   feruza: {}, lojuvard: { fon: '#1f4470', fon2: '#173656', koshin1: '#3a6ea5', koshin2: '#0f4a50' },
@@ -44,4 +46,10 @@ if (ILOVA) { // ilova ichida oʻrnatish boʻlimi kerak emas, talaba.me esa brauz
   document.querySelectorAll('a[href="/"]').forEach((a) => { a.href = 'https://talaba.me/'; });
   ilovaniUla();
 }
+if (BOT) { // Telegram ichida: oʻrnatish boʻlimi yashirin, saqlash joyi boshqacha yozilgan
+  document.documentElement.classList.add('ilovada');
+  document.querySelectorAll('[data-bot]').forEach((e) => { e.textContent = e.dataset.bot; });
+  ilovaniUla(); bulutniUla();
+}
+klaviaturaniUla();
 oflayn(new URL('../sw.js', import.meta.url));
