@@ -43,6 +43,9 @@ Shajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasd
 <b>Uning yozgani qayerda koʻrinadi?</b>
 Shajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.
 
+<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>
+Oʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.
+
 <b>Shajarani akam yuritsin desam-chi?</b>
 Menyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.
 
@@ -60,6 +63,17 @@ Internetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun te
 
 iPhone uchun shu botning oʻzi yetarli.`;
 
+/* Xabarnoma: x — shajara Telegram ichida, z — saytda yoki Android ilovasida ochiladi. {id} va {kod} ni bot oʻzi qoʻyadi. */
+function xabarlar(m, k, joy) {
+  const html = { parse_mode: 'HTML' }, tur = `${k ? 'c' : ''}${joy}`, uz = [{ text: m('Xabarlarni oʻchirish'), callback_data: `${tur}uz{id}{kod}` }], tug = (...inline_keyboard) => ({ reply_markup: { inline_keyboard } });
+  const kor = [{ text: m('Koʻrib chiqish'), web_app: { url: `${S}bot/?t={id}${k ? '&yozuv=krill' : ''}` }, style: 'success' }];
+  return [tur, {
+    yoqildi: ['sendMessage', { text: m(`<b>Xabarlar yoqildi</b>\n\nKichik admin shajarangizga oʻzgarish yuborsa, shu yerga yozaman. Siz koʻrib chiqmaguningizcha takror yozmayman.`), ...html, ...tug(uz) }],
+    yangi: ['sendMessage', { text: m(`<b>Shajarangizga yangi oʻzgarish keldi</b>\n\n${joy === 'x' ? 'Koʻrib chiqing.' : 'Shajarani oʻzingiz ochadigan joyda (ilovada yoki brauzerda) oching: tepadagi qoʻngʻiroqchada turibdi.'} Siz tasdiqlamaguncha shajarada hech narsa oʻzgarmaydi.`), ...html, ...tug(...(joy === 'x' ? [kor] : []), uz) }],
+    ochdi: ['sendMessage', { text: m(`<b>Xabarlar oʻchirildi</b>\n\nTelegram ID raqamingiz ham serverdan oʻchdi. Qayta yoqish uchun shajarada qoʻngʻiroqchani bosing.`), ...html }],
+    eski: ['sendMessage', { text: m('Bu havolaning muddati oʻtgan. Shajarani ochib, qoʻngʻiroqchadan xabarlarni qaytadan yoqing.') }],
+  }];
+}
 function til(k) {
   const m = k ? krill : (x) => x, y = k ? '?yozuv=krill' : '', q = k ? '-krill' : '';
   const och = { text: m('Shajaramni ochish'), web_app: { url: `${S}bot/${y}` }, style: 'success' };
@@ -88,6 +102,7 @@ const bot = {
     ['setChatMenuButton', { menu_button: { type: 'web_app', text: 'Shajara', web_app: { url: `${S}bot/` } } }],
   ],
   buyruq: { '/start': [L.start, L.video], '/video': [L.video], '/batafsil': [L.batafsil], '/yordam': [L.yordam], '/help': [L.yordam], '/ilova': [L.ilova], '/kirill': [K.start, K.video], '/krill': [K.start, K.video], '/lotin': [L.start, L.video], boshqa: [L.boshqa] },
+  xabar: Object.fromEntries(['x', 'z'].flatMap((j) => [xabarlar(L.m, false, j), xabarlar(K.m, true, j)])),
   tugma: { video: [L.video], batafsil: [L.batafsil], 'batafsil-krill': [K.batafsil], yordam: [L.yordam], ilova: [L.ilova], 'start-lotin': [L.tahrir], 'video-krill': [K.video], 'yordam-krill': [K.yordam], 'ilova-krill': [K.ilova], 'start-krill': [K.tahrir] },
 };
 writeFileSync(new URL('../../shajara/bot/bot.json', import.meta.url), `${JSON.stringify(bot, null, 1)}\n`);

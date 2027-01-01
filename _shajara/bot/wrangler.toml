@@ -4,6 +4,11 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# Xabarnoma: shajara-server ga ichki yoʻl
+[[services]]
+binding = "SERVER"
+service = "shajara-server"
+
 # Soʻrovlar jurnali yozilmaydi: unda foydalanuvchi maʼlumoti boʻladi
 [observability]
 enabled = false

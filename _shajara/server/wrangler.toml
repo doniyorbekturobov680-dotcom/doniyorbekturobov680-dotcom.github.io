@@ -17,6 +17,11 @@ binding = "DB"
 database_name = "shajara"
 database_id = "34d5d446-59c3-4c51-a8a1-856f18d2651c"
 
+# Xabarnoma: shajara-bot ga ichki yoʻl (workers.dev dagi Worker'lar bir-birini ochiq manzildan chaqira olmaydi)
+[[services]]
+binding = "BOT"
+service = "shajara-bot"
+
 [[ratelimits]]
 name = "CHEKLOV"
 namespace_id = "7001"

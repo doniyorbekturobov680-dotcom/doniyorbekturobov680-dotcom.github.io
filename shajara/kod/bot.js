@@ -96,6 +96,12 @@ export const yopishdaSora = (ha) => { if (yetadi('6.2')) post('web_app_setup_clo
 /* ---------- rasm va PDF: bot orqali oʻz yozishmasiga ---------- */
 /** Havola bilan kirilgan boʻlsa, kirish maʼlumotida shajara kaliti bor: u serverga yuborilmaydi. */
 export const faylMumkin = () => !!MALUMOT.init && !/^c?[bky]/.test(MALUMOT.start);
+/** Xabarnomani shu yerning oʻzida yoqadi. false: bot bu odamga hali yoza olmaydi, botda «Start» ni bosishi kerak. */
+export async function xabarUla(server, soz) {
+  const j = await fetch(`${server}/ula`, { method: 'POST', headers: { 'X-Init': MALUMOT.init, 'Content-Type': 'text/plain' }, body: soz, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => null);
+  return !!j?.ok;
+}
+export const startHavola = (soz) => `https://t.me/${BOT_NOMI}?start=${soz}`;
 export async function faylYubor(server, blob, nom) {
   let j;
   try { j = await fetch(`${server}/fayl`, { method: 'POST', headers: { 'X-Init': MALUMOT.init, 'X-Nom': encodeURIComponent(nom), 'Content-Type': blob.type || 'application/octet-stream' }, body: blob, credentials: 'omit', referrerPolicy: 'no-referrer' }); } catch { throw new Error('Faylni yuborib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.'); }
