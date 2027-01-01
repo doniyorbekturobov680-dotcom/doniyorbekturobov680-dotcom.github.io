@@ -9,6 +9,7 @@ else {
   if (krill && !s) try { localStorage.setItem('shajara-yozuv', 'krill'); } catch { /* */ } // botdagi kirillcha tugma: odamning oʻz tanlovi
   // Havola bilan kelgan odam kutib turmaydi, bulutni daraxt sahifasidagi roʻyxat tushiradi
   const belgi = 'shajara-bulut', olindi = (x) => { try { sessionStorage.setItem(belgi, x); } catch { /* */ } };
+  if (s) olindi('0');
   const boshqa = s ? null : await Promise.race([bulutdanOl().then(() => olindi('1')).catch((e) => console.warn('bulut', e.message)), new Promise((r) => setTimeout(r, 5000))]);
   void boshqa;
   location.replace(s ? `../daraxt/${q}${s.hash}` : (await hammasi()).length ? `../daraxt/${q}` : `../${q}`);
