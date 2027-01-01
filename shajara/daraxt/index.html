@@ -5,12 +5,15 @@
 <meta name="robots" content="noindex">
 <title>Shajara daraxti · talaba.me</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.workers.dev https://talaba.me; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Oila shajarasini yozing va yaqinlaringizga ulashing.">
 <meta name="theme-color" content="#0b3a42">
 <link rel="icon" href="../belgi.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../belgi-180.png">
 <script src="../kod/rejim.js"></script>
+<script src="../kod/alifbo.js"></script>
 <link rel="stylesheet" href="../kod/shrift/shrift.css">
 <link rel="stylesheet" href="../kod/shajara.css">
 <link rel="stylesheet" href="../kod/daraxt.css">
@@ -21,6 +24,7 @@
   <button id="nom" class="nom" type="button" hidden></button>
   <span id="holat" class="holat" role="status"></span>
   <button id="ulash" class="tugma asosiy" type="button" hidden>Ulashish</button>
+  <button id="qidir" class="tugma yengil ikon" type="button" aria-label="Odamni qidirish" hidden><svg class="chiziqli" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg></button>
   <button id="menyu" class="tugma yengil ikon" type="button" aria-label="Menyu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
 </header>
 <span class="koshin-chiziq"></span>
@@ -31,7 +35,8 @@
     <div id="tepa-xabar" class="tepa-xabar"></div>
   </section>
   <section id="yetti" class="yetti" hidden></section>
-  <div class="olcham" role="group" aria-label="Oʻlcham">
+  <div class="olcham" role="group" aria-label="Oʻlcham va qaytarish">
+    <button type="button" id="orqaga" aria-label="Oxirgi oʻzgarishni qaytarish" title="Qaytarish" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7H15a5 5 0 0 1 0 10H8M9 7l3.500-3.500M9 7l3.500 3.500"/></svg></button>
     <button type="button" class="keng" data-zum="-" aria-label="Kichraytirish">−</button>
     <button type="button" data-zum="0" aria-label="Hammasini koʻrsatish"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button type="button" class="keng" data-zum="+" aria-label="Kattalashtirish">+</button>

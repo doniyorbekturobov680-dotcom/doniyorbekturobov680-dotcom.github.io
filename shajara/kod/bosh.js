@@ -6,6 +6,8 @@ import * as O from './ombor.js';
 import { namunaOl } from './namunalar.js';
 import './bezak.js';
 
+const A = (x) => alifbo.yoz(x);
+
 const ismlar = []; // [oʻzi, 1-ota, … 7-ota]
 const DARAJA = ['Siz', 'Ota', 'Bobo', 'Katta bobo', '4-ota', '5-ota', '6-ota', '7-ota'];
 const savol = document.querySelector('#savol'), keng = document.querySelector('#zanjir'), torJoy = document.querySelector('#zanjir-tor');
@@ -26,14 +28,14 @@ function zanjir(yangi = -1) {
     s.append(...[{ k: 'yol', d, stroke: '#5f9f78', sw: 3.4 }, { k: 'yol', d: y.bir, fill: '#6fb08b' }, { k: 'yol', d: y.ikki, fill: '#2f8f8c' }, { k: 'yol', d: y.gunch, fill: '#c4604a', stroke: '#c4604a', sw: 1 }].map(svgBuyruq));
   }
   for (let i = 0; i < 8; i++) {
-    const [x, y] = o(i), ism = ismlar[i], g = el('g', { transform: `translate(${x} ${y})` });
+    const [x, y] = o(i), ism = A(ismlar[i]), g = el('g', { transform: `translate(${x} ${y})` });
     const yoz = (matn, a) => { const e = el('text', a); e.textContent = matn; g.append(e); };
     if (ism) { const m = medalyonSvg({ ism, j: 'e', rasm: '' }, { olcham: r * 2.35 }); m.setAttribute('x', -r * 1.175); m.setAttribute('y', -r * 1.175); if (i === yangi) m.classList.add('yangi'); g.append(m); } else {
       g.append(el('circle', { r: r - 2, class: 'bosh', stroke: '#b98b38', 'stroke-width': 2, 'stroke-dasharray': '4 6' }));
       yoz(i || '?', { y: 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 700, class: 'raqam' });
     }
-    if (t) yoz(ism ? (ism.length > 10 ? ism.slice(0, 9) + '…' : ism) : DARAJA[i], { y: r + 25, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': ism ? 700 : 500, class: ism ? 'ism' : 'xira' }); else {
-      yoz(DARAJA[i], { x: r + 19, y: ism ? -7 : 7, 'font-size': ism ? 17 : 19, 'font-weight': 500, class: 'xira' });
+    if (t) yoz(ism ? (ism.length > 10 ? ism.slice(0, 9) + '…' : ism) : A(DARAJA[i]), { y: r + 25, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': ism ? 700 : 500, class: ism ? 'ism' : 'xira' }); else {
+      yoz(A(DARAJA[i]), { x: r + 19, y: ism ? -7 : 7, 'font-size': ism ? 17 : 19, 'font-weight': 500, class: 'xira' });
       if (ism) yoz(ism.length > 20 ? ism.slice(0, 19) + '…' : ism, { x: r + 19, y: 19, 'font-size': 26, 'font-weight': 700, class: 'ism' });
     }
     s.append(g);
@@ -56,7 +58,7 @@ function savolChiz(fokus) {
   if (tugadi || n === 8) {
     const p = document.createElement('p'); p.className = 'natija';
     const b = n - 1;
-    p.textContent = b === 7 ? `Barakalla! ${ismlar[7]}dan sizgacha yetti ota zanjiri toʻliq.` : b ? `Yettidan ${b} tasini bilasiz. Qolganini kattalardan soʻraysiz: shajarangizda savol tayyor turadi.` : 'Hechqisi yoʻq. Shajarani oching va birinchi savolni kattalarga yuboring.';
+    p.textContent = b === 7 ? `Barakalla! ${A(ismlar[7])}dan sizgacha yetti ota zanjiri toʻliq.` : b ? `Yettidan ${b} tasini bilasiz. Qolganini kattalardan soʻraysiz: shajarangizda savol tayyor turadi.` : 'Hechqisi yoʻq. Shajarani oching va birinchi savolni kattalarga yuboring.';
     const yon = document.createElement('div'); yon.className = 'yon';
     if (n < 8) yon.append(tugma('Yana bittasi esimga tushdi', () => { tugadi = false; savolChiz(true); }));
     yon.append(tugma('Boshidan yozish', () => { ismlar.length = 0; tugadi = false; zanjir(); savolChiz(true); }));
@@ -65,7 +67,7 @@ function savolChiz(fokus) {
   }
   const f = document.createElement('form');
   const l = document.createElement('label'); l.htmlFor = 'ism'; if (n) { const s = document.createElement('small'); s.textContent = `Yettidan ${n}-ota`; l.append(s); }
-  l.append(n ? `${ismlar[n - 1]}ning otasi kim?` : 'Ismingiz nima?');
+  l.append(n ? `${A(ismlar[n - 1])}ning otasi kim?` : 'Ismingiz nima?');
   const q = document.createElement('div'); q.className = 'qut';
   const i = Object.assign(document.createElement('input'), { id: 'ism', type: 'text', maxLength: M.CHEK.ism, autocomplete: 'off', placeholder: n ? 'Otasining ismi' : 'Ismingiz' });
   i.setAttribute('enterkeyhint', 'next');
@@ -77,5 +79,5 @@ function savolChiz(fokus) {
   if (fokus) i.focus({ preventScroll: true });
 }
 zanjir(); savolChiz();
-tor.addEventListener('change', () => zanjir());
+tor.addEventListener('change', () => zanjir()); addEventListener('alifbo', () => { zanjir(); savolChiz(); });
 document.querySelectorAll('[data-namuna]').forEach((e) => { const sh = namunaOl(e.dataset.namuna); e.append(siluet(sh, M.engTepa(sh, sh.men))); });

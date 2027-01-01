@@ -7,6 +7,7 @@
  *   DELETE /v1/s/:id  oʻchirish            Authorization
  */
 const ENG_KATTA = 1_800_000; // D1 bitta qatori 2 MB dan oshmaydi
+const MANZILLAR = 'https://talaba.me,https://localhost'; // sayt va Android ilovasi
 const ALIFBO = '0123456789ABCDEFGHJKMNPQRSTVWXYZabcdefghjkmnpqrstvwxyz';
 
 const izla = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -20,7 +21,7 @@ function teng(a, b) { let f = a.length ^ b.length; for (let i = 0; i < a.length;
 export default {
   async fetch(req, env) {
     const kelgan = req.headers.get('Origin') || '';
-    const ruxsat = env.MANZILLAR.split(',').map((x) => x.trim()).includes(kelgan);
+    const ruxsat = (env.MANZILLAR || MANZILLAR).split(',').map((x) => x.trim()).includes(kelgan);
     const bosh = { 'Access-Control-Allow-Origin': ruxsat ? kelgan : 'https://talaba.me', Vary: 'Origin', 'Access-Control-Expose-Headers': 'ETag', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
     const json = (x, s = 200) => Response.json(x, { status: s, headers: bosh });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...bosh, 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE', 'Access-Control-Allow-Headers': 'Authorization,If-Match,Content-Type', 'Access-Control-Max-Age': '86400' } });

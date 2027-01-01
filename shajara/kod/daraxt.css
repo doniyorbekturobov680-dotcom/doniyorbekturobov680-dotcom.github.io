@@ -5,7 +5,7 @@ body.ilova{display:flex;flex-direction:column;overflow:hidden;overscroll-behavio
 .ust{flex:none;display:flex;align-items:center;gap:6px;height:58px;padding:0 6px 0 max(12px,env(safe-area-inset-left));background:var(--fon);color:var(--nur)}
 .ust .belgi span,.ust .holat{display:none}.uyda .ust .belgi span{display:inline}
 .ust .nom{flex:0 1 auto;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;padding:0 8px;min-height:48px;font:500 20px var(--serif);color:var(--nur);border-radius:10px;cursor:pointer}.ust .nom:disabled{cursor:default}
-.ust .asosiy{display:none}.ust .ikon{width:48px;min-height:48px;padding:0;border-color:transparent;color:var(--nur)}.uyda .ust .ikon{margin-left:auto}.ikon svg{fill:currentColor}
+.ust .asosiy{display:none}.ust .ikon{width:48px;min-height:48px;padding:0;border-color:transparent;color:var(--nur)}.uyda .ust .ikon{margin-left:auto}.ikon svg{fill:currentColor}.ikon svg.chiziqli{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.ust .ikon:not([hidden])+.ikon{margin-left:-6px}
 body>.koshin-chiziq{flex:none;position:relative;z-index:1}
 main{position:relative;flex:1;min-height:0}
 .maydon{position:absolute;inset:0;background:var(--qogoz)}
@@ -20,6 +20,12 @@ main{position:relative;flex:1;min-height:0}
 .chip{background:var(--oq);border:1.5px solid var(--oltin);border-radius:24px;padding:0 18px;color:var(--asos)}
 .olcham{position:absolute;right:12px;bottom:12px;display:flex;border:1.5px solid var(--oltin);border-radius:26px;background:var(--oq)}
 .olcham button{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:24px;background:none;font-weight:700;font-size:22px;cursor:pointer;color:var(--asos)}.olcham svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.olcham .keng{display:none}
+
+.yashirin{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* keyingi savol: daraxt ustidagi yoʻl-yoʻriq */
+.yordam{position:relative;width:100%;max-width:440px;display:grid;gap:10px;padding:13px 14px 13px 18px;border:1.5px solid var(--oltin);border-radius:18px;background:var(--oq);box-shadow:0 6px 20px rgba(11,58,66,.12)}
+.yordam b{padding-right:40px;font:700 1.22rem/1.25 var(--serif);overflow-wrap:anywhere}.yordam .yop{position:absolute;right:3px;top:1px}.yordam>div{display:flex;flex-wrap:wrap;gap:8px}.yordam .tugma{min-height:48px;padding-inline:20px}#yangilash .yordam{margin-bottom:18px}
+.kimga{color:var(--asos)}
 
 /* pastki qator */
 .pastki-nav{flex:none;position:relative;z-index:2;display:flex;align-items:stretch;justify-content:space-around;padding:4px 6px max(6px,env(safe-area-inset-bottom));background:var(--oq);border-top:1.5px solid var(--oltin)}
@@ -56,6 +62,15 @@ input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--
 .qoshilgan{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.qoshilgan:empty{display:none}.qoshilgan li{padding:4px 14px;border-radius:17px;background:var(--feruza-och)}
 .qosh-tor{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qosh-tor button{display:grid;justify-items:center;gap:6px;padding:16px 8px 14px;border:1.5px solid var(--oltin);border-radius:18px;background:var(--qogoz);font-weight:700;font-size:17.5px;line-height:1.2;cursor:pointer}.qosh-tor button:active{background:var(--feruza-och)}.qosh-tor button:last-child:nth-child(odd){grid-column:span 2}
 
+/* birdan yozish, odamlar roʻyxati, kim kimga kim */
+.p-ich .tanla button{flex:1;padding-inline:8px}
+.birdan-koz{display:flex;flex-wrap:wrap;gap:8px}.birdan-koz:empty{display:none}
+.birdan-q{display:grid;justify-items:start;min-height:52px;padding:5px 15px 6px;border:0;border-radius:15px;background:var(--lojuvard);color:var(--nur);line-height:1.2;text-align:left;cursor:pointer}.birdan-q.ayol{background:var(--feruza)}.tun .birdan-q.ayol{background:#2a8582}.birdan-q span{font-size:15.5px;opacity:.9}
+.qidiruv{position:sticky;top:0;display:block}
+.odamlar{display:grid;min-height:42dvh;align-content:start}.odam-q{display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 4px;border:0;border-bottom:1.5px solid var(--chiziq);background:none;text-align:left;cursor:pointer}.odam-q:hover{background:var(--qogoz)}.odam-q svg{flex:none}.odam-q span{display:grid;gap:1px;line-height:1.25}.odam-q b{font:700 1.18rem/1.2 var(--serif)}.odam-q small{font-size:16px;color:var(--kulrang)}
+.kim-tanlov{display:grid;gap:12px}.kim-javob{display:grid;gap:10px;justify-items:center;text-align:center;padding:18px 14px;border-radius:18px;background:var(--qogoz);border:1.5px solid var(--oltin)}.kim-javob p{font-size:18px;color:var(--siyoh)}.kim-javob p b{font:700 1.3rem/1.3 var(--serif)}.kim-javob .eslatma{font-size:16.5px;color:var(--kulrang)}
+.kim-rasm{display:flex;justify-content:center;align-items:flex-start;gap:6px;width:100%}.kim-rasm span{position:relative;flex:1 1 0;max-width:130px;display:grid;justify-items:center;gap:4px}.kim-rasm span:not(:first-child)::before{content:"";position:absolute;top:37px;right:calc(50% + 39px);left:calc(-50% + 33px);border-top:2.5px dotted var(--oltin)}.kim-rasm small{font-size:16px;line-height:1.2;color:var(--kulrang);overflow-wrap:anywhere}
+
 /* yetti ota va uy */
 .yetti,.uy{position:absolute;inset:0;overflow-y:auto;padding:24px 18px 44px}
 .yetti-ich{max-width:720px;margin:auto}.yetti header h1{font-size:clamp(1.8rem,7vw,2.6rem)}.yetti header p{margin-top:6px;color:var(--kulrang)}
@@ -79,7 +94,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--
 .havola{display:grid;gap:16px;justify-items:start}.havola-q{width:100%;display:grid;gap:8px}.havola-q>div{display:flex;flex-wrap:wrap;gap:8px}.havola-q input{flex:1 1 100%;font-size:16px;background:var(--qogoz)}.havola-q .tugma{flex:1}.havola details{width:100%}.havola summary{cursor:pointer;min-height:48px;font-weight:500}
 .fayllar{display:grid;gap:10px;padding-top:18px;border-top:1.5px solid var(--chiziq)}.fayllar .tugma{flex:1 1 130px}
 .menyu{display:grid;margin:0 -10px}.menyu-q{display:flex;align-items:center;min-height:54px;padding:0 10px;border:0;border-radius:12px;background:none;font-size:19.5px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer}.menyu-q:hover{background:var(--qogoz)}
-.xabar{position:fixed;z-index:20;left:50%;top:84px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:11px 20px;border:1.5px solid var(--oltin);border-radius:25px;background:var(--fon);color:var(--nur);transform:translate(-50%,-20px);opacity:0;visibility:hidden;transition:.25s var(--yumshoq)}.xabar.ochiq{opacity:1;visibility:visible;transform:translate(-50%,0)}.xabar button{border:0;background:none;color:var(--oltin-och);font-weight:700;min-height:36px;padding:0 4px 0 10px;cursor:pointer}
+.xabar{position:fixed;z-index:20;left:50%;top:84px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:11px 20px;border:1.5px solid var(--oltin);border-radius:25px;background:var(--fon);color:var(--nur);transform:translate(-50%,-20px);opacity:0;visibility:hidden;transition:.25s var(--yumshoq)}.xabar.ochiq{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(max-width:760px){body:not(.panelda):not(.uyda)>.xabar{top:auto;bottom:calc(118px + env(safe-area-inset-bottom))}}.xabar button{border:0;background:none;color:var(--oltin-och);font-weight:700;min-height:36px;padding:0 4px 0 10px;cursor:pointer}
 
 @media(max-width:760px){.panelda .tepa-xabar{display:none}}
 @media(min-width:761px){
@@ -87,9 +102,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--
   .sh-odam:hover .sh-maydon{fill:color-mix(in srgb,var(--oq) 80%,transparent)}.sh-juft:hover{text-decoration:underline}
   .olcham{right:16px;bottom:16px}.olcham .keng{display:grid}
   .pastki-nav{position:fixed;left:16px;bottom:16px;padding:5px;gap:4px;border:1.5px solid var(--oltin);border-radius:30px}.pastki-nav button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 13px;border-radius:23px;font-size:17.5px;white-space:nowrap}.pastki-nav svg{width:23px;height:23px}.pastki-nav button:hover{background:var(--qogoz)}.pastki-nav button[aria-pressed=true]{background:var(--lojuvard);color:var(--nur)}.qosh-tugma svg{width:34px;height:34px;margin:0 -2px 0 -4px}#ulash2{display:none}
-  .panel{position:absolute;left:auto;top:0;width:min(390px,42vw);height:auto;border:0;border-left:2px solid var(--oltin);border-radius:0;box-shadow:-8px 0 30px rgba(11,58,66,.14);animation-name:yondan}
+  .panel,.panel.baland{position:absolute;left:auto;top:0;width:min(390px,42vw);height:auto;border:0;border-left:2px solid var(--oltin);border-radius:0;box-shadow:-8px 0 30px rgba(11,58,66,.14);animation-name:yondan}
   @keyframes yondan{from{transform:translateX(30px);opacity:0}}
   .p-bosh{padding-top:14px}.p-bosh::before{display:none}
+  .kim-tanlov{grid-template-columns:1fr 1fr}
   .koruvchi{width:auto;border-radius:26px}.koruvchi span{flex:none}
   .yetti,.uy{padding:34px var(--chet) 110px}.yetti-tanlov{display:flex;flex-wrap:wrap}.yetti-tanlov select{width:auto;max-width:260px}.yetti-tanlov .tanla button{flex:none}
   .uy-bosh{display:flex;justify-content:space-between;align-items:center}.kartalar{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}

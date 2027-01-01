@@ -6,6 +6,7 @@
  * Ommaviy nusxada tirik odamlarning yili, joyi, izohi va rasmi yoʻq (egasi boshqacha tanlamasa).
  */
 import { SERVER } from './sozlama.js';
+import { manzilAsosi } from './ilova.js';
 import { b64u, unb64u, siq, yoy, tozala, ulashishNusxasi } from './model.js';
 
 export const serverBor = !!SERVER;
@@ -65,6 +66,6 @@ export async function ochQisqa(tur, qiymat) {
     return { sh, server: tur === 't' ? { id, A: kalit, V: await korishKaliti(kalit), ver, yashir: true } : { id, V: kalit, ver } };
   } catch { throw new Error('Havolaning oxiri notoʻgʻri koʻchirilgan, shuning uchun shajara ochilmadi.'); }
 }
-const asos = () => location.origin + location.pathname;
-export const korishHavolasi = (s) => `${asos()}#k=${s.id}.${s.V}`;
-export const tahrirHavolasi = (s) => `${asos()}#t=${s.id}.${s.A}`;
+/** krill: true boʻlsa, havola ilk bor ochgan odamga krill yozuvida chiqadi. */
+export const korishHavolasi = (s, krill) => `${manzilAsosi(krill)}#k=${s.id}.${s.V}`;
+export const tahrirHavolasi = (s, krill) => `${manzilAsosi(krill)}#t=${s.id}.${s.A}`;

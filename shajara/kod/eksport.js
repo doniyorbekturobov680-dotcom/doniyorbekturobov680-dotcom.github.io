@@ -2,11 +2,14 @@
 import { kanvasBuyruq, kanvasChiz, rasmlarniYukla, joylash, YORUG } from './chizma.js';
 import { koshinHoshiya, burchak, unvon, yulduz, OCHIQ, NAQSH } from './naqsh.js';
 import qrcode from './qrcode.mjs';
+import { ILOVA, faylChiqar } from './ilova.js';
+
+const A = (x) => globalThis.alifbo.yoz(x);
 
 const CHET = 96, BOSH = 190, OYOQ = 118;
 
 async function shriftlar() {
-  await Promise.all(['700 18px Alegreya', '500 30px Alegreya', '500 14px "Alegreya Sans"', '400 14px "Alegreya Sans"'].map((f) => document.fonts.load(f, 'AaОоʻў'))).catch(() => {});
+  await Promise.all(['700 18px Alegreya', '500 30px Alegreya', '500 14px "Alegreya Sans"', '400 14px "Alegreya Sans"'].map((f) => document.fonts.load(f, 'AaОоʻўқ'))).catch(() => {});
 }
 
 function varaq(c, W, H, sh, jl, { men, rasmlar, qr, ostki }) {
@@ -20,7 +23,7 @@ function varaq(c, W, H, sh, jl, { men, rasmlar, qr, ostki }) {
     c.save(); c.translate(x, y); c.scale(sx, sy); burchak(k * 0.8, OCHIQ).forEach((z) => kanvasBuyruq(c, z)); c.restore();
   }
   // unvon: sarlavha karnay ichida
-  const nom = sh.nom || 'Oila shajarasi', uh = 74 * Math.min(1.5, k), uy = b + 30 + uh / 2, eng = W - 2 * b - 250 * k * 0.8;
+  const nom = A(sh.nom || 'Oila shajarasi'), uh = 74 * Math.min(1.5, k), uy = b + 30 + uh / 2, eng = W - 2 * b - 250 * k * 0.8;
   let f = 38 * Math.min(1.5, k); const shr = () => { c.font = `700 ${f}px Alegreya, Amiri, Georgia, serif`; return c.measureText(nom).width; };
   while (shr() + uh * 2.3 > eng && f > 15) f -= 1;
   const uw = Math.max(260, shr() + uh * 2.3);
@@ -97,7 +100,7 @@ export async function pdf(sh, ildiz, opt) {
   obj(3, () => yoz(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</R 4 0 R>>>>/Contents 5 0 R>>`));
   obj(4, () => { yoz(`<</Type/XObject/Subtype/Image/Width ${en}/Height ${boy}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`); yoz(j); yoz('\nendstream'); });
   obj(5, () => yoz(`<</Length ${chiz.length}>>\nstream\n${chiz}\nendstream`));
-  obj(6, () => yoz(`<</Title${hex(sh.nom || 'Oila shajarasi')}/Producer(talaba.me/shajara)>>`));
+  obj(6, () => yoz(`<</Title${hex(A(sh.nom || 'Oila shajarasi'))}/Producer(talaba.me/shajara)>>`));
   const x = n;
   yoz(`xref\n0 7\n0000000000 65535 f \n${orin.slice(1).map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n${x}\n%%EOF\n`);
   return { blob: new Blob(qism, { type: 'application/pdf' }), varaq: nom };
@@ -107,6 +110,7 @@ export const faylNomi = (sh, kengaytma) => `${(sh.nom || 'Oila shajarasi').repla
 
 /** Telefonda ulashish oynasi, kompyuterda yuklab olish. */
 export async function ber(blob, nom, { ulash = false } = {}) {
+  if (ILOVA) return faylChiqar(blob, nom);
   const f = new File([blob], nom, { type: blob.type });
   if (ulash && navigator.canShare?.({ files: [f] })) {
     try { await navigator.share({ files: [f], title: nom }); return 'ulashildi'; } catch (e) { if (e.name === 'AbortError') return 'bekor'; }
