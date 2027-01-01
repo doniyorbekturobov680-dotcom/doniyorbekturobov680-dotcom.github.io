@@ -1,9 +1,8 @@
 /* Kim kimga kim? Ikki odam orasidagi qarindoshlikni oʻzbekcha atama bilan topadi.
- *   qarindosh(sh, a, b) -> b odam a ga kim boʻladi: { zanjir: ['bobo', 'aka'], ajdod: id }  yoki null
- *   ['amaki'] — amakisi, ['bobo', 'aka'] — bobosining akasi. Tartib va yoshi nomaʼlum boʻlsa "aka yoki uka". */
-import { juftlar } from './model.js';
+ *   qarindosh(sh, a, b) -> b odam a ga kim boʻladi: { zanjir: ['bobo', 'aka'], ajdod: id, izoh, yana: [boshqa yoʻllar] } yoki null
+ *   ['amaki'] — amakisi, ['bobo', 'aka'] — bobosining akasi. Kim kattaligi bilinmasa taxmin qilmaydi: "aka yoki uka". */
+import { juftlar, kattami } from './model.js';
 
-const yil = (o) => { const m = /\d{3,4}/.exec(o?.t || ''); return m ? +m[0] : 0; };
 const ayol = (sh, id) => sh.odamlar[id].j === 'a';
 
 /** Ajdodlar: id -> { n: necha avlod yuqorida, yol: [oʻzi, …, ajdod] } */
@@ -21,43 +20,64 @@ function ajdodlar(sh, id) {
 }
 const YUQORI = [['oʻzi', 'oʻzi'], ['ota', 'ona'], ['bobo', 'buvi'], ['katta bobo', 'katta buvi']];
 const yuqori = (sh, id, n) => YUQORI[n]?.[ayol(sh, id) ? 1 : 0] || (ayol(sh, id) ? `${n}-avlod buvi` : `${n}-ota`);
-const PASTKI = ['', '', 'nabira', 'evara', 'chevara', 'duvara'];
+// Nabiradan keyingi nomlar turli viloyatda turlicha (evara, chevara), shuning uchun izohi ham beriladi
+const PASTKI = ['', '', 'nabira', 'evara', 'chevara'];
 const pastki = (sh, id, n) => (n === 1 ? (ayol(sh, id) ? 'qiz' : 'oʻgʻil') : PASTKI[n] || `${n}-avlod nasl`);
-/** b odam a ning tugʻishgani: yoshiga qarab aka, uka, opa, singil. */
+const PASTKI_IZOH = { 3: 'nabiraning farzandi', 4: 'nabiraning nabirasi' };
+/** b odam a ning tugʻishgani: kim kattaligiga qarab aka, uka, opa, singil. Bilinmasa taxmin qilinmaydi. */
 function tugishgan(sh, a, b) {
-  const x = yil(sh.odamlar[a]), y = yil(sh.odamlar[b]), farq = x && y ? y - x : 0;
-  if (ayol(sh, b)) return farq < 0 ? 'opa' : farq > 0 ? 'singil' : 'opa yoki singil';
-  return farq < 0 ? 'aka' : farq > 0 ? 'uka' : 'aka yoki uka';
+  const k = kattami(sh, a, b);
+  if (ayol(sh, b)) return k > 0 ? 'opa' : k < 0 ? 'singil' : 'opa yoki singil';
+  return k > 0 ? 'aka' : k < 0 ? 'uka' : 'aka yoki uka';
 }
-function qon(sh, a, b) {
-  if (a === b) return null;
-  const A = ajdodlar(sh, a), B = ajdodlar(sh, b);
-  let eng = null;
-  for (const [id, x] of A) { const y = B.get(id); if (y && (!eng || x.n + y.n < eng.x.n + eng.y.n)) eng = { id, x, y }; }
-  if (!eng) return null;
-  const { x, y, id } = eng, u = x.n, d = y.n, ajdod = id;
-  if (!d) return { zanjir: [yuqori(sh, b, u)], ajdod };
-  if (!u) return { zanjir: [pastki(sh, b, d)], ajdod };
+/** Otasi yoki onasi boshqa-boshqa boʻlgan tugʻishganlar. */
+function yarim(sh, a, b) {
+  const x = sh.odamlar[a], y = sh.odamlar[b];
+  if (x.ota && x.ota === y.ota && x.ona && y.ona && x.ona !== y.ona) return 'otasi bir, onasi boshqa';
+  if (x.ona && x.ona === y.ona && x.ota && y.ota && x.ota !== y.ota) return 'onasi bir, otasi boshqa';
+  return '';
+}
+function zanjirTuz(sh, a, b, id, x, y) {
+  const u = x.n, d = y.n, ajdod = id, tomon = u > 1 && sh.odamlar[a].ona === x.yol[1] ? 'ona tomondan' : '';
+  if (!d) return { zanjir: [yuqori(sh, b, u)], ajdod, izoh: tomon };
+  if (!u) return { zanjir: [pastki(sh, b, d)], ajdod, izoh: PASTKI_IZOH[d] || '' };
   const meniki = x.yol[u - 1], uniki = y.yol[d - 1]; // umumiy ajdodning ikki farzandi
+  const yz = yarim(sh, meniki, uniki);
   if (u === 1) {
-    if (d === 1) return { zanjir: [tugishgan(sh, a, b)], ajdod };
-    return { zanjir: d === 2 ? ['jiyan'] : [tugishgan(sh, a, uniki), pastki(sh, b, d - 1)], ajdod };
+    if (d === 1) return { zanjir: [tugishgan(sh, a, b)], ajdod, izoh: yz };
+    return { zanjir: d === 2 ? ['jiyan'] : [tugishgan(sh, a, uniki), pastki(sh, b, d - 1)], ajdod, izoh: d === 2 ? `${egalik(tugishgan(sh, a, uniki))}ning farzandi` : '' };
   }
   if (u === 2) {
     const k = ayol(sh, meniki) ? (ayol(sh, uniki) ? 'xola' : 'togʻa') : ayol(sh, uniki) ? 'amma' : 'amaki';
-    if (d === 1) return { zanjir: [k], ajdod };
-    return { zanjir: d === 2 ? [k === 'xola' ? 'xolavachcha (boʻla)' : `${k}vachcha`] : [k, pastki(sh, b, d - 1)], ajdod };
+    if (d === 1) return { zanjir: [k], ajdod, izoh: `${ayol(sh, meniki) ? 'onasining' : 'otasining'} ${egalik(tugishgan(sh, meniki, uniki))}` };
+    return { zanjir: d === 2 ? [k === 'xola' ? 'xolavachcha (boʻla)' : `${k}vachcha`] : [k, pastki(sh, b, d - 1)], ajdod, izoh: '' };
   }
   const t = [yuqori(sh, meniki, u - 1), tugishgan(sh, meniki, uniki)];
-  return { zanjir: d > 1 ? [...t, pastki(sh, b, d - 1)] : t, ajdod };
+  return { zanjir: d > 1 ? [...t, pastki(sh, b, d - 1)] : t, ajdod, izoh: tomon };
 }
+/** Hamma qon-qarindoshlik yoʻllari, eng yaqinidan boshlab. Ikki tomondan qarindosh boʻlsa ikkalasi ham chiqadi. */
+function qonlar(sh, a, b) {
+  if (a === b) return [];
+  const A = ajdodlar(sh, a), B = ajdodlar(sh, b), q = [], korgan = new Set();
+  for (const [id, x] of A) {
+    const y = B.get(id); if (!y) continue;
+    const mx = x.yol[x.n - 1], my = y.yol[y.n - 1];
+    if (x.n && y.n && mx === my) continue; // bundan yaqinroq umumiy ajdod bor
+    const r = zanjirTuz(sh, a, b, id, x, y), kalit = x.n && y.n ? `${mx}|${my}` : r.zanjir.join('|');
+    if (korgan.has(kalit)) continue; korgan.add(kalit);
+    q.push({ ...r, uzoq: x.n + y.n });
+  }
+  q.sort((m, n) => m.uzoq - n.uzoq);
+  const nom = new Set(); return q.filter((r) => { const k = r.zanjir.join('|'); return !nom.has(k) && nom.add(k); });
+}
+const qon = (sh, a, b) => qonlar(sh, a, b)[0] || null;
 const JUFT = 'turmush oʻrtoq';
 export function qarindosh(sh, a, b) {
   if (a === b || !sh.odamlar[a] || !sh.odamlar[b]) return null;
   const aj = juftlar(sh, a), bj = juftlar(sh, b);
-  if (aj.includes(b)) return { zanjir: [JUFT] };
-  const q = qon(sh, a, b);
-  if (q) return q;
+  const hammasi = qonlar(sh, a, b), er = ayol(sh, b) ? 'xotini' : 'eri';
+  if (aj.includes(b)) return { zanjir: [JUFT], izoh: er, yana: hammasi }; // amakivachchaga uylangan boʻlishi ham mumkin
+  if (hammasi.length) return { ...hammasi[0], yana: hammasi.slice(1) };
   // b — qarindoshimning turmush oʻrtogʻi
   for (const x of bj) {
     const r = qon(sh, a, x); if (!r) continue;

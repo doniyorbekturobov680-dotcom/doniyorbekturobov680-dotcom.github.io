@@ -1,21 +1,8 @@
-/* Tuzuvchiga yordam: bir nechta odamni birdan yozish, ismdan jinsini taxmin qilish va keyingi savolni topish. */
-import { birodarlar, farzandlar } from './model.js';
-import './alifbo.js';
+/* Tuzuvchiga yordam: bir nechta odamni birdan yozish va keyingi savolni topish. */
+import { birodarlar, farzandlar, juftlar, yilSoni } from './model.js';
+import { jinsAniqla } from './jins.js';
 
-const AYOL_QOSH = /(oy|gul|bibi|begim|bonu|niso|xonim|poshsha|nur?xon|ova|yeva|eva|noz|ona|ora|a)$/;
-const AYOL = new Set('nilufar barno shahlo zebo raʼno rano gulnor dilbar mohinur muattar anor munavvar zulayho surayyo sanobar saodat muhabbat farogʻat muqaddas marhabo sabohat zaynab kumush xosiyat inobat karomat malohat nafosat rahbar intizor yulduz charos nargiz dilorom parizod maryam hojar anzirat iqbol shohsanam oysuluv zamira tursunoy shirin nozanin oygul husnobod latofat mohidil xadicha oisha oysha fotima sadoqat adolat hikoyat tabassum gavhar durdona'.split(' '));
-const ERKAK = new Set('mustafo mustafa hamza musa muso iso mirza mirzo ota boʻta yahya yahyo zakariyo abdulla xoʻja hoja toʻra bobo murtazo rizo said qora boboqora tangriqora ergasha toʻxta tohta safa juma'.split(' '));
-export function jinsTop(ism) {
-  const s = globalThis.alifbo.lotin(ism).toLowerCase().replace(/[ʻ'’‘`´]/g, 'ʻ').trim(), soz = s.split(/\s+/);
-  if (soz.some((x) => /(ovna|evna|qizi|ova|yeva)$/.test(x))) return 'a';
-  if (soz.some((x) => /(ovich|evich|oʻgʻli|ov|yev)$/.test(x))) return 'e';
-  const b = soz[0] || '';
-  if (AYOL.has(b)) return 'a';
-  if (ERKAK.has(b) || /(ulla|illa|mirza|xoʻja|toʻra|bek|jon|boy)$/.test(b)) return soz[1] && /^(begim|xonim|oy|bibi)$/.test(soz[1]) ? 'a' : 'e';
-  return AYOL_QOSH.test(b) || /^(begim|xonim|bibi)$/.test(soz[1] || '') ? 'a' : 'e';
-}
-
-/** "Ali 1950, Vali (1953-2010)\nOygul qizi" -> [{ism, j, t, v, aniq}]. Har qatorda yoki vergul orasida bitta odam. */
+/** "Ali 1950, Vali (1953-2010)\nOygul qizi" -> [{ism, j, t, v}]. Har qatorda yoki vergul orasida bitta odam. Jinsi aniq boʻlmasa j boʻsh. */
 export function odamlarniOqi(matn) {
   return String(matn).split(/[\n,;]+/).map((q) => {
     let s = q.replace(/^\s*(?:\d{1,2}[.)]|[-–•*])\s*/, ' '), j = '', t = '', v = '';
@@ -23,14 +10,15 @@ export function odamlarniOqi(matn) {
     s = s.replace(/(^|[\s(])(qiz|ayol|opa|singil|қиз|аёл|опа)(?=[\s).]|$)/iu, (m, a) => { j = 'a'; return a; })
       .replace(/(^|[\s(])(oʻgʻil|o['’‘ʻ`]g['’‘ʻ`]il|ogil|erkak|aka|uka|ўғил|эркак|ака|ука)(?=[\s).]|$)/iu, (m, a) => { j = 'e'; return a; });
     const ism = s.replace(/[()]/g, ' ').replace(/\byil\w*/gi, ' ').replace(/\s+/g, ' ').trim();
-    return ism && { ism: ism.slice(0, 80), j: j || jinsTop(ism), t, v };
+    return ism && { ism: ism.slice(0, 80), j: j || jinsAniqla(ism).j, t, v };
   }).filter(Boolean);
 }
 
-/** Yozilmagan eng yaqin qarindoshni topadi: avval yetti ota, keyin onalar, keyin aka-ukalar. */
-export function keyingiSavol(sh, kim, otkazilgan = new Set()) {
+/** Yozilmagan eng yaqin qarindoshni topadi: avval yetti ota, keyin onalar, aka-ukalar, soʻng yon shoxlarning davomi.
+ * mumkin(id) false boʻlgan odam haqida soʻralmaydi (kichik adminning shoxidan tashqari). */
+export function keyingiSavol(sh, kim, otkazilgan = new Set(), mumkin = () => true) {
   if (!sh.odamlar[kim]) return null;
-  const navbat = [], q = (id, tur, og) => { const kalit = `${id}:${tur}`; if (!otkazilgan.has(kalit)) navbat.push({ id, tur, kalit, og }); };
+  const navbat = [], q = (id, tur, og) => { const kalit = `${id}:${tur}`; if (!otkazilgan.has(kalit) && mumkin(id) && !navbat.some((x) => x.kalit === kalit)) navbat.push({ id, tur, kalit, og }); };
   let qator = [[kim, 0, 0]]; const korgan = new Set(); // [id, avlod, onalar soni]
   while (qator.length) {
     const keyin = [];
@@ -44,6 +32,12 @@ export function keyingiSavol(sh, kim, otkazilgan = new Set()) {
     qator = keyin;
   }
   if (farzandlar(sh, kim).length === 0 && sh.odamlar[kim].juft.length) q(kim, 'farzand', 45);
+  // Yon shoxlar: kattalarning turmush oʻrtogʻi va farzandlari. 20 yoshga toʻlmaganlar haqida soʻralmaydi
+  const yil = new Date().getFullYear();
+  sh.tartib.forEach((id, i) => {
+    const o = sh.odamlar[id], t = yilSoni(o.t), f = farzandlar(sh, id).length, j = juftlar(sh, id).length; if (id === kim || (t && yil - t < 20 && !o.v)) return;
+    if (f && !j) q(id, 'juft', 60 + i * 0.01); else if (!f && (o.ota || o.ona) && (j || t || sh.tartib.length > 6)) q(id, 'farzand', 70 + i * 0.01);
+  });
   return navbat.sort((a, b) => a.og - b.og)[0] || null;
 }
 
