@@ -154,7 +154,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -186,7 +186,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -517,7 +517,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -654,7 +654,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
+     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Унинг ёзгани қаерда кўринади?</b>\nШажарангиз остида «2 та ўзгариш тасдиқ кутмоқда» деб чиқади. Ичида тепадаги қўнғироқча ҳам шу. Чиқмаса, у ҳали «Бош админга юбориш» ни босмаган.\n\n<b>Шажарани акам юритсин десам-чи?</b>\nМенюда «Бош админликни топшириш» ни босинг ва ҳаволани унга юборинг. У қабул қилгач, бош админ у бўлади, сиз кичик админ бўлиб қоласиз.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [

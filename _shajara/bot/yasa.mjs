@@ -31,6 +31,12 @@ const YORDAM = `<b>Savol-javob</b>
 <b>Qarindoshim ham yozsinmi?</b>
 Shajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.
 
+<b>Uning yozgani qayerda koʻrinadi?</b>
+Shajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.
+
+<b>Shajarani akam yuritsin desam-chi?</b>
+Menyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.
+
 <b>Telefonim almashsa-chi?</b>
 Yangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.
 

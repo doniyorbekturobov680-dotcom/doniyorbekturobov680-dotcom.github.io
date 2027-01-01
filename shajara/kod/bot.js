@@ -49,16 +49,16 @@ export const sora = (method, params = {}, ms = 12000) => new Promise((ha, yoq) =
 });
 
 /* ---------- havolalar: talaba.me/shajara/daraxt/#k=… <-> t.me/yettiota_bot?startapp=… ---------- */
-/** Bosh admin havolasi (#t=) va ichiga shajara joylangan uzun havola (#d=) botga aylantirilmaydi. */
+/** Bosh adminning oʻz havolasi (#t=) va ichiga shajara joylangan uzun havola (#d=) botga aylantirilmaydi. #b= — bosh adminlikni topshirish. */
 export function botHavola(url) {
-  const m = /^https:\/\/talaba\.me\/shajara\/daraxt\/(\?yozuv=krill)?#(?:(k)=(\w{12})\.([\w-]{22})|(y)=(\w{12})\.([\w-]{22})\.(\d{1,6})\.([\w-]{22})|(n)=([a-z]+))$/.exec(url || '');
+  const m = /^https:\/\/talaba\.me\/shajara\/daraxt\/(\?yozuv=krill)?#(?:([kb])=(\w{12})\.([\w-]{22})|(y)=(\w{12})\.([\w-]{22})\.(\d{1,6})\.([\w-]{22})|(n)=([a-z]+))$/.exec(url || '');
   if (!m) return '';
-  return `https://t.me/${BOT_NOMI}?startapp=${m[1] ? 'c' : ''}${m[2] ? `k${m[3]}${m[4]}` : m[5] ? `y${m[6]}${m[7]}${m[9]}${m[8]}` : `n${m[11]}`}`;
+  return `https://t.me/${BOT_NOMI}?startapp=${m[1] ? 'c' : ''}${m[2] ? `${m[2]}${m[3]}${m[4]}` : m[5] ? `y${m[6]}${m[7]}${m[9]}${m[8]}` : `n${m[11]}`}`;
 }
 export function startOqi(s) {
-  const m = /^(c?)(?:k(\w{12})([\w-]{22})|y(\w{12})([\w-]{22})([\w-]{22})(\d{1,6})|n([a-z]+))$/.exec(s || '');
+  const m = /^(c?)(?:([kb])(\w{12})([\w-]{22})|y(\w{12})([\w-]{22})([\w-]{22})(\d{1,6})|n([a-z]+))$/.exec(s || '');
   if (!m) return null;
-  return { krill: !!m[1], hash: m[2] ? `#k=${m[2]}.${m[3]}` : m[4] ? `#y=${m[4]}.${m[5]}.${m[7]}.${m[6]}` : `#n=${m[8]}` };
+  return { krill: !!m[1], hash: m[2] ? `#${m[2]}=${m[3]}.${m[4]}` : m[5] ? `#y=${m[5]}.${m[6]}.${m[8]}.${m[7]}` : `#n=${m[9]}` };
 }
 export const ochTg = (url) => post('web_app_open_tg_link', { path_full: new URL(url).pathname + new URL(url).search });
 export const ochTashqi = (url) => post('web_app_open_link', { url });
@@ -95,7 +95,7 @@ export const yopishdaSora = (ha) => { if (yetadi('6.2')) post('web_app_setup_clo
 
 /* ---------- rasm va PDF: bot orqali oʻz yozishmasiga ---------- */
 /** Havola bilan kirilgan boʻlsa, kirish maʼlumotida shajara kaliti bor: u serverga yuborilmaydi. */
-export const faylMumkin = () => !!MALUMOT.init && !/^c?[ky]/.test(MALUMOT.start);
+export const faylMumkin = () => !!MALUMOT.init && !/^c?[bky]/.test(MALUMOT.start);
 export async function faylYubor(server, blob, nom) {
   let j;
   try { j = await fetch(`${server}/fayl`, { method: 'POST', headers: { 'X-Init': MALUMOT.init, 'X-Nom': encodeURIComponent(nom), 'Content-Type': blob.type || 'application/octet-stream' }, body: blob, credentials: 'omit', referrerPolicy: 'no-referrer' }); } catch { throw new Error('Faylni yuborib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.'); }

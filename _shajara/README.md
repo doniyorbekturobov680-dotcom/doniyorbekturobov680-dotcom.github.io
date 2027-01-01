@@ -47,6 +47,7 @@
 2. **Qisqa havola:** shajara telefonda shifrlanadi, serverga faqat shifr yoziladi. Kalit havolaning `#` dan keyingi qismida, u serverga yuborilmaydi.
    - Koʻrish havolasi `#k=`: faqat oʻqiydi, tiriklarning yili, joyi, izohi va rasmi unda umuman yoʻq.
    - Bosh admin havolasi `#t=`: tasdiqsiz tahrirlaydi. Yoʻqolsa tiklab boʻlmaydi.
+   - Topshirish havolasi `#b=`: bosh adminlikni boshqa odamga oʻtkazadi, bir marta qabul qilinadi.
    - Kichik admin havolasi `#y=`: har qarindoshga alohida, butun shajaraga yoki bitta odamning avlodiga. Oʻzgarishi taklif boʻlib boradi.
 
 ### Kichik adminlar
@@ -55,6 +56,13 @@
 - Taklif kichik adminning telefonida shifrlanadi, uni faqat oʻzi va bosh admin ocha oladi. Javob ham shunday qaytadi.
 - Server shajarani kichik admin kaliti bilan yangilashga yoʻl qoʻymaydi. Shox chegarasini (kimning avlodi) ikkala telefon tekshiradi: server shifr ichini koʻrmaydi, oxirgi soʻz bosh adminda.
 - Bekor qilinsa, havolasi va kutayotgan takliflari oʻsha zahoti oʻchadi.
+
+### Bosh adminlikni topshirish
+
+- Menyu → «Bosh adminlikni topshirish»: shajaraga `topshir` belgisi tushadi. Qabul qilinguncha hammasi eski egasida, istasa bekor qiladi.
+- Qabul qilgan telefon `bosh: { kod, ism, n }` yozadi. Kalit (`A`) oʻzgarmaydi, shuning uchun eski koʻrish va kichik admin havolalari ishlayveradi.
+- Kod mos kelmagan telefon oʻzini kichik admin (`n`) deb biladi va tasdiqsiz yozmaydi. Kalit unda zaxira boʻlib qoladi: menyuda «Bosh adminlikni qaytarish».
+- Bu kelishuvga asoslangan: kaliti bor odam texnik jihatdan shajarani yozishi mumkin. Shuning uchun faqat ishongan odamga topshiriladi.
 
 | Manzil | Kim | Nima |
 |---|---|---|

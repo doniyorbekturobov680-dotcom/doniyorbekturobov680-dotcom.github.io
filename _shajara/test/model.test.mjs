@@ -66,3 +66,9 @@ test('namunalar: hamma bogʻ joyida, otasi farzandidan oldin tugʻilgan', () => 
   }
   assert.equal(M.yettiOta(namunaOl('boburiylar'), namunaOl('boburiylar').men).filter(Boolean).length, 8);
 });
+test('bosh adminlik belgilari saqlanadi, koʻrish nusxasiga kirmaydi', () => {
+  const { sh } = oila(); sh.bosh = { kod: 'abc123def', ism: 'Akam', n: 7, yot: 1 }; sh.topshir = { kod: 'kod0kod0', kimga: 'Ukam', kimdan: 'Akam', n: 9, v: 5 }; sh.tarix = [{ v: 5, ism: 'Vali', yoq: 1, ish: [['q', 'Malika']] }];
+  const t = M.tozala(JSON.parse(JSON.stringify(sh))); assert.deepEqual(t.bosh, { kod: 'abc123def', ism: 'Akam', n: 7 }); assert.deepEqual(t.topshir, sh.topshir); assert.deepEqual(t.tarix, sh.tarix);
+  const k = M.ulashishNusxasi(sh); for (const x of ['bosh', 'topshir', 'tarix', 'server']) assert.equal(k[x], undefined);
+  assert.equal(M.tozala({ ...sh, bosh: { kod: '<script>' }, topshir: 5, tarix: 'x' }).bosh, undefined);
+});

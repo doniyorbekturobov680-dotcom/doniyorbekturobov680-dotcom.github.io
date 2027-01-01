@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { botHavola, startOqi, boshlangichOqi } from '../../shajara/kod/bot.js';
 const ID = 'P3cTVvEKRtNE', V = 'YDGHh16VORNYur6EhSI-yw', J = 'eE0Nz1178ga4Y-5HsHvE_w', S = 'https://talaba.me/shajara/daraxt/';
 test('havola botga aylanadi va xuddi oʻzi boʻlib qaytadi', () => {
-  for (const [q, h] of [['', `#k=${ID}.${V}`], ['?yozuv=krill', `#k=${ID}.${V}`], ['', `#y=${ID}.${V}.7.${J}`], ['?yozuv=krill', `#y=${ID}.${V}.999999.${J}`], ['', '#n=temuriylar']]) {
+  for (const [q, h] of [['', `#k=${ID}.${V}`], ['?yozuv=krill', `#k=${ID}.${V}`], ['', `#y=${ID}.${V}.7.${J}`], ['?yozuv=krill', `#y=${ID}.${V}.999999.${J}`], ['', `#b=${ID}.${V}`], ['', '#n=temuriylar']]) {
     const b = botHavola(S + q + h), p = new URL(b).searchParams.get('startapp');
     assert.match(b, /^https:\/\/t\.me\/yettiota_bot\?startapp=/); assert.match(p, /^[\w-]{1,64}$/, 'Telegram 64 belgidan uzunini olmasligi mumkin');
     assert.deepEqual(startOqi(p), { krill: !!q, hash: h });

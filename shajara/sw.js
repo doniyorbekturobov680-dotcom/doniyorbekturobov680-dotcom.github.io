@@ -1,6 +1,6 @@
 /* Oflayn ishlash. Internet bor boʻlsa doim yangi nusxa olinadi, yoʻq boʻlsa saqlangani ochiladi.
  * Shajaralarning oʻzi bu yerda emas: ular IndexedDB da. */
-const OMBOR = 'shajara-4';
+const OMBOR = 'shajara-5';
 const ASOS = ['./', 'daraxt/', 'nasab/', 'bot/', 'bot/kirish.js', 'belgi.svg', 'belgi-192.png', 'manifest.webmanifest',
   ...['koshin.svg', 'novda.svg', 'girih.svg', 'yulduz.svg', 'shajara.css', 'daraxt.css', 'rejim.js', 'alifbo.js', 'bosh.js', 'bezak.js', 'naqsh.js', 'chizma.js', 'model.js', 'ombor.js', 'namunalar.js', 'daraxt.js', 'server.js', 'sozlama.js', 'ilova.js', 'bot.js', 'bulut.js', 'klaviatura.js', 'qarindosh.js', 'jins.js', 'hisob.js', 'taklif.js', 'yozish.js', 'eksport.js', 'qrcode.mjs'].map((x) => `kod/${x}`),
   ...['shrift.css', 'alegreya-latin-500-normal.woff2', 'alegreya-latin-700-normal.woff2', 'alegreya-sans-latin-400-normal.woff2', 'alegreya-sans-latin-500-normal.woff2', 'alegreya-sans-latin-700-normal.woff2', 'alegreya-cyrillic-500-normal.woff2', 'alegreya-cyrillic-ext-500-normal.woff2', 'alegreya-cyrillic-700-normal.woff2', 'alegreya-cyrillic-ext-700-normal.woff2', 'alegreya-sans-cyrillic-400-normal.woff2', 'alegreya-sans-cyrillic-500-normal.woff2', 'alegreya-sans-cyrillic-700-normal.woff2', 'alegreya-sans-cyrillic-ext-400-normal.woff2', 'alegreya-sans-cyrillic-ext-500-normal.woff2', 'alegreya-sans-cyrillic-ext-700-normal.woff2'].map((x) => `kod/shrift/${x}`)];
