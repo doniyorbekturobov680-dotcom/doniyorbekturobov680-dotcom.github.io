@@ -2,6 +2,7 @@
  * Kalit havolaning # dan keyingi qismida turadi, brauzer uni serverga hech qachon yubormaydi.
  *   Tahrir havolasi:  #t=<id>.<A>   A — bosh kalit. Kimda shu havola boʻlsa, oʻsha admin.
  *   Koʻrish havolasi: #k=<id>.<V>   V — A dan olingan, orqaga qaytarib boʻlmaydigan kalit.
+ *   Topshirish:       #b=<id>.<A>   bosh adminlikni boshqa odamga oʻtkazish: u qabul qilgach, yuborgan odam kichik admin boʻlib qoladi.
  *   Kichik admin:     #y=<id>.<V>.<n>.<J>   J — A dan olingan alohida kalit. Koʻradi va taklif yuboradi, tasdiqlash bosh adminda.
  * Serverdagi yozuv: [4 bayt: n][n bayt: V bilan shifrlangan ommaviy nusxa][A bilan shifrlangan toʻliq nusxa]
  * Ommaviy nusxada tirik odamlarning yili, joyi, izohi va rasmi yoʻq (egasi boshqacha tanlamasa).
@@ -77,6 +78,7 @@ export async function ochQisqa(tur, qiymat) {
 /** krill: true boʻlsa, havola ilk bor ochgan odamga krill yozuvida chiqadi. */
 export const korishHavolasi = (s, krill) => `${manzilAsosi(krill)}#k=${s.id}.${s.V}`;
 export const tahrirHavolasi = (s, krill) => `${manzilAsosi(krill)}#t=${s.id}.${s.A}`;
+export const topshirHavolasi = (s, krill) => `${manzilAsosi(krill)}#b=${s.id}.${s.A}`;
 
 /* ---------- kichik adminlar va takliflar ---------- */
 const bosh = async (s, qosh = {}) => ({ Authorization: `Bearer ${await tokenOl(s.A)}`, ...qosh });
@@ -88,6 +90,8 @@ export async function yordamchiOch(s) {
   await sorov(`/v1/s/${s.id}/y/${n}`, { method: 'PUT', headers: await bosh(s, { 'X-Iz': hex(await izla(await yToken(await yKalit(s.A, n)))) }) });
   return n;
 }
+/** Bosh admin kaliti bor odam istalgan kichik admin kalitini ola oladi: topshirgan odam oʻz joyini shundan biladi. */
+export const yordamchiKaliti = (s, n) => yKalit(s.A, n);
 export const yordamchiYop = async (s, n) => sorov(`/v1/s/${s.id}/y/${n}`, { method: 'DELETE', headers: await bosh(s) });
 export const yordamchiHavolasi = async (s, n, krill) => `${manzilAsosi(krill)}#y=${s.id}.${s.V}.${n}.${await yKalit(s.A, n)}`;
 /** Bosh admin: kutayotgan takliflar. Ochilmagani (buzilgan) tashlab ketiladi. */

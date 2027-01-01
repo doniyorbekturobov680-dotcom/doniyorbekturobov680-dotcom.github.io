@@ -190,6 +190,10 @@ export function tozala(x, { ichki = false } = {}) {
   if (typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id)) sh.id = x.id;
   sh.izoh = satr(x.izoh, CHEK.izoh);
   if (Array.isArray(x.yordamchilar)) sh.yordamchilar = x.yordamchilar.slice(0, 50).map((y) => ({ n: +y?.n || 0, ism: satr(y?.ism, CHEK.ism), shox: satr(y?.shox, 40), ochiq: y?.ochiq ? 1 : 0 })).filter((y) => y.n);
+  const kod = (v) => (typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v) ? v : ''), son = (v) => (Number.isFinite(+v) ? Math.max(0, +v) : 0);
+  if (kod(x.bosh?.kod)) sh.bosh = { kod: kod(x.bosh.kod), ism: satr(x.bosh.ism, CHEK.ism), n: son(x.bosh.n) }; // bosh adminlik oʻtkazilgan: hozirgi egasi, oldingisining kichik admin raqami
+  if (kod(x.topshir?.kod)) sh.topshir = { kod: kod(x.topshir.kod), kimga: satr(x.topshir.kimga, CHEK.ism), kimdan: satr(x.topshir.kimdan, CHEK.ism), n: son(x.topshir.n), v: son(x.topshir.v) };
+  if (Array.isArray(x.tarix)) sh.tarix = x.tarix.slice(-60).map((y) => ({ v: son(y?.v), ism: satr(y?.ism, CHEK.ism), yoq: son(y?.yoq), ish: (Array.isArray(y?.ish) ? y.ish : []).slice(0, 60).map((z) => [satr(z?.[0], 1), satr(z?.[1], CHEK.ism)]) }));
   if (ichki && Array.isArray(x.manbalar)) sh.manbalar = x.manbalar;
   const idlar = (Array.isArray(x.tartib) ? x.tartib : Object.keys(x.odamlar)).filter((i) => typeof i === 'string' && /^[\w-]{1,40}$/.test(i) && Object.hasOwn(x.odamlar, i));
   const nodir = [...new Set(idlar)];
@@ -240,7 +244,7 @@ function yoshTartibi(sh) {
 /** Tarqatish uchun nusxa: tirik odamlarning yili, joyi, izohi va rasmi olib tashlanadi. */
 export function ulashishNusxasi(sh, { tiriklarniYashir = true, rasmsiz = false } = {}) {
   const n = nusxa(sh);
-  delete n.server;
+  for (const k of ['server', 'bosh', 'topshir', 'tarix']) delete n[k];
   // Kichik admin oʻz shoxini ochiq nusxadan biladi, lekin ismlari koʻrinmaydi
   if (n.yordamchilar) n.yordamchilar = n.yordamchilar.map((y) => ({ n: y.n, shox: y.shox }));
   if (tiriklarniYashir) yoshTartibi(n);
