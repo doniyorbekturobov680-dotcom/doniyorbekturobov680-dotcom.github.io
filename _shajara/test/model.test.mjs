@@ -72,3 +72,7 @@ test('bosh adminlik belgilari saqlanadi, koʻrish nusxasiga kirmaydi', () => {
   const k = M.ulashishNusxasi(sh); for (const x of ['bosh', 'topshir', 'tarix', 'server']) assert.equal(k[x], undefined);
   assert.equal(M.tozala({ ...sh, bosh: { kod: '<script>' }, topshir: 5, tarix: 'x' }).bosh, undefined);
 });
+test('Telegramdan nusxalangan roʻyxat: raqam, chiziqcha va qavsdagi izoh ismga qoʻshilmaydi', async () => {
+  await import('../../shajara/kod/alifbo.js'); const { odamlarniOqi } = await import('../../shajara/kod/yozish.js');
+  assert.deepEqual(odamlarniOqi('1. Dilshod – 1985\n2) Karima (qizi)\n• Anvar 1930-2005\nBobur (oʻgʻli) 1996').map((x) => [x.ism, x.j, x.t, x.v]), [['Dilshod', 'e', '1985', ''], ['Karima', 'a', '', ''], ['Anvar', 'e', '1930', '2005'], ['Bobur', 'e', '1996', '']]);
+});

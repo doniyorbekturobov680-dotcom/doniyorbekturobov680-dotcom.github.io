@@ -7,9 +7,10 @@ export function odamlarniOqi(matn) {
   return String(matn).split(/[\n,;]+/).map((q) => {
     let s = q.replace(/^\s*(?:\d{1,2}[.)]|[-–•*])\s*/, ' '), j = '', t = '', v = '';
     s = s.replace(/(\d{3,4})(?:\s*[-–—]\s*(\d{3,4})?)?/, (_, a, b) => { t = a; v = b || ''; return ' '; });
+    s = s.replace(/\(\s*(qizi|қизи)\s*\)/iu, () => { j = 'a'; return ' '; }).replace(/\(\s*(o[ʻ'’‘`]?g[ʻ'’‘`]?li|ўғли)\s*\)/iu, () => { j = 'e'; return ' '; }); // «Karima (qizi)»: ism emas, izoh
     s = s.replace(/(^|[\s(])(qiz|ayol|opa|singil|қиз|аёл|опа)(?=[\s).]|$)/iu, (m, a) => { j = 'a'; return a; })
       .replace(/(^|[\s(])(oʻgʻil|o['’‘ʻ`]g['’‘ʻ`]il|ogil|erkak|aka|uka|ўғил|эркак|ака|ука)(?=[\s).]|$)/iu, (m, a) => { j = 'e'; return a; });
-    const ism = s.replace(/[()]/g, ' ').replace(/\byil\w*/gi, ' ').replace(/\s+/g, ' ').trim();
+    const ism = s.replace(/[()]/g, ' ').replace(/\byil\w*/gi, ' ').replace(/\s+/g, ' ').trim().replace(/\s*[-–—:.]+$/, '');
     return ism && { ism: ism.slice(0, 80), j: j || jinsAniqla(ism).j, t, v };
   }).filter(Boolean);
 }
