@@ -285,9 +285,9 @@ function boshiga(tez) {
 function odamga(id, { majbur = false } = {}) {
   const t = st.jl?.xarita.get(id); if (!t) return;
   const b = bosh(), x = t.x * kor.k + kor.x, y = t.y * kor.k + kor.y, c = 70;
-  if (!majbur && x > c && x < b.w - c && y > 60 && y < b.h - 100) return;
+  if (!majbur && x > c && x < b.w - c && y > b.ust + 50 && y < b.h - 100) return;
   const k = Math.max(kor.k, 0.6);
-  bor(b.w / 2 - t.x * k, b.h * 0.42 - t.y * k, k);
+  bor(b.w / 2 - t.x * k, b.ust + (b.h - b.ust) * 0.45 - t.y * k, k); // tepadagi savol kartasi ostida qolmasin
 }
 function zum(kf, cx, cy) {
   const b = bosh(); cx ??= b.w / 2; cy ??= b.h / 2;

@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "me.talaba.shajara",
+   "sha256_cert_fingerprints": [
+    "0E:58:CE:46:FC:5B:9C:80:26:82:6E:9E:62:C6:BC:94:5C:1E:E1:5F:C9:35:1B:49:54:74:22:DB:F3:22:30:DD"
+   ]
+  }
+ }
+]
