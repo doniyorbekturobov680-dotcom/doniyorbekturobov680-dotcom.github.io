@@ -44,7 +44,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
 .portal h1{font-size:clamp(2.05rem,9.2vw,2.9rem)}
 .portal .lid{margin-top:12px;color:var(--kulrang);font-size:18.5px;line-height:1.45}
 .ravoq-ich{fill:var(--qogoz)}
-.savol{margin-top:20px}
+.savol{margin-top:20px}.savol:empty{min-height:99px}@media(max-width:979px){#zanjir-tor:empty{aspect-ratio:360/262}}
 .savol label{display:block;font:700 1.3rem/1.25 var(--serif);margin-bottom:10px}.savol label small{display:block;font:500 16px var(--sans);color:var(--kulrang);margin-bottom:2px}
 .savol .qut{display:flex;gap:6px;background:var(--oq);border:1.5px solid var(--oltin);border-radius:30px;padding:5px}
 .savol input{flex:1;border:0;background:transparent;padding:0 4px 0 16px;min-height:48px;font-size:19px;outline:0;border-radius:24px;text-align:left}.savol input::placeholder{color:var(--kulrang);opacity:.85}
