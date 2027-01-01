@@ -633,11 +633,8 @@ let oEn = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== oEn) { oEn = innerWidth; if (st.sh && st.korinish === 'daraxt') boshiga(true); } });
 document.fonts.addEventListener?.('loadingdone', () => { if (st.sh && st.korinish === 'daraxt') daraxtChiz(); });
 yonalt();
-ilovaniUla({
-  havola: (x) => yoL(x),
-  orqaga: () => { // telefonning «orqaga» tugmasi: avval ochiq narsani yopadi
-    if (oyna.open) oynaYop(); else if (!$('#panel').hidden) { if (panelRejim) { panelRejim = null; panelChiz(); } else yopPanel(); } else if (st.korinish === 'yetti') korinishga('daraxt'); else if (st.sh) yoL('#'); else return false;
-    return true;
-  },
+ilovaniUla(() => { // avval ochiq narsani yopadi
+  if (oyna.open) oynaYop(); else if (!$('#panel').hidden) { if (panelRejim) { panelRejim = null; panelChiz(); } else yopPanel(); } else if (st.korinish === 'yetti' && st.sh) korinishga('daraxt'); else if (st.sh) yoL('#'); else return false;
+  return true;
 });
 oflayn('../sw.js');

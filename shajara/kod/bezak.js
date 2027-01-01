@@ -1,7 +1,7 @@
 /* Sahifa bezaklari: [data-naqsh] elementlariga oʻlchamiga mos naqsh chizadi va oʻlcham oʻzgarsa qayta chizadi. */
 import * as N from './naqsh.js';
 import { el, svgBuyruq } from './chizma.js';
-import { ILOVA, oflayn } from './ilova.js';
+import { ILOVA, ilovaniUla, oflayn } from './ilova.js';
 
 const TUS = { // mehrob kartochkalari har xil koshinda
   feruza: {}, lojuvard: { fon: '#1f4470', fon2: '#173656', koshin1: '#3a6ea5', koshin2: '#0f4a50' },
@@ -42,5 +42,6 @@ document.querySelectorAll('[data-alifbo]').forEach((b) => { const yoz = () => { 
 if (ILOVA) { // ilova ichida oʻrnatish boʻlimi kerak emas, talaba.me esa brauzerda ochiladi
   document.documentElement.classList.add('ilovada');
   document.querySelectorAll('a[href="/"]').forEach((a) => { a.href = 'https://talaba.me/'; });
+  ilovaniUla();
 }
 oflayn(new URL('../sw.js', import.meta.url));
