@@ -222,7 +222,7 @@ function yettiChiz() {
       h('button.soz', { type: 'button', onclick: () => sora(oldin, onami) }, 'Kattalardan soʻrash'))));
   }));
   $('#yetti').replaceChildren(h('div.yetti-ich', h('header', h('h1', bormi === 7 ? 'Yetti ota toʻliq' : `Yettidan ${bormi} tasi maʼlum`),
-    h('p', bormi === 7 ? 'Endi aka-uka, amaki va ammalarni ham daraxtga qoʻshsangiz, qarindoshlik toʻliq koʻrinadi.' : 'Oʻzingizdan boshlab bittalab yozing. Bilmaganingizni yoshi katta qarindoshingizdan soʻrang.'),
+    h('p', !st.tahrir ? 'Ismni bosing: u haqda oʻqiysiz.' : bormi === 7 ? 'Endi aka-uka, amaki va ammalarni ham daraxtga qoʻshsangiz, qarindoshlik toʻliq koʻrinadi.' : 'Oʻzingizdan boshlab bittalab yozing. Bilmaganingizni yoshi katta qarindoshingizdan soʻrang.'),
     h('div.yetti-tanlov', h('label', { for: 'yetti-kim' }, 'Kimning otalari'), tanlov, h('div.tanla', { role: 'group', 'aria-label': 'Tomon' }, [['ota', 'Ota tomon'], ['ona', 'Ona tomon']].map(([k, s]) => h('button', { type: 'button', 'aria-pressed': String(st.tomon === k), onclick: () => { st.tomon = k; yettiChiz(); } }, s))))), royxat));
 }
 async function sora(kim, onami) {
