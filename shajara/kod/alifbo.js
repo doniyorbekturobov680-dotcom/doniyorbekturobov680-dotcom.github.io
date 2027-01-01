@@ -4,6 +4,7 @@
  *   alifbo.almash()  -> yozuvni almashtiradi va "alifbo" hodisasini yuboradi
  * Havolaga ?yozuv=krill qoʻshilsa, ilk bor ochgan odamga krillda chiqadi. */
 (function (G) {
+  if (G.alifbo) return; // sahifa boshida <script> bilan yuklangan, modullar ham chaqiradi: ikkinchi marta ishlamasin
   var TAQIQ = /^(?:PDF|PNG|JPG|JPEG|QR|APK|ZIP|JSON|JavaScript|Google|Flow|Android|iPhone|iPad|Safari|Chrome|Play|Cloudflare|GitHub|IP|OK)/; // oʻgirilmaydigan nomlar
   var RIM = /^[IVXL]+$/;
   // Ruschadan kirgan soʻzlarda ь, ц va boshqa farqlar

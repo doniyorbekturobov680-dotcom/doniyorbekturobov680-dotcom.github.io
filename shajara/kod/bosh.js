@@ -4,6 +4,7 @@ import { el, medalyonSvg, siluet, svgBuyruq } from './chizma.js';
 import { yaproqla } from './naqsh.js';
 import * as O from './ombor.js';
 import { namunaOl } from './namunalar.js';
+import { jinsAniqla } from './jins.js';
 import './bezak.js';
 
 const A = (x) => alifbo.yoz(x);
@@ -12,7 +13,7 @@ const ismlar = []; // [oʻzi, 1-ota, … 7-ota]
 const DARAJA = ['Siz', 'Ota', 'Bobo', 'Katta bobo', '4-ota', '5-ota', '6-ota', '7-ota'];
 const savol = document.querySelector('#savol'), keng = document.querySelector('#zanjir'), torJoy = document.querySelector('#zanjir-tor');
 const tor = matchMedia('(max-width: 979px)');
-let tugadi = false;
+let tugadi = false, jins = '';
 
 function zanjir(yangi = -1) {
   const t = tor.matches, W = t ? 360 : 520, H = t ? 262 : 720, r = t ? 31 : 37;
@@ -30,7 +31,7 @@ function zanjir(yangi = -1) {
   for (let i = 0; i < 8; i++) {
     const [x, y] = o(i), ism = A(ismlar[i]), g = el('g', { transform: `translate(${x} ${y})` });
     const yoz = (matn, a) => { const e = el('text', a); e.textContent = matn; g.append(e); };
-    if (ism) { const m = medalyonSvg({ ism, j: 'e', rasm: '' }, { olcham: r * 2.35 }); m.setAttribute('x', -r * 1.175); m.setAttribute('y', -r * 1.175); if (i === yangi) m.classList.add('yangi'); g.append(m); } else {
+    if (ism) { const m = medalyonSvg({ ism, j: i ? 'e' : jins || jinsAniqla(ism).j || 'e', rasm: '' }, { olcham: r * 2.35 }); m.setAttribute('x', -r * 1.175); m.setAttribute('y', -r * 1.175); if (i === yangi) m.classList.add('yangi'); g.append(m); } else {
       g.append(el('circle', { r: r - 2, class: 'bosh', stroke: '#b98b38', 'stroke-width': 2, 'stroke-dasharray': '4 6' }));
       yoz(i || '?', { y: 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 700, class: 'raqam' });
     }
@@ -47,7 +48,7 @@ function zanjir(yangi = -1) {
 const tugma = (matn, f, kl = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = kl; b.textContent = matn; b.addEventListener('click', f); return b; };
 async function och() {
   const sh = M.yangiShajara(`${ismlar[0]} shajarasi`);
-  let h = sh.men = M.odamQosh(sh, { ism: ismlar[0], j: 'e' });
+  let h = sh.men = M.odamQosh(sh, { ism: ismlar[0], j: jins || jinsAniqla(ismlar[0]).j });
   for (const ism of ismlar.slice(1)) h = M.otaOnaQosh(sh, h, 'ota', { ism });
   await O.saqla(sh); O.mustahkamla();
   location.href = `daraxt/#s=${sh.id}`;
@@ -61,8 +62,15 @@ function savolChiz(fokus) {
     p.textContent = b === 7 ? `Barakalla! ${A(ismlar[7])}dan sizgacha yetti ota zanjiri toʻliq.` : b ? `Yettidan ${b} tasini bilasiz. Qolganini kattalardan soʻraysiz: shajarangizda savol tayyor turadi.` : 'Hechqisi yoʻq. Shajarani oching va birinchi savolni kattalarga yuboring.';
     const yon = document.createElement('div'); yon.className = 'yon';
     if (n < 8) yon.append(tugma('Yana bittasi esimga tushdi', () => { tugadi = false; savolChiz(true); }));
-    yon.append(tugma('Boshidan yozish', () => { ismlar.length = 0; tugadi = false; zanjir(); savolChiz(true); }));
-    savol.append(p, tugma('Shajaramni ochish', och, 'tugma asosiy'), yon);
+    yon.append(tugma('Boshidan yozish', () => { ismlar.length = 0; tugadi = false; jins = ''; zanjir(); savolChiz(true); }));
+    savol.append(p);
+    const ochish = tugma('Shajaramni ochish', och, 'tugma asosiy');
+    if (!jinsAniqla(ismlar[0]).j) { // ismdan bilinmasa soʻraymiz: aka yoki opa, amaki yoki amma shunga bogʻliq
+      const q = document.createElement('div'); q.className = 'jins-sor'; const sorov = document.createElement('p'); sorov.textContent = 'Ismingizdan bilib boʻlmadi. Siz kimsiz?'; q.append(sorov);
+      for (const [j, nom] of [['e', 'Oʻgʻil bola'], ['a', 'Qiz bola']]) { const b = tugma(nom, () => { jins = j; savolChiz(); }); b.setAttribute('aria-pressed', String(jins === j)); q.append(b); }
+      ochish.disabled = !jins; savol.append(q);
+    }
+    savol.append(ochish, yon);
     return;
   }
   const f = document.createElement('form');

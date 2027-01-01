@@ -20,7 +20,10 @@
 | `shajara/kod/server.js` | Qisqa havola, brauzerda shifrlash |
 | `shajara/kod/alifbo.js` | Lotin va kirill yozuvi: butun sahifa, ismlar, PNG va PDF |
 | `shajara/kod/qarindosh.js` | «Kim kimga kim?»: amaki, togʻa, jiyan, kelin, quda… |
-| `shajara/kod/yozish.js` | Birdan yozish, ismdan jinsni topish, keyingi savol, qidiruv |
+| `shajara/kod/jins.js` | Ismdan jinsni aniqlash. Ishonchi past boʻlsa taxmin qilmaydi, odamdan soʻraydi |
+| `shajara/kod/yozish.js` | Birdan yozish, keyingi savol, qidiruv |
+| `shajara/kod/hisob.js` | Sulola hisobi (aʼzolar, avlodlar, nasl) va ziddiyat tekshiruvi |
+| `shajara/kod/taklif.js` | Kichik admin oʻzgarishlari: farqni topish, qoʻllash, toʻqnashuvni aniqlash |
 | `shajara/kod/ilova.js` | Brauzer va Android ilovasi farqlari |
 | `shajara/sw.js` | Oflayn ishlash. Yangi fayl qoʻshilsa, roʻyxatiga ham yoziladi |
 | `shajara/kod/namunalar.js` | Temuriylar, Boburiylar, Somoniylar |
@@ -33,10 +36,25 @@
 
 ## Ulashish qanday ishlaydi
 
-1. **Serversiz (hozir):** shajara siqilib, havolaning oʻziga joylanadi (`#d=…`). Rasmlar kirmaydi, katta shajarada havola uzun boʻladi.
-2. **Qisqa havola (server ulangach):** shajara telefonda shifrlanadi, serverga faqat shifr yoziladi. Kalit havolaning `#` dan keyingi qismida, u serverga yuborilmaydi.
+1. **Serversiz:** shajara siqilib, havolaning oʻziga joylanadi (`#d=…`). Rasmlar kirmaydi, katta shajarada havola uzun boʻladi.
+2. **Qisqa havola:** shajara telefonda shifrlanadi, serverga faqat shifr yoziladi. Kalit havolaning `#` dan keyingi qismida, u serverga yuborilmaydi.
    - Koʻrish havolasi `#k=`: faqat oʻqiydi, tiriklarning yili, joyi, izohi va rasmi unda umuman yoʻq.
-   - Admin havolasi `#t=`: tahrirlaydi. Yoʻqolsa tiklab boʻlmaydi.
+   - Bosh admin havolasi `#t=`: tasdiqsiz tahrirlaydi. Yoʻqolsa tiklab boʻlmaydi.
+   - Kichik admin havolasi `#y=`: har qarindoshga alohida, butun shajaraga yoki bitta odamning avlodiga. Oʻzgarishi taklif boʻlib boradi.
+
+### Kichik adminlar
+
+- Har birining kaliti bosh kalitdan bir tomonlama olinadi: kichik admin havolasidan bosh admin kalitini chiqarib boʻlmaydi.
+- Taklif kichik adminning telefonida shifrlanadi, uni faqat oʻzi va bosh admin ocha oladi. Javob ham shunday qaytadi.
+- Server shajarani kichik admin kaliti bilan yangilashga yoʻl qoʻymaydi. Shox chegarasini (kimning avlodi) ikkala telefon tekshiradi: server shifr ichini koʻrmaydi, oxirgi soʻz bosh adminda.
+- Bekor qilinsa, havolasi va kutayotgan takliflari oʻsha zahoti oʻchadi.
+
+| Manzil | Kim | Nima |
+|---|---|---|
+| `POST /v1/s` · `GET, PUT, DELETE /v1/s/:id` | bosh admin (GET: havolasi bor odam) | shajara |
+| `PUT, DELETE /v1/s/:id/y/:n` | bosh admin | kichik adminni qoʻshish, bekor qilish |
+| `POST /v1/s/:id/t` · `GET …/t/meniki` · `DELETE …/t/:tid` | kichik admin | taklif, holati, qaytarib olish |
+| `GET /v1/s/:id/t` · `PUT …/t/:tid` | bosh admin | kutayotganlar, javob |
 
 Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shajara`. Soʻrovlar jurnali ataylab oʻchirilgan: IP yozilmaydi.
 **Server kodi oʻzgarsa:** noutbukda `_shajara/server/SOZLASH.cmd` ni ikki marta bosing (yoki Cloudflare panelida Edit code).
@@ -47,7 +65,8 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - [x] 2-bosqich: qisqa havola serveri, Flow portretlari (18 ta, `img/shajara/`)
 - [x] 3-bosqich: «Kim kimga kim?», kirill yozuvi, oflayn ishlash, birdan yozish, keyingi savol
 - [x] 4-bosqich: Android APK
-- [ ] 5-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
+- [x] 5-bosqich: bosh va kichik adminlar, sulola hisobi, jinsni aniqroq topish
+- [ ] 6-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
 
 ## Oʻzgartirmaslik kerak boʻlgan qoidalar
 

@@ -26,16 +26,14 @@ export async function faylChiqar(blob, nom) {
   return saqlandi ? 'saqlandi' : 'ulashildi';
 }
 
-/** Orqaga tugmasi va talaba.me havolalarini ilovada ochish. */
-export function ilovaniUla({ orqaga, havola }) {
+/** https://talaba.me/shajara/daraxt/?yozuv=krill#k=… -> /shajara/daraxt/?yozuv=krill#k=… Boshqa manzillar ochilmaydi. */
+export const ichkiYol = (url) => /^https:\/\/talaba\.me(\/shajara\/daraxt\/(?:index\.html)?(?:\?[\w=&-]*)?(?:#[a-z]=[\w.-]+)?)$/.exec(url || '')?.[1] || '';
+/** Telefonning «orqaga» tugmasi va ilova ochiq turganda bosilgan talaba.me havolalari. orqaga() false qaytarsa, ilova yigʻiladi. */
+export function ilovaniUla(orqaga = () => { if (history.length < 2) return false; history.back(); return true; }) {
   if (!ILOVA) return;
   const { App } = P();
   App.addListener('backButton', () => { if (!orqaga()) App.minimizeApp(); });
-  const och = (url) => { const m = /^https:\/\/talaba\.me\/shajara\/daraxt\/[^#]*(#[a-z]=.+)$/.exec(url || ''); if (m) havola(m[1]); };
-  App.addListener('appUrlOpen', (e) => och(e.url));
-  // Ilova aynan havola bilan ochilgan boʻlsa (faqat bir marta)
-  let kordi = false; try { kordi = !!sessionStorage.getItem('shajara-ochildi'); sessionStorage.setItem('shajara-ochildi', '1'); } catch { /* xotira yopiq */ }
-  if (!kordi) App.getLaunchUrl().then((r) => och(r?.url)).catch(() => {});
+  App.addListener('appUrlOpen', (e) => { const y = ichkiYol(e.url); if (y) location.href = y; });
 }
 /** Saytda yangiroq APK boʻlsa, uning maʼlumotini qaytaradi. */
 export async function yangiVersiya() {

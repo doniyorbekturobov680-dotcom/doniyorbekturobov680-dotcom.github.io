@@ -44,7 +44,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
 .portal h1{font-size:clamp(2.05rem,9.2vw,2.9rem)}
 .portal .lid{margin-top:12px;color:var(--kulrang);font-size:18.5px;line-height:1.45}
 .ravoq-ich{fill:var(--qogoz)}
-.savol{margin-top:20px}
+.savol{margin-top:20px}.savol:empty{min-height:99px}@media(max-width:979px){#zanjir-tor:empty{aspect-ratio:360/262}}
 .savol label{display:block;font:700 1.3rem/1.25 var(--serif);margin-bottom:10px}.savol label small{display:block;font:500 16px var(--sans);color:var(--kulrang);margin-bottom:2px}
 .savol .qut{display:flex;gap:6px;background:var(--oq);border:1.5px solid var(--oltin);border-radius:30px;padding:5px}
 .savol input{flex:1;border:0;background:transparent;padding:0 4px 0 16px;min-height:48px;font-size:19px;outline:0;border-radius:24px;text-align:left}.savol input::placeholder{color:var(--kulrang);opacity:.85}
@@ -53,6 +53,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
 .savol .yon{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:6px}
 .savol .yon button{background:none;border:0;padding:0;min-height:48px;font-weight:500;color:var(--asos);text-decoration:underline;text-decoration-color:var(--oltin);text-underline-offset:5px;cursor:pointer}
 .savol .natija{font-size:19px;line-height:1.45;margin-bottom:14px}
+.jins-sor{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}.jins-sor p{flex:1 1 100%}.jins-sor button{min-height:48px;padding:0 18px;border:1.5px solid var(--oltin);border-radius:24px;background:var(--oq);font-weight:500;cursor:pointer}.jins-sor button[aria-pressed=true]{background:var(--lojuvard);border-color:var(--lojuvard);color:var(--nur);font-weight:700}
 .va-da{margin-top:14px;color:var(--kulrang);font-size:16.5px;line-height:1.4}
 #zanjir{margin-top:18px}
 .zanjir-rasm{display:block;width:100%;height:auto;overflow:visible;color:var(--siyoh)}

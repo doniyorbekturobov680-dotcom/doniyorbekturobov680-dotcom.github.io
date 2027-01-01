@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../../shajara/kod/model.js';
 import { qarindosh, nomi, zanjirMatn, egalik } from '../../shajara/kod/qarindosh.js';
-import { jinsTop, odamlarniOqi, keyingiSavol, izKalit } from '../../shajara/kod/yozish.js';
+import { jinsAniqla } from '../../shajara/kod/jins.js';
+import { hisob, nasli, tekshir } from '../../shajara/kod/hisob.js';
+import { odamlarniOqi, keyingiSavol, izKalit } from '../../shajara/kod/yozish.js';
 import { namunaOl } from '../../shajara/kod/namunalar.js';
 
 // Katta oila: men, ota-onam, bobom, amakim va h.k.
@@ -33,9 +35,33 @@ test('egalik qoʻshimchalari', () => {
 test('tarixiy namunada: Ulugʻbek va Bobur', () => {
   const t = namunaOl('temuriylar'); assert.equal(nomi(qarindosh(t, 'bobur', 'temur').zanjir), '5-ota'); assert.equal(nomi(qarindosh(t, 'ulugbek', 'temur').zanjir), 'bobo'); assert.equal(nomi(qarindosh(t, 'ulugbek', 'mironshoh').zanjir), 'amaki');
 });
-test('ismdan jinsni taxmin qilish', () => {
-  for (const x of ['Dilnoza', 'Oygul', 'Zulfiya', 'Nilufar', 'Hamida begim', 'Barno', 'Малика', 'Turobova Lola', 'Zaynab']) assert.equal(jinsTop(x), 'a', x);
-  for (const x of ['Shavkat', 'Abdulla', 'Doniyorbek', 'Mustafo', 'Шавкат', 'Turobov Ali', 'Hamza', 'Ziyodulla', 'Oybek', 'Toʻra', "G'ayrat"]) assert.equal(jinsTop(x), 'e', x);
+test('ismdan jins: aniq boʻlsa aytadi', () => {
+  const A = 'Dilnoza, Oygul, Zulfiya, Nilufar, Hamida begim, Barno, Малика, Turobova Lola, Zaynab, Muyassarxon, Iqbol Toʻrayevna, Rohat Ali qizi, Ойгул, Зулайҳо, Rahmatoy, Robiyaxon, Norbibi, Xolbuvi opa', E = 'Shavkat, Abdulla, Doniyorbek, Mustafo, Mustafa, Шавкат, Turobov Ali, Hamza, Ziyodulla, Oybek, Toʻra, G\'ayrat, Ғулом, Abdugʻaffor, Mirabbos, Salomat Karimovich, Akmalxon, Nasr ibn Ahmad, Eshpoʻlat, Hamroqul';
+  for (const x of A.split(', ')) assert.equal(jinsAniqla(x).j, 'a', x); for (const x of E.split(', ')) assert.equal(jinsAniqla(x).j, 'e', x);
+});
+test('ismdan jins: bilmasa taxmin qilmaydi', () => { for (const x of ['Iqbol', 'Rohat', 'Yodgor', 'Salomat', '', 'X']) assert.equal(jinsAniqla(x).j, '', x); });
+test('kim katta: yil, keyin safdagi aniq oʻrin', () => {
+  const s = M.yangiShajara('x'), ota = M.odamQosh(s, { ism: 'Ota' }), men = M.farzandQosh(s, ota, { ism: 'Men' }), k = (b) => qarindosh(s, men, b).zanjir[0];
+  const a = M.birodarQosh(s, men, { ism: 'Aka' }, 'k'), u = M.birodarQosh(s, men, { ism: 'Singil', j: 'a' }, 'y'), n = M.birodarQosh(s, men, { ism: 'Nomaʼlum' });
+  assert.equal(k(a), 'aka'); assert.equal(k(u), 'singil'); assert.equal(k(n), 'aka yoki uka'); assert.deepEqual(M.farzandlar(s, ota), [a, men, u, n]);
+});
+test('yillar yashirilsa ham koʻruvchiga aka yoki uka aniq chiqadi', () => {
+  const s = M.yangiShajara('x'), ota = M.odamQosh(s, { ism: 'Ota' }), a = M.farzandQosh(s, ota, { ism: 'A', t: '1990' }), b = M.farzandQosh(s, ota, { ism: 'B', t: '1985' });
+  const n = M.ulashishNusxasi(s); assert.equal(n.odamlar[a].t, ''); assert.equal(qarindosh(n, a, b).zanjir[0], 'aka'); assert.equal(qarindosh(n, b, a).zanjir[0], 'uka');
+});
+test('ikki tomondan qarindosh va onasi boshqa aka-uka', () => {
+  const s = M.yangiShajara('x'), B = M.odamQosh(s, { ism: 'Bobo' }), a1 = M.farzandQosh(s, B, { ism: 'A1' }), a2 = M.farzandQosh(s, B, { ism: 'A2', j: 'a' }), x = M.farzandQosh(s, a1, { ism: 'X' }), y = M.farzandQosh(s, a2, { ism: 'Y', j: 'a' });
+  s.odamlar[x].juft.push(y); const r = qarindosh(s, x, y); assert.equal(r.zanjir[0], 'turmush oʻrtoq'); assert.equal(r.yana[0].zanjir[0], 'ammavachcha');
+  const o1 = M.odamQosh(s, { ism: 'O1', j: 'a' }), o2 = M.odamQosh(s, { ism: 'O2', j: 'a' }), m = M.farzandQosh(s, a1, { ism: 'M' }, o1), n = M.farzandQosh(s, a1, { ism: 'N' }, o2); assert.equal(qarindosh(s, m, n).izoh, 'otasi bir, onasi boshqa');
+});
+test('sulola hisobi', () => {
+  const h = hisob(namunaOl('boburiylar')); assert.equal(h.jami, h.erkak + h.ayol); assert.equal(h.avlod, 12); assert.equal(h.qavat.reduce((a, b) => a + b), h.jami); assert.equal(h.serfarzand.id, 'shohjahon');
+  assert.deepEqual(nasli(sh, I.bobo).qavat, [3, 5, 3, 2, 1]);
+});
+test('ziddiyatlar topiladi, tarixiy namunalarda soxta xato yoʻq', () => {
+  for (const x of ['temuriylar', 'boburiylar', 'somoniylar']) assert.deepEqual(tekshir(namunaOl(x)).map((y) => y.kalit), [], x);
+  const s = M.yangiShajara('x'), a = M.odamQosh(s, { ism: 'Dilnoza', j: 'e', t: '1990', v: '1980' }), b = M.farzandQosh(s, a, { ism: 'Ali', t: '1995' }); M.farzandQosh(s, a, { ism: 'Ali', t: '1995' });
+  const t = tekshir(s).map((x) => x.tur); for (const x of ['vafot-oldin', 'yosh-ota', 'vafotdan-keyin', 'ism-jinsi', 'takror']) assert.ok(t.includes(x), x);
 });
 test('bir nechta odamni birdan yozish', () => {
   assert.deepEqual(odamlarniOqi('1) Ali 1950\n2) Vali (1953-2010)\nOygul Nodir qizi, Sardor oʻgʻil\n\n- Xolida qiz 1960 yil').map((x) => [x.ism, x.j, x.t, x.v]), [['Ali', 'e', '1950', ''], ['Vali', 'e', '1953', '2010'], ['Oygul Nodir qizi', 'a', '', ''], ['Sardor', 'e', '', ''], ['Xolida', 'a', '1960', '']]);
