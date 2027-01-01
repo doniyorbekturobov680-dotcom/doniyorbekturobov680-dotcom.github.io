@@ -31,11 +31,11 @@ class Olovchi:
         def tg(src, tur, j):
             x = json.loads(j)
             if tur != 'web_app_invoke_custom_method': return None
-            m, q = x['method'], x['params']
-            if m == 'getStorageKeys': r = list(s.bulut)
-            elif m == 'getStorageValues': r = {k: s.bulut.get(k, '') for k in q['keys']}
-            elif m == 'saveStorageValue': s.bulut[q['key']] = q['value']; r = True
-            else: [s.bulut.pop(k, None) for k in q['keys']]; r = True
+            m, q = x['method'], x['params']; bulut = s.bulut.setdefault(src['frame'].url.split('/shajara')[0], {})  # har telefonning oʻz buluti
+            if m == 'getStorageKeys': r = list(bulut)
+            elif m == 'getStorageValues': r = {k: bulut.get(k, '') for k in q['keys']}
+            elif m == 'saveStorageValue': bulut[q['key']] = q['value']; r = True
+            else: [bulut.pop(k, None) for k in q['keys']]; r = True
             return json.dumps({'req_id': x['req_id'], 'result': r})
         await c.expose_binding('__tg', tg)
         await c.add_init_script("if(window!==top)window.TelegramWebviewProxy={postEvent:(t,j)=>{window.__tg(t,j).then(r=>r&&window.Telegram.WebView.receiveEvent('custom_method_invoked',JSON.parse(r)))}}")
@@ -186,8 +186,8 @@ async def main():
 
 async def kutil_rasm(s):
     await s.g.evaluate("Promise.all([...document.images].map(x=>x.decode().catch(()=>{})))")
-asyncio.run(main())
-if not SINOV:
+if __name__ == '__main__': asyncio.run(main())
+if __name__ == '__main__' and not SINOV:
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', CHIQ + '.xom.mp4']))
     buyruq = ['ffmpeg', '-y', '-loglevel', 'error', '-i', CHIQ + '.xom.mp4'] + (['-i', MUSIQA] if MUSIQA else []) + ['-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'] + (['-af', f'afade=t=in:d=1.2,afade=t=out:st={d - 2.5}:d=2.5', '-c:a', 'aac', '-b:a', '112k', '-shortest'] if MUSIQA else []) + [CHIQ]
     subprocess.check_call(buyruq); print('tayyor', CHIQ, d)

@@ -53,5 +53,5 @@ if (BOT) { // Telegram ichida: oʻrnatish boʻlimi yashirin, saqlash joyi boshqa
 }
 klaviaturaniUla();
 // Video tanlangan yozuvda: lotincha yoki kirillcha
-document.querySelectorAll('video[data-krill]').forEach((v) => { const asos = ILOVA ? 'https://talaba.me/shajara/' : '', src = asos + v.getAttribute('src'), muqova = asos + v.getAttribute('poster'), q = (x) => (alifbo.krill ? x.replace(/\.(?=\w+$)/, `${v.dataset.krill}.`) : x), qoy = () => { v.poster = q(muqova); if (v.getAttribute('src') !== q(src)) v.src = q(src); }; qoy(); addEventListener('alifbo', qoy); });
+document.querySelectorAll('video.qollanma').forEach((v) => { const asos = ILOVA ? 'https://talaba.me/shajara/' : '', src = asos + v.getAttribute('src'), muqova = asos + v.getAttribute('poster'), q = (x) => (alifbo.krill ? x.replace(/\.(?=\w+$)/, `${v.dataset.krill || ''}.`) : x), qoy = () => { v.poster = q(muqova); if (v.getAttribute('src') !== q(src)) v.src = q(src); }; qoy(); addEventListener('alifbo', qoy); });
 oflayn(new URL('../sw.js', import.meta.url));

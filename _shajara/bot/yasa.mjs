@@ -7,7 +7,7 @@ const S = 'https://talaba.me/shajara/', { kirill } = globalThis.alifbo;
 const TG = /<\/?[a-z][^>]*>/g;
 /** HTML teglari va /buyruqlarga tegmay kirillga oʻgiradi */
 const krill = (s) => { const t = []; return s.replace(/<\/?[a-z][^>]*>|\/[a-z]{4,}/g, (x) => { t.push(x); return `\u0001${t.length - 1}\u0001`; }).split(/(\u0001\d+\u0001)/).map((q) => (/^\u0001/.test(q) ? t[+q.slice(1, -1)] : kirill(q))).join(''); };
-const V = 1; // rasm yoki video yangilansa oshiriladi: Telegram eskisini eslab qolmasin
+const V = 2; // rasm yoki video yangilansa oshiriladi: Telegram eskisini eslab qolmasin
 
 const START = `<b>Assalomu alaykum!</b>
 
@@ -23,6 +23,15 @@ Yozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot e
 const VIDEO = `<b>Shajara qanday yoziladi</b>
 
 Bir yarim daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.`;
+const BATAFSIL = `<b>Batafsil qoʻllanma, ovozli</b>
+
+Robot Proksima hammasini bosqichma-bosqich tushuntiradi. Vaqtini bossangiz, oʻsha joyidan boshlanadi:
+
+0:00 Boshlash
+1:00 Shajarani tez tuzish
+2:28 Kichik adminlar
+4:17 Bosh adminlikni topshirish
+4:44 Rasm, kirill, ilova`;
 const YORDAM = `<b>Savol-javob</b>
 
 <b>Qanday boshlayman?</b>
@@ -54,21 +63,22 @@ iPhone uchun shu botning oʻzi yetarli.`;
 function til(k) {
   const m = k ? krill : (x) => x, y = k ? '?yozuv=krill' : '', q = k ? '-krill' : '';
   const och = { text: m('Shajaramni ochish'), web_app: { url: `${S}bot/${y}` }, style: 'success' };
-  const videoT = { text: m('Video qoʻllanma'), callback_data: `video${q}` }, yordamT = { text: m('Savol-javob'), callback_data: `yordam${q}` }, ilovaT = { text: m('Android ilovasi'), callback_data: `ilova${q}` }, almash = { text: k ? 'Lotin yozuvida' : 'Кирилл ёзувида', callback_data: k ? 'start-lotin' : 'start-krill' };
+  const videoT = { text: m('Video qoʻllanma'), callback_data: `video${q}` }, yordamT = { text: m('Savol-javob'), callback_data: `yordam${q}` }, ilovaT = { text: m('Android ilovasi'), callback_data: `ilova${q}` }, batafsilT = { text: m('Batafsil video, ovozli'), callback_data: `batafsil${q}` }, almash = { text: k ? 'Lotin yozuvida' : 'Кирилл ёзувида', callback_data: k ? 'start-lotin' : 'start-krill' };
   const html = { parse_mode: 'HTML' }, tug = (...inline_keyboard) => ({ reply_markup: { inline_keyboard } });
-  const startTug = tug([och], [videoT, yordamT], [ilovaT, almash]);
+  const startTug = tug([och], [batafsilT], [videoT, yordamT], [ilovaT, almash]);
   const start = ['sendPhoto', { photo: `${S}bot/bot${q}.jpg?v=${V}`, caption: m(START), ...html, ...startTug }];
-  const video = ['sendVideo', { video: `${S}bot/qollanma${q}.mp4?v=${V}`, cover: `${S}bot/muqova${q}.jpg?v=${V}`, width: 720, height: 1280, duration: 94, supports_streaming: true, caption: m(VIDEO), ...html, ...tug([och]) }];
-  const yordam = ['sendMessage', { text: m(YORDAM), ...html, ...tug([och], [videoT, ilovaT]) }];
+  const video = ['sendVideo', { video: `${S}bot/qollanma${q}.mp4?v=${V}`, cover: `${S}bot/muqova${q}.jpg?v=${V}`, width: 720, height: 1280, duration: 94, supports_streaming: true, caption: m(VIDEO), ...html, ...tug([och], [batafsilT]) }];
+  const batafsil = ['sendVideo', { video: `${S}bot/batafsil.mp4?v=${V}`, cover: `${S}bot/muqova-batafsil.jpg?v=${V}`, width: 720, height: 1280, duration: 339, supports_streaming: true, caption: m(BATAFSIL), ...html, ...tug([och], [yordamT]) }];
+  const yordam = ['sendMessage', { text: m(YORDAM), ...html, ...tug([och], [batafsilT], [videoT, ilovaT]) }];
   const ilova = ['sendMessage', { text: m(ILOVA), ...html, link_preview_options: { is_disabled: true }, ...tug([{ text: m('Yuklab olish'), url: `${S}yuklash/Shajara.apk` }], [och]) }];
-  return { m, start, video, yordam, ilova, tahrir: ['editMessageMedia', { media: { type: 'photo', media: `${S}bot/bot${q}.jpg?v=${V}`, caption: m(START), ...html }, ...startTug }], boshqa: ['sendMessage', { text: m('Shajara ilova ichida yoziladi. Pastdagi tugmani bosing.'), ...tug([och], [videoT, yordamT]) }] };
+  return { m, start, video, batafsil, yordam, ilova, tahrir: ['editMessageMedia', { media: { type: 'photo', media: `${S}bot/bot${q}.jpg?v=${V}`, caption: m(START), ...html }, ...startTug }], boshqa: ['sendMessage', { text: m('Shajara ilova ichida yoziladi. Pastdagi tugmani bosing.'), ...tug([och], [videoT, yordamT]) }] };
 }
 const L = til(false), K = til(true);
 const uzun = (s, n, nom) => { const t = s.replace(TG, ''); if (t.length > n) throw new Error(`${nom}: ${t.length} belgi, ${n} dan oshmasin`); return s; };
-for (const t of [L, K]) { uzun(t.start[1].caption, 1024, 'start'); uzun(t.video[1].caption, 1024, 'video'); }
+for (const t of [L, K]) { uzun(t.start[1].caption, 1024, 'start'); uzun(t.video[1].caption, 1024, 'video'); uzun(t.batafsil[1].caption, 1024, 'batafsil'); }
 const TAVSIF = `Yetti otangizni ayta olasizmi?\n\nOilangiz shajarasini shu yerda yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Qarindoshlar bilan birga toʻldiring, kim kimga kim boʻlishini koʻring, rasm yoki PDF qilib oling.\n\nBoshlash uchun «Start» ni bosing.`;
 const QISQA = 'Yetti otangizni yozing va avlodingizga qoldiring. Oila shajarasi: bepul, roʻyxatsiz, lotin va kirillda.';
-const buyruqlar = (m) => [['start', 'Boshlash'], ['video', 'Video qoʻllanma'], ['yordam', 'Savol-javob'], ['ilova', 'Android ilovasi']].map(([command, d]) => ({ command, description: m(d) })).concat({ command: 'kirill', description: 'Кирилл ёзувида' });
+const buyruqlar = (m) => [['start', 'Boshlash'], ['video', 'Video qoʻllanma'], ['batafsil', 'Batafsil video, ovozli'], ['yordam', 'Savol-javob'], ['ilova', 'Android ilovasi']].map(([command, d]) => ({ command, description: m(d) })).concat({ command: 'kirill', description: 'Кирилл ёзувида' });
 uzun(TAVSIF, 512, 'tavsif'); uzun(QISQA, 120, 'qisqa tavsif');
 const bot = {
   sozla: [
@@ -77,8 +87,8 @@ const bot = {
     ['setMyShortDescription', { short_description: QISQA }],
     ['setChatMenuButton', { menu_button: { type: 'web_app', text: 'Shajara', web_app: { url: `${S}bot/` } } }],
   ],
-  buyruq: { '/start': [L.start, L.video], '/video': [L.video], '/yordam': [L.yordam], '/help': [L.yordam], '/ilova': [L.ilova], '/kirill': [K.start, K.video], '/krill': [K.start, K.video], '/lotin': [L.start, L.video], boshqa: [L.boshqa] },
-  tugma: { video: [L.video], yordam: [L.yordam], ilova: [L.ilova], 'start-lotin': [L.tahrir], 'video-krill': [K.video], 'yordam-krill': [K.yordam], 'ilova-krill': [K.ilova], 'start-krill': [K.tahrir] },
+  buyruq: { '/start': [L.start, L.video], '/video': [L.video], '/batafsil': [L.batafsil], '/yordam': [L.yordam], '/help': [L.yordam], '/ilova': [L.ilova], '/kirill': [K.start, K.video], '/krill': [K.start, K.video], '/lotin': [L.start, L.video], boshqa: [L.boshqa] },
+  tugma: { video: [L.video], batafsil: [L.batafsil], 'batafsil-krill': [K.batafsil], yordam: [L.yordam], ilova: [L.ilova], 'start-lotin': [L.tahrir], 'video-krill': [K.video], 'yordam-krill': [K.yordam], 'ilova-krill': [K.ilova], 'start-krill': [K.tahrir] },
 };
 writeFileSync(new URL('../../shajara/bot/bot.json', import.meta.url), `${JSON.stringify(bot, null, 1)}\n`);
 console.log('bot.json', JSON.stringify(bot).length, 'belgi; start', L.start[1].caption.replace(TG, '').length, K.start[1].caption.replace(TG, '').length, 'tavsif', TAVSIF.length, 'qisqa', QISQA.length);
