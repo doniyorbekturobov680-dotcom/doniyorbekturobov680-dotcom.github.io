@@ -83,6 +83,7 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - **telegram.org skripti ulanmagan:** kalitlar turgan sahifaga begona kod kirmaydi, kerakli xabarlar `bot.js` da.
 - **Havolalar:** `talaba.me/…#k=` bot ichida `t.me/yettiota_bot?startapp=k…` ga aylanadi. Bosh admin havolasi (`#t=`) hech qachon aylantirilmaydi.
 - **Video:** `python3 _shajara/video/yasa.py lotin qollanma.mp4 kuy.wav` (kirillchasi `krill`). Ilova koʻrinishi oʻzgarsa, qayta yasab `shajara/bot/` ga qoʻyiladi va `yasa.mjs` dagi `V` oshiriladi.
+- **Ovozli batafsil video** (`batafsil.mp4`): matni `_shajara/video/ovoz/matn.py`, ovozi Google AI Studio «Mako» (OPUS dagi Proksima, tembri `tools/robot/VOICE.md` da). Tartibi: `ovoz/bol.py` yozuvni gaplarga boʻladi → `yasa-ovozli.py` ekranni gapga moslab oladi → `robot.py` robotni chizadi → `yigish.py` birlashtiradi. Oʻzgarmagan gaplar `ovoz/*.opus` da turadi (ishlatishdan oldin wav 48 kHz ga oʻgiring). Bot URL orqali 20 MB gacha video yuboradi, `yigish.py` shunga sigʻdiradi.
 
 ## Reja
 
@@ -92,7 +93,8 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - [x] 4-bosqich: Android APK
 - [x] 5-bosqich: bosh va kichik adminlar, sulola hisobi, jinsni aniqroq topish
 - [x] 6-bosqich: Telegram bot, video qoʻllanma, klaviatura moslashuvi
-- [ ] 7-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
+- [x] 7-bosqich: bosh adminlikni topshirish, takliflar qoʻngʻiroqchasi va tarixi, Proksima ovozida batafsil video
+- [ ] 8-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
 
 ## Oʻzgartirmaslik kerak boʻlgan qoidalar
 

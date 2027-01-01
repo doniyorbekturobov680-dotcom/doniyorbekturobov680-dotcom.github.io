@@ -13,6 +13,10 @@
       "description": "Video qoʻllanma"
      },
      {
+      "command": "batafsil",
+      "description": "Batafsil video, ovozli"
+     },
+     {
       "command": "yordam",
       "description": "Savol-javob"
      },
@@ -57,7 +61,7 @@
    [
     "sendPhoto",
     {
-     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
      "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
      "parse_mode": "HTML",
      "reply_markup": {
@@ -69,6 +73,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -98,8 +108,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -116,6 +126,12 @@
          },
          "style": "success"
         }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
        ]
       ]
      }
@@ -126,8 +142,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -143,6 +159,46 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/batafsil": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/batafsil.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-batafsil.jpg?v=2",
+     "width": 720,
+     "height": 1280,
+     "duration": 339,
+     "supports_streaming": true,
+     "caption": "<b>Batafsil qoʻllanma, ovozli</b>\n\nRobot Proksima hammasini bosqichma-bosqich tushuntiradi. Vaqtini bossangiz, oʻsha joyidan boshlanadi:\n\n0:00 Boshlash\n1:00 Shajarani tez tuzish\n2:28 Kichik adminlar\n4:17 Bosh adminlikni topshirish\n4:44 Rasm, kirill, ilova",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
         }
        ]
       ]
@@ -165,6 +221,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -197,6 +259,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -249,7 +317,7 @@
    [
     "sendPhoto",
     {
-     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
      "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
      "parse_mode": "HTML",
      "reply_markup": {
@@ -261,6 +329,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ],
        [
@@ -290,8 +364,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -307,6 +381,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ]
       ]
@@ -318,7 +398,7 @@
    [
     "sendPhoto",
     {
-     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
      "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
      "parse_mode": "HTML",
      "reply_markup": {
@@ -330,6 +410,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ],
        [
@@ -359,8 +445,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -377,6 +463,12 @@
          },
          "style": "success"
         }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
        ]
       ]
      }
@@ -387,7 +479,7 @@
    [
     "sendPhoto",
     {
-     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
      "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
      "parse_mode": "HTML",
      "reply_markup": {
@@ -399,6 +491,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -428,8 +526,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -445,6 +543,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ]
       ]
@@ -489,8 +593,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -506,6 +610,80 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "batafsil": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/batafsil.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-batafsil.jpg?v=2",
+     "width": 720,
+     "height": 1280,
+     "duration": 339,
+     "supports_streaming": true,
+     "caption": "<b>Batafsil qoʻllanma, ovozli</b>\n\nRobot Proksima hammasini bosqichma-bosqich tushuntiradi. Vaqtini bossangiz, oʻsha joyidan boshlanadi:\n\n0:00 Boshlash\n1:00 Shajarani tez tuzish\n2:28 Kichik adminlar\n4:17 Bosh adminlikni topshirish\n4:44 Rasm, kirill, ilova",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "batafsil-krill": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/batafsil.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-batafsil.jpg?v=2",
+     "width": 720,
+     "height": 1280,
+     "duration": 339,
+     "supports_streaming": true,
+     "caption": "<b>Батафсил қўлланма, овозли</b>\n\nРобот Проксима ҳаммасини босқичма-босқич тушунтиради. Вақтини боссангиз, ўша жойидан бошланади:\n\n0:00 Бошлаш\n1:00 Шажарани тез тузиш\n2:28 Кичик админлар\n4:17 Бош админликни топшириш\n4:44 Расм, кирилл, илова",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Савол-жавоб",
+         "callback_data": "yordam-krill"
         }
        ]
       ]
@@ -528,6 +706,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -582,7 +766,7 @@
     {
      "media": {
       "type": "photo",
-      "media": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+      "media": "https://talaba.me/shajara/bot/bot.jpg?v=2",
       "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
       "parse_mode": "HTML"
      },
@@ -595,6 +779,12 @@
           "url": "https://talaba.me/shajara/bot/"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ],
        [
@@ -626,8 +816,8 @@
    [
     "sendVideo",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
      "width": 720,
      "height": 1280,
      "duration": 94,
@@ -643,6 +833,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ]
       ]
@@ -665,6 +861,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ],
        [
@@ -719,7 +921,7 @@
     {
      "media": {
       "type": "photo",
-      "media": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+      "media": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
       "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
       "parse_mode": "HTML"
      },
@@ -732,6 +934,12 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
         }
        ],
        [
