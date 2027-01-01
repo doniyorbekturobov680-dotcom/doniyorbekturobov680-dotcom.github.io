@@ -1,0 +1,763 @@
+{
+ "sozla": [
+  [
+   "setMyCommands",
+   {
+    "commands": [
+     {
+      "command": "start",
+      "description": "Boshlash"
+     },
+     {
+      "command": "video",
+      "description": "Video qoʻllanma"
+     },
+     {
+      "command": "yordam",
+      "description": "Savol-javob"
+     },
+     {
+      "command": "ilova",
+      "description": "Android ilovasi"
+     },
+     {
+      "command": "kirill",
+      "description": "Кирилл ёзувида"
+     }
+    ]
+   }
+  ],
+  [
+   "setMyDescription",
+   {
+    "description": "Yetti otangizni ayta olasizmi?\n\nOilangiz shajarasini shu yerda yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Qarindoshlar bilan birga toʻldiring, kim kimga kim boʻlishini koʻring, rasm yoki PDF qilib oling.\n\nBoshlash uchun «Start» ni bosing."
+   }
+  ],
+  [
+   "setMyShortDescription",
+   {
+    "short_description": "Yetti otangizni yozing va avlodingizga qoldiring. Oila shajarasi: bepul, roʻyxatsiz, lotin va kirillda."
+   }
+  ],
+  [
+   "setChatMenuButton",
+   {
+    "menu_button": {
+     "type": "web_app",
+     "text": "Shajara",
+     "web_app": {
+      "url": "https://talaba.me/shajara/bot/"
+     }
+    }
+   }
+  ]
+ ],
+ "buyruq": {
+  "/start": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+     "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
+        }
+       ],
+       [
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        },
+        {
+         "text": "Кирилл ёзувида",
+         "callback_data": "start-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Shajara qanday yoziladi</b>\n\nIkki daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/video": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Shajara qanday yoziladi</b>\n\nIkki daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/yordam": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/help": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/ilova": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Android ilovasi</b>\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon oʻrnatishda bir marta ogohlantiradi.\n\niPhone uchun shu botning oʻzi yetarli.",
+     "parse_mode": "HTML",
+     "link_preview_options": {
+      "is_disabled": true
+     },
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Yuklab olish",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/kirill": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+     "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Савол-жавоб",
+         "callback_data": "yordam-krill"
+        }
+       ],
+       [
+        {
+         "text": "Android иловаси",
+         "callback_data": "ilova-krill"
+        },
+        {
+         "text": "Lotin yozuvida",
+         "callback_data": "start-lotin"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Шажара қандай ёзилади</b>\n\nИкки дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/krill": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+     "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Савол-жавоб",
+         "callback_data": "yordam-krill"
+        }
+       ],
+       [
+        {
+         "text": "Android иловаси",
+         "callback_data": "ilova-krill"
+        },
+        {
+         "text": "Lotin yozuvida",
+         "callback_data": "start-lotin"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Шажара қандай ёзилади</b>\n\nИкки дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/lotin": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+     "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
+        }
+       ],
+       [
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        },
+        {
+         "text": "Кирилл ёзувида",
+         "callback_data": "start-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Shajara qanday yoziladi</b>\n\nIkki daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "boshqa": [
+   [
+    "sendMessage",
+    {
+     "text": "Shajara ilova ichida yoziladi. Pastdagi tugmani bosing.",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ]
+ },
+ "tugma": {
+  "video": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Shajara qanday yoziladi</b>\n\nIkki daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "yordam": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "ilova": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Android ilovasi</b>\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon oʻrnatishda bir marta ogohlantiradi.\n\niPhone uchun shu botning oʻzi yetarli.",
+     "parse_mode": "HTML",
+     "link_preview_options": {
+      "is_disabled": true
+     },
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Yuklab olish",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "start-lotin": [
+   [
+    "editMessageMedia",
+    {
+     "media": {
+      "type": "photo",
+      "media": "https://talaba.me/shajara/bot/bot.jpg?v=1",
+      "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+      "parse_mode": "HTML"
+     },
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Video qoʻllanma",
+         "callback_data": "video"
+        },
+        {
+         "text": "Savol-javob",
+         "callback_data": "yordam"
+        }
+       ],
+       [
+        {
+         "text": "Android ilovasi",
+         "callback_data": "ilova"
+        },
+        {
+         "text": "Кирилл ёзувида",
+         "callback_data": "start-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "video-krill": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=1",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=1",
+     "width": 720,
+     "height": 1280,
+     "duration": 0,
+     "supports_streaming": true,
+     "caption": "<b>Шажара қандай ёзилади</b>\n\nИкки дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "yordam-krill": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Android иловаси",
+         "callback_data": "ilova-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "ilova-krill": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Android иловаси</b>\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон ўрнатишда бир марта огоҳлантиради.\n\niPhone учун шу ботнинг ўзи етарли.",
+     "parse_mode": "HTML",
+     "link_preview_options": {
+      "is_disabled": true
+     },
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Юклаб олиш",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ],
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "start-krill": [
+   [
+    "editMessageMedia",
+    {
+     "media": {
+      "type": "photo",
+      "media": "https://talaba.me/shajara/bot/bot-krill.jpg?v=1",
+      "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+      "parse_mode": "HTML"
+     },
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Савол-жавоб",
+         "callback_data": "yordam-krill"
+        }
+       ],
+       [
+        {
+         "text": "Android иловаси",
+         "callback_data": "ilova-krill"
+        },
+        {
+         "text": "Lotin yozuvida",
+         "callback_data": "start-lotin"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ]
+ }
+}
