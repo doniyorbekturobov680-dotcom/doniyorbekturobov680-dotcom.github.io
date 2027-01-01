@@ -4,6 +4,7 @@
 
 - **Bosh sahifa:** https://talaba.me/shajara/
 - **Android ilovasi:** `talaba.me` (yopiq) omboridagi `shajara-apk/` da yigʻiladi
+- **Telegram bot:** https://t.me/yettiota_bot
 - **Quruvchi:** https://talaba.me/shajara/daraxt/ (`noindex`, statistika ham yoʻq)
 - **Paygʻambarimiz ﷺ nasablari:** https://talaba.me/shajara/nasab/
 
@@ -24,10 +25,16 @@
 | `shajara/kod/yozish.js` | Birdan yozish, keyingi savol, qidiruv |
 | `shajara/kod/hisob.js` | Sulola hisobi (aʼzolar, avlodlar, nasl) va ziddiyat tekshiruvi |
 | `shajara/kod/taklif.js` | Kichik admin oʻzgarishlari: farqni topish, qoʻllash, toʻqnashuvni aniqlash |
-| `shajara/kod/ilova.js` | Brauzer va Android ilovasi farqlari |
+| `shajara/kod/ilova.js` | Brauzer, Android ilovasi va Telegram boti farqlari |
+| `shajara/kod/bot.js` | Telegram bilan aloqa: orqaga tugmasi, ulashish, havolani botda ochish, faylni yozishmaga yuborish |
+| `shajara/kod/bulut.js` | Telegram bulutidagi nusxa: boshqa telefonda ham ochiladi |
+| `shajara/kod/klaviatura.js` | Klaviatura chiqqanda yozuv joyi koʻrinib turadi (iPhone va Android) |
+| `shajara/bot/` | Botning kirish sahifasi, rasmlari, videolari va `bot.json` |
 | `shajara/sw.js` | Oflayn ishlash. Yangi fayl qoʻshilsa, roʻyxatiga ham yoziladi |
 | `shajara/kod/namunalar.js` | Temuriylar, Boburiylar, Somoniylar |
 | `_shajara/server/` | Cloudflare Worker + D1 (qisqa havola serveri) |
+| `_shajara/bot/` | Bot serveri (`shajara-bot` Worker) va matnlari |
+| `_shajara/video/` | Video qoʻllanmani ilovaning haqiqiy ekranlaridan yasaydi |
 | `_shajara/test/` | `node --test _shajara/test/*.mjs` |
 | `_shajara/MANBALAR.md` | Hadis va sulolalar manbalari |
 | `_shajara/FLOW-SHAJARA.md` | Namuna portretlari uchun Google Flow promptlari |
@@ -59,6 +66,16 @@
 Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shajara`. Soʻrovlar jurnali ataylab oʻchirilgan: IP yozilmaydi.
 **Server kodi oʻzgarsa:** noutbukda `_shajara/server/SOZLASH.cmd` ni ikki marta bosing (yoki Cloudflare panelida Edit code).
 
+## Telegram bot
+
+- **Matn va tugmalar:** `_shajara/bot/yasa.mjs` da lotinda yoziladi, kirillchasi oʻzi chiqadi. `node _shajara/bot/yasa.mjs` → `shajara/bot/bot.json` → saytga push. Bot 1 daqiqada yangi matnni oladi, serverga tegilmaydi.
+- **Buyruqlar, tavsif yoki menyu tugmasi oʻzgarsa:** https://shajara-bot.doniyorbekturobov680.workers.dev/sozla ni bir marta oching. Hamma satrda `true` boʻlishi kerak.
+- **Token** faqat Cloudflare'da: `shajara-bot` → Settings → Variables and secrets → `TOKEN`. Oshkor boʻlib qolsa, BotFather → API Token → Revoke, yangisini oʻsha joyga qoʻying va `/sozla` ni oching.
+- **Saqlash:** shajara foydalanuvchining telefonida va oʻz Telegram bulutida (CloudStorage). Bot serveri hech narsa yozmaydi, jurnali oʻchiq. Rasm va PDF serverdan saqlanmay oʻtib, egasining yozishmasiga boradi.
+- **telegram.org skripti ulanmagan:** kalitlar turgan sahifaga begona kod kirmaydi, kerakli xabarlar `bot.js` da.
+- **Havolalar:** `talaba.me/…#k=` bot ichida `t.me/yettiota_bot?startapp=k…` ga aylanadi. Bosh admin havolasi (`#t=`) hech qachon aylantirilmaydi.
+- **Video:** `python3 _shajara/video/yasa.py lotin qollanma.mp4 kuy.wav` (kirillchasi `krill`). Ilova koʻrinishi oʻzgarsa, qayta yasab `shajara/bot/` ga qoʻyiladi va `yasa.mjs` dagi `V` oshiriladi.
+
 ## Reja
 
 - [x] 1-bosqich: quruvchi, yetti ota, namunalar, PNG/PDF, havola, tungi rang
@@ -66,7 +83,8 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - [x] 3-bosqich: «Kim kimga kim?», kirill yozuvi, oflayn ishlash, birdan yozish, keyingi savol
 - [x] 4-bosqich: Android APK
 - [x] 5-bosqich: bosh va kichik adminlar, sulola hisobi, jinsni aniqroq topish
-- [ ] 6-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
+- [x] 6-bosqich: Telegram bot, video qoʻllanma, klaviatura moslashuvi
+- [ ] 7-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
 
 ## Oʻzgartirmaslik kerak boʻlgan qoidalar
 

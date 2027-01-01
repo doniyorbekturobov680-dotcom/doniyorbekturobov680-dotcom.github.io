@@ -5,7 +5,7 @@
  * Havolaga ?yozuv=krill qoʻshilsa, ilk bor ochgan odamga krillda chiqadi. */
 (function (G) {
   if (G.alifbo) return; // sahifa boshida <script> bilan yuklangan, modullar ham chaqiradi: ikkinchi marta ishlamasin
-  var TAQIQ = /^(?:PDF|PNG|JPG|JPEG|QR|APK|ZIP|JSON|JavaScript|Google|Flow|Android|iPhone|iPad|Safari|Chrome|Play|Cloudflare|GitHub|IP|OK)/; // oʻgirilmaydigan nomlar
+  var TAQIQ = /^(?:PDF|PNG|JPG|JPEG|QR|APK|ZIP|JSON|JavaScript|Google|Flow|Android|iPhone|iPad|Safari|Chrome|Play|Cloudflare|GitHub|IP|OK|Start(?![a-z]))/; // oʻgirilmaydigan nomlar
   var RIM = /^[IVXL]+$/;
   // Ruschadan kirgan soʻzlarda ь, ц va boshqa farqlar
   var ISTISNO = { yanvar: 'январь', fevral: 'февраль', aprel: 'апрель', iyun: 'июнь', iyul: 'июль', sentabr: 'сентябрь', oktabr: 'октябрь', noyabr: 'ноябрь', dekabr: 'декабрь', parol: 'пароль', albom: 'альбом', rol: 'роль', obyekt: 'объект', hujjat: 'ҳужжат', litsenziya: 'лицензия' };
@@ -41,8 +41,8 @@
     s = String(s == null ? '' : s);
     if (!/[a-z]/i.test(s)) return s;
     // manzillar (talaba.me, https://…) butunligicha qoladi
-    return s.replace(/(?:https?:\/\/\S+|[\w-]+(?:\.[a-z]{2,})+[\w/#?=.-]*)|(?:[oOgG][ʻ'’‘`´]|[a-zA-Z])(?:[oOgG][ʻ'’‘`´]|[a-zA-Z]|[ʼʻ'’‘`´](?=[a-zA-Z])|ʼ)*/g, function (w, joy, hammasi) {
-      return /^https?:|\.[a-z]{2,}/.test(w) ? w : soz(w, joy ? hammasi[joy - 1] : '');
+    return s.replace(/(?:https?:\/\/\S+|@\w+|[\w-]+(?:\.[a-z]{2,})+[\w/#?=.-]*)|(?:[oOgG][ʻ'’‘`´]|[a-zA-Z])(?:[oOgG][ʻ'’‘`´]|[a-zA-Z]|[ʼʻ'’‘`´](?=[a-zA-Z])|ʼ)*/g, function (w, joy, hammasi) {
+      return /^https?:|^@|\.[a-z]{2,}/.test(w) ? w : soz(w, joy ? hammasi[joy - 1] : '');
     });
   }
   var ORQA = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: 'ʼ', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'oʻ', қ: 'q', ғ: 'gʻ', ҳ: 'h' };
@@ -63,7 +63,10 @@
 
   var KEY = 'shajara-yozuv', saqlangan = null, asl = new WeakMap(), BEL = ['placeholder', 'aria-label', 'title', 'alt'];
   try { saqlangan = localStorage.getItem(KEY); } catch (e) { /* yopiq rejim */ }
-  A.krill = saqlangan ? saqlangan === 'krill' : /[?&]yozuv=krill\b/.test(location.search);
+  // Havoladagi ?yozuv=krill keyingi sahifalarga ham oʻtsin (bosh sahifadan daraxtga), lekin odamning oʻz tanlovi ustun
+  var havola = /[?&]yozuv=krill\b/.test(location.search);
+  try { if (havola) sessionStorage.setItem(KEY, 'krill'); else havola = sessionStorage.getItem(KEY) === 'krill'; } catch (e) { /* yopiq rejim */ }
+  A.krill = saqlangan ? saqlangan === 'krill' : havola;
   function otkaz(e) { return !e || /^(SCRIPT|STYLE|TEXTAREA)$/i.test(e.nodeName) || (e.closest && e.closest('[data-asl],[lang=ar]')); }
   function matn(n) {
     if (!/[a-z]/i.test(n.data) || otkaz(n.parentNode)) return;

@@ -21,8 +21,14 @@ async function amal(rejim, f) {
     t.onerror = t.onabort = () => yoq(t.error);
   });
 }
+const xabarBer = (id) => globalThis.dispatchEvent?.(new CustomEvent('ombor', { detail: { id } })); // bulut.js eshitadi
 export async function saqla(sh) {
   sh.yangilandi = Date.now();
+  xabarBer(sh.id);
+  return qoy(sh);
+}
+/** Vaqtiga tegmay yozadi (boshqa telefondan kelgan nusxa). */
+export async function qoy(sh) {
   try { await amal('readwrite', (j) => j.put(structuredClone(sh))); } catch { xotira.set(sh.id, structuredClone(sh)); vaqtincha = true; }
 }
 export async function ol(id) {
@@ -34,6 +40,11 @@ export async function hammasi() {
   return r.sort((a, b) => b.yangilandi - a.yangilandi);
 }
 export async function ochirDaraxt(id) {
+  xabarBer(id);
+  return olibTashla(id);
+}
+/** Bulutga xabar bermay oʻchiradi: boshqa telefonda oʻchirilgan shajara. */
+export async function olibTashla(id) {
   try { await amal('readwrite', (j) => j.delete(id)); } catch { xotira.delete(id); }
 }
 /** Brauzer joy yetmaganda oʻchirib yubormasin. */

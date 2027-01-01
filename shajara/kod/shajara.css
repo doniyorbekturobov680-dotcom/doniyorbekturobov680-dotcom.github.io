@@ -89,6 +89,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
 .savollar{margin:18px 0 0;padding:0;list-style:none}.savollar li{padding:13px 0;border-bottom:1.5px solid var(--chiziq);font:500 1.2rem/1.35 var(--serif)}
 
 /* ---------- ilovani oʻrnatish ---------- */
+.qollanma{display:block;width:min(100%,350px);height:auto;aspect-ratio:9/16;margin:26px auto 0;border:1.5px solid var(--oltin);border-radius:26px;background:var(--tun)}
 .ilova-ikki{display:grid;gap:18px;margin-top:26px}.ilova-k{padding:24px 22px 20px;border:1.5px solid var(--oltin);border-radius:20px;background:var(--oq)}.ilova-k h3{font-size:1.6rem}.ilova-k .tugma{width:100%;margin-top:14px}
 .ilova-k ol{margin:16px 0 0;padding-left:26px}.ilova-k li{padding:3px 0 3px 4px}.ilova-k li::marker{font:700 1.1rem var(--serif);color:var(--oltin)}.ilova-k p{margin-top:12px;color:var(--kulrang);font-size:16.5px;line-height:1.42}
 
@@ -118,7 +119,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
   .lavha{padding:84px 90px 76px}.lavha blockquote{max-width:54ch}.lavha blockquote p{font-size:1.5rem}.daraja{grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:44px}
   .n-grid{grid-template-columns:1fr 1fr}.n-karta .rasm{height:290px;padding:84px 70px 18px}
   .himoya-b dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.himoya-b .tugma.asosiy{width:auto}.himoya-b .shamsa{width:560px;height:560px;right:-200px;top:-280px;opacity:.6}
-  .ilova-ikki{grid-template-columns:1fr 1fr;gap:24px}.ilova-k{padding:32px 32px 28px}.ilova-k .tugma{width:auto}
+  .ilova-ikki{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}.ilova-k{padding:32px 32px 28px}.ilova-k .tugma{width:auto}
   .farzandlar{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 28px}
   .silsila{columns:3;column-gap:28px}.silsila.bir{columns:1}.silsila li{break-inside:avoid}
 }

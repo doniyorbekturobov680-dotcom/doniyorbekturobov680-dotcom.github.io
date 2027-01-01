@@ -1,5 +1,7 @@
-/* Brauzer va Android ilovasi orasidagi farqlar bitta joyda. Ilovada Capacitor plaginlari window.Capacitor.Plugins orqali keladi. */
-import { APK } from './sozlama.js';
+/* Brauzer, Android ilovasi va Telegram boti orasidagi farqlar bitta joyda. Ilovada Capacitor plaginlari window.Capacitor.Plugins orqali keladi. */
+import { APK, BOT_SERVER } from './sozlama.js';
+import { BOT, botBoshla, botOrqaga, botUlash, faylYubor } from './bot.js';
+export { BOT };
 
 export const ILOVA = !!globalThis.Capacitor?.isNativePlatform?.();
 const P = () => globalThis.Capacitor.Plugins;
@@ -9,15 +11,17 @@ const SAYT = 'https://talaba.me/shajara/daraxt/';
 export const manzilAsosi = (krill = false) => (ILOVA ? SAYT : location.origin + location.pathname.replace(/index\.html$/, '')) + (krill ? '?yozuv=krill' : '');
 export const shuSahifa = () => manzilAsosi() + location.hash;
 
-export const ulashaOladi = ILOVA || !!globalThis.navigator?.share;
+export const ulashaOladi = ILOVA || BOT || !!globalThis.navigator?.share;
 /** Telefonning «Yuborish» oynasi. Qaytaradi: 'ok', 'bekor' yoki 'yoq'. */
 export async function ulash(x) {
   if (!ulashaOladi) return 'yoq';
+  if (BOT) { botUlash(x); return 'ok'; }
   try { await (ILOVA ? P().Share.share({ ...x, dialogTitle: x.title }) : navigator.share(x)); return 'ok'; } catch (e) { return e.name === 'AbortError' || /cancel/i.test(e.message || '') ? 'bekor' : 'yoq'; }
 }
 const base64 = (blob) => new Promise((ha, yoq) => { const r = new FileReader(); r.onload = () => ha(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => yoq(r.error); r.readAsDataURL(blob); });
 /** Ilovada fayl «Hujjatlar/Shajara» ga yoziladi va darhol yuborish oynasi ochiladi. */
 export async function faylChiqar(blob, nom) {
+  if (BOT) { await faylYubor(BOT_SERVER, blob, nom); return 'botda'; }
   const { Filesystem, Share } = P(), data = await base64(blob);
   let saqlandi = false;
   try { await Filesystem.writeFile({ path: `Shajara/${nom}`, data, directory: 'DOCUMENTS', recursive: true }); saqlandi = true; } catch { /* eski Android yoki ruxsat berilmadi: yuborish oynasidan saqlaydi */ }
@@ -30,6 +34,7 @@ export async function faylChiqar(blob, nom) {
 export const ichkiYol = (url) => /^https:\/\/talaba\.me(\/shajara\/daraxt\/(?:index\.html)?(?:\?[\w=&-]*)?(?:#[a-z]=[\w.-]+)?)$/.exec(url || '')?.[1] || '';
 /** Telefonning «orqaga» tugmasi va ilova ochiq turganda bosilgan talaba.me havolalari. orqaga() false qaytarsa, ilova yigʻiladi. */
 export function ilovaniUla(orqaga = () => { if (history.length < 2) return false; history.back(); return true; }) {
+  if (BOT) { botBoshla(); return botOrqaga(orqaga); }
   if (!ILOVA) return;
   const { App } = P();
   App.addListener('backButton', () => { if (!orqaga()) App.minimizeApp(); });

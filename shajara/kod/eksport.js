@@ -2,7 +2,7 @@
 import { kanvasBuyruq, kanvasChiz, rasmlarniYukla, joylash, YORUG } from './chizma.js';
 import { koshinHoshiya, burchak, unvon, yulduz, OCHIQ, NAQSH } from './naqsh.js';
 import qrcode from './qrcode.mjs';
-import { ILOVA, faylChiqar } from './ilova.js';
+import { ILOVA, faylChiqar, BOT } from './ilova.js';
 
 const A = (x) => globalThis.alifbo.yoz(x);
 
@@ -110,7 +110,7 @@ export const faylNomi = (sh, kengaytma) => `${(sh.nom || 'Oila shajarasi').repla
 
 /** Telefonda ulashish oynasi, kompyuterda yuklab olish. */
 export async function ber(blob, nom, { ulash = false } = {}) {
-  if (ILOVA) return faylChiqar(blob, nom);
+  if (ILOVA || BOT) return faylChiqar(blob, nom);
   const f = new File([blob], nom, { type: blob.type });
   if (ulash && navigator.canShare?.({ files: [f] })) {
     try { await navigator.share({ files: [f], title: nom }); return 'ulashildi'; } catch (e) { if (e.name === 'AbortError') return 'bekor'; }
