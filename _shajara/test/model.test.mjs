@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as M from '../../shajara/kod/model.js';
+import { namunaOl, NAMUNALAR } from '../../shajara/kod/namunalar.js';
+
+const oila = () => {
+  const sh = M.yangiShajara('Sinov');
+  const men = sh.men = M.odamQosh(sh, { ism: 'Men', t: '1990', izoh: 'sir' });
+  const ota = M.otaOnaQosh(sh, men, 'ota', { ism: 'Ota' });
+  const ona = M.otaOnaQosh(sh, men, 'ona', { ism: 'Ona' });
+  const bobo = M.otaOnaQosh(sh, ota, 'ota', { ism: 'Bobo', t: '1870' });
+  return { sh, men, ota, ona, bobo };
+};
+test('ota va ona bir-biriga juft boʻladi, farzand ikkalasiga bogʻlanadi', () => {
+  const { sh, men, ota, ona } = oila();
+  assert.deepEqual(M.juftlar(sh, ota), [ona]);
+  assert.deepEqual(M.farzandlar(sh, ona), [men]);
+});
+test('yetti ota: ota va ona tomon', () => {
+  const { sh, men, ota, ona, bobo } = oila();
+  assert.deepEqual(M.yettiOta(sh, men).slice(0, 4), [men, ota, bobo, '']);
+  assert.equal(M.yettiOta(sh, men, 'ona')[1], ona);
+  assert.equal(M.yettiOta(sh, men).length, 8);
+});
+test('opa-singil ota-onasini oladi, oʻchirilgan odamga havola qolmaydi', () => {
+  const { sh, men, ota, ona } = oila();
+  const s = M.birodarQosh(sh, men, { ism: 'Singil', j: 'a' });
+  assert.equal(sh.odamlar[s].ona, ona);
+  M.ochir(sh, ota);
+  assert.ok(!JSON.stringify(sh).includes(`"${ota}"`));
+});
+test('tirik insonning yili va izohi tarqatilmaydi, 110 yildan oldin tugʻilganniki qoladi', () => {
+  const { sh, men, bobo } = oila();
+  const n = M.ulashishNusxasi(sh);
+  assert.equal(n.odamlar[men].t + n.odamlar[men].izoh, '');
+  assert.equal(n.odamlar[bobo].t, '1870');
+  assert.equal(sh.odamlar[men].izoh, 'sir');
+});
+test('havola kodi: yozilgani qaytib oʻqiladi', async () => {
+  const { sh } = oila();
+  const q = await M.ochKod(await M.kodla(sh));
+  assert.deepEqual(q.tartib.map((i) => q.odamlar[i].ism), sh.tartib.map((i) => sh.odamlar[i].ism));
+  assert.equal(q.odamlar[q.men].ism, 'Men');
+});
+test('begona fayl: halqa uziladi, notoʻgʻri rasm va maydonlar tashlanadi', () => {
+  const x = M.tozala({ nom: 'x', tartib: ['a', 'b', 'yoq', '__proto__'], odamlar: { a: { ism: 'A', ota: 'b', rasm: 'https://yomon.example/x.png' }, b: { ism: '<img onerror=1>', ota: 'a', ona: 'zzz' } } });
+  assert.equal(x.tartib.length, 2);
+  assert.ok(!(x.odamlar.a.ota && x.odamlar.b.ota));
+  assert.equal(x.odamlar.a.rasm + x.odamlar.b.ona, '');
+  assert.throws(() => M.tozala({}));
+});
+test('namunalar: hamma bogʻ joyida, otasi farzandidan oldin tugʻilgan', () => {
+  for (const n of NAMUNALAR) {
+    const sh = namunaOl(n.id);
+    const top = M.engTepa(sh, sh.men);
+    assert.ok(M.avlodlarSoni(sh, top) > 15, n.id);
+    for (const i of sh.tartib) {
+      const o = sh.odamlar[i], a = sh.odamlar[o.ota], b = sh.odamlar[o.ona];
+      for (const k of [a, b]) if (k) { if (k.t && o.t) assert.ok(+o.t - +k.t >= 14, `${k.ism} -> ${o.ism}`); if (k.v && o.t) assert.ok(+o.t <= +k.v + 1, `${k.ism} vafot -> ${o.ism}`); }
+      if (o.t && o.v) assert.ok(+o.v > +o.t, o.ism);
+    }
+  }
+  assert.equal(M.yettiOta(namunaOl('boburiylar'), namunaOl('boburiylar').men).filter(Boolean).length, 8);
+});
