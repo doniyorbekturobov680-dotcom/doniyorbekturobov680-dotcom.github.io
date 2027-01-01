@@ -10,7 +10,8 @@ import { jinsAniqla } from './jins.js';
 import { hisob, nasli, tekshir } from './hisob.js';
 import { farq, qolla, bogliq, ziddiyat, doirada, shoxOdamlari } from './taklif.js';
 import { ILOVA, BOT, manzilAsosi, shuSahifa, ulashaOladi, ulash, ilovaniUla, yangiVersiya, oflayn } from './ilova.js';
-import { botHavola, startOqi, faylMumkin, ochTashqi, post, titra, yetadi, MALUMOT } from './bot.js';
+import { botHavola, startOqi, faylMumkin, ochTashqi, ochTg, post, titra, yetadi, xabarUla, startHavola, MALUMOT } from './bot.js';
+import { BOT_SERVER } from './sozlama.js';
 import { bulutniUla, bulutdanOl } from './bulut.js';
 import { klaviaturaniUla, klaviaturaOchiq, klaviaturaYop } from './klaviatura.js';
 
@@ -224,7 +225,34 @@ function takliflarOyna() {
   const tek = h('button.tugma.asosiy', { type: 'button', onclick: async () => { tek.disabled = true; tek.textContent = 'Tekshirilmoqda…'; try { await takliflarniOl(); } catch (e) { xatoKorsat(e); } if (oyna.open) { const n = st.takliflar.length; takliflarOyna(); if (!n) xabar('Hozircha yangi taklif yoʻq'); } } }, 'Hozir tekshirish');
   oynaOch('Takliflar', qism.length ? qism : [h('p', 'Yangi taklif yoʻq. Kelsa, shu yerda chiqadi: tepadagi qoʻngʻiroqchada soni koʻrinib turadi.'),
     st.sh.yordamchilar?.length ? h('p.maslahat', h('b', 'Qarindoshingiz yozgan, lekin bu yerda yoʻqmi? '), 'U oʻz telefonida daraxt tepasidagi «Bosh adminga yuborish» tugmasini bosishi kerak. Bosmaguncha oʻzgarish faqat oʻzida turadi.') : h('p', 'Hali kichik admin yoʻq. Qarindoshingizni qoʻshsangiz, u ham shajarani toʻldiradi.'),
-    h('div.qator', st.sh.yordamchilar?.length ? tek : null, h('button.tugma', { type: 'button', onclick: () => adminlarOyna() }, 'Kichik adminlar'))], tarixQism());
+    h('div.qator', st.sh.yordamchilar?.length ? tek : null, h('button.tugma', { type: 'button', onclick: () => adminlarOyna() }, 'Kichik adminlar'))], xabarQism(), tarixQism());
+}
+/** Yangi oʻzgarish kelganda bot bosh adminga yozadi. Faqat oʻzi yoqsa: shunda Telegram raqami shifrlangan holda serverga tushadi. */
+function xabarQism() {
+  const sv = st.sh.server; if (!egasi() || !st.sh.yordamchilar?.length) return null;
+  const q = h('div.topshir.xabar-q', { hidden: true }), togri = BOT && faylMumkin(); let kutadi = 0;
+  const chiz = (yoq) => {
+    q.hidden = false;
+    if (yoq) {
+      const b = h('button.soz.xavf', { type: 'button', onclick: async () => { b.disabled = true; try { await S.xabarOchir(sv); chiz(false); xabar('Xabarlar oʻchirildi, raqamingiz serverdan oʻchdi'); } catch (e) { b.disabled = false; xatoKorsat(e); } } }, 'Oʻchirish');
+      return toldir(q, h('b', 'Telegramda xabar yoqilgan'), h('p', 'Kichik admin oʻzgarish yuborsa, bot sizga yozadi.'), h('div.qator', b));
+    }
+    const kod = S.yangiXabarKodi(), soz = `${alifbo.krill ? 'c' : ''}${BOT ? 'x' : 'z'}${sv.id}${kod}`, url = startHavola(soz);
+    const botda = () => { // botda «Start» bosiladi: sayt, Android ilovasi yoki bot hali bu odamga yoza olmasa
+      kutadi = Date.now(); S.xabarKodi(sv, kod).catch((e) => { kutadi = 0; xatoKorsat(e); });
+      toldir(holat, 'Botda «Start» ni bosing, keyin shu yerga qayting.'); tekshir();
+    };
+    const holat = h('p', 'Kichik admin oʻzgarish yuborsa, bot sizga yozadi.'), tashqi = () => h('a.tugma', { href: url, target: '_blank', rel: 'noopener', onclick: (e) => { botda(); if (BOT) { e.preventDefault(); ochTg(url); } } }, togri ? 'Botni ochish' : 'Yoqish');
+    const joy = h('div.qator', togri ? h('button.tugma', { type: 'button', onclick: async (e) => {
+      const b = e.currentTarget; b.disabled = true; b.textContent = 'Yoqilmoqda…';
+      try { await S.xabarKodi(sv, kod); if (await xabarUla(BOT_SERVER, soz)) { chiz(true); titra('ok'); return; } toldir(joy, tashqi()); toldir(holat, 'Bot sizga hali yoza olmaydi. Uni ochib, «Start» ni bosing.'); } catch (x) { b.disabled = false; b.textContent = 'Yoqish'; xatoKorsat(x); }
+    } }, 'Yoqish') : tashqi());
+    toldir(q, h('b', 'Telegramda xabar olish'), holat, h('small', 'Buning uchun Telegram ID raqamingiz (telefon raqamingiz emas) serverda shifrlangan holda turadi. Ismlar va shajara botga yuborilmaydi. Oʻchirsangiz, raqam ham oʻchadi.'), joy);
+  };
+  /** Botdan qaytganda yoqilganini oʻzi koʻradi. */
+  const tekshir = () => setTimeout(async () => { if (!q.isConnected || !kutadi || Date.now() - kutadi > 3e5) return; if (!document.hidden && await S.xabarYoqilgan(sv).catch(() => false)) { kutadi = 0; chiz(true); xabar('Xabarlar yoqildi'); } else tekshir(); }, 2500);
+  S.xabarYoqilgan(sv).then(chiz, () => {}); // internet yoʻq: koʻrsatilmaydi
+  return q;
 }
 const ISH = { q: 'qoʻshildi', m: 'maʼlumoti oʻzgardi', s: 'farzandlari tartibi oʻzgardi', x: 'oʻchirildi' };
 function tarixQosh(sh, x) { (sh.tarix ||= []).push({ v: Date.now(), yoq: 0, ...x }); if (sh.tarix.length > 60) sh.tarix.shift(); }
@@ -257,7 +285,7 @@ async function adminlarOyna(ochiqN = 0) {
   const q = h('button.tugma.asosiy', 'Qoʻshish');
   oynaOch('Adminlar', h('p', 'Kichik admin shajarani toʻldiradi, siz tasdiqlaysiz. Siz tasdiqlamaguncha shajarada hech narsa oʻzgarmaydi.'), royxat,
     h('form.admin-f', { onsubmit: async (e) => { e.preventDefault(); if (!ism.value.trim()) return ism.focus(); q.disabled = true; try { const n = await S.yordamchiOch(sh.server); sh.yordamchilar.push({ n, ism: ism.value.trim(), shox: shox.value, ochiq: 1 }); ozgar({ chiz: false }); clearTimeout(serverVaqti); await havolaniYangila(); adminlarOyna(n); } catch (x) { q.disabled = false; xatoKorsat(x); } } },
-      h('b', 'Kichik admin qoʻshish'), h('label.maydoncha', { for: 'admin-ism' }, h('span', 'Kim'), ism), h('label.maydoncha', { for: 'admin-shox' }, h('span', 'Nimani oʻzgartira oladi'), shox), h('div.qator', q)),
+      h('b', 'Kichik admin qoʻshish'), h('label.maydoncha', { for: 'admin-ism' }, h('span', 'Kim'), ism), h('label.maydoncha', { for: 'admin-shox' }, h('span', 'Nimani oʻzgartira oladi'), shox), h('div.qator', q)), xabarQism(),
     h('div.topshir', h('b', 'Bosh adminlik'), h('p', sh.topshir ? `${A(sh.topshir.kimga)} hali qabul qilmagan.` : 'Shajarani akangiz yoki boshqa qarindoshingiz yuritsa, unga topshiring.'), h('div.qator', h('button.tugma', { type: 'button', onclick: topshirOyna }, sh.topshir ? 'Havolasini koʻrish' : 'Boshqa odamga topshirish'))),
     h('details', h('summary', 'Bosh admin havolasi'), h('p', 'Tasdiqsiz oʻzgartiradi. Faqat oʻzingizning boshqa telefoningiz uchun, hech kimga bermang. Telefon yoʻqolsa, shajarani shu havola qaytaradi: uni oʻzingizga yuborib qoʻying.'), h('div.qator', h('button.tugma', { type: 'button', onclick: () => nusxaMatn(S.tahrirHavolasi(sh.server, alifbo.krill), 'Bosh admin havolasi nusxalandi') }, 'Nusxalash'))));
 }
@@ -319,6 +347,7 @@ async function qabulQil({ r, eski }) {
     try { y.server = await S.yangila(y, { ...r.server, kod, hamkor: true, yashir: eski?.server.yashir ?? true }); break; } catch (e) { if (e.kod !== 409 || i > 2) throw e; r = await S.ochQisqa('t', `${r.server.id}.${r.server.A}`); }
   }
   if (eskiN) await S.yordamchiYop(y.server, eskiN).catch(() => {});
+  await S.xabarOchir(y.server).catch(() => {}); // xabarlar oldingi bosh adminga borardi, yangisi oʻzi yoqadi
   y.id = eski?.id || yangiKod(); await O.saqla(y); O.mustahkamla(); history.replaceState(null, '', `#s=${y.id}`); await yonalt();
   if (!siz()) odamlarOyna({ sarlavha: 'Siz kimsiz?', f: buMen });
   xabar('Endi bu shajaraning bosh admini siz');
@@ -333,7 +362,7 @@ function qaytarOyna() {
       const y = qolla(qolla(r.sh, kutgan).sh, meniki).sh, ism = men?.ism || 'Oldingi bosh admin'; delete y.topshir;
       y.bosh = { kod, ism, n }; y.yordamchilar = [...(r.sh.yordamchilar || []).filter((x) => x.n !== sv.n), { n, ism: r.sh.bosh?.ism || 'Kichik admin', shox: '', ochiq: 1 }];
       y.tarix = r.sh.tarix || []; tarixQosh(y, { ism: r.sh.bosh?.ism || 'Bosh admin', ish: [['b', ism]] });
-      y.server = await S.yangila(y, { ...r.server, kod, hamkor: sv.hamkor, yashir: sv.yashir ?? true }); await S.yordamchiYop(y.server, sv.n).catch(() => {});
+      y.server = await S.yangila(y, { ...r.server, kod, hamkor: sv.hamkor, yashir: sv.yashir ?? true }); await S.yordamchiYop(y.server, sv.n).catch(() => {}); await S.xabarOchir(y.server).catch(() => {});
       Object.assign(y, { id: sh.id, men: sh.men }); await O.saqla(y); await yonalt(); xabar('Bosh admin yana siz');
     } catch (e) { b.disabled = false; xatoKorsat(e); }
   } }, 'Qaytarib olish');
@@ -909,7 +938,7 @@ function bulutniSora() {
   bulutdanOl().then((q) => { if (q.length && !st.sh) uyChiz(); }).catch((e) => console.warn('bulut', e.message));
 }
 /** Roʻyxatdagi shajara ostida: kelgan takliflar yoki hali yuborilmagan oʻzgarishlar soni. Bosilsa, oʻsha oyna ochiladi. */
-let keyinOch = '';
+let keyinOch = ''; try { keyinOch = sessionStorage.getItem('shajara-och') || ''; sessionStorage.removeItem('shajara-och'); } catch { /* yopiq rejim */ }
 function belgicha(sh) {
   const b = h('button.tugma.asosiy.belgicha', { type: 'button', hidden: true, onclick: () => { keyinOch = sh.id; yoL(`#s=${sh.id}`); } }), qoy = (n, gap) => { if (n) { b.textContent = gap; b.hidden = false; } };
   if (sh.server?.rol === 'kichik') { if (sh.asos && !sh.server.bekor) { const n = farq(qolla(sh.asos, (sh.yuborilgan || []).flatMap((t) => t.takliflar)).sh, sh).length; qoy(n, `${n} ta oʻzgarish yuborilmagan`); } }

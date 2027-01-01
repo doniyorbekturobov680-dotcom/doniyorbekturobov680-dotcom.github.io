@@ -119,7 +119,7 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
   .bolim{padding-block:clamp(72px,8vw,108px)}
   .lavha{padding:84px 90px 76px}.lavha blockquote{max-width:54ch}.lavha blockquote p{font-size:1.5rem}.daraja{grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:44px}
   .n-grid{grid-template-columns:1fr 1fr}.n-karta .rasm{height:290px;padding:84px 70px 18px}
-  .himoya-b dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.himoya-b .tugma.asosiy{width:auto}.himoya-b .shamsa{width:560px;height:560px;right:-200px;top:-280px;opacity:.6}
+  .himoya-b dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.himoya-b .tugma.asosiy{width:auto}.himoya-b .shamsa{width:560px;height:560px;right:-200px;top:-280px;opacity:.6}
   .ilova-ikki{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}.ilova-k{padding:32px 32px 28px}.ilova-k .tugma{width:auto}
   .farzandlar{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 28px}
   .silsila{columns:3;column-gap:28px}.silsila.bir{columns:1}.silsila li{break-inside:avoid}

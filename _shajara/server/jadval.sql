@@ -23,3 +23,12 @@ CREATE TABLE IF NOT EXISTS taklif (
   vaqt INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS taklif_id ON taklif (id, holat, vaqt);
+
+-- Telegram xabarnomasi: faqat oʻzi yoqqan bosh adminlar. Oʻchirilsa, qator ham oʻchadi
+CREATE TABLE IF NOT EXISTS xabar (
+  id TEXT PRIMARY KEY,         -- shajara
+  iz TEXT NOT NULL,            -- bir martalik kodning SHA-256 izi
+  belgi TEXT,                  -- chat raqami, bot kaliti bilan shifrlangan. NULL: hali tasdiqlanmagan
+  vaqt INTEGER NOT NULL,       -- kod ochilgan vaqt
+  kutadi INTEGER NOT NULL      -- yuborilgan, hali koʻrilmagan xabar vaqti, 0: koʻrilgan
+);

@@ -64,12 +64,23 @@
 - Kod mos kelmagan telefon oʻzini kichik admin (`n`) deb biladi va tasdiqsiz yozmaydi. Kalit unda zaxira boʻlib qoladi: menyuda «Bosh adminlikni qaytarish».
 - Bu kelishuvga asoslangan: kaliti bor odam texnik jihatdan shajarani yozishi mumkin. Shuning uchun faqat ishongan odamga topshiriladi.
 
+### Telegram xabarnomasi
+
+- Faqat bosh admin oʻzi yoqsa ishlaydi: qoʻngʻiroqcha yoki «Kichik adminlar» oynasi → «Telegramda xabar olish».
+- **Nima saqlanadi:** D1 `xabar` jadvalida shajara raqami va bot kaliti bilan shifrlangan chat raqami (`belgi`). Ism, shajara, kim nimani oʻzgartirgani saqlanmaydi va xabarda yozilmaydi.
+- **Qachon oʻchadi:** ilovada yoki botda «Oʻchirish» bosilsa, bosh admin almashsa, shajara havolasi oʻchirilsa, odam botni toʻxtatsa.
+- **Yoqish:** ilova bir martalik kod ochadi (serverda faqat izi, 30 daqiqa). Telegram ichida kod imzolangan kirish maʼlumoti bilan botga boradi (`/ula`), sayt va APK'da `t.me/yettiota_bot?start=z…` orqali. Kalitli havola bilan kirilgan boʻlsa (`#b=`, `#k=`, `#y=`), imzo yuborilmaydi: unda shajara kaliti bor.
+- **Takror yozmaydi:** bosh admin takliflarni koʻrmaguncha 6 soat ichida bitta xabar.
+- `shajara-server` ↔ `shajara-bot` ichki yoʻl bilan gaplashadi: Settings → Bindings → Service binding (`BOT` va `SERVER`). `TOKEN` almashsa, yoqqanlar qaytadan yoqishi kerak.
+- Texnik haqiqat: `TOKEN` va D1 ikkalasiga kira oladigan odam (loyiha egasi) raqamni ocha oladi. Begona odam bazani olsa ham ocholmaydi.
+
 | Manzil | Kim | Nima |
 |---|---|---|
 | `POST /v1/s` · `GET, PUT, DELETE /v1/s/:id` | bosh admin (GET: havolasi bor odam) | shajara |
 | `PUT, DELETE /v1/s/:id/y/:n` | bosh admin | kichik adminni qoʻshish, bekor qilish |
 | `POST /v1/s/:id/t` · `GET …/t/meniki` · `DELETE …/t/:tid` | kichik admin | taklif, holati, qaytarib olish |
 | `GET /v1/s/:id/t` · `PUT …/t/:tid` | bosh admin | kutayotganlar, javob |
+| `PUT, GET, DELETE /v1/s/:id/x` · `POST, DELETE` (X-Kod) | bosh admin · bot | xabarnoma |
 
 Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shajara`. Soʻrovlar jurnali ataylab oʻchirilgan: IP yozilmaydi.
 **Server kodi oʻzgarsa:** noutbukda `_shajara/server/SOZLASH.cmd` ni ikki marta bosing (yoki Cloudflare panelida Edit code).
@@ -79,7 +90,7 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - **Matn va tugmalar:** `_shajara/bot/yasa.mjs` da lotinda yoziladi, kirillchasi oʻzi chiqadi. `node _shajara/bot/yasa.mjs` → `shajara/bot/bot.json` → saytga push. Bot 1 daqiqada yangi matnni oladi, serverga tegilmaydi.
 - **Buyruqlar, tavsif yoki menyu tugmasi oʻzgarsa:** https://shajara-bot.doniyorbekturobov680.workers.dev/sozla ni bir marta oching. Hamma satrda `true` boʻlishi kerak.
 - **Token** faqat Cloudflare'da: `shajara-bot` → Settings → Variables and secrets → `TOKEN`. Oshkor boʻlib qolsa, BotFather → API Token → Revoke, yangisini oʻsha joyga qoʻying va `/sozla` ni oching.
-- **Saqlash:** shajara foydalanuvchining telefonida va oʻz Telegram bulutida (CloudStorage). Bot serveri hech narsa yozmaydi, jurnali oʻchiq. Rasm va PDF serverdan saqlanmay oʻtib, egasining yozishmasiga boradi.
+- **Saqlash:** shajara foydalanuvchining telefonida va oʻz Telegram bulutida (CloudStorage). Bot serveri hech narsa yozmaydi, jurnali oʻchiq (xabarnoma yoqilsa, raqam shifrlangan holda `shajara-server` da turadi). Rasm va PDF serverdan saqlanmay oʻtib, egasining yozishmasiga boradi.
 - **telegram.org skripti ulanmagan:** kalitlar turgan sahifaga begona kod kirmaydi, kerakli xabarlar `bot.js` da.
 - **Havolalar:** `talaba.me/…#k=` bot ichida `t.me/yettiota_bot?startapp=k…` ga aylanadi. Bosh admin havolasi (`#t=`) hech qachon aylantirilmaydi.
 - **Video:** `python3 _shajara/video/yasa.py lotin qollanma.mp4 kuy.wav` (kirillchasi `krill`). Ilova koʻrinishi oʻzgarsa, qayta yasab `shajara/bot/` ga qoʻyiladi va `yasa.mjs` dagi `V` oshiriladi.
@@ -94,7 +105,8 @@ Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shaj
 - [x] 5-bosqich: bosh va kichik adminlar, sulola hisobi, jinsni aniqroq topish
 - [x] 6-bosqich: Telegram bot, video qoʻllanma, klaviatura moslashuvi
 - [x] 7-bosqich: bosh adminlikni topshirish, takliflar qoʻngʻiroqchasi va tarixi, Proksima ovozida batafsil video
-- [ ] 8-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
+- [x] 8-bosqich: bosh adminga Telegram xabarnomasi (ixtiyoriy)
+- [ ] 9-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
 
 ## Oʻzgartirmaslik kerak boʻlgan qoidalar
 

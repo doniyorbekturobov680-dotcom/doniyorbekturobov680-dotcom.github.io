@@ -108,6 +108,13 @@ export async function taklifHolati(s) {
   return Promise.all(q.map(async (x) => ({ tid: x.tid, kutmoqda: !x.holat, javob: x.javob ? await och(baytlar(x.javob), k).catch(() => null) : null })));
 }
 export const taklifOl = async (s, tid) => sorov(`/v1/s/${s.id}/t/${tid}`, { method: 'DELETE', headers: await kichik(s) });
+/* ---------- Telegram xabarnomasi: bosh admin oʻzi yoqadi ----------
+ * Kod bir martalik, 30 daqiqa yashaydi va odamning oʻz Telegramidan botga boradi: bot uning chat raqamini shifrlab serverga beradi.
+ * Shajara kaliti (A) bunga aralashmaydi, serverda faqat kodning izi va shifrlangan raqam turadi. */
+export const xabarYoqilgan = async (s) => !!(await (await sorov(`/v1/s/${s.id}/x`, { headers: await bosh(s) })).json()).yoq;
+export const yangiXabarKodi = () => b64u(crypto.getRandomValues(new Uint8Array(16)));
+export const xabarKodi = async (s, kod) => sorov(`/v1/s/${s.id}/x`, { method: 'PUT', keepalive: true, headers: await bosh(s, { 'X-Iz': hex(await izla(kod)) }) });
+export const xabarOchir = async (s) => sorov(`/v1/s/${s.id}/x`, { method: 'DELETE', headers: await bosh(s) });
 /** #y=id.V.n.J -> { id, V, n, J } */
 export function yordamchiOqi(qiymat) {
   const [id, V, n, J] = qiymat.split('.');
