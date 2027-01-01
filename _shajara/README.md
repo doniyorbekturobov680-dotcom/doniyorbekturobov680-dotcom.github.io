@@ -3,6 +3,7 @@
 **Maqsad:** har kim yetti otasini va urugʻini bilsin. Maʼlumot yigʻish maqsad emas: hisob yoʻq, roʻyxat yoʻq, qidiruv yoʻq.
 
 - **Bosh sahifa:** https://talaba.me/shajara/
+- **Android ilovasi:** `talaba.me` (yopiq) omboridagi `shajara-apk/` da yigʻiladi
 - **Quruvchi:** https://talaba.me/shajara/daraxt/ (`noindex`, statistika ham yoʻq)
 - **Paygʻambarimiz ﷺ nasablari:** https://talaba.me/shajara/nasab/
 
@@ -17,6 +18,11 @@
 | `shajara/kod/daraxt.js` | Ilova: tahrirlash, yetti ota, ulashish |
 | `shajara/kod/eksport.js` | PNG va PDF varaq, QR kod |
 | `shajara/kod/server.js` | Qisqa havola, brauzerda shifrlash |
+| `shajara/kod/alifbo.js` | Lotin va kirill yozuvi: butun sahifa, ismlar, PNG va PDF |
+| `shajara/kod/qarindosh.js` | «Kim kimga kim?»: amaki, togʻa, jiyan, kelin, quda… |
+| `shajara/kod/yozish.js` | Birdan yozish, ismdan jinsni topish, keyingi savol, qidiruv |
+| `shajara/kod/ilova.js` | Brauzer va Android ilovasi farqlari |
+| `shajara/sw.js` | Oflayn ishlash. Yangi fayl qoʻshilsa, roʻyxatiga ham yoziladi |
 | `shajara/kod/namunalar.js` | Temuriylar, Boburiylar, Somoniylar |
 | `_shajara/server/` | Cloudflare Worker + D1 (qisqa havola serveri) |
 | `_shajara/test/` | `node --test _shajara/test/*.mjs` |
@@ -32,14 +38,16 @@
    - Koʻrish havolasi `#k=`: faqat oʻqiydi, tiriklarning yili, joyi, izohi va rasmi unda umuman yoʻq.
    - Admin havolasi `#t=`: tahrirlaydi. Yoʻqolsa tiklab boʻlmaydi.
 
-**Serverni ulash:** noutbukda `_shajara/server/SOZLASH.cmd` ni ikki marta bosing.
+Server manzili: `shajara/kod/sozlama.js`. Worker `shajara-server`, baza D1 `shajara`. Soʻrovlar jurnali ataylab oʻchirilgan: IP yozilmaydi.
+**Server kodi oʻzgarsa:** noutbukda `_shajara/server/SOZLASH.cmd` ni ikki marta bosing (yoki Cloudflare panelida Edit code).
 
 ## Reja
 
 - [x] 1-bosqich: quruvchi, yetti ota, namunalar, PNG/PDF, havola, tungi rang
-- [ ] 2-bosqich: qisqa havola serveri, diniy matnni olim koʻrigidan oʻtkazish, Flow portretlari
-- [ ] 3-bosqich: «Kim kimga kim boʻladi?» (amaki, jiyan, bola…), krill yozuvi, oflayn ishlash (PWA)
-- [ ] 4-bosqich: Android APK (Capacitor, `shajara/` papkasini oʻraydi), keyin Play Market
+- [x] 2-bosqich: qisqa havola serveri, Flow portretlari (18 ta, `img/shajara/`)
+- [x] 3-bosqich: «Kim kimga kim?», kirill yozuvi, oflayn ishlash, birdan yozish, keyingi savol
+- [x] 4-bosqich: Android APK
+- [ ] 5-bosqich: diniy matnni olim koʻrigidan oʻtkazish, iPhone'da sinash, Play Market
 
 ## Oʻzgartirmaslik kerak boʻlgan qoidalar
 

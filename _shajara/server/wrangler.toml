@@ -4,13 +4,18 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# Soʻrovlar jurnali (IP, manzil) yozilmaydi: shajara maʼlumoti yigʻilmaydi
+[observability]
+enabled = false
+
 [vars]
-MANZILLAR = "https://talaba.me"
+# talaba.me va Android ilovasi (Capacitor sahifani https://localhost da ochadi)
+MANZILLAR = "https://talaba.me,https://localhost"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "shajara"
-database_id = "SOZLASH-TOLDIRADI"
+database_id = "34d5d446-59c3-4c51-a8a1-856f18d2651c"
 
 [[ratelimits]]
 name = "CHEKLOV"

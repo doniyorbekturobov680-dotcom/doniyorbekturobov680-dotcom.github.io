@@ -78,11 +78,18 @@ export function avlodlarSoni(sh, id, korgan = new Set()) {
 }
 
 /* ---------- qoʻshish va oʻchirish ---------- */
+/** Yili yozilgan yangi odamni aka-ukalari orasida yoshiga mos joyga qoʻyadi. */
+function yoshiga(sh, id) {
+  const o = sh.odamlar[id], t = yilSoni(o.t); if (!t) return id;
+  const keyingi = farzandlar(sh, o.ota || o.ona).find((x) => x !== id && yilSoni(sh.odamlar[x].t) > t);
+  if (keyingi) { sh.tartib.splice(sh.tartib.indexOf(id), 1); sh.tartib.splice(sh.tartib.indexOf(keyingi), 0, id); }
+  return id;
+}
 export function farzandQosh(sh, kim, maydon, ikkinchi = '') {
   const o = sh.odamlar[kim];
   const ota = o.j === 'a' ? ikkinchi : kim;
   const ona = o.j === 'a' ? kim : ikkinchi;
-  return odamQosh(sh, { ...maydon, ota, ona });
+  return yoshiga(sh, odamQosh(sh, { ...maydon, ota, ona }));
 }
 
 export function juftQosh(sh, kim, maydon) {
@@ -113,7 +120,7 @@ export function otaOnaQosh(sh, kim, qaysi, maydon) {
 
 export function birodarQosh(sh, kim, maydon) {
   const o = sh.odamlar[kim];
-  return odamQosh(sh, { ...maydon, ota: o.ota, ona: o.ona });
+  return yoshiga(sh, odamQosh(sh, { ...maydon, ota: o.ota, ona: o.ona }));
 }
 
 export function ochir(sh, id) {

@@ -4,6 +4,7 @@
  * svgChiz()  -> ekran uchun SVG,  kanvasChiz() -> eksport uchun kanvas
  */
 import { farzandlar, juftlar, yillar, avlodlarSoni } from './model.js';
+import './alifbo.js';
 import { doira, yaproqHalqa, yaproqla, yaproq, yulduz } from './naqsh.js';
 
 /** Kunduzgi va tungi ranglar. Ikkalasida ham matn kontrasti oʻqishga yetarli, toʻyingan oq va qora yoʻq. */
@@ -15,6 +16,7 @@ export const TUN = {
   qogoz: '#10292d', oq: '#183a3f', siyoh: '#f0ead6', kulrang: '#a9bab3', lojuvard: '#33639a', feruza: '#2a8582', anor: '#e0836b',
   oltin: '#cfa655', oltinOch: '#e8d3a0', novda: '#5f9a7c', barg: '#6fb08b', barg2: '#3b9c98', gul: '#d4775f', harf: '#fdf8e8', juft: '#8fd0c8',
 };
+const A = (x) => globalThis.alifbo.yoz(x);
 const R = 40, KENG = 152, ORA = 12, ORA2 = 34, PASTKI = 78;
 const ISM = '700 18px Alegreya, Amiri, Georgia, serif', YIL = '500 15px "Alegreya Sans", sans-serif', JUFT = '500 15px "Alegreya Sans", sans-serif';
 
@@ -49,7 +51,7 @@ function bol(font, s, max, qator) {
   return r.map((x) => { let y = x; while (kenglik(font, y) > max && y.length > 3) y = y.replace(/…$/, '').slice(0, -1) + '…'; return y; });
 }
 export function bosh(ism) {
-  const s = ism.trim().replace(/^(Amir|Mirzo|Sulton)\s+(?=\S)/i, '');
+  const s = ism.trim().replace(/^(Amir|Mirzo|Sulton|Амир|Мирзо|Султон)\s+(?=\S)/i, '');
   const m = /^(?:[OoGg][ʻ'‘’`]|[SsCc]h|\p{L})/u.exec(s || ism.trim());
   return m ? m[0][0].toUpperCase() + m[0].slice(1) : (ism.trim()[0] || '?');
 }
@@ -60,11 +62,11 @@ export function joylash(sh, ildiz, { yigiq = new Set() } = {}) {
   const qur = (id, ch) => {
     korgan.add(id);
     const o = sh.odamlar[id];
-    const ism = bol(ISM, o.ism || 'Ismi nomaʼlum', KENG - 6, 3);
-    const yil = yillar(o);
+    const ism = bol(ISM, A(o.ism || 'Ismi nomaʼlum'), KENG - 6, 3);
+    const yil = A(yillar(o));
     const juft = juftlar(sh, id);
-    const jq = juft.slice(0, 3).map((x) => ({ id: x, s: bol(JUFT, sh.odamlar[x].ism || '?', KENG - 26, 1)[0] }));
-    if (juft.length > 3) jq.push({ id, s: `yana ${juft.length - 3} kishi`, izoh: true });
+    const jq = juft.slice(0, 3).map((x) => ({ id: x, s: bol(JUFT, A(sh.odamlar[x].ism) || '?', KENG - 26, 1)[0] }));
+    if (juft.length > 3) jq.push({ id, s: A(`yana ${juft.length - 3} kishi`), izoh: true });
     const h = R * 2 + 14 + ism.length * 20 + (yil ? 19 : 0) + (jq.length ? jq.length * 19 + 3 : 0);
     const t = { id, o, ch, ism, yil, juft: jq, h, f: [], yigiq: 0, dx: 0 };
     qavat[ch] = Math.max(qavat[ch] || 0, h);
@@ -114,7 +116,7 @@ export function medalyon(o, { r = R, men = false, rang = YORUG } = {}) {
   else {
     q.push({ k: 'yol', d: shakl(j, ich), fill: j === 'a' ? rang.feruza : rang.lojuvard });
     q.push({ k: 'yol', d: yaproqHalqa(r * 0.47, r * 0.76, j === 'a' ? 8 : 12, { a0: Math.PI / 8 }), stroke: rang.oltinOch, sw: r * 0.022, op: 0.5 });
-    q.push({ k: 'matn', s: o.ism ? bosh(o.ism) : '?', x: 0, y: r * 0.235, font: `700 ${P(r * 0.7)}px Alegreya, Georgia, serif`, fill: rang.harf });
+    q.push({ k: 'matn', s: o.ism ? bosh(A(o.ism)) : '?', x: 0, y: r * 0.235, font: `700 ${P(r * 0.7)}px Alegreya, Georgia, serif`, fill: rang.harf });
   }
   q.push({ k: 'yol', d: shakl(j, ich * (o.rasm ? 1.04 : 1)), stroke: rang.oltin, sw: r * 0.03 });
   return q;
@@ -259,6 +261,6 @@ export function kanvasChiz(c, jl, { men, rasmlar } = {}) {
   chiziqlar.forEach((b) => kanvasBuyruq(c, b));
   odamlar.forEach(({ t, q }) => {
     q.forEach((b) => kanvasBuyruq(c, b, rasmlar));
-    if (t.yigiq) kanvasBuyruq(c, { k: 'matn', s: `+${t.yigiq} avlod`, x: t.x, y: t.y - R + t.h + 14, font: YIL, fill: YORUG.anor });
+    if (t.yigiq) kanvasBuyruq(c, { k: 'matn', s: A(`+${t.yigiq} avlod`), x: t.x, y: t.y - R + t.h + 14, font: YIL, fill: YORUG.anor });
   });
 }

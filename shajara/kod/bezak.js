@@ -1,6 +1,7 @@
 /* Sahifa bezaklari: [data-naqsh] elementlariga oʻlchamiga mos naqsh chizadi va oʻlcham oʻzgarsa qayta chizadi. */
 import * as N from './naqsh.js';
 import { el, svgBuyruq } from './chizma.js';
+import { ILOVA, oflayn } from './ilova.js';
 
 const TUS = { // mehrob kartochkalari har xil koshinda
   feruza: {}, lojuvard: { fon: '#1f4470', fon2: '#173656', koshin1: '#3a6ea5', koshin2: '#0f4a50' },
@@ -37,3 +38,9 @@ function chiz(e) {
 const kuzat = new ResizeObserver((x) => x.forEach(({ target: t }) => { const k = `${Math.round(t.offsetWidth)}x${Math.round(t.offsetHeight)}`; if (t.dataset.olcham !== k) { t.dataset.olcham = k; chiz(t); } }));
 document.querySelectorAll('[data-naqsh]').forEach((e) => (e.tagName.toLowerCase() === 'svg' ? chiz(e) : kuzat.observe(e)));
 document.querySelectorAll('[data-rejim]').forEach((b) => { const yoz = () => { b.textContent = document.documentElement.classList.contains('tun') ? 'Kunduzgi rangga oʻtish' : 'Tungi rangga oʻtish'; }; yoz(); b.addEventListener('click', () => { window.rejimAlmash(); yoz(); }); });
+document.querySelectorAll('[data-alifbo]').forEach((b) => { const yoz = () => { b.textContent = alifbo.krill ? 'Lotin' : 'Кирилл'; b.setAttribute('aria-label', alifbo.krill ? 'Lotin yozuviga oʻtish' : 'Кирилл ёзувига ўтиш'); }; yoz(); b.addEventListener('click', () => { alifbo.almash(); yoz(); }); });
+if (ILOVA) { // ilova ichida oʻrnatish boʻlimi kerak emas, talaba.me esa brauzerda ochiladi
+  document.documentElement.classList.add('ilovada');
+  document.querySelectorAll('a[href="/"]').forEach((a) => { a.href = 'https://talaba.me/'; });
+}
+oflayn(new URL('../sw.js', import.meta.url));

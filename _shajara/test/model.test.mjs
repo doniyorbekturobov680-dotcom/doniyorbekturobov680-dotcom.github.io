@@ -22,6 +22,10 @@ test('yetti ota: ota va ona tomon', () => {
   assert.equal(M.yettiOta(sh, men, 'ona')[1], ona);
   assert.equal(M.yettiOta(sh, men).length, 8);
 });
+test('yili yozilgan farzand yoshiga qarab joylashadi', () => {
+  const { sh, men, ota } = oila(); const k = M.farzandQosh(sh, ota, { ism: 'Kichik', t: '1995' }), a = M.birodarQosh(sh, men, { ism: 'Akam', t: '1985' });
+  assert.deepEqual(M.farzandlar(sh, ota), [a, men, k]);
+});
 test('opa-singil ota-onasini oladi, oʻchirilgan odamga havola qolmaydi', () => {
   const { sh, men, ota, ona } = oila();
   const s = M.birodarQosh(sh, men, { ism: 'Singil', j: 'a' });
