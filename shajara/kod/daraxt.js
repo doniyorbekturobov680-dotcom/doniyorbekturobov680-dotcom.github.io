@@ -282,10 +282,10 @@ function boshiga(tez) {
   if (k > 0.68) return hammasiga(tez);
   bor(b.w / 2 - j.ildiz.x * 0.76, b.ust + 30, 0.76, tez);
 }
-function odamga(id, { majbur = false } = {}) {
+function odamga(id, { majbur = false, tepa = 50 } = {}) {
   const t = st.jl?.xarita.get(id); if (!t) return;
   const b = bosh(), x = t.x * kor.k + kor.x, y = t.y * kor.k + kor.y, c = 70;
-  if (!majbur && x > c && x < b.w - c && y > b.ust + 50 && y < b.h - 100) return;
+  if (!majbur && x > c && x < b.w - c && y > b.ust + tepa && y < b.h - 100) return;
   const k = Math.max(kor.k, 0.6);
   bor(b.w / 2 - t.x * k, b.ust + (b.h - b.ust) * 0.45 - t.y * k, k); // tepadagi savol kartasi ostida qolmasin
 }
@@ -442,8 +442,11 @@ function tanla(id) {
 }
 function yopPanel() {
   if ($('#panel').hidden) return;
+  const id = st.tanlangan;
   $('#panel').hidden = true; document.body.classList.remove('panelda'); $('#panel').classList.remove('baland'); st.tanlangan = ''; panelRejim = null;
-  if (st.korinish === 'daraxt' && st.sh) daraxtChiz();
+  if (st.korinish !== 'daraxt' || !st.sh) return;
+  daraxtChiz();
+  if (telefon.matches) odamga(id, { tepa: 190 }); // panel ochiqligida tepaga taqalgan odam ota-onasi bilan koʻrinsin
 }
 function kimligi(o) {
   const sh = st.sh, a = sh.odamlar[o.ota] || sh.odamlar[o.ona];
