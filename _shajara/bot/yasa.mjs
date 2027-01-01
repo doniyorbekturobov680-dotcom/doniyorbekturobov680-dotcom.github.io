@@ -22,7 +22,7 @@ Bu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgac
 Yozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.`;
 const VIDEO = `<b>Shajara qanday yoziladi</b>
 
-Ikki daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.`;
+Bir yarim daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.`;
 const YORDAM = `<b>Savol-javob</b>
 
 <b>Qanday boshlayman?</b>
@@ -52,7 +52,7 @@ function til(k) {
   const html = { parse_mode: 'HTML' }, tug = (...inline_keyboard) => ({ reply_markup: { inline_keyboard } });
   const startTug = tug([och], [videoT, yordamT], [ilovaT, almash]);
   const start = ['sendPhoto', { photo: `${S}bot/bot${q}.jpg?v=${V}`, caption: m(START), ...html, ...startTug }];
-  const video = ['sendVideo', { video: `${S}bot/qollanma${q}.mp4?v=${V}`, cover: `${S}bot/muqova${q}.jpg?v=${V}`, width: 720, height: 1280, duration: 0, supports_streaming: true, caption: m(VIDEO), ...html, ...tug([och]) }];
+  const video = ['sendVideo', { video: `${S}bot/qollanma${q}.mp4?v=${V}`, cover: `${S}bot/muqova${q}.jpg?v=${V}`, width: 720, height: 1280, duration: 94, supports_streaming: true, caption: m(VIDEO), ...html, ...tug([och]) }];
   const yordam = ['sendMessage', { text: m(YORDAM), ...html, ...tug([och], [videoT, ilovaT]) }];
   const ilova = ['sendMessage', { text: m(ILOVA), ...html, link_preview_options: { is_disabled: true }, ...tug([{ text: m('Yuklab olish'), url: `${S}yuklash/Shajara.apk` }], [och]) }];
   return { m, start, video, yordam, ilova, tahrir: ['editMessageMedia', { media: { type: 'photo', media: `${S}bot/bot${q}.jpg?v=${V}`, caption: m(START), ...html }, ...startTug }], boshqa: ['sendMessage', { text: m('Shajara ilova ichida yoziladi. Pastdagi tugmani bosing.'), ...tug([och], [videoT, yordamT]) }] };

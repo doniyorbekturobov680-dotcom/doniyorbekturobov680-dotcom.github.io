@@ -116,7 +116,7 @@ async def main():
         # 1. bot
         t = [await m(x) for x in ['Shajara', 'bot', 'Assalomu alaykum! Yetti otangizni ayta olasizmi? Bu yerda oilangiz shajarasini yozasiz.', 'Shajaramni ochish', 'Video qoʻllanma', 'Savol-javob']]
         await g.evaluate("(t)=>qosh(`<div class=yozishma><div class=tepa><img src='/shajara/bot/avatar.jpg'><span><b>${t[0]}</b><small>${t[1]}</small></span></div><div id=xab style='opacity:0'><div class=pufak><img src='/shajara/bot/${t[6]}.jpg'><p>${t[2]}</p></div><div class=tugmalar><span class=katta id=och>${t[3]}</span><span>${t[4]}</span><span>${t[5]}</span></div></div><div class=start id=st>START</div></div>`)", t + ['bot-krill' if KRILL else 'bot'])
-        await kutil_rasm(s); await g.evaluate("ket('#muq',450)"); await gap(1, 'Botni oching va Start ni bosing', '@yettiota_bot'); await s.kadrlar(1700)
+        await kutil_rasm(s); await g.evaluate("ket('#muq',450)"); await gap(1, 'Botni oching, «Start» ni bosing', '@yettiota_bot'); await s.kadrlar(1700)
         await s.bos('#st', studiya=True, keyin=60); await g.evaluate("ket('#st',200);anim(420,p=>{const e=document.querySelector('#xab');e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})"); await s.kadrlar(1900)
         init = quote('user=' + quote('{"id":1,"first_name":"Anvar"}') + '&auth_date=1&hash=a', safe='')
         kir = lambda q='', st='': f"/shajara/bot/{'?yozuv=krill' if KRILL else ''}#tgWebAppData={init}&tgWebAppVersion=9.1&tgWebAppPlatform=ios&tgWebAppThemeParams={quote(json.dumps({'bg_color': '#ffffff'}), safe='')}"
@@ -133,7 +133,7 @@ async def main():
         await gap(5, 'Insonni bosib, maʼlumotini yozing', 'Yili, joyi, rasmi va xotiralar'); await s.kadrlar(600)
         odam = lambda n: f"[...document.querySelectorAll('.sh-odam')].findIndex(x=>x.textContent.includes('{n}'))"
         async def odamni(n, keyin=700):
-            i = await s.f.evaluate(odam(n)); await s.f.evaluate("i=>{document.querySelectorAll('.sh-odam').forEach((x,k)=>x.toggleAttribute('data-nishon',k===i))}", i); x, y = await s.f.evaluate("()=>{const r=document.querySelector('[data-nishon] .sh-maydon').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4]}")
+            i = await s.f.evaluate(odam(n)); assert i >= 0, (n, await s.f.evaluate("[...document.querySelectorAll('.sh-odam')].map(x=>x.textContent)")); await s.f.evaluate("i=>{document.querySelectorAll('.sh-odam').forEach((x,k)=>x.toggleAttribute('data-nishon',k===i))}", i); x, y = await s.f.evaluate("()=>{const r=document.querySelector('[data-nishon] .sh-maydon').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4]}")
             await g.evaluate("([x,y])=>teg(x,y)", [x * 2, y * 2]); await s.kadrlar(330, False); await g.mouse.click(164 + x * 2, 360 + y * 2); await g.evaluate("tegKet()"); await s.kadrlar(keyin)
         async def sur(sel, d, ms=600):
             b = await s.f.evaluate("s=>document.querySelector(s).scrollTop", sel); n = max(1, round(ms / DT))
@@ -141,7 +141,7 @@ async def main():
         await odamni(ism['Yusuf'], 900); await sur('.panel', 230)
         await s.f.evaluate("document.querySelectorAll('.p-ich input[type=text]').forEach((x,i)=>x.id='t'+i)"); await s.bos('#t1', keyin=150); await s.yozuv('1935'); await s.bos('#t3', keyin=150); await s.yozuv(ism['Samarqand']); await s.kadrlar(900); await sur('.panel', -600, 400)
         # 6. birdan
-        await gap(6, 'Farzandlarini birdan qoʻshing', 'Har qatorga bitta ism. Oʻgʻil yoki qizligini ismidan oʻzi topadi'); await s.kadrlar(700)
+        await gap(6, 'Farzandlarini birdan qoʻshing', 'Har qatorga bitta ism. Jinsini oʻzi topadi'); await s.kadrlar(700)
         await s.bos('.qosh button', await m('Farzand'), keyin=550); await s.bos('.tanla button', await m('Birdan koʻp'), keyin=500); await s.bos('#birdan-matn', keyin=150); await s.yozuv(bolalar, 55); await s.kadrlar(900); await sur('.panel', 400, 400); await s.kadrlar(500)
         await s.bos('.p-amal .asosiy', keyin=900); await s.bos('.p-bosh .yop', keyin=300); await s.bos('[data-zum="0"]', keyin=2000)
         # 7. keyingi savol

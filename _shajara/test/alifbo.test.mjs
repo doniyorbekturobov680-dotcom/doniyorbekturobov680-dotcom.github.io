@@ -15,3 +15,4 @@ test('rim raqami, qisqartma va manzil oʻgirilmaydi', () => {
 });
 test('aralash matn: krillcha ismga lotincha qoʻshimcha', () => { assert.equal(k('Шавкатning otasi'), 'Шавкатнинг отаси'); assert.equal(k('4-ota, 1-sentabrda'), '4-ота, 1-сентябрда'); assert.equal(k('shoira, poema'), 'шоира, поэма'); });
 test('ikki marta oʻgirish hech narsani buzmaydi', () => { const s = 'Oʻgʻli Eshmat, maʼno, «Boburnoma» — 1483'; assert.equal(k(k(s)), k(s)); assert.equal(l(l(s)), s); });
+test('@nom va Start oʻgirilmaydi', () => { assert.equal(globalThis.alifbo.kirill('@yettiota_bot ni oching, «Start» ni bosing'), '@yettiota_bot ни очинг, «Start» ни босинг'); });

@@ -1,0 +1,9 @@
+# Shajara boti serveri. TOKEN bu yerga yozilmaydi: Cloudflare panelida maxfiy oʻzgaruvchi qilib qoʻyilgan.
+name = "shajara-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Soʻrovlar jurnali yozilmaydi: unda foydalanuvchi maʼlumoti boʻladi
+[observability]
+enabled = false

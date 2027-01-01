@@ -761,7 +761,7 @@ function menyuOyna() {
     b(document.documentElement.classList.contains('tun') ? 'Kunduzgi rang' : 'Tungi rang', () => window.rejimAlmash()),
     BOT && yetadi('8.0') && /android|ios/.test(MALUMOT.platforma) ? b('Telefon ekraniga qoʻyish', () => post('web_app_add_to_home_screen')) : null,
     b('Mening shajaralarim', () => yoL('#')), b('Yangi shajara', yangiOyna), b('Havoladan ochish', havolaOyna), b('Fayldan ochish', faylTanla),
-    h('a.menyu-q', { href: '../' }, 'Shajara haqida'), h('a.menyu-q', { href: saytga('/') }, 'talaba.me')));
+    h('a.menyu-q', { href: ILOVA ? 'https://talaba.me/shajara/#qollanma' : '../#qollanma' }, 'Video qoʻllanma'), h('a.menyu-q', { href: '../' }, 'Shajara haqida'), h('a.menyu-q', { href: saytga('/') }, 'talaba.me')));
 }
 
 /** Telegramdan kelgan havolani qoʻyib ochish. */

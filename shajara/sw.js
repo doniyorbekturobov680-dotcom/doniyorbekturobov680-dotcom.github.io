@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => { e.waitUntil(caches.open(OMBOR).then((c
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('shajara-') && x !== OMBOR).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/yuklash/') || !/^\/(?:shajara|img\/shajara|img\/tarix)\//.test(u.pathname)) return;
+  if (r.method !== 'GET' || u.origin !== location.origin || /\/yuklash\/|\.mp4$|bot\.json$/.test(u.pathname) || !/^\/(?:shajara|img\/shajara|img\/tarix)\//.test(u.pathname)) return;
   e.respondWith((async () => {
     const c = await caches.open(OMBOR), kalit = u.origin + u.pathname; // ?yozuv=krill ham oʻsha sahifa
     const ozgarmas = /\.(?:woff2|webp|png)$/.test(u.pathname), bor = await c.match(kalit);
