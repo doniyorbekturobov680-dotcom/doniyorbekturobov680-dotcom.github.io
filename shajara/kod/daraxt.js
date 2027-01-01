@@ -702,7 +702,8 @@ function qoshPanel(o) {
     const m = { ism, j, t: yil.value.trim() };
     const id = tur === 'farzand' ? M.farzandQosh(sh, o.id, m, ikkinchi?.value || '') : tur === 'juft' ? M.juftQosh(sh, o.id, m) : tur === 'birodar' ? M.birodarQosh(sh, o.id, m, yosh) : M.otaOnaQosh(sh, o.id, tur, m);
     st.yigiq.delete(o.id);
-    st.ildiz = M.engTepa(sh, st.jl?.xarita.has(o.id) || !st.ildiz ? st.ildiz || id : o.id);
+    const ekranda = (x) => !!st.jl?.xarita.has(x); // kuyovga yozilgan farzand qizning yonida koʻrinadi: shajara oʻz joyida qoladi
+    st.ildiz = M.engTepa(sh, !st.ildiz || ekranda(o.id) || ekranda(sh.odamlar[id]?.ota) || ekranda(sh.odamlar[id]?.ona) ? st.ildiz || id : o.id);
     ozgar(); odamga(st.jl.xarita.has(id) ? id : o.id);
     if (kop) { inp.value = ''; yil.value = ''; qul?.tozala(); if (tort) { yosh = ''; j = ''; tortChiz(); } inp.focus(); xabar(`${A(ism)} qoʻshildi`, 'Qaytarish', qaytar); qoshilgan.append(h('li', A(ism))); } else { tanla(id); xabar(`${A(ism)} qoʻshildi`, 'Qaytarish', qaytar); }
   } }, kop ? rejimTanla() : null,
