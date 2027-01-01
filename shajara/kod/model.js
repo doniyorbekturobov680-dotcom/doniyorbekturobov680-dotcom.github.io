@@ -1,0 +1,259 @@
+/* Shajara modeli: odamlar va ular orasidagi bogʻlanishlar. Hech qanday tarmoq soʻrovi yoʻq.
+ *
+ * Shajara: { v, id, nom, izoh, men, tartib:[id], odamlar:{id:Odam}, yangilandi }
+ * Odam:    { id, ism, j:'e'|'a', t, v, o, joy, izoh, rasm, ota, ona, juft:[id] }
+ *   j = jins (e - erkak, a - ayol), t = tugʻilgan yili, v = vafot yili, o = 1 boʻlsa vafot etgan
+ */
+export const VERSIYA = 1;
+export const CHEK = { odam: 2000, ism: 80, yil: 24, joy: 120, izoh: 1200, nom: 90, rasm: 400000 };
+
+export function yangiId() {
+  const a = crypto.getRandomValues(new Uint8Array(6));
+  return Array.from(a, (x) => (x % 36).toString(36)).join('');
+}
+
+export function yangiShajara(nom = '') {
+  return { v: VERSIYA, id: yangiId() + yangiId(), nom, izoh: '', men: '', tartib: [], odamlar: {}, yangilandi: Date.now() };
+}
+
+export function odamQosh(sh, maydon = {}) {
+  let id = yangiId();
+  while (sh.odamlar[id]) id = yangiId();
+  sh.odamlar[id] = { id, ism: '', j: 'e', t: '', v: '', o: 0, joy: '', izoh: '', rasm: '', ota: '', ona: '', juft: [], ...maydon };
+  sh.odamlar[id].id = id;
+  sh.tartib.push(id);
+  return id;
+}
+
+/* ---------- qarindoshlar ---------- */
+export const odam = (sh, id) => sh.odamlar[id];
+export const farzandlar = (sh, id) => sh.tartib.filter((x) => sh.odamlar[x].ota === id || sh.odamlar[x].ona === id);
+
+export function juftlar(sh, id) {
+  const r = new Set(sh.odamlar[id].juft);
+  for (const x of sh.tartib) {
+    const o = sh.odamlar[x];
+    if (o.ota === id && o.ona) r.add(o.ona);
+    if (o.ona === id && o.ota) r.add(o.ota);
+    if (o.juft.includes(id)) r.add(x);
+  }
+  r.delete(id);
+  return sh.tartib.filter((x) => r.has(x));
+}
+
+export function birodarlar(sh, id) {
+  const o = sh.odamlar[id];
+  return sh.tartib.filter((x) => x !== id && ((o.ota && sh.odamlar[x].ota === o.ota) || (o.ona && sh.odamlar[x].ona === o.ona)));
+}
+
+/** Ota tomondan (boʻlmasa ona tomondan) eng yuqori maʼlum ajdod. */
+export function engTepa(sh, id) {
+  const korgan = new Set();
+  while (sh.odamlar[id] && !korgan.has(id)) {
+    korgan.add(id);
+    const o = sh.odamlar[id];
+    const yuqori = o.ota || o.ona;
+    if (!yuqori) return id;
+    id = yuqori;
+  }
+  return id;
+}
+
+/** Yetti ota qatori: [oʻzi, 1-ota, ... 7-ota]. tomon='ona' boʻlsa birinchi qadam ona, keyin uning otalari. */
+export function yettiOta(sh, id, tomon = 'ota') {
+  const r = [id];
+  let h = id;
+  for (let i = 1; i <= 7; i++) {
+    const o = sh.odamlar[h];
+    h = o ? (i === 1 && tomon === 'ona' ? o.ona : o.ota) : '';
+    r.push(h || '');
+  }
+  return r;
+}
+
+export function avlodlarSoni(sh, id, korgan = new Set()) {
+  if (korgan.has(id)) return 0;
+  korgan.add(id);
+  return farzandlar(sh, id).reduce((n, f) => n + (korgan.has(f) ? 0 : 1 + avlodlarSoni(sh, f, korgan)), 0);
+}
+
+/* ---------- qoʻshish va oʻchirish ---------- */
+export function farzandQosh(sh, kim, maydon, ikkinchi = '') {
+  const o = sh.odamlar[kim];
+  const ota = o.j === 'a' ? ikkinchi : kim;
+  const ona = o.j === 'a' ? kim : ikkinchi;
+  return odamQosh(sh, { ...maydon, ota, ona });
+}
+
+export function juftQosh(sh, kim, maydon) {
+  const o = sh.odamlar[kim];
+  const id = odamQosh(sh, { j: o.j === 'a' ? 'e' : 'a', ...maydon, juft: [kim] });
+  o.juft.push(id);
+  // Ikkinchi ota-onasi yozilmagan farzandlarni birinchi juftga bogʻlaymiz.
+  if (juftlar(sh, kim).length === 1) {
+    for (const f of farzandlar(sh, kim)) {
+      const x = sh.odamlar[f];
+      if (o.j === 'a' && !x.ota) x.ota = id;
+      if (o.j !== 'a' && !x.ona) x.ona = id;
+    }
+  }
+  return id;
+}
+
+export function otaOnaQosh(sh, kim, qaysi, maydon) {
+  const o = sh.odamlar[kim];
+  if (o[qaysi]) return o[qaysi];
+  const boshqasi = qaysi === 'ota' ? 'ona' : 'ota';
+  const id = odamQosh(sh, { ...maydon, j: qaysi === 'ota' ? 'e' : 'a' });
+  const birga = o[boshqasi] ? sh.tartib.filter((x) => x !== id && sh.odamlar[x][boshqasi] === o[boshqasi] && !sh.odamlar[x][qaysi]) : [kim];
+  for (const x of birga) sh.odamlar[x][qaysi] = id;
+  if (o[boshqasi]) { sh.odamlar[id].juft.push(o[boshqasi]); sh.odamlar[o[boshqasi]].juft.push(id); }
+  return id;
+}
+
+export function birodarQosh(sh, kim, maydon) {
+  const o = sh.odamlar[kim];
+  return odamQosh(sh, { ...maydon, ota: o.ota, ona: o.ona });
+}
+
+export function ochir(sh, id) {
+  delete sh.odamlar[id];
+  sh.tartib = sh.tartib.filter((x) => x !== id);
+  for (const x of sh.tartib) {
+    const o = sh.odamlar[x];
+    if (o.ota === id) o.ota = '';
+    if (o.ona === id) o.ona = '';
+    o.juft = o.juft.filter((y) => y !== id);
+  }
+  if (sh.men === id) sh.men = '';
+}
+
+/** Birodarlari orasida oldinga (-1) yoki keyinga (+1) suradi. */
+export function sur(sh, id, yon) {
+  const o = sh.odamlar[id];
+  const safda = farzandlar(sh, o.ota || o.ona);
+  const k = safda.indexOf(id), b = safda[k + yon];
+  if (!b) return false;
+  const a = sh.tartib.indexOf(id), c = sh.tartib.indexOf(b);
+  [sh.tartib[a], sh.tartib[c]] = [sh.tartib[c], sh.tartib[a]];
+  return true;
+}
+
+/* ---------- sana va holat ---------- */
+const yilSoni = (s) => { const m = /\d{3,4}/.exec(s || ''); return m ? +m[0] : 0; };
+/** Tirik boʻlishi mumkin: vafoti belgilanmagan va 110 yildan oldin tugʻilmagan. */
+export function tirikmi(o, bugun = new Date().getFullYear()) {
+  if (o.o || o.v) return false;
+  const t = yilSoni(o.t);
+  return !(t && bugun - t > 110);
+}
+export function yillar(o) {
+  const t = (o.t || '').trim(), v = (o.v || '').trim();
+  if (t && v) return `${t}–${v}`;
+  if (v) return `vaf. ${v}`;
+  if (t) return o.o ? `${t}–?` : `${t}`;
+  return '';
+}
+
+/* ---------- tozalash: fayl yoki havoladan kelgan narsaga ishonmaymiz ---------- */
+const RASM = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const satr = (x, n) => (typeof x === 'string' || typeof x === 'number' ? String(x) : '').replace(/[\u0000-\u0009\u000b-\u001f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, n);
+
+export function tozala(x, { ichki = false } = {}) {
+  if (!x || typeof x !== 'object' || !x.odamlar || typeof x.odamlar !== 'object') throw new Error('Bu shajara fayli emas.');
+  const sh = yangiShajara(satr(x.nom, CHEK.nom));
+  if (typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id)) sh.id = x.id;
+  sh.izoh = satr(x.izoh, CHEK.izoh);
+  if (ichki && Array.isArray(x.manbalar)) sh.manbalar = x.manbalar;
+  const idlar = (Array.isArray(x.tartib) ? x.tartib : Object.keys(x.odamlar)).filter((i) => typeof i === 'string' && /^[\w-]{1,40}$/.test(i) && Object.hasOwn(x.odamlar, i));
+  const nodir = [...new Set(idlar)];
+  if (nodir.length > CHEK.odam) throw new Error(`Shajarada ${CHEK.odam} tadan koʻp odam boʻlishi mumkin emas.`);
+  const bor = new Set(nodir);
+  for (const id of nodir) {
+    const o = x.odamlar[id] || {};
+    let rasm = typeof o.rasm === 'string' ? o.rasm : '';
+    if (!(rasm.length <= CHEK.rasm && RASM.test(rasm)) && !(ichki && /^\.\.\/\.\.\/img\/[\w/.-]+\.webp$/.test(rasm))) rasm = '';
+    sh.tartib.push(id);
+    sh.odamlar[id] = {
+      id, ism: satr(o.ism, CHEK.ism), j: o.j === 'a' ? 'a' : 'e', t: satr(o.t, CHEK.yil), v: satr(o.v, CHEK.yil), o: o.o ? 1 : 0,
+      joy: satr(o.joy, CHEK.joy), izoh: satr(o.izoh, CHEK.izoh), rasm,
+      ota: bor.has(o.ota) && o.ota !== id ? o.ota : '', ona: bor.has(o.ona) && o.ona !== id ? o.ona : '',
+      juft: Array.isArray(o.juft) ? [...new Set(o.juft)].filter((y) => bor.has(y) && y !== id) : [],
+    };
+  }
+  sh.men = bor.has(x.men) ? x.men : '';
+  // Halqa (odam oʻziga ajdod boʻlib qolishi) boʻlsa, oʻsha bogʻni uzamiz.
+  const holat = {};
+  const yur = (id) => {
+    holat[id] = 1;
+    for (const q of ['ota', 'ona']) {
+      const y = sh.odamlar[id][q];
+      if (!y) continue;
+      if (holat[y] === 1) sh.odamlar[id][q] = '';
+      else if (!holat[y]) yur(y);
+    }
+    holat[id] = 2;
+  };
+  for (const id of sh.tartib) if (!holat[id]) yur(id);
+  return sh;
+}
+
+export const nusxa = (sh) => structuredClone(sh);
+
+/** Tarqatish uchun nusxa: tirik odamlarning yili, joyi, izohi va rasmi olib tashlanadi. */
+export function ulashishNusxasi(sh, { tiriklarniYashir = true, rasmsiz = false } = {}) {
+  const n = nusxa(sh);
+  delete n.server;
+  for (const id of n.tartib) {
+    const o = n.odamlar[id];
+    if (rasmsiz) o.rasm = '';
+    if (tiriklarniYashir && tirikmi(o)) Object.assign(o, { t: '', joy: '', izoh: '', rasm: '' });
+  }
+  return n;
+}
+
+/* ---------- havola kodi: JSON -> deflate -> base64url ---------- */
+const b64u = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+export { b64u, unb64u };
+
+async function oqim(u8, Cls, chek = 12e6) {
+  const o = new Blob([u8]).stream().pipeThrough(new Cls('deflate-raw')).getReader();
+  const qism = []; let n = 0;
+  for (;;) {
+    const { done, value } = await o.read();
+    if (done) break;
+    n += value.length;
+    if (n > chek) { o.cancel(); throw new Error('Havoladagi maʼlumot juda katta.'); }
+    qism.push(value);
+  }
+  const r = new Uint8Array(n); let k = 0;
+  for (const q of qism) { r.set(q, k); k += q.length; }
+  return r;
+}
+export const siq = (matn) => oqim(new TextEncoder().encode(matn), CompressionStream);
+export const yoy = async (u8) => new TextDecoder().decode(await oqim(u8, DecompressionStream));
+
+/** Rasmsiz, ixcham shakl. Odamlar raqam bilan bogʻlanadi, boʻsh oxirgi maydonlar tashlanadi. */
+export async function kodla(sh) {
+  const r = Object.fromEntries(sh.tartib.map((id, i) => [id, i + 1]));
+  const o = sh.tartib.map((id) => {
+    const x = sh.odamlar[id];
+    const q = [x.ism, r[x.ota] || 0, r[x.ona] || 0, x.j === 'a' ? 1 : 0, x.t, x.v, x.o ? 1 : 0, x.juft.map((y) => r[y]), x.joy, x.izoh];
+    while (q.length > 1) { const s = q[q.length - 1]; if (s === '' || s === 0 || (Array.isArray(s) && !s.length)) q.pop(); else break; }
+    return q;
+  });
+  return b64u(await siq(JSON.stringify([VERSIYA, sh.nom, r[sh.men] || 0, sh.izoh, o])));
+}
+export async function ochKod(kod) {
+  if (!/^[\w-]{4,2000000}$/.test(kod)) throw new Error('Havola toʻliq emas.');
+  const [, nom, men, izoh, o] = JSON.parse(await yoy(unb64u(kod)));
+  if (!Array.isArray(o)) throw new Error('Havola buzilgan.');
+  const id = (i) => (i ? `o${i}` : '');
+  const odamlar = {};
+  o.forEach((q, i) => {
+    const [ism, ota, ona, j, t, v, ol, juft, joy, iz] = q;
+    odamlar[id(i + 1)] = { ism, ota: id(ota), ona: id(ona), j: j ? 'a' : 'e', t, v, o: ol, juft: (juft || []).map(id), joy, izoh: iz };
+  });
+  return tozala({ nom, izoh, men: id(men), tartib: o.map((_, i) => id(i + 1)), odamlar });
+}

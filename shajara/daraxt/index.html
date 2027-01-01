@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Shajara daraxti · talaba.me</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Oila shajarasini yozing va yaqinlaringizga ulashing.">
+<meta name="theme-color" content="#0b3a42">
+<link rel="icon" href="../belgi.svg" type="image/svg+xml">
+<script src="../kod/rejim.js"></script>
+<link rel="stylesheet" href="../kod/shrift/shrift.css">
+<link rel="stylesheet" href="../kod/shajara.css">
+<link rel="stylesheet" href="../kod/daraxt.css">
+</head>
+<body class="ilova">
+<header class="ust">
+  <a class="belgi" href="../" aria-label="Shajara bosh sahifasi"><img src="../belgi.svg" alt="" width="38" height="38"><span>Shajara</span></a>
+  <button id="nom" class="nom" type="button" hidden></button>
+  <span id="holat" class="holat" role="status"></span>
+  <button id="ulash" class="tugma asosiy" type="button" hidden>Ulashish</button>
+  <button id="menyu" class="tugma yengil ikon" type="button" aria-label="Menyu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+</header>
+<span class="koshin-chiziq"></span>
+<main>
+  <section id="uy" class="uy" hidden></section>
+  <section id="maydon" class="maydon" aria-label="Shajara daraxti" hidden>
+    <svg id="chizma" tabindex="-1"><g id="qatlam"></g></svg>
+    <div id="tepa-xabar" class="tepa-xabar"></div>
+  </section>
+  <section id="yetti" class="yetti" hidden></section>
+  <div class="olcham" role="group" aria-label="Oʻlcham">
+    <button type="button" class="keng" data-zum="-" aria-label="Kichraytirish">−</button>
+    <button type="button" data-zum="0" aria-label="Hammasini koʻrsatish"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" class="keng" data-zum="+" aria-label="Kattalashtirish">+</button>
+  </div>
+  <aside id="panel" class="panel" aria-label="Inson haqida" hidden></aside>
+</main>
+<nav id="boshqaruv" class="pastki-nav" aria-label="Asosiy amallar" hidden>
+  <button type="button" data-kor="daraxt" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4M12 12c0 3-6 1.5-6 5M12 12c0 3 6 1.5 6 5"/><circle cx="12" cy="5.4" r="2.6"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/></svg><span>Daraxt</span></button>
+  <button type="button" data-kor="yetti" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 3 4.2 0 0 4.2 3 3-3 3 0 4.2-4.2 0-3 3-3-3-4.2 0 0-4.2-3-3 3-3 0-4.2 4.2 0z"/><path d="M9.3 8.6h5.4L11.3 16"/></svg><span>Yetti ota</span></button>
+  <button type="button" id="qosh" class="qosh-tugma"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path class="fon" d="M0-15L4.4-10.6 10.6-10.6 10.6-4.4 15 0 10.6 4.4 10.6 10.6 4.4 10.6 0 15-4.4 10.6-10.6 10.6-10.6 4.4-15 0-10.6-4.4-10.6-10.6-4.4-10.6z"/><path class="plus" d="M0-5.4V5.4M-5.4 0H5.4"/></svg><span>Qoʻshish</span></button>
+  <button type="button" id="ulash2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.500 4.500M5 12.500V20h14v-7.500"/></svg><span>Ulashish</span></button>
+</nav>
+<dialog id="oyna" class="oyna"></dialog>
+<div id="xabar" class="xabar" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Shajara ishlashi uchun brauzerda JavaScript yoqilgan boʻlishi kerak.</p></noscript>
+<script type="module" src="../kod/daraxt.js"></script>
+</body>
+</html>

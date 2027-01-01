@@ -1,0 +1,18 @@
+# Shajara qisqa havola serveri. Ulash: SOZLASH.cmd ni ikki marta bosing.
+name = "shajara-server"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+MANZILLAR = "https://talaba.me"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shajara"
+database_id = "SOZLASH-TOLDIRADI"
+
+[[ratelimits]]
+name = "CHEKLOV"
+namespace_id = "7001"
+simple = { limit = 40, period = 60 }

@@ -1,0 +1,40 @@
+{
+  "slug": "shajara",
+  "tartib": 2,
+  "nomi": "Shajara",
+  "bosh_sahifada": true,
+  "sahifa_bor": true,
+  "havola": "",
+  "turi": "Veb-platforma",
+  "yil": "2027",
+  "kartochka_olchami": "oddiy",
+  "rang": "sg",
+  "kartochka_matni": "Yetti otangizni yozing, shajarangizni daraxt qilib ko''ring va yaqinlaringizga ulashing.",
+  "korsatkichlar": [],
+  "kartochka_rasmlari": [
+    { "rasm": "/img/shajara-bosh.webp", "alt": "Shajara bosh sahifasi: Yetti otangizni ayta olasizmi?" },
+    { "rasm": "/img/shajara-daraxt.webp", "alt": "Temuriylar shajarasi telefonda" }
+  ],
+  "kartochka_eslatma": "Yetti otangiz kim?",
+  "sahifa_matni": "Har bir oila o''z shajarasini yozib, avlodiga qoldira oladigan bepul platforma.",
+  "texnologiyalar": ["JavaScript", "SVG", "WebCrypto"],
+  "sahifa_rasmlari": [
+    { "rasm": "/img/shajara-bosh.webp", "alt": "Shajara bosh sahifasi" },
+    { "rasm": "/img/shajara-daraxt.webp", "alt": "Temuriylar shajarasi" }
+  ],
+  "muammo": "Ko''pchiligimiz bobomizning otasini ham bilmaymiz. Bilganlar esa uni faqat xotirada saqlaydi.",
+  "yechim": [
+    "Yetti otani bittalab so''raydigan sodda boshlanish",
+    "Daraxt ko''rinishi: ona tomon, amaki, amma, tog''a va xolalar bilan",
+    "Havola, yuqori sifatli rasm yoki devorga osadigan PDF",
+    "Namunalar: Payg''ambarimiz ﷺ nasablari, Temuriylar, Boburiylar, Somoniylar"
+  ],
+  "natija": [
+    "Ro''yxatdan o''tish yo''q, shajara foydalanuvchi qurilmasida turadi",
+    "Ulashilganda tirik insonlarning faqat ismi ko''rinadi",
+    "Hamma naqsh kod bilan chizilgan: koshin, islimiy, peshtoq"
+  ],
+  "qoshimcha_bolimlar": [],
+  "tashqi_havola": { "matn": "Shajarani ochish", "havola": "/shajara/" },
+  "pastki_izoh": ""
+}
