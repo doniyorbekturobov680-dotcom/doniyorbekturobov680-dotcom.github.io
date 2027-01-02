@@ -38,6 +38,9 @@ p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inher
 .b-ust nav{display:flex;gap:2px}.b-ust nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font-weight:500;text-decoration:none;border-radius:24px}.b-ust nav a:hover{background:rgba(255,255,255,.1)}.b-ust nav a.yashir{display:none}
 .yozuv{min-height:44px;margin:2px 0 2px 4px;padding:0 15px;border:1.5px solid var(--oltin);border-radius:22px;background:rgba(255,255,255,.07);color:var(--nur);font-weight:700;cursor:pointer;white-space:nowrap}.yozuv:hover{background:rgba(255,255,255,.16)}
 .ilovada [data-saytda]{display:none!important}
+/* Telegram ichida Android ilovasi koʻrinadi (iPhone'da emas), bot va Safari yoʻriqnomasi kerak emas */
+.botda:not(.botda-ios) #ilova[data-saytda]{display:block!important}.botda:not(.botda-ios) .yonlar [data-saytda]{display:inline-flex!important}.botda .ilova-k:not(.android){display:none}
+.yonlar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin:2px auto 12px}.yonlar a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;max-width:340px;min-height:44px;padding:0 9px;border:1.5px solid var(--oltin);border-radius:22px;font-weight:700;font-size:clamp(15px,4.25vw,18px);line-height:1.1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.qahramon .yonlar{justify-content:center;max-width:560px}.qahramon .yonlar a{color:var(--nur);background:color-mix(in srgb,var(--asos) 45%,transparent)}
 .maydoncha-q,.qahramon>.koshin-chiziq{position:relative;z-index:1}
 .portal{position:relative;margin:0 auto;max-width:560px;padding:112px 40px 34px;text-align:center}
 .portal>.ich{position:relative}

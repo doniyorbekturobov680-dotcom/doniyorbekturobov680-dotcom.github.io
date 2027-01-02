@@ -77,4 +77,4 @@ test('bot toʻxtatilgan boʻlsa raqam oʻchadi, vaqtincha xatoda keyingi safar q
   await S.xabarKodi(f.sv, kod); await start(7, `x${f.sv.id}${kod}`); assert.ok(qator(f.sv.id)); await S.serverdanOchir(f.sv); assert.equal(qator(f.sv.id), undefined);
 });
 
-test('oddiy /start oʻzgarmaydi', async () => { tg = []; await yoz({ message: { chat: { id: 7, type: 'private' }, message_id: 1, text: '/start' } }); assert.deepEqual(tg.map((x) => x[0]), ['sendPhoto', 'sendVideo']); });
+test('oddiy /start oʻzgarmaydi', async () => { tg = []; await yoz({ message: { chat: { id: 7, type: 'private' }, message_id: 1, text: '/start' } }); assert.deepEqual(tg.map((x) => x[0]), ['sendPhoto', 'sendMessage']); });

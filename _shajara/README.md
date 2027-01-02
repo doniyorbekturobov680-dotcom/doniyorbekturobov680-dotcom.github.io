@@ -64,6 +64,17 @@
 - Kod mos kelmagan telefon oʻzini kichik admin (`n`) deb biladi va tasdiqsiz yozmaydi. Kalit unda zaxira boʻlib qoladi: menyuda «Bosh adminlikni qaytarish».
 - Bu kelishuvga asoslangan: kaliti bor odam texnik jihatdan shajarani yozishi mumkin. Shuning uchun faqat ishongan odamga topshiriladi.
 
+### Botdagi boʻlimlar
+
+Odamlar asosan botdan kiradi, saytga emas: muhim narsa botning oʻzida turishi kerak.
+
+- `/start`: salom va hadis, **ekran pastida doim turadigan tugmalar** (nasab, hadis, savol-javob, ilova, video, yozuv), keyin «Shajaramni ochish».
+- Pastki tugma bosilganda uning matni keladi, bot birinchi soʻzini buyruq deb oladi (`yasa.mjs` dagi `TUGMALAR` va `KLAV`). Qoʻlda yozilgan «nasab», «илова» ham ishlaydi.
+- Ilova `Shajara.apk` fayli boʻlib keladi: bot uni saytdan olib yuboradi, chiqmasa `zaxira` xabari (havola) ketadi.
+- Boʻlim havolasi: `t.me/yettiota_bot?start=nasab`, `?start=hadis`, `?start=ilova`.
+- Hadis va nasab matni saytdan olinadi (`shajara/index.html`, `shajara/nasab/`), rasmlari `bot/rasm.py` bilan yasaladi: saytda oʻzgarsa, `rasm.py` va `yasa.mjs` ni qayta yuriting.
+- Mini App'da ham bosh sahifa va «Mening shajaralarim» tepasida Nasab, Hadis, Ilova tugmalari bor (iPhone'da Ilova koʻrinmaydi).
+
 ### Telegram xabarnomasi
 
 - Faqat bosh admin oʻzi yoqsa ishlaydi: qoʻngʻiroqcha yoki «Kichik adminlar» oynasi → «Telegramda xabar olish».
