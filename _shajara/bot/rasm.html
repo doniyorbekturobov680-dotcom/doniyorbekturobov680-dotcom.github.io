@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Bot rasmlari</title>
+<!-- Botdagi hadis va nasab rasmlari. Yasash: python3 _shajara/bot/rasm.py. Ismlar nasab sahifasidan, hadis matni bosh sahifadan olinadi: ikki joyda ikki xil boʻlib qolmasin. -->
+<script src="/shajara/kod/rejim.js"></script><script src="/shajara/kod/alifbo.js"></script>
+<link rel="stylesheet" href="/shajara/kod/shrift/shrift.css"><link rel="stylesheet" href="/shajara/kod/shajara.css">
+<style>
+body{margin:0;width:540px}.qahramon{width:540px;padding:14px 10px 0;box-sizing:border-box}
+.portal{margin:0;max-width:none;padding:104px 38px 46px}.portal h1{font-size:30px;line-height:1.1}
+.arab{font:400 54px/1.5 var(--arab);color:var(--asos);margin:0 0 2px}
+.uch{display:grid;grid-template-columns:37fr 31fr 32fr;grid-template-rows:repeat(7,auto);grid-auto-flow:column;list-style:none;margin:20px 0 0;padding:0}
+.uch li{position:relative;display:grid;justify-items:center;padding-bottom:13px}
+.uch li:not(:nth-child(7n))::after{content:"";position:absolute;left:calc(50% - 9px);top:28px;bottom:-4px;width:18px;background:url(/shajara/kod/novda.svg) top/18px 66px repeat-y;opacity:.55}
+.uch i{position:relative;z-index:1;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--oq);border:2px solid var(--oltin);font:700 15px var(--serif);color:var(--asos)}
+.uch .yetti i{background:var(--lojuvard);color:var(--nur)}
+.uch b{position:relative;z-index:1;font:700 20px/1.2 var(--serif);margin-top:3px;padding:0 1px;background:var(--qogoz);white-space:nowrap}
+.izoh{margin:8px 0 0;color:var(--kulrang);font-size:16px;line-height:1.35}
+.past{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:10px;padding:13px 0 15px;color:#f6e9c8;font:700 20px var(--serif)}.past img{width:30px;height:30px}
+.hadis .portal{padding:118px 40px 52px}.hadis [lang=ar].matn{font:400 31px/1.95 var(--arab);color:var(--asos);margin:0;text-wrap:balance}
+.hadis .tarj{font:500 25px/1.4 var(--serif);margin:18px 0 0;text-wrap:balance}.hadis .manba{margin:18px 0 0;padding:0 8px;font-size:16.5px;line-height:1.4;color:var(--kulrang);text-wrap:balance}
+.nuqta{display:block;width:120px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--oltin),transparent)}
+</style></head><body>
+<section class="qahramon" id="k"><div class="portal" data-naqsh="peshtoq"><div class="ich" id="ich"></div></div><div class="past"><img src="/shajara/belgi.svg" alt=""><span data-asl>@yettiota_bot</span></div></section>
+<script type="module">
+const tur = new URLSearchParams(location.search).get('tur'), ol = async (u) => new DOMParser().parseFromString(await (await fetch(u)).text(), 'text/html'), ich = document.querySelector('#ich');
+const t = (q) => q.textContent.trim().replace(/\s+/g, ' ');
+if (tur === 'nasab') {
+  const li = [...(await ol('/shajara/nasab/index.html')).querySelectorAll('.silsila:not(.bir) li')].slice(1); if (li.length !== 21) throw new Error(`21 emas: ${li.length}`);
+  ich.innerHTML = '<p class="arab" lang="ar" dir="rtl">مُحَمَّد ﷺ</p><h1>Paygʻambarimiz ﷺ nasablari</h1><p class="izoh">Otalaridan Adnongacha yigirma bir ota</p><ol class="uch"></ol><p class="izoh">Shu joygacha olimlar orasida ixtilof yoʻq.<br>Manba: Sahihi Buxoriy; Ibn Qayyim, Zodul maʼod</p>';
+  ich.querySelector('ol').append(...li.map((x) => { const q = document.createElement('li'); q.className = x.className; const i = document.createElement('i'), b = document.createElement('b'); i.textContent = t(x.querySelector('i')); b.textContent = t(x.querySelector('b')); q.append(i, b); return q; }));
+} else {
+  const d = (await ol('/shajara/index.html')).querySelector('.lavha'); document.querySelector('#k').classList.add('hadis');
+  ich.innerHTML = '<p class="matn" lang="ar" dir="rtl"></p><span class="nuqta"></span><p class="tarj"></p><p class="manba"></p>';
+  ich.querySelector('.matn').textContent = t(d.querySelector('[lang=ar]')); ich.querySelector('.tarj').textContent = t(d.querySelector('blockquote p')); ich.querySelector('.manba').textContent = t(d.querySelector('cite'));
+}
+await document.fonts.ready; await import('/shajara/kod/bezak.js'); document.body.dataset.tayyor = '1';
+</script></body></html>

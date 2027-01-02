@@ -29,6 +29,12 @@ export default {
     if (req.method === 'OPTIONS') return javob({});
     if (!T) return javob({ xato: 'token' }, 503);
     const api = async (usul, x) => (await fetch(`https://api.telegram.org/bot${T}/${usul}`, { method: 'POST', ...(x instanceof FormData ? { body: x } : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(x) }) })).json();
+    /** Ilova fayli havola bilan yuborilmaydi (Telegram faqat PDF, ZIP va GIF ni oladi): bot uni saytdan olib, fayl qilib joʻnatadi. Chiqmasa, `zaxira` xabari ketadi. */
+    const faylli = async (x) => {
+      const { document: u, zaxira, ...p } = x, r = await fetch(u, { cf: { cacheTtl: 300 } }).catch(() => null), f = new FormData();
+      if (r?.ok) { for (const [k, v] of Object.entries(p)) f.set(k, typeof v === 'string' ? v : JSON.stringify(v)); f.set('document', new Blob([await r.arrayBuffer()], { type: 'application/vnd.android.package-archive' }), u.split('/').pop()); }
+      const j = r?.ok ? await api('sendDocument', f).catch(() => ({})) : {}; return j.ok ? j : api('sendMessage', { chat_id: p.chat_id, ...zaxira });
+    };
     const bot = async () => (await fetch(`${SAYT}/shajara/bot/bot.json`, { cf: { cacheTtl: 60 } })).json();
     const sir = hex(await hmac(T, 'shajara|webhook'));
     /** Mini App'ning imzolangan kirish maʼlumoti: kim ekanini faqat Telegram imzosi bilan biladi. */
@@ -63,7 +69,9 @@ export default {
         if (!c && SOZ.test(soz)) { if (await ula(m.chat.id, soz) === 'eski') await xabar(m.chat.id, SOZ.exec(soz)[1], 'eski', '', ''); return; }
         if (uz) { await serverga('DELETE', uz[2], uz[3]); await xabar(m.chat.id, uz[1], 'ochdi', uz[2], ''); return; }
         const b = await bot(), q = c ? b.tugma : b.buyruq, k = c ? c.data : (m.text || '').split(/[\s@]/)[0].toLowerCase();
-        for (const [usul, p] of Object.hasOwn(q, k) ? q[k] : c ? [] : q.boshqa) if (/^(send|edit)/.test(usul)) await api(usul, { chat_id: m.chat.id, message_id: m.message_id, ...p });
+        // t.me/yettiota_bot?start=nasab: oʻsha boʻlim, keyin pastdagi tugmalar
+        const qism = !c && soz && Object.hasOwn(q, `/${soz}`) ? [...q[`/${soz}`], ...q.boshqa] : Object.hasOwn(q, k) ? q[k] : c ? [] : q.boshqa;
+        for (const [usul, p] of qism) if (/^(send|edit)/.test(usul)) await (usul === 'sendDocument' ? faylli : (x) => api(usul, x))({ chat_id: m.chat.id, ...(/^edit/.test(usul) ? { message_id: m.message_id } : {}), ...p });
       })());
       return javob({});
     }

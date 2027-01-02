@@ -9,6 +9,18 @@
       "description": "Boshlash"
      },
      {
+      "command": "nasab",
+      "description": "Paygʻambarimiz ﷺ nasabi"
+     },
+     {
+      "command": "hadis",
+      "description": "Hadis: nega shajara yozamiz"
+     },
+     {
+      "command": "ilova",
+      "description": "Android ilovasini yuklab olish"
+     },
+     {
       "command": "video",
       "description": "Video qoʻllanma"
      },
@@ -19,10 +31,6 @@
      {
       "command": "yordam",
       "description": "Savol-javob"
-     },
-     {
-      "command": "ilova",
-      "description": "Android ilovasi"
      },
      {
       "command": "kirill",
@@ -62,59 +70,46 @@
     "sendPhoto",
     {
      "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
-     "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "caption": "<b>Assalomu alaykum!</b>\n\nPaygʻambarimiz ﷺ aytganlar:\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».\nImom Termiziy, 1979-hadis. Maʼno tarjimasi.</blockquote>\n\nShu niyatda oilangiz shajarasini yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
      "parse_mode": "HTML",
      "reply_markup": {
-      "inline_keyboard": [
+      "keyboard": [
        [
         {
-         "text": "Shajaramni ochish",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/"
-         },
-         "style": "success"
+         "text": "Paygʻambarimiz ﷺ nasabi"
         }
        ],
        [
         {
-         "text": "Batafsil video, ovozli",
-         "callback_data": "batafsil"
-        }
-       ],
-       [
-        {
-         "text": "Video qoʻllanma",
-         "callback_data": "video"
+         "text": "Hadis"
         },
         {
-         "text": "Savol-javob",
-         "callback_data": "yordam"
+         "text": "Savol-javob"
         }
        ],
        [
         {
-         "text": "Android ilovasi",
-         "callback_data": "ilova"
+         "text": "Ilovani yuklab olish"
         },
         {
-         "text": "Кирилл ёзувида",
-         "callback_data": "start-krill"
+         "text": "Video qoʻllanma"
+        }
+       ],
+       [
+        {
+         "text": "Кирилл ёзувида"
         }
        ]
-      ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
      }
     }
    ],
    [
-    "sendVideo",
+    "sendMessage",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma.mp4?v=2",
-     "cover": "https://talaba.me/shajara/bot/muqova.jpg?v=2",
-     "width": 720,
-     "height": 1280,
-     "duration": 94,
-     "supports_streaming": true,
-     "caption": "<b>Shajara qanday yoziladi</b>\n\nBir yarim daqiqada: boshlash, birdan koʻp odam qoʻshish, qarindoshni taklif qilish, tasdiqlash, rasm qilib olish.",
+     "text": "<b>Boshlash uchun shu tugmani bosing.</b>\n\nHadis, nasab, ilova va videolar pastdagi tugmalarda.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -210,7 +205,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Ilovasi bormi?</b>\nAndroidda bor: pastdagi «Ilovani yuklab olish» ni bosing. iPhone uchun shu bot yetarli.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -235,7 +230,7 @@
          "callback_data": "video"
         },
         {
-         "text": "Android ilovasi",
+         "text": "Ilovani yuklab olish",
          "callback_data": "ilova"
         }
        ]
@@ -248,7 +243,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Ilovasi bormi?</b>\nAndroidda bor: pastdagi «Ilovani yuklab olish» ni bosing. iPhone uchun shu bot yetarli.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -273,7 +268,7 @@
          "callback_data": "video"
         },
         {
-         "text": "Android ilovasi",
+         "text": "Ilovani yuklab olish",
          "callback_data": "ilova"
         }
        ]
@@ -284,19 +279,91 @@
   ],
   "/ilova": [
    [
-    "sendMessage",
+    "sendDocument",
     {
-     "text": "<b>Android ilovasi</b>\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon oʻrnatishda bir marta ogohlantiradi.\n\niPhone uchun shu botning oʻzi yetarli.",
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android ilovasi</b>\n\n1. Shajara.apk faylini bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
      "parse_mode": "HTML",
-     "link_preview_options": {
-      "is_disabled": true
-     },
      "reply_markup": {
       "inline_keyboard": [
        [
         {
-         "text": "Yuklab olish",
+         "text": "Saytdan yuklab olish",
          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android ilovasi</b>\n\n1. «Saytdan yuklab olish» ni bosing va yuklangan faylni bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Saytdan yuklab olish",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "/hadis": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/hadis.jpg?v=2",
+     "caption": "<b>Nega shajara yozamiz?</b>\n\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».</blockquote>\nPaygʻambarimiz ﷺdan Abu Hurayra roziyallohu anhu rivoyat qilgan. Imom Termiziy, 1979-hadis. Maʼno tarjimasi.\n\n<b>Hadisning darajasi</b>\nImom Hokim sahih degan, Imom Zahabiy unga qoʻshilgan. Shayx Alboniy isnodini «jayyid» (yaxshi) deb baholagan. Imom Termiziyning oʻzi bu yoʻldan gʻarib ekanini aytgan.\n\n<b>«Yetti ota» qayerdan?</b>\nHadisda «yetti» degan son yoʻq. Yetti otasini bilish turkiy xalqlarning qadimiy odati. Nasabni bilish qarindoshni yoʻqlash uchun kerak.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi",
+         "callback_data": "nasab"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "/nasab": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab.jpg?v=2",
+     "caption": "<b>Paygʻambarimiz ﷺ nasablari</b>\n\nMuhammad ﷺ ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Kaʼb ibn Luay ibn Gʻolib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Maʼad ibn Adnon.\n\nAdnongacha olimlar orasida ixtilof yoʻq, undan yuqorisida ixtilof bor, shuning uchun shu yerda toʻxtaymiz.\n\nManba: Sahihi Buxoriy; Ibn Qayyim, Zodul maʼod.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Onalari va farzandlari",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Hadis",
+         "callback_data": "hadis"
         }
        ],
        [
@@ -318,59 +385,46 @@
     "sendPhoto",
     {
      "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
-     "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "caption": "<b>Ассалому алайкум!</b>\n\nПайғамбаримиз ﷺ айтганлар:\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».\nИмом Термизий, 1979-ҳадис. Маъно таржимаси.</blockquote>\n\nШу ниятда оилангиз шажарасини ёзинг: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
      "parse_mode": "HTML",
      "reply_markup": {
-      "inline_keyboard": [
+      "keyboard": [
        [
         {
-         "text": "Шажарамни очиш",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
-         },
-         "style": "success"
+         "text": "Пайғамбаримиз ﷺ насаби"
         }
        ],
        [
         {
-         "text": "Батафсил видео, овозли",
-         "callback_data": "batafsil-krill"
-        }
-       ],
-       [
-        {
-         "text": "Видео қўлланма",
-         "callback_data": "video-krill"
+         "text": "Ҳадис"
         },
         {
-         "text": "Савол-жавоб",
-         "callback_data": "yordam-krill"
+         "text": "Савол-жавоб"
         }
        ],
        [
         {
-         "text": "Android иловаси",
-         "callback_data": "ilova-krill"
+         "text": "Иловани юклаб олиш"
         },
         {
-         "text": "Lotin yozuvida",
-         "callback_data": "start-lotin"
+         "text": "Видео қўлланма"
+        }
+       ],
+       [
+        {
+         "text": "Lotin yozuvida"
         }
        ]
-      ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
      }
     }
    ],
    [
-    "sendVideo",
+    "sendMessage",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
-     "width": 720,
-     "height": 1280,
-     "duration": 94,
-     "supports_streaming": true,
-     "caption": "<b>Шажара қандай ёзилади</b>\n\nБир ярим дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "text": "<b>Бошлаш учун шу тугмани босинг.</b>\n\nҲадис, насаб, илова ва видеолар пастдаги тугмаларда.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -399,59 +453,46 @@
     "sendPhoto",
     {
      "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
-     "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "caption": "<b>Ассалому алайкум!</b>\n\nПайғамбаримиз ﷺ айтганлар:\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».\nИмом Термизий, 1979-ҳадис. Маъно таржимаси.</blockquote>\n\nШу ниятда оилангиз шажарасини ёзинг: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
      "parse_mode": "HTML",
      "reply_markup": {
-      "inline_keyboard": [
+      "keyboard": [
        [
         {
-         "text": "Шажарамни очиш",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
-         },
-         "style": "success"
+         "text": "Пайғамбаримиз ﷺ насаби"
         }
        ],
        [
         {
-         "text": "Батафсил видео, овозли",
-         "callback_data": "batafsil-krill"
-        }
-       ],
-       [
-        {
-         "text": "Видео қўлланма",
-         "callback_data": "video-krill"
+         "text": "Ҳадис"
         },
         {
-         "text": "Савол-жавоб",
-         "callback_data": "yordam-krill"
+         "text": "Савол-жавоб"
         }
        ],
        [
         {
-         "text": "Android иловаси",
-         "callback_data": "ilova-krill"
+         "text": "Иловани юклаб олиш"
         },
         {
-         "text": "Lotin yozuvida",
-         "callback_data": "start-lotin"
+         "text": "Видео қўлланма"
+        }
+       ],
+       [
+        {
+         "text": "Lotin yozuvida"
         }
        ]
-      ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
      }
     }
    ],
    [
-    "sendVideo",
+    "sendMessage",
     {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
-     "width": 720,
-     "height": 1280,
-     "duration": 94,
-     "supports_streaming": true,
-     "caption": "<b>Шажара қандай ёзилади</b>\n\nБир ярим дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "text": "<b>Бошлаш учун шу тугмани босинг.</b>\n\nҲадис, насаб, илова ва видеолар пастдаги тугмаларда.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -480,7 +521,180 @@
     "sendPhoto",
     {
      "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
-     "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "caption": "<b>Assalomu alaykum!</b>\n\nPaygʻambarimiz ﷺ aytganlar:\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».\nImom Termiziy, 1979-hadis. Maʼno tarjimasi.</blockquote>\n\nShu niyatda oilangiz shajarasini yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi"
+        }
+       ],
+       [
+        {
+         "text": "Hadis"
+        },
+        {
+         "text": "Savol-javob"
+        }
+       ],
+       [
+        {
+         "text": "Ilovani yuklab olish"
+        },
+        {
+         "text": "Video qoʻllanma"
+        }
+       ],
+       [
+        {
+         "text": "Кирилл ёзувида"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ],
+   [
+    "sendMessage",
+    {
+     "text": "<b>Boshlash uchun shu tugmani bosing.</b>\n\nHadis, nasab, ilova va videolar pastdagi tugmalarda.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "boshqa": [
+   [
+    "sendMessage",
+    {
+     "text": "Kerakli boʻlimni pastdagi tugmalardan tanlang. Shajara yozish uchun yozish joyi yonidagi «Shajara» tugmasini bosing.",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi"
+        }
+       ],
+       [
+        {
+         "text": "Hadis"
+        },
+        {
+         "text": "Savol-javob"
+        }
+       ],
+       [
+        {
+         "text": "Ilovani yuklab olish"
+        },
+        {
+         "text": "Video qoʻllanma"
+        }
+       ],
+       [
+        {
+         "text": "Кирилл ёзувида"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ]
+  ],
+  "paygʻambarimiz": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab.jpg?v=2",
+     "caption": "<b>Paygʻambarimiz ﷺ nasablari</b>\n\nMuhammad ﷺ ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Kaʼb ibn Luay ibn Gʻolib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Maʼad ibn Adnon.\n\nAdnongacha olimlar orasida ixtilof yoʻq, undan yuqorisida ixtilof bor, shuning uchun shu yerda toʻxtaymiz.\n\nManba: Sahihi Buxoriy; Ibn Qayyim, Zodul maʼod.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Onalari va farzandlari",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Hadis",
+         "callback_data": "hadis"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "hadis": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/hadis.jpg?v=2",
+     "caption": "<b>Nega shajara yozamiz?</b>\n\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».</blockquote>\nPaygʻambarimiz ﷺdan Abu Hurayra roziyallohu anhu rivoyat qilgan. Imom Termiziy, 1979-hadis. Maʼno tarjimasi.\n\n<b>Hadisning darajasi</b>\nImom Hokim sahih degan, Imom Zahabiy unga qoʻshilgan. Shayx Alboniy isnodini «jayyid» (yaxshi) deb baholagan. Imom Termiziyning oʻzi bu yoʻldan gʻarib ekanini aytgan.\n\n<b>«Yetti ota» qayerdan?</b>\nHadisda «yetti» degan son yoʻq. Yetti otasini bilish turkiy xalqlarning qadimiy odati. Nasabni bilish qarindoshni yoʻqlash uchun kerak.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi",
+         "callback_data": "nasab"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "savol-javob": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Ilovasi bormi?</b>\nAndroidda bor: pastdagi «Ilovani yuklab olish» ni bosing. iPhone uchun shu bot yetarli.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -505,24 +719,53 @@
          "callback_data": "video"
         },
         {
-         "text": "Savol-javob",
-         "callback_data": "yordam"
-        }
-       ],
-       [
-        {
-         "text": "Android ilovasi",
+         "text": "Ilovani yuklab olish",
          "callback_data": "ilova"
-        },
-        {
-         "text": "Кирилл ёзувида",
-         "callback_data": "start-krill"
         }
        ]
       ]
      }
     }
-   ],
+   ]
+  ],
+  "ilovani": [
+   [
+    "sendDocument",
+    {
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android ilovasi</b>\n\n1. Shajara.apk faylini bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Saytdan yuklab olish",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android ilovasi</b>\n\n1. «Saytdan yuklab olish» ni bosing va yuklangan faylni bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Saytdan yuklab olish",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "video": [
    [
     "sendVideo",
     {
@@ -556,11 +799,154 @@
     }
    ]
   ],
-  "boshqa": [
+  "кирилл": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
+     "caption": "<b>Ассалому алайкум!</b>\n\nПайғамбаримиз ﷺ айтганлар:\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».\nИмом Термизий, 1979-ҳадис. Маъно таржимаси.</blockquote>\n\nШу ниятда оилангиз шажарасини ёзинг: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Пайғамбаримиз ﷺ насаби"
+        }
+       ],
+       [
+        {
+         "text": "Ҳадис"
+        },
+        {
+         "text": "Савол-жавоб"
+        }
+       ],
+       [
+        {
+         "text": "Иловани юклаб олиш"
+        },
+        {
+         "text": "Видео қўлланма"
+        }
+       ],
+       [
+        {
+         "text": "Lotin yozuvida"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ],
    [
     "sendMessage",
     {
-     "text": "Shajara ilova ichida yoziladi. Pastdagi tugmani bosing.",
+     "text": "<b>Бошлаш учун шу тугмани босинг.</b>\n\nҲадис, насаб, илова ва видеолар пастдаги тугмаларда.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "nasab": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab.jpg?v=2",
+     "caption": "<b>Paygʻambarimiz ﷺ nasablari</b>\n\nMuhammad ﷺ ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Kaʼb ibn Luay ibn Gʻolib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Maʼad ibn Adnon.\n\nAdnongacha olimlar orasida ixtilof yoʻq, undan yuqorisida ixtilof bor, shuning uchun shu yerda toʻxtaymiz.\n\nManba: Sahihi Buxoriy; Ibn Qayyim, Zodul maʼod.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Onalari va farzandlari",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Hadis",
+         "callback_data": "hadis"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "ilova": [
+   [
+    "sendDocument",
+    {
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android ilovasi</b>\n\n1. Shajara.apk faylini bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Saytdan yuklab olish",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android ilovasi</b>\n\n1. «Saytdan yuklab olish» ni bosing va yuklangan faylni bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Saytdan yuklab olish",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "yordam": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Ilovasi bormi?</b>\nAndroidda bor: pastdagi «Ilovani yuklab olish» ni bosing. iPhone uchun shu bot yetarli.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
        [
@@ -574,12 +960,373 @@
        ],
        [
         {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
+       ],
+       [
+        {
          "text": "Video qoʻllanma",
          "callback_data": "video"
         },
         {
-         "text": "Savol-javob",
-         "callback_data": "yordam"
+         "text": "Ilovani yuklab olish",
+         "callback_data": "ilova"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "пайғамбаримиз": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab-krill.jpg?v=2",
+     "caption": "<b>Пайғамбаримиз ﷺ насаблари</b>\n\nМуҳаммад ﷺ ибн Абдуллоҳ ибн Абдулмутталиб ибн Ҳошим ибн Абдуманоф ибн Қусай ибн Килоб ибн Мурра ибн Каъб ибн Луай ибн Ғолиб ибн Фиҳр ибн Молик ибн Назр ибн Кинона ибн Хузайма ибн Мудрика ибн Илёс ибн Музар ибн Низор ибн Маъад ибн Аднон.\n\nАднонгача олимлар орасида ихтилоф йўқ, ундан юқорисида ихтилоф бор, шунинг учун шу ерда тўхтаймиз.\n\nМанба: Саҳиҳи Бухорий; Ибн Қаййим, Зодул маъод.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Оналари ва фарзандлари",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/?yozuv=krill"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Ҳадис",
+         "callback_data": "hadis-krill"
+        }
+       ],
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "ҳадис": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/hadis-krill.jpg?v=2",
+     "caption": "<b>Нега шажара ёзамиз?</b>\n\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».</blockquote>\nПайғамбаримиз ﷺдан Абу Ҳурайра розияллоҳу анҳу ривоят қилган. Имом Термизий, 1979-ҳадис. Маъно таржимаси.\n\n<b>Ҳадиснинг даражаси</b>\nИмом Ҳоким саҳиҳ деган, Имом Заҳабий унга қўшилган. Шайх Албоний иснодини «жаййид» (яхши) деб баҳолаган. Имом Термизийнинг ўзи бу йўлдан ғариб эканини айтган.\n\n<b>«Етти ота» қаердан?</b>\nҲадисда «етти» деган сон йўқ. Етти отасини билиш туркий халқларнинг қадимий одати. Насабни билиш қариндошни йўқлаш учун керак.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Пайғамбаримиз ﷺ насаби",
+         "callback_data": "nasab-krill"
+        }
+       ],
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "савол-жавоб": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Унинг ёзгани қаерда кўринади?</b>\nШажарангиз остида «2 та ўзгариш тасдиқ кутмоқда» деб чиқади. Ичида тепадаги қўнғироқча ҳам шу. Чиқмаса, у ҳали «Бош админга юбориш» ни босмаган.\n\n<b>Янги ўзгариш келса, хабар берасизми?</b>\nЎзингиз ёқсангиз, ҳа. Шажарада қўнғироқчани босинг ва «Телеграмда хабар олиш» ни ёқинг. Истаган пайти ўчирасиз.\n\n<b>Шажарани акам юритсин десам-чи?</b>\nМенюда «Бош админликни топшириш» ни босинг ва ҳаволани унга юборинг. У қабул қилгач, бош админ у бўлади, сиз кичик админ бўлиб қоласиз.\n\n<b>Иловаси борми?</b>\nAndroidда бор: пастдаги «Иловани юклаб олиш» ни босинг. iPhone учун шу бот етарли.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Иловани юклаб олиш",
+         "callback_data": "ilova-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "иловани": [
+   [
+    "sendDocument",
+    {
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android иловаси</b>\n\n1. Shajara.apk файлини босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Сайтдан юклаб олиш",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android иловаси</b>\n\n1. «Сайтдан юклаб олиш» ни босинг ва юкланган файлни босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Сайтдан юклаб олиш",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "видео": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
+     "width": 720,
+     "height": 1280,
+     "duration": 94,
+     "supports_streaming": true,
+     "caption": "<b>Шажара қандай ёзилади</b>\n\nБир ярим дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "lotin": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
+     "caption": "<b>Assalomu alaykum!</b>\n\nPaygʻambarimiz ﷺ aytganlar:\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».\nImom Termiziy, 1979-hadis. Maʼno tarjimasi.</blockquote>\n\nShu niyatda oilangiz shajarasini yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi"
+        }
+       ],
+       [
+        {
+         "text": "Hadis"
+        },
+        {
+         "text": "Savol-javob"
+        }
+       ],
+       [
+        {
+         "text": "Ilovani yuklab olish"
+        },
+        {
+         "text": "Video qoʻllanma"
+        }
+       ],
+       [
+        {
+         "text": "Кирилл ёзувида"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ],
+   [
+    "sendMessage",
+    {
+     "text": "<b>Boshlash uchun shu tugmani bosing.</b>\n\nHadis, nasab, ilova va videolar pastdagi tugmalarda.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "насаб": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab-krill.jpg?v=2",
+     "caption": "<b>Пайғамбаримиз ﷺ насаблари</b>\n\nМуҳаммад ﷺ ибн Абдуллоҳ ибн Абдулмутталиб ибн Ҳошим ибн Абдуманоф ибн Қусай ибн Килоб ибн Мурра ибн Каъб ибн Луай ибн Ғолиб ибн Фиҳр ибн Молик ибн Назр ибн Кинона ибн Хузайма ибн Мудрика ибн Илёс ибн Музар ибн Низор ибн Маъад ибн Аднон.\n\nАднонгача олимлар орасида ихтилоф йўқ, ундан юқорисида ихтилоф бор, шунинг учун шу ерда тўхтаймиз.\n\nМанба: Саҳиҳи Бухорий; Ибн Қаййим, Зодул маъод.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Оналари ва фарзандлари",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/?yozuv=krill"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Ҳадис",
+         "callback_data": "hadis-krill"
+        }
+       ],
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "илова": [
+   [
+    "sendDocument",
+    {
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android иловаси</b>\n\n1. Shajara.apk файлини босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Сайтдан юклаб олиш",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android иловаси</b>\n\n1. «Сайтдан юклаб олиш» ни босинг ва юкланган файлни босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Сайтдан юклаб олиш",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "ёрдам": [
+   [
+    "sendMessage",
+    {
+     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Унинг ёзгани қаерда кўринади?</b>\nШажарангиз остида «2 та ўзгариш тасдиқ кутмоқда» деб чиқади. Ичида тепадаги қўнғироқча ҳам шу. Чиқмаса, у ҳали «Бош админга юбориш» ни босмаган.\n\n<b>Янги ўзгариш келса, хабар берасизми?</b>\nЎзингиз ёқсангиз, ҳа. Шажарада қўнғироқчани босинг ва «Телеграмда хабар олиш» ни ёқинг. Истаган пайти ўчирасиз.\n\n<b>Шажарани акам юритсин десам-чи?</b>\nМенюда «Бош админликни топшириш» ни босинг ва ҳаволани унга юборинг. У қабул қилгач, бош админ у бўлади, сиз кичик админ бўлиб қоласиз.\n\n<b>Иловаси борми?</b>\nAndroidда бор: пастдаги «Иловани юклаб олиш» ни босинг. iPhone учун шу бот етарли.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
+       ],
+       [
+        {
+         "text": "Видео қўлланма",
+         "callback_data": "video-krill"
+        },
+        {
+         "text": "Иловани юклаб олиш",
+         "callback_data": "ilova-krill"
         }
        ]
       ]
@@ -839,6 +1586,40 @@
     }
    ]
   ],
+  "video-krill": [
+   [
+    "sendVideo",
+    {
+     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
+     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
+     "width": 720,
+     "height": 1280,
+     "duration": 94,
+     "supports_streaming": true,
+     "caption": "<b>Шажара қандай ёзилади</b>\n\nБир ярим дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Батафсил видео, овозли",
+         "callback_data": "batafsil-krill"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
   "batafsil": [
    [
     "sendVideo",
@@ -911,7 +1692,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
+     "text": "<b>Savol-javob</b>\n\n<b>Qanday boshlayman?</b>\n«Shajaramni ochish» ni bosing va ismingizni yozing.\n\n<b>Qarindoshim ham yozsinmi?</b>\nShajarada «Ulashish», keyin «Kichik admin qoʻshish». Uning yozgani siz tasdiqlagandan keyin kiradi.\n\n<b>Uning yozgani qayerda koʻrinadi?</b>\nShajarangiz ostida «2 ta oʻzgarish tasdiq kutmoqda» deb chiqadi. Ichida tepadagi qoʻngʻiroqcha ham shu. Chiqmasa, u hali «Bosh adminga yuborish» ni bosmagan.\n\n<b>Yangi oʻzgarish kelsa, xabar berasizmi?</b>\nOʻzingiz yoqsangiz, ha. Shajarada qoʻngʻiroqchani bosing va «Telegramda xabar olish» ni yoqing. Istagan payti oʻchirasiz.\n\n<b>Shajarani akam yuritsin desam-chi?</b>\nMenyuda «Bosh adminlikni topshirish» ni bosing va havolani unga yuboring. U qabul qilgach, bosh admin u boʻladi, siz kichik admin boʻlib qolasiz.\n\n<b>Ilovasi bormi?</b>\nAndroidda bor: pastdagi «Ilovani yuklab olish» ni bosing. iPhone uchun shu bot yetarli.\n\n<b>Telefonim almashsa-chi?</b>\nYangi telefonda shu botni oching, shajara oʻzi chiqadi. Rasmlar eski telefonda qoladi.\n\n<b>Kirill yozuvi bormi?</b>\nHa. Botda /kirill ni yuboring yoki shajara menyusidan almashtiring.\n\n<b>Yozayotganimda oyna yopilib qolsa?</b>\nTelegramni yangilang. Yozganingiz har safar oʻzi saqlanadi, qayta ochsangiz joyida turadi.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -936,125 +1717,8 @@
          "callback_data": "video"
         },
         {
-         "text": "Android ilovasi",
+         "text": "Ilovani yuklab olish",
          "callback_data": "ilova"
-        }
-       ]
-      ]
-     }
-    }
-   ]
-  ],
-  "ilova": [
-   [
-    "sendMessage",
-    {
-     "text": "<b>Android ilovasi</b>\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon oʻrnatishda bir marta ogohlantiradi.\n\niPhone uchun shu botning oʻzi yetarli.",
-     "parse_mode": "HTML",
-     "link_preview_options": {
-      "is_disabled": true
-     },
-     "reply_markup": {
-      "inline_keyboard": [
-       [
-        {
-         "text": "Yuklab olish",
-         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
-        }
-       ],
-       [
-        {
-         "text": "Shajaramni ochish",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/"
-         },
-         "style": "success"
-        }
-       ]
-      ]
-     }
-    }
-   ]
-  ],
-  "start-lotin": [
-   [
-    "editMessageMedia",
-    {
-     "media": {
-      "type": "photo",
-      "media": "https://talaba.me/shajara/bot/bot.jpg?v=2",
-      "caption": "<b>Assalomu alaykum!</b>\n\nYetti otangizni ayta olasizmi?\n\nBu yerda oilangiz shajarasini yozasiz: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
-      "parse_mode": "HTML"
-     },
-     "reply_markup": {
-      "inline_keyboard": [
-       [
-        {
-         "text": "Shajaramni ochish",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/"
-         },
-         "style": "success"
-        }
-       ],
-       [
-        {
-         "text": "Batafsil video, ovozli",
-         "callback_data": "batafsil"
-        }
-       ],
-       [
-        {
-         "text": "Video qoʻllanma",
-         "callback_data": "video"
-        },
-        {
-         "text": "Savol-javob",
-         "callback_data": "yordam"
-        }
-       ],
-       [
-        {
-         "text": "Android ilovasi",
-         "callback_data": "ilova"
-        },
-        {
-         "text": "Кирилл ёзувида",
-         "callback_data": "start-krill"
-        }
-       ]
-      ]
-     }
-    }
-   ]
-  ],
-  "video-krill": [
-   [
-    "sendVideo",
-    {
-     "video": "https://talaba.me/shajara/bot/qollanma-krill.mp4?v=2",
-     "cover": "https://talaba.me/shajara/bot/muqova-krill.jpg?v=2",
-     "width": 720,
-     "height": 1280,
-     "duration": 94,
-     "supports_streaming": true,
-     "caption": "<b>Шажара қандай ёзилади</b>\n\nБир ярим дақиқада: бошлаш, бирдан кўп одам қўшиш, қариндошни таклиф қилиш, тасдиқлаш, расм қилиб олиш.",
-     "parse_mode": "HTML",
-     "reply_markup": {
-      "inline_keyboard": [
-       [
-        {
-         "text": "Шажарамни очиш",
-         "web_app": {
-          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
-         },
-         "style": "success"
-        }
-       ],
-       [
-        {
-         "text": "Батафсил видео, овозли",
-         "callback_data": "batafsil-krill"
         }
        ]
       ]
@@ -1066,7 +1730,7 @@
    [
     "sendMessage",
     {
-     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Унинг ёзгани қаерда кўринади?</b>\nШажарангиз остида «2 та ўзгариш тасдиқ кутмоқда» деб чиқади. Ичида тепадаги қўнғироқча ҳам шу. Чиқмаса, у ҳали «Бош админга юбориш» ни босмаган.\n\n<b>Янги ўзгариш келса, хабар берасизми?</b>\nЎзингиз ёқсангиз, ҳа. Шажарада қўнғироқчани босинг ва «Телеграмда хабар олиш» ни ёқинг. Истаган пайти ўчирасиз.\n\n<b>Шажарани акам юритсин десам-чи?</b>\nМенюда «Бош админликни топшириш» ни босинг ва ҳаволани унга юборинг. У қабул қилгач, бош админ у бўлади, сиз кичик админ бўлиб қоласиз.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
+     "text": "<b>Савол-жавоб</b>\n\n<b>Қандай бошлайман?</b>\n«Шажарамни очиш» ни босинг ва исмингизни ёзинг.\n\n<b>Қариндошим ҳам ёзсинми?</b>\nШажарада «Улашиш», кейин «Кичик админ қўшиш». Унинг ёзгани сиз тасдиқлагандан кейин киради.\n\n<b>Унинг ёзгани қаерда кўринади?</b>\nШажарангиз остида «2 та ўзгариш тасдиқ кутмоқда» деб чиқади. Ичида тепадаги қўнғироқча ҳам шу. Чиқмаса, у ҳали «Бош админга юбориш» ни босмаган.\n\n<b>Янги ўзгариш келса, хабар берасизми?</b>\nЎзингиз ёқсангиз, ҳа. Шажарада қўнғироқчани босинг ва «Телеграмда хабар олиш» ни ёқинг. Истаган пайти ўчирасиз.\n\n<b>Шажарани акам юритсин десам-чи?</b>\nМенюда «Бош админликни топшириш» ни босинг ва ҳаволани унга юборинг. У қабул қилгач, бош админ у бўлади, сиз кичик админ бўлиб қоласиз.\n\n<b>Иловаси борми?</b>\nAndroidда бор: пастдаги «Иловани юклаб олиш» ни босинг. iPhone учун шу бот етарли.\n\n<b>Телефоним алмашса-чи?</b>\nЯнги телефонда шу ботни очинг, шажара ўзи чиқади. Расмлар эски телефонда қолади.\n\n<b>Кирилл ёзуви борми?</b>\nҲа. Ботда /kirill ни юборинг ёки шажара менюсидан алмаштиринг.\n\n<b>Ёзаётганимда ойна ёпилиб қолса?</b>\nТелеграмни янгиланг. Ёзганингиз ҳар сафар ўзи сақланади, қайта очсангиз жойида туради.",
      "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
@@ -1091,7 +1755,7 @@
          "callback_data": "video-krill"
         },
         {
-         "text": "Android иловаси",
+         "text": "Иловани юклаб олиш",
          "callback_data": "ilova-krill"
         }
        ]
@@ -1100,21 +1764,122 @@
     }
    ]
   ],
-  "ilova-krill": [
+  "ilova": [
    [
-    "sendMessage",
+    "sendDocument",
     {
-     "text": "<b>Android иловаси</b>\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон ўрнатишда бир марта огоҳлантиради.\n\niPhone учун шу ботнинг ўзи етарли.",
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android ilovasi</b>\n\n1. Shajara.apk faylini bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
      "parse_mode": "HTML",
-     "link_preview_options": {
-      "is_disabled": true
-     },
      "reply_markup": {
       "inline_keyboard": [
        [
         {
-         "text": "Юклаб олиш",
+         "text": "Saytdan yuklab olish",
          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android ilovasi</b>\n\n1. «Saytdan yuklab olish» ni bosing va yuklangan faylni bosing.\n2. Telefon soʻrasa, Telegramga ilova oʻrnatish ruxsatini bering.\n3. «Oʻrnatish» ni bosing.\n\nInternetsiz ham ishlaydi, hajmi 4 MB. Play Marketda hali yoʻq, shuning uchun telefon bir marta ogohlantiradi.\n\nBotda boshlagan shajarangiz ilovaga oʻzi koʻchmaydi. Shajara menyusida «Kichik adminlar», keyin «Bosh admin havolasi» ni nusxalang va ilovada «Havoladan ochish» ga qoʻying.\n\niPhone uchun ilova shart emas, shu botning oʻzi yetarli.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Saytdan yuklab olish",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "ilova-krill": [
+   [
+    "sendDocument",
+    {
+     "document": "https://talaba.me/shajara/yuklash/Shajara.apk",
+     "caption": "<b>Android иловаси</b>\n\n1. Shajara.apk файлини босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Сайтдан юклаб олиш",
+         "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+        }
+       ]
+      ]
+     },
+     "zaxira": {
+      "text": "<b>Android иловаси</b>\n\n1. «Сайтдан юклаб олиш» ни босинг ва юкланган файлни босинг.\n2. Телефон сўраса, Телеграмга илова ўрнатиш рухсатини беринг.\n3. «Ўрнатиш» ни босинг.\n\nИнтернетсиз ҳам ишлайди, ҳажми 4 МБ. Play Маркетда ҳали йўқ, шунинг учун телефон бир марта огоҳлантиради.\n\nБотда бошлаган шажарангиз иловага ўзи кўчмайди. Шажара менюсида «Кичик админлар», кейин «Бош админ ҳаволаси» ни нусхаланг ва иловада «Ҳаволадан очиш» га қўйинг.\n\niPhone учун илова шарт эмас, шу ботнинг ўзи етарли.",
+      "parse_mode": "HTML",
+      "link_preview_options": {
+       "is_disabled": true
+      },
+      "reply_markup": {
+       "inline_keyboard": [
+        [
+         {
+          "text": "Сайтдан юклаб олиш",
+          "url": "https://talaba.me/shajara/yuklash/Shajara.apk"
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  ],
+  "hadis": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/hadis.jpg?v=2",
+     "caption": "<b>Nega shajara yozamiz?</b>\n\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».</blockquote>\nPaygʻambarimiz ﷺdan Abu Hurayra roziyallohu anhu rivoyat qilgan. Imom Termiziy, 1979-hadis. Maʼno tarjimasi.\n\n<b>Hadisning darajasi</b>\nImom Hokim sahih degan, Imom Zahabiy unga qoʻshilgan. Shayx Alboniy isnodini «jayyid» (yaxshi) deb baholagan. Imom Termiziyning oʻzi bu yoʻldan gʻarib ekanini aytgan.\n\n<b>«Yetti ota» qayerdan?</b>\nHadisda «yetti» degan son yoʻq. Yetti otasini bilish turkiy xalqlarning qadimiy odati. Nasabni bilish qarindoshni yoʻqlash uchun kerak.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi",
+         "callback_data": "nasab"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "hadis-krill": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/hadis-krill.jpg?v=2",
+     "caption": "<b>Нега шажара ёзамиз?</b>\n\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».</blockquote>\nПайғамбаримиз ﷺдан Абу Ҳурайра розияллоҳу анҳу ривоят қилган. Имом Термизий, 1979-ҳадис. Маъно таржимаси.\n\n<b>Ҳадиснинг даражаси</b>\nИмом Ҳоким саҳиҳ деган, Имом Заҳабий унга қўшилган. Шайх Албоний иснодини «жаййид» (яхши) деб баҳолаган. Имом Термизийнинг ўзи бу йўлдан ғариб эканини айтган.\n\n<b>«Етти ота» қаердан?</b>\nҲадисда «етти» деган сон йўқ. Етти отасини билиш туркий халқларнинг қадимий одати. Насабни билиш қариндошни йўқлаш учун керак.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Пайғамбаримиз ﷺ насаби",
+         "callback_data": "nasab-krill"
         }
        ],
        [
@@ -1124,6 +1889,148 @@
           "url": "https://talaba.me/shajara/bot/?yozuv=krill"
          },
          "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "nasab": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab.jpg?v=2",
+     "caption": "<b>Paygʻambarimiz ﷺ nasablari</b>\n\nMuhammad ﷺ ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Kaʼb ibn Luay ibn Gʻolib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Maʼad ibn Adnon.\n\nAdnongacha olimlar orasida ixtilof yoʻq, undan yuqorisida ixtilof bor, shuning uchun shu yerda toʻxtaymiz.\n\nManba: Sahihi Buxoriy; Ibn Qayyim, Zodul maʼod.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Onalari va farzandlari",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Hadis",
+         "callback_data": "hadis"
+        }
+       ],
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "nasab-krill": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/nasab-krill.jpg?v=2",
+     "caption": "<b>Пайғамбаримиз ﷺ насаблари</b>\n\nМуҳаммад ﷺ ибн Абдуллоҳ ибн Абдулмутталиб ибн Ҳошим ибн Абдуманоф ибн Қусай ибн Килоб ибн Мурра ибн Каъб ибн Луай ибн Ғолиб ибн Фиҳр ибн Молик ибн Назр ибн Кинона ибн Хузайма ибн Мудрика ибн Илёс ибн Музар ибн Низор ибн Маъад ибн Аднон.\n\nАднонгача олимлар орасида ихтилоф йўқ, ундан юқорисида ихтилоф бор, шунинг учун шу ерда тўхтаймиз.\n\nМанба: Саҳиҳи Бухорий; Ибн Қаййим, Зодул маъод.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Оналари ва фарзандлари",
+         "web_app": {
+          "url": "https://talaba.me/shajara/nasab/?yozuv=krill"
+         }
+        }
+       ],
+       [
+        {
+         "text": "Ҳадис",
+         "callback_data": "hadis-krill"
+        }
+       ],
+       [
+        {
+         "text": "Шажарамни очиш",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/?yozuv=krill"
+         },
+         "style": "success"
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  ],
+  "start-lotin": [
+   [
+    "sendPhoto",
+    {
+     "photo": "https://talaba.me/shajara/bot/bot.jpg?v=2",
+     "caption": "<b>Assalomu alaykum!</b>\n\nPaygʻambarimiz ﷺ aytganlar:\n<blockquote>«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».\nImom Termiziy, 1979-hadis. Maʼno tarjimasi.</blockquote>\n\nShu niyatda oilangiz shajarasini yozing: oʻzingizdan boshlab, ota-bobolaringizgacha. Ism yetarli, bilmaganingizni kattalardan soʻraysiz.\n\n• Qarindoshlar bilan birga toʻldirasiz, siz tasdiqlaysiz\n• Kim kimga kim boʻlishini koʻrasiz\n• Rasm yoki PDF qilib chop etasiz\n\nYozganlaringiz telefoningizda va oʻz Telegram bulutingizda turadi, ularni bot egasi koʻrmaydi.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Paygʻambarimiz ﷺ nasabi"
+        }
+       ],
+       [
+        {
+         "text": "Hadis"
+        },
+        {
+         "text": "Savol-javob"
+        }
+       ],
+       [
+        {
+         "text": "Ilovani yuklab olish"
+        },
+        {
+         "text": "Video qoʻllanma"
+        }
+       ],
+       [
+        {
+         "text": "Кирилл ёзувида"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ],
+   [
+    "sendMessage",
+    {
+     "text": "<b>Boshlash uchun shu tugmani bosing.</b>\n\nHadis, nasab, ilova va videolar pastdagi tugmalarda.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "Shajaramni ochish",
+         "web_app": {
+          "url": "https://talaba.me/shajara/bot/"
+         },
+         "style": "success"
+        }
+       ],
+       [
+        {
+         "text": "Batafsil video, ovozli",
+         "callback_data": "batafsil"
         }
        ]
       ]
@@ -1133,14 +2040,50 @@
   ],
   "start-krill": [
    [
-    "editMessageMedia",
+    "sendPhoto",
     {
-     "media": {
-      "type": "photo",
-      "media": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
-      "caption": "<b>Ассалому алайкум!</b>\n\nЕтти отангизни айта оласизми?\n\nБу ерда оилангиз шажарасини ёзасиз: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
-      "parse_mode": "HTML"
-     },
+     "photo": "https://talaba.me/shajara/bot/bot-krill.jpg?v=2",
+     "caption": "<b>Ассалому алайкум!</b>\n\nПайғамбаримиз ﷺ айтганлар:\n<blockquote>«Насабларингиздан қариндошлик ришталарини боғлаб туришга етадиганини ўрганинглар. Чунки силаи раҳм оилада муҳаббат, молда зиёдалик, умрда узоқликдир».\nИмом Термизий, 1979-ҳадис. Маъно таржимаси.</blockquote>\n\nШу ниятда оилангиз шажарасини ёзинг: ўзингиздан бошлаб, ота-боболарингизгача. Исм етарли, билмаганингизни катталардан сўрайсиз.\n\n• Қариндошлар билан бирга тўлдирасиз, сиз тасдиқлайсиз\n• Ким кимга ким бўлишини кўрасиз\n• Расм ёки PDF қилиб чоп этасиз\n\nЁзганларингиз телефонингизда ва ўз Телеграм булутингизда туради, уларни бот эгаси кўрмайди.",
+     "parse_mode": "HTML",
+     "reply_markup": {
+      "keyboard": [
+       [
+        {
+         "text": "Пайғамбаримиз ﷺ насаби"
+        }
+       ],
+       [
+        {
+         "text": "Ҳадис"
+        },
+        {
+         "text": "Савол-жавоб"
+        }
+       ],
+       [
+        {
+         "text": "Иловани юклаб олиш"
+        },
+        {
+         "text": "Видео қўлланма"
+        }
+       ],
+       [
+        {
+         "text": "Lotin yozuvida"
+        }
+       ]
+      ],
+      "resize_keyboard": true,
+      "is_persistent": true
+     }
+    }
+   ],
+   [
+    "sendMessage",
+    {
+     "text": "<b>Бошлаш учун шу тугмани босинг.</b>\n\nҲадис, насаб, илова ва видеолар пастдаги тугмаларда.",
+     "parse_mode": "HTML",
      "reply_markup": {
       "inline_keyboard": [
        [
@@ -1156,26 +2099,6 @@
         {
          "text": "Батафсил видео, овозли",
          "callback_data": "batafsil-krill"
-        }
-       ],
-       [
-        {
-         "text": "Видео қўлланма",
-         "callback_data": "video-krill"
-        },
-        {
-         "text": "Савол-жавоб",
-         "callback_data": "yordam-krill"
-        }
-       ],
-       [
-        {
-         "text": "Android иловаси",
-         "callback_data": "ilova-krill"
-        },
-        {
-         "text": "Lotin yozuvida",
-         "callback_data": "start-lotin"
         }
        ]
       ]

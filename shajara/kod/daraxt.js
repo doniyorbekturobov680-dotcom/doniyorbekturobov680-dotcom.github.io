@@ -919,7 +919,7 @@ function menyuOyna() {
     b(document.documentElement.classList.contains('tun') ? 'Kunduzgi rang' : 'Tungi rang', () => window.rejimAlmash()),
     BOT && yetadi('8.0') && /android|ios/.test(MALUMOT.platforma) ? b('Telefon ekraniga qoʻyish', () => post('web_app_add_to_home_screen')) : null,
     b('Mening shajaralarim', royxatga), b('Yangi shajara', yangiOyna), b('Havoladan ochish', havolaOyna), b('Fayldan ochish', faylTanla),
-    h('a.menyu-q', { href: ILOVA ? 'https://talaba.me/shajara/#qollanma' : '../#qollanma' }, 'Video qoʻllanma'), h('a.menyu-q', { href: '../' }, 'Shajara haqida'), h('a.menyu-q', { href: saytga('/') }, 'talaba.me')));
+    h('a.menyu-q', { href: ILOVA ? 'https://talaba.me/shajara/#qollanma' : '../#qollanma' }, 'Video qoʻllanma'), h('a.menyu-q', { href: '../nasab/' }, 'Paygʻambarimiz ﷺ nasabi'), h('a.menyu-q', { href: '../#maqsad' }, 'Hadis: nega shajara yozamiz'), BOT && !/ios|macos/.test(MALUMOT.platforma) ? h('a.menyu-q', { href: '../#ilova' }, 'Android ilovasi') : null, h('a.menyu-q', { href: '../' }, 'Shajara haqida'), h('a.menyu-q', { href: saytga('/') }, 'talaba.me')));
 }
 
 /** Telegramdan kelgan havolani qoʻyib ochish. */
@@ -945,17 +945,20 @@ function belgicha(sh) {
   else if (sh.server?.A && sh.yordamchilar?.length) S.takliflarOl(sh.server).then((t) => { const n = t.reduce((a, x) => a + x.takliflar.length, 0); qoy(n, `${n} ta oʻzgarish tasdiq kutmoqda`); }).catch(() => { /* internet yoʻq yoki adminlik boshqada: shajara ochilganda aniqlanadi */ });
   return b;
 }
+const HADIS = '«Nasablaringizdan qarindoshlik rishtalarini bogʻlab turishga yetadiganini oʻrganinglar. Chunki silai rahm oilada muhabbat, molda ziyodalik, umrda uzoqlikdir».'; // bosh sahifadagi matn bilan bir xil (sinovda tekshiriladi)
 async function uyChiz() {
   bulutniSora();
   const q = await O.hammasi();
   const karta = (sh, a) => h('a.karta', a, h('span.karta-rasm', siluet(sh, M.engTepa(sh, sh.men || sh.tartib[0]), rang())), h('b', A(sh.nom) || 'Nomsiz shajara'), h('small', `${sh.tartib.length} kishi${sh.server?.rol === 'kichik' ? ' · siz kichik adminsiz' : ''}`));
   const namunalar = await Promise.all(NAMUNALAR.map(async (n) => karta(await namunaOl(n.id), { href: `#n=${n.id}` })));
   toldir($('#uy'), h('div.uy-ich', h('div.uy-bosh', h('h1', 'Mening shajaralarim'), h('div.qator', h('button.tugma.asosiy', { type: 'button', onclick: yangiOyna }, 'Yangi shajara'), h('button.tugma', { type: 'button', onclick: havolaOyna }, 'Havoladan ochish'))),
+    h('nav.yonlar', { 'aria-label': 'Asosiy boʻlimlar' }, h('a', { href: '../nasab/' }, 'Paygʻambarimiz ﷺ nasabi'), h('a', { href: '../#maqsad' }, 'Hadis'), h('a', { href: '../#ilova', 'data-saytda': '' }, 'Ilova')),
     h('div', { id: 'yangilash' }),
     q.length ? h('div.kartalar', q.map((sh) => h('div.karta-orov', karta(sh, { href: `#s=${sh.id}` }), belgicha(sh), h('button.soz.xavf', { type: 'button', onclick: async (e) => { const b = e.currentTarget; if (b.dataset.aniq !== '1') { b.dataset.aniq = '1'; b.textContent = 'Aniq oʻchirilsinmi?'; return; } await O.ochirDaraxt(sh.id); uyChiz(); xabar(`${A(sh.nom) || 'Shajara'} oʻchirildi`, 'Qaytarish', async () => { await O.saqla(sh); uyChiz(); }); } }, 'Oʻchirish'))))
       : h('p.bosh-uy', 'Hali shajara yoʻq. Ismingizni yozib boshlang: birinchi yetti otangizga bir necha daqiqa yetadi.'),
     q.length ? h('p.eslatma', BOT ? 'Shajaralar shu telefonda va oʻz Telegram bulutingizda turadi: botni boshqa telefoningizda ochsangiz ham chiqadi. Rasmlar bulutga koʻchmaydi.' : 'Shajaralar faqat shu qurilmada turadi. Yoʻqotmaslik uchun vaqti-vaqti bilan zaxira nusxasini saqlang.') : null,
-    h('h2', 'Namunalar'), h('div.kartalar', namunalar)));
+    h('blockquote.uy-hadis', h('p', HADIS), h('cite', 'Imom Termiziy, 1979-hadis. Maʼno tarjimasi. '), h('a', { href: '../#maqsad' }, 'Hadis haqida')),
+    h('h2', 'Namunalar'), h('div.kartalar', h('a.karta', { href: '../nasab/' }, h('span.karta-rasm.nasab-r', h('b', { lang: 'ar', dir: 'rtl', 'data-asl': '' }, 'مُحَمَّد ﷺ')), h('b', 'Paygʻambarimiz ﷺ nasablari'), h('small', 'Adnongacha yigirma bir ota')), namunalar)));
   const y = await yangiVersiya();
   if (y && $('#yangilash')) toldir($('#yangilash'), h('div.yordam', h('b', `Ilovaning yangi versiyasi bor (${y.nom}). Shajaralaringiz joyida qoladi.`), h('div', h('a.tugma.asosiy', { href: y.apk, target: '_blank', rel: 'noopener' }, 'Yangilash'))));
 }

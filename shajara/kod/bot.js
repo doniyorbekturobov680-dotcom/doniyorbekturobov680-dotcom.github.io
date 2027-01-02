@@ -72,7 +72,7 @@ export const titra = (tur = 'light') => { if (yetadi('6.1')) post('web_app_trigg
 /** Har sahifada: oynani toʻliq ochadi, pastga surilganda yopilib ketmaydigan qiladi, ranglarni moslaydi. */
 export function botBoshla() {
   if (!BOT) return;
-  document.documentElement.classList.add('botda');
+  document.documentElement.classList.add('botda'); if (/ios|macos/.test(MALUMOT.platforma)) document.documentElement.classList.add('botda-ios');
   post('web_app_ready'); post('web_app_expand');
   if (yetadi('7.7')) post('web_app_setup_swipe_behavior', { allow_vertical_swipe: false });
   const rang = () => { const c = getComputedStyle(document.documentElement), q = (n) => c.getPropertyValue(n).trim(); if (yetadi('6.9')) post('web_app_set_header_color', { color: '#0b3a42' }); if (yetadi('6.1')) post('web_app_set_background_color', { color: q('--qogoz') || '#f1f0e3' }); if (yetadi('7.10')) post('web_app_set_bottom_bar_color', { color: q('--oq') || '#fbfaf2' }); };
